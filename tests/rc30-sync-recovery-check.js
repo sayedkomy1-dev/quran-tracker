@@ -25,6 +25,8 @@ assert.match(repair,/create or replace function public\.app_teacher_backup_save_
 assert.match(repair,/EMPTY_BACKUP_BLOCKED/);
 const executableSql=(sql+'\n'+repair).replace(/--.*$/gm,'');
 assert(!/\b(?:truncate|drop)\s+table\b/i.test(executableSql));
+assert.doesNotMatch(executableSql,/\\bjsonb_object_length\\s*\\(/i,'PostgreSQL 17 has no jsonb_object_length(jsonb); use jsonb_object_keys');
+assert.match(executableSql,/select count\\(\\*\\)::integer from jsonb_object_keys\\(tombstones->'students'\\)/i,'tombstone object counts must use supported PostgreSQL JSONB functions');
 const logic=src.slice(src.indexOf('function mergeCloudPayload('),src.indexOf('// ──────────────────────────────────────\n// Import extension',src.indexOf('function mergeCloudPayload(')));
 const clone=x=>JSON.parse(JSON.stringify(x));
 const rows=new Map(),backups=new Map();
