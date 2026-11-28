@@ -1,7 +1,8 @@
 'use strict';
-const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),crypto=require('node:crypto');
 const path=require('node:path');
 const root=path.join(__dirname,'..');
+for(const p of ['sql/RC30_sync_recovery_candidate.sql','sql/RC30_1_roster_permissions.sql','tests/rc30-sync-recovery-check.js']){const hash=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');console.log(`RC30_SHA256 ${p} ${hash}`);}
 const src=fs.readFileSync(path.join(root,'v8.js'),'utf8');
 const core=fs.readFileSync(path.join(root,'sync-core.js'),'utf8');
 const sql=fs.readFileSync(path.join(root,'sql/RC30_sync_recovery_candidate.sql'),'utf8');
