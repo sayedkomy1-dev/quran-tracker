@@ -574,7 +574,12 @@ function rc30ValidateSnapshot(x){
   if(!x.settings||typeof x.settings!=='object'||Array.isArray(x.settings))throw Error('INVALID_SYNC_SETTINGS');
   return x;
 }
-function rc30HasData(x){return !!(x.students.length||x.sessions.length||x.tasks.length);}
+function rc30HasData(x){
+  if(!x||typeof x!=='object')return false;
+  if(['students','sessions','tasks'].some(k=>Array.isArray(x[k])&&x[k].length))return true;
+  const sources=[x.tombstones,x.settings?.syncTombstones].filter(t=>t&&typeof t==='object');
+  return sources.some(t=>['students','sessions','tasks'].some(k=>t[k]&&typeof t[k]==='object'&&Object.keys(t[k]).length>0));
+}
 function rc30Canonical(x){if(Array.isArray(x))return x.map(rc30Canonical);if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,rc30Canonical(x[k])]));return x;}
 function rc30Fingerprint(x){const cfg={...x.settings};delete cfg.sync;delete cfg.security;delete cfg.accountOwner;return JSON.stringify(rc30Canonical({students:x.students,sessions:x.sessions,tasks:x.tasks,settings:cfg,tombstones:x.tombstones||{}}));}
 function rc30Scrub(x){if(Array.isArray(x))return x.map(rc30Scrub);if(x&&typeof x==='object')return Object.fromEntries(Object.entries(x).filter(([k])=>!/(password|passphrase|secret|token|credential|pinhash|pinsalt|pinkdf|piniterations|apikey|privatekey|authkey|^pin$|guardianpin|^security$|^sync$|^accountowner$)/i.test(k.replace(/[^a-z0-9]/gi,''))).map(([k,v])=>[k,rc30Scrub(v)]));return x;}
@@ -602,7 +607,7 @@ async function pullRemoteIntoLocal(){
   const core=globalThis.WLQSyncCore;if(!core)throw Error('SYNC_CORE_MISSING');
   const tombstones=core.mergeTombstones(settings.syncTombstones,remote.tombstones||remote.settings?.syncTombstones);
   const mergedStudents=core.mergeById(students,remote.students,'students',tombstones),deleted=core.deletedStudentIds(mergedStudents,tombstones);
-  const proposed={students:mergedStudents,sessions:core.filterDeletedChildren(core.mergeById(sessions,remote.sessions,'sessions',tombstones),deleted),tasks:core.filterDeletedChildren(core.mergeById(tasks,remote.tasks,'tasks',tombstones),deleted)};
+  const proposed={students:mergedStudents,sessions:core.filterDeletedChildren(core.mergeById(sessions,remote.sessions,'sessions',tombstones),deleted),tasks:core.filterDeletedChildren(core.mergeById(tasks,remote.tasks,'tasks',tombstones),deleted),tombstones};
   if(!rc30HasData(proposed)&&(rc30HasData(local)||rc30HasData(remote)))throw Error('EMPTY_MERGE_BLOCKED');
   const prior=JSON.parse(JSON.stringify({students,sessions,tasks,settings}));
   try{mergeCloudPayload(remote,row.revision);if(!rc30HasData(cloudPayload())&&(rc30HasData(local)||rc30HasData(remote)))throw Error('EMPTY_MERGE_BLOCKED');if(__IMAM_BASE__.save()===false)throw Error('LOCAL_SAVE_FAILED');}

@@ -14,7 +14,7 @@ const CACHE_NAME = 'quran-pwa-v11.12.1-beta.30-workspace-workflow' + '-candidate
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
 // New reader-only shell must not overwrite an already-installed offline release.
-const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio';
+const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-1-roster-delete-repair';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
 const APP_VERSION = '11.12.1-beta.30';
@@ -146,7 +146,7 @@ const CRITICAL_FRESH_SHELL = [
   './js/core/boot-health.js?v=11.12.1-beta.30',
   './js/core/offline-bootstrap.js?v=11.12.1-beta.30',
   './js/features/role-home.js?v=beta29-rc17',
-  './js/features/supervisor-dashboard.js?v=beta30-sync-recovery',
+  './js/features/supervisor-dashboard.js?v=beta30.1-roster-delete-repair',
   './role-home.css?v=11.12.1-beta.27',
   './teacher-rating.css?v=11.12.1-beta.27',
   './v10.js?v=11.12.1-beta.27',
@@ -282,7 +282,7 @@ const APP_SHELL = [
   './guardian-finance.css?v=11.5.1-s2',
   './guardian-messages.css?v=11.6.0-s1',
   './teacher-rating.css?v=11.12.1-beta.27',
-  './js/features/supervisor-dashboard.js?v=beta30-sync-recovery',
+  './js/features/supervisor-dashboard.js?v=beta30.1-roster-delete-repair',
   './js/features/teacher-inbox.js?v=11.6.0-s1',
   './js/features/guardian-messages.js?v=11.6.0-s1',
   './v10.js?v=11.12.1-beta.27',
@@ -414,7 +414,7 @@ const CORE_SHELL = [
   './student-finance.css?v=11.5.1-s2',
   './guardian-messages.css?v=11.6.0-s1',
   './teacher-rating.css?v=11.12.1-beta.27',
-  './js/features/supervisor-dashboard.js?v=beta30-sync-recovery',
+  './js/features/supervisor-dashboard.js?v=beta30.1-roster-delete-repair',
   './js/features/teacher-inbox.js?v=11.6.0-s1',
   './js/features/guardian-messages.js?v=11.6.0-s1',
   './js/features/academy-suite.js?v=rc16',
