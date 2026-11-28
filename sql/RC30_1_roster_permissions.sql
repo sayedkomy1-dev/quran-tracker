@@ -23,9 +23,9 @@ begin
   tombstones:=p_payload->'settings'->'syncTombstones';
   if jsonb_typeof(tombstones)='object' then
     tombstone_count:=
-      case when jsonb_typeof(tombstones->'students')='object' then jsonb_object_length(tombstones->'students') else 0 end+
-      case when jsonb_typeof(tombstones->'sessions')='object' then jsonb_object_length(tombstones->'sessions') else 0 end+
-      case when jsonb_typeof(tombstones->'tasks')='object' then jsonb_object_length(tombstones->'tasks') else 0 end;
+      case when jsonb_typeof(tombstones->'students')='object' then (select count(*)::integer from jsonb_object_keys(tombstones->'students')) else 0 end+
+      case when jsonb_typeof(tombstones->'sessions')='object' then (select count(*)::integer from jsonb_object_keys(tombstones->'sessions')) else 0 end+
+      case when jsonb_typeof(tombstones->'tasks')='object' then (select count(*)::integer from jsonb_object_keys(tombstones->'tasks')) else 0 end;
   end if;
   if jsonb_array_length(p_payload->'students')+jsonb_array_length(p_payload->'sessions')+jsonb_array_length(p_payload->'tasks')=0
     and tombstone_count=0 then raise exception 'EMPTY_BACKUP_BLOCKED'; end if;
