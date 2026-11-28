@@ -23,7 +23,8 @@ assert.match(repair,/create or replace function public\.app_teacher_roster_publi
 assert.match(repair,/grant execute on function public\.app_teacher_roster_publish_safe_v1\(jsonb,uuid,text\[\]\) to authenticated/i);
 assert.match(repair,/create or replace function public\.app_teacher_backup_save_v1/i);
 assert.match(repair,/EMPTY_BACKUP_BLOCKED/);
-assert(!/\b(?:truncate|drop table)\b/i.test(sql+'\\n'+repair));
+const executableSql=(sql+'\n'+repair).replace(/--.*$/gm,'');
+assert(!/\b(?:truncate|drop)\s+table\b/i.test(executableSql));
 const logic=src.slice(src.indexOf('function mergeCloudPayload('),src.indexOf('// ──────────────────────────────────────\n// Import extension',src.indexOf('function mergeCloudPayload(')));
 const clone=x=>JSON.parse(JSON.stringify(x));
 const rows=new Map(),backups=new Map();

@@ -778,7 +778,7 @@ fdc7d6f09e41eb7baeb486a21ead18bea0e61380304aaaf927c95760ede7ab84  ./tests/pwa-au
 64fb9ac7678beec357c0af89bf47fba2b5040628223000f914395c23984ca343  ./tests/pwa-pull-refresh-check.js
 ea53e3bb44ef1bad0ca85f096a3aa03fc3694de70a12e35f1fff9704276a7941  ./tests/quran-coverage-progress-check.js
 6331a34f49af76034156f142298b48e18f966b267ee47f2e4cbf96262fb3aca8  ./tests/quran-structure-check.js
-2df164be5f6c86b09f72f74d1055ecfb5719a1682ec6c3f5d7023dc75eacb5ce  ./tests/rc30-sync-recovery-check.js
+f70a60960c1d20055ceeb46ee12b3ba1e1e7cc0108b1d61c292802d5bf2d03d4  ./tests/rc30-sync-recovery-check.js
 1f9caa66a1bcdd6021aed913cc55e862253db4cb59fd21ab364c62ae089b19f4  ./tests/recitation-carry-check.js
 5c69b48f159f7a12e2ac6767fcc8a734c0b082d76d23fb2dc309dcf3e24a3c2a  ./tests/release-consistency-beta16-check.js
 b24d778178ee741aceb86b74fa9948aefa35449fd2af5016d395dc7f44b2ce36  ./tests/repository-cleanup-stage1-check.js
