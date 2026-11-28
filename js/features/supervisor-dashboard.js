@@ -17,6 +17,9 @@
   function canAutoSync(){return autoStarted&&authenticatedTeacher()&&g.navigator?.onLine!==false&&Boolean(client());}
   function scheduleAutoRosterSync(reason='change',delay=AUTO_DELAY){
     if(!canAutoSync())return;
+    // A new local save or a restored connection is fresh evidence; retry now rather than
+    // waiting out the backoff from an earlier incomplete/failed roster publication.
+    if(reason==='save'||reason==='online'||reason==='resume')retryAfter=0;
     if(autoTimer!==null)g.clearTimeout(autoTimer);
     const wait=Math.max(delay,retryAfter-Date.now(),0);
     autoTimer=g.setTimeout(()=>{autoTimer=null;void syncRoster(true);},wait);

@@ -554,7 +554,7 @@ f6dc8b4df73e0f71b83c009a7cef334904aabdd89d6abd75d31a156eeeb74da5  ./js/features/
 0c5b3db3201d5ac3ddf70fab8c1ee046038ac6ee5d8960ea463ffd3ef40f5951  ./js/features/storage-governor.js
 6318937ef1efad96f60c3e15fd3e831ddbfbdf5133cccbd9df169d9a49d55ac2  ./js/features/student-finance.js
 921a2fc19b8d71218b26ca9284c11639c6aff0132e72533ea7a81983823f9daf  ./js/features/student-progress.js
-8ad33574f56dba0463ce4f0222b233ac35067a486ab878bfd6f0c43d81ac5906  ./js/features/supervisor-dashboard.js
+e166b6374e94682288a4b5179a91cd1cfd0aa044c65ccb972dd091e265becda4  ./js/features/supervisor-dashboard.js
 97fd27a38343dd70c16b6436e0acbdd81aa04e5687718fe4e78f5629ec927d55  ./js/features/surah-picker-17.js
 f9eb7c93e2a5619b2914ceb882da98cf30f3fe34727f781ca40328f7348d4424  ./js/features/tahfeez-flow-rc14.js
 ce7525da49f0be7893d2831ce0fa4779afe982ed6f2e567fad7b5cc140bde506  ./js/features/teacher-correction-document.js
