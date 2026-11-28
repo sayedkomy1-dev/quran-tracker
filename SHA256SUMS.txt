@@ -794,11 +794,11 @@ cef16cdf1866b6697b1ea55effcf0de3726658a1d7b899a38c6760085556fcab  ./tests/storag
 c643bcc64cc29b4e7891a1ec9067a91fb3208b74e1cbb97170eac4bae085c878  ./tests/student-finance-stage1-check.js
 b4cd8cc69fb4bee52ac0920c1ad6694120bf0fa6124311d13f6440f611a3d8e9  ./tests/student-finance-stage2-check.js
 4265221f411d12ed4d42c2a2ada43d4b2e7f89964a9e2907cba7cfdf2ba894c7  ./tests/student-progress-check.js
-0a2290ddf8a18b3d2ff3a2f4adb26a9ba14da4c04688e50d20b2b01e62392740  ./tests/supervision-roster-permissions-stage2-check.js
-1d973a03a1017aec55b7c30ae482f37be8cc2ccbff0ea54d63ded25c4707c53d  ./tests/supervision-visible-entry-hotfix-check.js
+cf27b7e75e4e7a96669a54ce4d0cea55e7c19333f0a4ba0162139f9ff6c3769f  ./tests/supervision-roster-permissions-stage2-check.js
+d1bce7620d0f43c74cba590626e5fbbb1871840f418b094c630a54d9f6f8046c  ./tests/supervision-visible-entry-hotfix-check.js
 f96c654842469b7af9dbda531a1070d5ca5e9d52aa144a7fd5e7e519ad3db6e0  ./tests/surah-picker-beta17-check.js
 be031130ff74303950cdafce1a81fde49eb1ff6fef279d8d367ba2ab65cf9f5d  ./tests/surah-picker-focus-beta18-check.js
-1d098d3c36d780dfb8939bec2ffc0958767c2f0f8c8d1f002137b64ee5705fe2  ./tests/teacher-rating-supervision-stage1-check.js
+1c205fc2de2c31f9cf276ffbbd57f3506a4911c8126e8d544c52f3432334509b  ./tests/teacher-rating-supervision-stage1-check.js
 55a63b54e4fa0e62621a7cf2e6f623eac7e07b3c12c7326ecf0b639167565cbe  ./tests/v11-premium-ui-check.js
 d8d68bf0cf74581cd4db5e09b5d23212800a4878092d5621867a4177895eda69  ./tests/v11-premium-ui-stage2-check.js
 6e48add68095b7dfb283503cccfdd90ecbda4f20675a801cdd177852a0c7e5b8  ./tests/version-debt-beta11-check.js
