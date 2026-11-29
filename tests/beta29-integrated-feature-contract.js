@@ -55,7 +55,7 @@ assert(guardianAudio.includes('card.hidden=!context?.studentRef'),'pending outbo
 assert(assignmentAudio.includes('DB_NAME=')&&assignmentAudio.includes('async function flushQueue()'));
 assert(assignmentAudio.includes('https://wa.me/${item.phone}?text=')&&assignmentAudio.includes('createSignedUrl(item.path,LINK_TTL)'));
 assert(assignmentAudio.includes("g.addEventListener?.('online'"),'assignment audio must upload after reconnection');
-assert(assignmentAudio.includes('await openChat(ready)')&&assignmentAudio.includes('اضغط إرسال داخل واتساب'),'WhatsApp handoff must remain an explicit user-confirmed send');
+assert(assignmentAudio.includes('await shareFile(item.id)')&&assignmentAudio.includes('data-taa-confirm')&&assignmentAudio.includes('فتح واتساب بالرابط'),'WhatsApp handoff must retain native file sharing, explicit send confirmation and direct guardian link');
 assert(roleHome.includes('role-hero-action')&&roleHome.includes('role-hero-recitation')&&roleHome.includes('role-hero-maqraa'),'first-screen hero and independent Maqraa shortcut must be present');
 assert(index.includes('role-home.js?v=beta29-rc17')&&index.includes('maqraa.html'));
 

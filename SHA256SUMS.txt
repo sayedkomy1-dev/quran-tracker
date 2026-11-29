@@ -698,7 +698,7 @@ c5ae767a06cc144c0fa4902cdf7ca385b6c764caa7e851f491d98f127be09710  ./tests/beta28
 83addbfcda0f27fa6f3baf3a4de5837ccd915c3f71b2c63075c871bc5ead32b8  ./tests/beta28-rc9-teacher-workflow-check.js
 70185cb1455b5a93f48892bd01b96a9d2cbd088756dd409b3652ac835b4e56c1  ./tests/beta28-reference-palette-check.js
 a6abfb0083829f77ed72a7c84a77b304871e30edbaf247cd778d3dcc9f8854cc  ./tests/beta28-stage1-media-check.js
-a5cd87850b5491532788f7dc9d81060cb508c51e7e954f39450225614eca04fe  ./tests/beta29-integrated-feature-contract.js
+35a36f5a1c7626b1feb7e6fdb79cf72e26da40fc947555ca67ce58d29a74c14d  ./tests/beta29-integrated-feature-contract.js
 6a0667e9d1f3db486ecc2f411e3a6c12a924b24a2ee2fcb643638d0856144852  ./tests/board-visual-fixture.html
 469a45fa05b13fd9c84c6ffb9db2a0f909118e403ec5956023a2bfc5fc083e29  ./tests/certificates-inspector-stage1-check.js
 4b53c9943964c794f7931e66c0f0b378523d858c122480141a0f83960d9dc46e  ./tests/circle-analytics-check.js
