@@ -176,7 +176,7 @@ bf4af6a521a2338d395f6124f7faf23f30e72bfbe8b5aa0c8c9aee693edca454  ./RC29_INSTALL
 c7613a3035633f3f27a8a9115f6155fd362533127d4fe6932afbf935fd855f2e  ./RC29_RELEASE_NOTES_AR.md
 7af9f7910a3da35933c2ba67417052e06dc446bcc278b3113dfd2e4916db1324  ./RC29_TEST_REPORT.txt
 703a2a5bb42407aebe6a2efe3f725082779ce3b2c1a3282cb503f77fb933fcdb  ./RC30_DELETE_FILES_AR.txt
-9f7c4ea576f7909e566b7652178616b95b7e407ce9d41ffcccb52abb30ae5d9e  ./RC30_RELEASE_NOTES_AR.md
+acddd5fd876d2b96a972b054dbf17df48352932aafe7878e3f21c48334db78a9  ./RC30_RELEASE_NOTES_AR.md
 238f893a521dfa5e4fff12b4832f5eb98974fa40493ec03dab82cb28cba61373  ./README.md
 cf8657259dacc0e2743bc01a738d620c7461489b226198f83b9de0ef717d9aa0  ./RELEASE-10.0.0.md
 afd19db26fd6877d77d8455895c4f223f1b7940f2089fc756bb9deb721fdaabc  ./RELEASE-10.1.0.md
@@ -645,7 +645,7 @@ e2ee210099231f20d2005138bf3de83dcb0abb8c6344254d276981622fa025c7  ./sql/guardian
 ce5ebe40e60843b65f8dbc03d05e432691b13602a0570b3db582b197adc36c26  ./sql/supervision-roster-permissions.sql
 2b51c2968f5f1ebd9115b2a32143d8c27522a7f0492e84cfbaa05d752dbe35a0  ./sql/teacher-ratings-supervision.sql
 c63c5a3e7a4996aa3389a270049075a253477686edf089461f112fecab17e6ad  ./student-finance.css
-a0cf7e6c0f3dfe2c4b8dc016418b34eb57dd34681116a9d02b90fe42d5e20dc2  ./sw.js
+af8742979d86ade7d7fc058deac36992e2a8350d176036a1373158d59a577e2b  ./sw.js
 f89314ba9af25b2eb08b9d437fc0f8614a4062099691daccf799807cc665536d  ./sync-core.js
 355e88e036ccdc352de29856d5e00d12b12851b733b1e0329e794b9bf67f127b  ./teacher-error-marking.css
 6ded9e2d16eee83e18d2516cc85902444d938536f27f14d32a168552ef73e4fd  ./teacher-home-recitation-rc16.css
@@ -778,7 +778,7 @@ fdc7d6f09e41eb7baeb486a21ead18bea0e61380304aaaf927c95760ede7ab84  ./tests/pwa-au
 64fb9ac7678beec357c0af89bf47fba2b5040628223000f914395c23984ca343  ./tests/pwa-pull-refresh-check.js
 ea53e3bb44ef1bad0ca85f096a3aa03fc3694de70a12e35f1fff9704276a7941  ./tests/quran-coverage-progress-check.js
 6331a34f49af76034156f142298b48e18f966b267ee47f2e4cbf96262fb3aca8  ./tests/quran-structure-check.js
-2721374cdc25df5b00b77dc033731d7f618dae9fe614ee557c2fcedd0cab48c9  ./tests/rc30-sync-recovery-check.js
+34d8fa6324f09e28ee7fdf3873017e133990155e67b6c98e3654408785282ddf  ./tests/rc30-sync-recovery-check.js
 1f9caa66a1bcdd6021aed913cc55e862253db4cb59fd21ab364c62ae089b19f4  ./tests/recitation-carry-check.js
 5c69b48f159f7a12e2ac6767fcc8a734c0b082d76d23fb2dc309dcf3e24a3c2a  ./tests/release-consistency-beta16-check.js
 b24d778178ee741aceb86b74fa9948aefa35449fd2af5016d395dc7f44b2ce36  ./tests/repository-cleanup-stage1-check.js
@@ -804,5 +804,5 @@ d8d68bf0cf74581cd4db5e09b5d23212800a4878092d5621867a4177895eda69  ./tests/v11-pr
 6e48add68095b7dfb283503cccfdd90ecbda4f20675a801cdd177852a0c7e5b8  ./tests/version-debt-beta11-check.js
 6bf2ddc51edfa02e54e1baa1bd078f37de3c9cbe7e83c9f87b32c583f84ea6b7  ./ux-guidance.css
 06e305a1222d8eba6ae1d32f165377b04aca412a84866d66b1455e0cb4c19f50  ./v10.js
-2c556ae1a1084d01015eba655ac5fa4abbd0b8c79650c23e41ac15f90154481c  ./v8.js
+e7953a854ad0bc290f59e5c40f3a2c6f1011ff22f8dcd8d07d53a5735be9f844  ./v8.js
 524146632c9cd8fd44383dd3d5b289375b35dccdd3be7c2ff39265c947765047  ./v9.js
