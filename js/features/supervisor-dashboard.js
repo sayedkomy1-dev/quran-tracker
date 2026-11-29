@@ -17,6 +17,9 @@
   function canAutoSync(){return autoStarted&&authenticatedTeacher()&&g.navigator?.onLine!==false&&Boolean(client());}
   function scheduleAutoRosterSync(reason='change',delay=AUTO_DELAY){
     if(!canAutoSync())return;
+    // A new local save or a restored connection is fresh evidence; retry now rather than
+    // waiting out the backoff from an earlier incomplete/failed roster publication.
+    if(reason==='save'||reason==='online'||reason==='resume')retryAfter=0;
     if(autoTimer!==null)g.clearTimeout(autoTimer);
     const wait=Math.max(delay,retryAfter-Date.now(),0);
     autoTimer=g.setTimeout(()=>{autoTimer=null;void syncRoster(true);},wait);
@@ -241,10 +244,18 @@
     entry.innerHTML='<details class="imam-roster-details"><summary>👥 حالة مزامنة كشف الطلاب للإدارة (تلقائية)</summary><div><small>يتحدث الكشف تلقائيًا عند فتح حساب المحفظ وعند تغيير الطلاب أو الحضور مع وجود الإنترنت. لا تُرسل الهواتف أو المالية أو رموز الدخول.</small><p id="supervisorRosterSyncStatus" role="status">ستبدأ المزامنة تلقائيًا عند تجهيز البيانات والاتصال بالإنترنت.</p></div><button type="button" id="supervisorRosterSyncButton">مزامنة الآن</button></details>';
     pg.insertBefore(entry,pg.firstChild);$('supervisorRosterSyncButton')?.addEventListener('click',()=>{void syncRoster(false);});
   }
+  function rosterDeletedStudentIds(state=g.ImamApp?.State||{}){
+    const source=state.settings?.syncTombstones?.students||{};
+    return Object.entries(source).filter(([id,entry])=>{
+      const at=Date.parse(entry?.deletedAt||'');
+      return Boolean(id)&&id.length<=160&&Number.isFinite(at)&&at<=Date.now();
+    }).map(([id])=>id).sort();
+  }
   function getRosterData(){
     const state=g.ImamApp?.State||{},students=state.students??g.students,sessions=state.sessions??g.sessions;
     if(!Array.isArray(students)||!Array.isArray(sessions))return {error:'بيانات الطلاب لم تجهز بعد.'};
-    if(students.length===0)return {error:'لا توجد بيانات طلاب جاهزة؛ لن نرسل كشفًا فارغًا أو نمس المزامنة السابقة.'};
+    const deletedIds=rosterDeletedStudentIds(state);
+    if(students.length===0&&deletedIds.length===0)return {error:'لا توجد بيانات طلاب جاهزة أو علامات حذف مؤكدة؛ لن نرسل كشفًا فارغًا.'};
     if(students.length>500)return {error:'كشف الطلاب أكبر من ٥٠٠ طالب؛ لن نرسل قائمة ناقصة.'};
     const counts=new Map();
     for(const session of sessions){
@@ -264,7 +275,7 @@
     }
     // Stable order avoids unnecessary publishing on a reordered student list.
     draft.sort((a,b)=>a.id.localeCompare(b.id));
-    return {draft,signature:JSON.stringify(draft)};
+    return {draft,signature:JSON.stringify({draft,deletedIds})};
   }
   async function syncRoster(automatic=false){
     if(publishInFlight)return publishInFlight;
@@ -283,12 +294,13 @@
     publishInFlight=(async()=>{
       try{
         const rows=[];
-        for(const {id,...entry} of draft)rows.push({ref:await refFn(id),...entry});
+        for(const {id,...entry} of draft){const ref=await refFn(id);if(!/^[0-9a-f]{64}$/.test(String(ref)))throw Error('INVALID_STUDENT_REF');rows.push({ref,...entry});}
         // Never publish one account's locally loaded data after switching account.
         if(actor!==currentActor()||!authenticatedTeacher())throw Error('ACCOUNT_CHANGED');
         const batch=g.crypto?.randomUUID?.();if(!batch)throw Error('CRYPTO_UNAVAILABLE');
-        const deleted=Object.keys(g.ImamApp?.State?.settings?.syncTombstones?.students||{});
-        const live=new Set(draft.map(x=>x.id)),deletedRefs=[];for(const id of deleted)if(!live.has(id))deletedRefs.push(await refFn(id));
+        const deleted=rosterDeletedStudentIds();
+        const live=new Set(draft.map(x=>x.id)),deletedRefs=[];for(const id of deleted)if(!live.has(id)){const ref=await refFn(id);if(!/^[0-9a-f]{64}$/.test(String(ref)))throw Error('INVALID_STUDENT_REF');deletedRefs.push(ref);}
+        if(new Set(deletedRefs).size!==deletedRefs.length)throw Error('DUPLICATE_DELETION_REFS');
         if(actor!==currentActor()||!authenticatedTeacher())throw Error('ACCOUNT_CHANGED');
         const result=deletedRefs.length?await rpc('app_teacher_roster_publish_safe_v1',{p_students:rows,p_batch:batch,p_deleted_refs:deletedRefs}):await rpc('app_teacher_roster_publish',{p_students:rows,p_batch:batch});
         if(result?.ok!==true||Number(result.count)!==rows.length)throw Error('NOT_CONFIRMED');

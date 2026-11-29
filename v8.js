@@ -497,7 +497,9 @@ function v8BackupPayload(){return{app:'imam-academy',version:APP_VERSION,schemaV
 function autoBackupPrefix(){return `autobackup:${storageScopeUserId}:`;}
 async function listAutoBackups(){if(!db?.objectStoreNames?.contains('kv')||!storageScopeUserId)return[];const rows=await idbGetAll(db).catch(()=>[]),prefix=autoBackupPrefix();return rows.filter(r=>String(r.key||'').startsWith(prefix)).map(r=>({key:r.key,...(()=>{try{return JSON.parse(r.val)}catch(_){return{}}})()})).sort((a,b)=>String(b.createdAt||b.key).localeCompare(String(a.createdAt||a.key)));}
 async function createAutoBackup(force=true){
-  if(!db?.objectStoreNames?.contains('kv')||!storageScopeUserId||!(students.length||sessions.length||tasks.length))return;const list=await listAutoBackups();if(!force&&list[0]?.createdAt&&Date.now()-new Date(list[0].createdAt).getTime()<24*3600000){renderAutoBackupStatus(list);return;}const payload=v8BackupPayload(),key=`${autoBackupPrefix()}${payload.createdAt}`;await idbKvPut(key,JSON.stringify(payload));const all=await listAutoBackups();for(const old of all.slice(7))await new Promise(resolve=>{try{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').delete(old.key);tx.oncomplete=resolve;tx.onerror=resolve;}catch(_){resolve();}});renderAutoBackupStatus(await listAutoBackups());}
+  const localSnapshot={students,sessions,tasks,tombstones:settings.syncTombstones};
+  if(!db?.objectStoreNames?.contains('kv')||!storageScopeUserId||!rc30HasData(localSnapshot))return;
+  const list=await listAutoBackups();if(!force&&list[0]?.createdAt&&Date.now()-new Date(list[0].createdAt).getTime()<24*3600000){renderAutoBackupStatus(list);return;}const payload=v8BackupPayload(),key=`${autoBackupPrefix()}${payload.createdAt}`;await idbKvPut(key,JSON.stringify(payload));const all=await listAutoBackups();for(const old of all.slice(7))await new Promise(resolve=>{try{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').delete(old.key);tx.oncomplete=resolve;tx.onerror=resolve;}catch(_){resolve();}});renderAutoBackupStatus(await listAutoBackups());}
 function scheduleAutoBackup(){clearTimeout(V8.backupTimer);V8.backupTimer=setTimeout(()=>createAutoBackup(false).catch(()=>{}),2000);}
 async function renderAutoBackupStatus(list=null){const el=document.getElementById('autoBackupStatus');if(!el)return;list=list||await listAutoBackups();el.textContent=list.length?`النسخ التلقائي لهذا الحساب: ${list.length} نسخة · آخر نسخة ${new Date(list[0].createdAt).toLocaleString('ar-EG')}`:'النسخ التلقائي لهذا الحساب: لا توجد نسخة بعد';const at=settings.sync?.rc30BackupAt;el.textContent+=' · '+(at?'آخر نسخة إنقاذ سحابية مؤكدة: '+new Date(at).toLocaleString('ar-EG'):'لم تتأكد نسخة إنقاذ سحابية من هذا الجهاز بعد');}
 async function restoreAutoBackup(){const list=await listAutoBackups();if(!list.length)return v8Toast('لا توجد نسخ تلقائية لهذا الحساب','error');const lines=list.map((x,i)=>`${i+1}) ${new Date(x.createdAt).toLocaleString('ar-EG')}`).join('\n'),pick=prompt(`اختر رقم النسخة التي تريد استعادتها:\n${lines}`);if(pick==null)return;const x=list[Number(pick)-1];if(!x)return v8Toast('اختيار غير صحيح','error');if(!confirm('سيتم استبدال بيانات الحساب الحالية بهذه النسخة. هل تستمر؟'))return;const localSync=settings.sync,localSecurity=settings.security,owner=settings.accountOwner;students=x.students||[];sessions=x.sessions||[];tasks=x.tasks||[];settings={...settings,...(x.settings||{}),sync:localSync,security:localSecurity,accountOwner:owner};migrateV8Data();if(typeof globalThis.v10Migrate==='function')globalThis.v10Migrate();__IMAM_BASE__.save();renderHome();renderV8Settings();v8Toast('تمت استعادة النسخة التلقائية للحساب','success');}
@@ -574,7 +576,12 @@ function rc30ValidateSnapshot(x){
   if(!x.settings||typeof x.settings!=='object'||Array.isArray(x.settings))throw Error('INVALID_SYNC_SETTINGS');
   return x;
 }
-function rc30HasData(x){return !!(x.students.length||x.sessions.length||x.tasks.length);}
+function rc30HasData(x){
+  if(!x||typeof x!=='object')return false;
+  if(['students','sessions','tasks'].some(k=>Array.isArray(x[k])&&x[k].length))return true;
+  const sources=[x.tombstones,x.settings?.syncTombstones].filter(t=>t&&typeof t==='object');
+  return sources.some(t=>['students','sessions','tasks'].some(k=>t[k]&&typeof t[k]==='object'&&Object.keys(t[k]).length>0));
+}
 function rc30Canonical(x){if(Array.isArray(x))return x.map(rc30Canonical);if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,rc30Canonical(x[k])]));return x;}
 function rc30Fingerprint(x){const cfg={...x.settings};delete cfg.sync;delete cfg.security;delete cfg.accountOwner;return JSON.stringify(rc30Canonical({students:x.students,sessions:x.sessions,tasks:x.tasks,settings:cfg,tombstones:x.tombstones||{}}));}
 function rc30Scrub(x){if(Array.isArray(x))return x.map(rc30Scrub);if(x&&typeof x==='object')return Object.fromEntries(Object.entries(x).filter(([k])=>!/(password|passphrase|secret|token|credential|pinhash|pinsalt|pinkdf|piniterations|apikey|privatekey|authkey|^pin$|guardianpin|^security$|^sync$|^accountowner$)/i.test(k.replace(/[^a-z0-9]/gi,''))).map(([k,v])=>[k,rc30Scrub(v)]));return x;}
@@ -602,7 +609,7 @@ async function pullRemoteIntoLocal(){
   const core=globalThis.WLQSyncCore;if(!core)throw Error('SYNC_CORE_MISSING');
   const tombstones=core.mergeTombstones(settings.syncTombstones,remote.tombstones||remote.settings?.syncTombstones);
   const mergedStudents=core.mergeById(students,remote.students,'students',tombstones),deleted=core.deletedStudentIds(mergedStudents,tombstones);
-  const proposed={students:mergedStudents,sessions:core.filterDeletedChildren(core.mergeById(sessions,remote.sessions,'sessions',tombstones),deleted),tasks:core.filterDeletedChildren(core.mergeById(tasks,remote.tasks,'tasks',tombstones),deleted)};
+  const proposed={students:mergedStudents,sessions:core.filterDeletedChildren(core.mergeById(sessions,remote.sessions,'sessions',tombstones),deleted),tasks:core.filterDeletedChildren(core.mergeById(tasks,remote.tasks,'tasks',tombstones),deleted),tombstones};
   if(!rc30HasData(proposed)&&(rc30HasData(local)||rc30HasData(remote)))throw Error('EMPTY_MERGE_BLOCKED');
   const prior=JSON.parse(JSON.stringify({students,sessions,tasks,settings}));
   try{mergeCloudPayload(remote,row.revision);if(!rc30HasData(cloudPayload())&&(rc30HasData(local)||rc30HasData(remote)))throw Error('EMPTY_MERGE_BLOCKED');if(__IMAM_BASE__.save()===false)throw Error('LOCAL_SAVE_FAILED');}

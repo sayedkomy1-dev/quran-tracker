@@ -9,7 +9,7 @@
 // Compatibility marker for Tahfeez Stage 1 offline checks: './guardian-tahfeez.css?v=11.2.0-s1.1' | './js/features/guardian-tahfeez.js?v=11.2.0-s1.1'
 // Compatibility markers for historical static regression checks: quran-pwa-v11.2.0-error1.1 | uiStage:'11.2-error-marking-1.1' | './js/features/teacher-error-marking.js?v=11.2.0-s1.1'
 // Stage 1 compatibility: quran-pwa-v11.5.0-student-finance1 ./student-finance.css?v=11.5.0-s1 ./js/features/student-finance.js?v=11.5.0-s1
-const CACHE_NAME = 'quran-pwa-v11.12.1-beta.30-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow';
+const CACHE_NAME = 'quran-pwa-v11.12.1-beta.30-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow' + '-rc30-1-roster-delete-repair' + '-rc30-1-local-tombstone-backup';
 // Review5 candidate cache is separate from installed Review4; failed installation keeps the old shell.
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
@@ -146,7 +146,7 @@ const CRITICAL_FRESH_SHELL = [
   './js/core/boot-health.js?v=11.12.1-beta.30',
   './js/core/offline-bootstrap.js?v=11.12.1-beta.30',
   './js/features/role-home.js?v=beta29-rc17',
-  './js/features/supervisor-dashboard.js?v=beta30-sync-recovery',
+  './js/features/supervisor-dashboard.js?v=beta30.1-roster-delete-repair',
   './role-home.css?v=11.12.1-beta.27',
   './teacher-rating.css?v=11.12.1-beta.27',
   './v10.js?v=11.12.1-beta.27',
@@ -282,7 +282,7 @@ const APP_SHELL = [
   './guardian-finance.css?v=11.5.1-s2',
   './guardian-messages.css?v=11.6.0-s1',
   './teacher-rating.css?v=11.12.1-beta.27',
-  './js/features/supervisor-dashboard.js?v=beta30-sync-recovery',
+  './js/features/supervisor-dashboard.js?v=beta30.1-roster-delete-repair',
   './js/features/teacher-inbox.js?v=11.6.0-s1',
   './js/features/guardian-messages.js?v=11.6.0-s1',
   './v10.js?v=11.12.1-beta.27',
@@ -414,7 +414,7 @@ const CORE_SHELL = [
   './student-finance.css?v=11.5.1-s2',
   './guardian-messages.css?v=11.6.0-s1',
   './teacher-rating.css?v=11.12.1-beta.27',
-  './js/features/supervisor-dashboard.js?v=beta30-sync-recovery',
+  './js/features/supervisor-dashboard.js?v=beta30.1-roster-delete-repair',
   './js/features/teacher-inbox.js?v=11.6.0-s1',
   './js/features/guardian-messages.js?v=11.6.0-s1',
   './js/features/academy-suite.js?v=rc16',
