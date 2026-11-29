@@ -2613,7 +2613,7 @@ async function registerSW(){
 
     let lastUpdateCheck=0;
     const checkForUpdate=()=>{
-      if(!navigator.onLine||Date.now()-lastUpdateCheck<5*60*1000)return;
+      if(!navigator.onLine||Date.now()-lastUpdateCheck<60*60*1000)return;
       lastUpdateCheck=Date.now();
       globalThis.ImamBootHealth?.log('sw-update-check');
       reg.update().then(()=>{
