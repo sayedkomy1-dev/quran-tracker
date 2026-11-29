@@ -664,7 +664,7 @@ b8a9f6ca3fb7a86d908b84fb7d2aadd706753a17e481b48a387781bf7951fa42  ./tests/academ
 ecdba81388708b62601ce5420fabb9cc42cff1edf99022a25df92b4aa39e0126  ./tests/academy-tenants-foundation-check.js
 1a317bb58383efee9038394616f09fa120ab2ac04bf0d81caf70ad85df19d74d  ./tests/academy-wide-overhaul-check.js
 cbcc7144c50f2a2d796faac13d58853e5cf2f1b4270997decb2adef1bd29e16a  ./tests/advanced-analytics-stage1-check.js
-abe5cc7171c34d1317635f0ece1c26843abebbe22767b9682fae9bbd64eabae2  ./tests/automatic-roster-sync-check.js
+879e63980d03dec176734004c9b29be3eb2c8f42725c9faaf51c0dc208a73dda  ./tests/automatic-roster-sync-check.js
 a0ab0760c2cc0e56d5e484db3f1f37ddf8cc13d5ddcc8ee0e1bde6adf483e586  ./tests/ayah-page-map-check.js
 31ec40328129fbad4f78834bafbfaf2428e7e46171d24f53359a01d3726c3493  ./tests/beta19-session-ux-check.js
 170a367ae3bd0cc023477b7de8df35d58a45904d5e0ecfef112463c08d08c5a0  ./tests/beta20-lesson-board-ux-check.js
