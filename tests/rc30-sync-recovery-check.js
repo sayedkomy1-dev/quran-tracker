@@ -8,7 +8,7 @@ const core=fs.readFileSync(path.join(root,'sync-core.js'),'utf8');
 const sql=fs.readFileSync(path.join(root,'sql/RC30_sync_recovery_candidate.sql'),'utf8');
 const repair=fs.readFileSync(path.join(root,'sql/RC30_1_roster_permissions.sql'),'utf8');
 const dashboard=fs.readFileSync(path.join(root,'js/features/supervisor-dashboard.js'),'utf8');
-const hasDataSource=src.match(/function rc30HasData\\(x\\)\\{[\\s\\S]*?\\n\\}/)?.[0];
+const hasDataSource=src.match(/function rc30HasData\(x\)\{[\s\S]*?\n\}/)?.[0];
 assert.ok(hasDataSource,'RC30 data-presence guard must exist');
 const hasData=vm.runInNewContext(hasDataSource+';rc30HasData');
 assert.equal(hasData({students:[],sessions:[],tasks:[],tombstones:{students:{deleted:{deletedAt:'2026-11-29T00:00:00Z'}}}}),true,'tombstone-only state is recoverable data');
@@ -16,8 +16,8 @@ assert.equal(hasData({students:[],sessions:[],tasks:[],tombstones:{students:{}}}
 const localBackupStart=src.indexOf('async function createAutoBackup('),localBackupEnd=src.indexOf('function scheduleAutoBackup()',localBackupStart);
 assert.ok(localBackupStart>=0&&localBackupEnd>localBackupStart,'local auto-backup function must exist');
 const localBackupBody=src.slice(localBackupStart,localBackupEnd);
-assert.match(localBackupBody,/tombstones:settings\\.syncTombstones/,'local backup must include deletion tombstones');
-assert.match(localBackupBody,/rc30HasData\\(localSnapshot\\)/,'local backup must retain tombstone-only state');
+assert.match(localBackupBody,/tombstones:settings\.syncTombstones/,'local backup must include deletion tombstones');
+assert.match(localBackupBody,/rc30HasData\(localSnapshot\)/,'local backup must retain tombstone-only state');
 
 assert.match(sql,/EMPTY_ROSTER_BLOCKED/);
 assert(dashboard.includes('data-supervision="backups"'),'owner/supervisor backup entry missing');
