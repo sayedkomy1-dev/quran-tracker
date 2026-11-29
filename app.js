@@ -2582,26 +2582,51 @@ function setupNetworkDetection(){
 async function registerSW(){
   if(!('serviceWorker' in navigator))return;
   try{
-    // Stage 5 starts registration in <head>, before auth/CDN dependencies.
-    // Reuse that registration here so the existing update UX stays intact.
+    // Registration starts in the document head. The worker may already be
+    // installing before this late app layer attaches its listeners, so inspect
+    // both the existing installing worker and every future updatefound event.
     const reg=await (globalThis.WLQOfflineBootstrap?.ready||navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}));
     if(!reg)return;
-    if(reg.waiting){waitingSW=reg.waiting;globalThis.ImamBootHealth?.log('sw-update-waiting');document.getElementById('update-banner')?.classList.add('show');}
-    reg.addEventListener('updatefound',()=>{
-      const worker=reg.installing;if(!worker)return;
-      worker.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller){waitingSW=worker;globalThis.ImamBootHealth?.log('sw-update-waiting');document.getElementById('update-banner')?.classList.add('show');}});
-    });
-    let lastUpdateCheck=Date.now();
-    reg.update().catch(()=>{});
-    // Returning from a meeting or another app must not trigger repeated worker
-    // installs. Still check periodically while online, with opt-in activation.
-    document.addEventListener('visibilitychange',()=>{
-      if(document.visibilityState!=='visible'||!navigator.onLine)return;
-      if(Date.now()-lastUpdateCheck<60*60*1000)return;
+    const announceWaiting=worker=>{
+      if(!worker||!navigator.serviceWorker.controller)return false;
+      waitingSW=worker;
+      globalThis.ImamBootHealth?.log('sw-update-waiting');
+      document.getElementById('update-banner')?.classList.add('show');
+      return true;
+    };
+    const watchedWorkers=new WeakSet();
+    const watchInstallingWorker=worker=>{
+      if(!worker||watchedWorkers.has(worker))return;
+      watchedWorkers.add(worker);
+      const inspect=()=>{
+        if(worker.state==='installed'&&navigator.serviceWorker.controller)
+          announceWaiting(reg.waiting||worker);
+      };
+      worker.addEventListener('statechange',inspect);
+      inspect();
+    };
+    // Attach listeners before requesting an update, then recover any worker
+    // whose updatefound event happened during early bootstrap.
+    reg.addEventListener('updatefound',()=>watchInstallingWorker(reg.installing));
+    if(reg.installing)watchInstallingWorker(reg.installing);
+    if(reg.waiting)announceWaiting(reg.waiting);
+
+    let lastUpdateCheck=0;
+    const checkForUpdate=()=>{
+      if(!navigator.onLine||Date.now()-lastUpdateCheck<60*60*1000)return;
       lastUpdateCheck=Date.now();
       globalThis.ImamBootHealth?.log('sw-update-check');
-      reg.update().catch(()=>{});
+      reg.update().then(()=>{
+        if(reg.waiting)announceWaiting(reg.waiting);
+        if(reg.installing)watchInstallingWorker(reg.installing);
+      }).catch(()=>{});
+    };
+    checkForUpdate();
+    document.addEventListener('visibilitychange',()=>{
+      if(document.visibilityState==='visible')checkForUpdate();
     });
+    window.addEventListener('pageshow',checkForUpdate);
+    window.addEventListener('online',checkForUpdate);
   }catch(e){console.warn('Service worker registration failed',e);}
 }
 let userApprovedSWUpdate=false;

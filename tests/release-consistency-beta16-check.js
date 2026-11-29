@@ -13,7 +13,7 @@ assert(sw.includes(`const CACHE_NAME = 'quran-pwa-v${version}-workspace-workflow
 for(const name of ['app.js','js/core/runtime.js','js/core/boot-health.js','js/core/offline-bootstrap.js','js/features/platform-workflow.js'])
  assert(!read(name).includes('11.12.1-beta.14'),`${name} has old release marker`);
 const requiredAssets=[
- ['app.js','app.js?v=beta29-rc17'],
+ ['app.js','app.js?v=rc30-2-update-fix'],
  ['js/core/runtime.js',`js/core/runtime.js?v=${version}`],
  ['js/core/boot-health.js',`js/core/boot-health.js?v=${version}`],
  ['js/core/offline-bootstrap.js',`js/core/offline-bootstrap.js?v=${version}`],

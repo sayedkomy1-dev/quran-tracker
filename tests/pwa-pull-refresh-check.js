@@ -7,6 +7,7 @@ const css=read('css/platform/components.css');
 const publicCSS=read('css/platform/public-experience.css');
 const studentCSS=read('css/platform/student-display.css');
 const worker=read('sw.js');
+const app=read('app.js');
 const appVersion=read('VERSION').trim();
 const version='11.12.1-beta.27';
 const releaseVersion='11.12.1-beta.30';
@@ -22,4 +23,14 @@ for(const file of ['css/platform/components.css','css/platform/public-experience
 }
 assert(worker.includes(`quran-pwa-v${releaseVersion}`),'SW cache namespace must change for the new release');
 assert(main.includes(`css/platform/components.css?v=${version}`),'current CSS link must be refreshed');
+
+assert(worker.includes("'-rc30-2-update-detection-voice-share'"),'worker cache must change for this update');
+assert(main.includes('app.js?v=rc30-2-update-fix'),'HTML must fetch the update-aware app runtime');
+assert(main.includes('js/features/assignment-audio-share.js?v=rc30-2-voice-link-share'),'HTML must fetch the restored voice-share flow');
+assert(app.includes('const watchInstallingWorker=worker=>'),'late app startup must attach to an already-installing worker');
+assert(app.includes('if(reg.installing)watchInstallingWorker(reg.installing);'),'already-installing update must not be missed');
+assert(app.includes("reg.addEventListener('updatefound'"),'future updatefound events must be observed');
+assert(app.includes('if(reg.waiting)announceWaiting(reg.waiting);'),'a waiting worker must display the update banner');
+assert(app.includes("window.addEventListener('pageshow',checkForUpdate)")&&app.includes("window.addEventListener('online',checkForUpdate)"),'resume and reconnect must recheck for updates');
+
 console.log('pwa-pull-refresh-check: PASS');

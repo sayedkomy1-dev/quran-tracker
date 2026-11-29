@@ -38,10 +38,50 @@
   }
   async function flushItem(id){const item=await get(id);if(!item||item.status==='sent')return item;try{return await uploadAndSign(item);}catch(err){item.status='queued';item.lastError=String(err?.message||err);await put(item);return item;}}
   async function flushQueue(){if(working||g.navigator?.onLine===false||!authReady())return;working=true;try{for(const item of await all()){if(g.navigator?.onLine===false)break;if(item.status==='sent')continue;if(!item.signedUrl||Number(item.expiresAt||0)<Date.now())await flushItem(item.id);}await renderQueue();}catch(err){console.warn('[assignment audio outbox]',err);}finally{working=false;}}
-  function chatText(item){return `تكليف الحفظ الجديد للطالب ${item.studentName}: سورة ${item.assignment.surah}، الآيات ${item.assignment.from}–${item.assignment.to}.\nالقارئ: ${item.reciterLabel}.\nرابط الملف الصوتي (صالح لمدة 30 يومًا):\n${item.signedUrl}\nيمكنك فتح الرابط للاستماع أو تنزيل ملف MP3.`;}
+  function assignmentText(item){
+    const lines=[
+      `تكليف الحفظ الجديد للطالب ${item.studentName}: سورة ${item.assignment.surah}، الآيات ${item.assignment.from}–${item.assignment.to}.`,
+      `القارئ: ${item.reciterLabel}.`
+    ];
+    if(item.signedUrl&&Number(item.expiresAt||0)>Date.now()){
+      lines.push('رابط الاستماع والتنزيل (صالح لمدة 30 يومًا):',item.signedUrl,'يمكنك فتح الرابط للاستماع أو تنزيل ملف MP3.');
+    }else{
+      lines.push('سيُتاح رابط الاستماع والتنزيل بعد رفع الملف عند توفر اتصال الإنترنت.');
+    }
+    return lines.join('\n');
+  }
+  function chatText(item){return assignmentText(item);}
   async function openChat(item){if(!item?.signedUrl||Number(item.expiresAt||0)<Date.now())return say('رابط الصوت غير جاهز أو انتهت صلاحيته. أعد رفعه أولًا.','error');const current=resolveGuardian(item.studentId);if(!current.valid||current.phone!==item.phone)return say('رقم ولي الأمر تغيّر أو لم يعد صحيحًا. حدّث ملف الطالب قبل فتح واتساب.','error');item.lastOpenedAt=Date.now();item.status='awaiting_confirmation';await put(item);const url=`https://wa.me/${item.phone}?text=${encodeURIComponent(chatText(item))}`;g.location.assign(url);}
-  async function renderQueue(){const host=$('teacherAssignmentAudioOutbox');if(!host)return;try{const rows=await all();host.hidden=!rows.length;if(!rows.length){host.replaceChildren();return;}host.innerHTML=`<div class="taa-outbox-head"><b>قائمة صوت التكليف</b><span>${rows.length}</span></div>${rows.map(x=>{const ready=!!x.signedUrl&&Number(x.expiresAt||0)>Date.now(),status=x.status==='sent'?'تم تأكيد الإرسال':ready?'الرابط جاهز — افتح محادثة ولي الأمر':g.navigator?.onLine===false?'محفوظ محليًا — بانتظار الإنترنت':'بانتظار الرفع';return `<article class="taa-outbox-item"><div><b>${esc(x.studentName)} · سورة ${esc(x.assignment?.surah||'—')} (${Number(x.assignment?.from)||1}–${Number(x.assignment?.to)||1})</b><small>${esc(status)} · ${esc(new Date(x.createdAt||Date.now()).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}))}</small></div><div class="taa-outbox-actions">${ready&&x.status!=='sent'?`<button type="button" data-taa-open="${esc(x.id)}">فتح واتساب</button><button type="button" data-taa-file="${esc(x.id)}">مشاركة MP3</button><button type="button" data-taa-confirm="${esc(x.id)}">تم الإرسال</button>`:''}${!ready?`<button type="button" data-taa-retry="${esc(x.id)}">إعادة المحاولة</button>`:''}<button type="button" class="danger" data-taa-delete="${esc(x.id)}">حذف</button></div></article>`;}).join('')}`;}catch(err){host.hidden=false;host.textContent='تعذر قراءة قائمة صوت التكليف المحفوظة.';console.warn('[assignment audio queue render]',err);}}
-  async function shareFile(id){const item=await get(id);if(!item?.blob)return say('ملف الصوت غير موجود في قائمة الانتظار.','error');try{const file=new File([item.blob],item.fileName||'assignment.mp3',{type:'audio/mpeg',lastModified:item.createdAt||Date.now()});const out=await g.ImamQuranAudioExport.shareFile(file,{title:`صوت تكليف ${item.studentName}`,text:`تكليف ${item.studentName}: سورة ${item.assignment.surah}، الآيات ${item.assignment.from}–${item.assignment.to}`});say(out.shared?'تم فتح مشاركة الملف. اختر واتساب والمحادثة المطلوبة ثم أكمل الإرسال.':out.cancelled?'أُلغيت المشاركة':'المشاركة المباشرة للملف غير مدعومة في هذا المتصفح. استخدم رابط واتساب الجاهز.',out.shared?'success':'info');}catch(err){console.warn('[assignment audio file share]',err);say('تعذرت مشاركة ملف MP3 من هذا الجهاز.','error');}}
+  async function renderQueue(){
+    const host=$('teacherAssignmentAudioOutbox');if(!host)return;
+    try{
+      const rows=await all();host.hidden=!rows.length;
+      if(!rows.length){host.replaceChildren();return;}
+      host.innerHTML=`<div class="taa-outbox-head"><b>قائمة صوت التكليف</b><span>${rows.length}</span></div>${rows.map(x=>{
+        const ready=!!x.signedUrl&&Number(x.expiresAt||0)>Date.now();
+        const status=x.status==='sent'?'تم تأكيد الإرسال':ready?(x.lastFileShareAt?'تم فتح مشاركة الفويس — بانتظار التأكيد':'رابط الاستماع والتنزيل جاهز'):g.navigator?.onLine===false?'محفوظ محليًا — بانتظار الإنترنت':'الملف محفوظ — بانتظار رفع الرابط';
+        return `<article class="taa-outbox-item"><div><b>${esc(x.studentName)} · سورة ${esc(x.assignment?.surah||'—')} (${Number(x.assignment?.from)||1}–${Number(x.assignment?.to)||1})</b><small>${esc(status)} · ${esc(new Date(x.createdAt||Date.now()).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}))}</small></div><div class="taa-outbox-actions">${x.status!=='sent'&&x.blob?`<button type="button" data-taa-file="${esc(x.id)}">إرسال الفويس${ready?' + الرابط':''}</button>`:''}${ready&&x.status!=='sent'?`<button type="button" data-taa-open="${esc(x.id)}">فتح واتساب بالرابط</button>`:''}${x.lastFileShareAt&&x.status!=='sent'?`<button type="button" data-taa-confirm="${esc(x.id)}">تم الإرسال</button>`:''}${!ready&&x.status!=='sent'&&g.navigator?.onLine!==false?`<button type="button" data-taa-retry="${esc(x.id)}">رفع رابط الاستماع</button>`:''}<button type="button" class="danger" data-taa-delete="${esc(x.id)}">حذف</button></div></article>`;
+      }).join('')}`;
+    }catch(err){host.hidden=false;host.textContent='تعذر قراءة قائمة صوت التكليف المحفوظة.';console.warn('[assignment audio queue render]',err);}
+  }
+  async function shareFile(id){
+    const item=await get(id);if(!item?.blob)return say('ملف الصوت غير موجود في قائمة الانتظار.','error');
+    try{
+      const file=new File([item.blob],item.fileName||'assignment.mp3',{type:'audio/mpeg',lastModified:item.createdAt||Date.now()});
+      const out=await g.ImamQuranAudioExport.shareFile(file,{
+        title:`صوت تكليف ${item.studentName}`,
+        text:assignmentText(item)
+      });
+      if(out.shared){
+        item.lastFileShareAt=Date.now();
+        if(item.status!=='sent')item.status='awaiting_confirmation';
+        await put(item);await renderQueue();
+        say('تم فتح مشاركة ملف الفويس. اختر واتساب ثم محادثة ولي الأمر وأكمل الإرسال. رابط الاستماع والتنزيل مرفق إذا كان الرفع قد اكتمل.','success');
+      }else if(out.cancelled)say('أُلغيت مشاركة الفويس. الملف ما زال محفوظًا في قائمة التكليفات.','info');
+      else say('مشاركة الملفات غير مدعومة في هذا المتصفح. الملف ما زال محفوظًا؛ استخدم جهازًا يدعم مشاركة الملفات أو افتح واتساب بالرابط عند جاهزيته.','warn');
+      return out;
+    }catch(err){console.warn('[assignment audio file share]',err);say('تعذرت مشاركة ملف MP3 من هذا الجهاز. الملف ما زال محفوظًا في قائمة التكليفات.','error');return {shared:false,error:true};}
+  }
   async function queueDelete(id){const item=await get(id);if(!item)return;if(item.path&&authReady()){try{await client().storage.from(BUCKET).remove([item.path]);}catch(err){console.warn('[assignment audio cloud delete]',err);}}await remove(id);await renderQueue();say('تم حذف ملف التكليف من قائمة هذا الجهاز.','success');}
   async function share(){
     const section=typeof g.readSection==='function'?g.readSection('new'):null;if(!section?.surahId){say('حدد الحفظ الجديد أولًا','error');return;}
@@ -56,16 +96,28 @@
       const latest=resolveGuardian(selectedStudent);if(!latest.valid||latest.phone!==guardian.phone)return say('تغير رقم ولي الأمر أثناء تجهيز الصوت؛ راجعه وأعد المشاركة','info');
       const item={id:localId(),studentId:String(selectedStudent),studentName:String(guardian.student.name||'الطالب'),phone:guardian.phone,assignment:{surah:String(section.surah),number:Number(section.surahId),from:Number(section.from),to:Number(section.to)},reciter,reciterLabel:String(g.ImamQuranAudioExport.RECITERS[reciter]?.label||reciter),fileName:file.name,blob:file,createdAt:Date.now(),status:'queued',path:'',uploaded:false,signedUrl:'',expiresAt:0};
       await put(item);lastItemId=item.id;await renderQueue();
-      if(g.navigator?.onLine===false){say('تم حفظ صوت التكليف على الجهاز. عند عودة الإنترنت سيُرفع ويصبح زر فتح واتساب متاحًا.','success');return;}
+      if(g.navigator?.onLine===false){
+        say('تم حفظ ملف التكليف محليًا. يمكنك مشاركة الفويس الآن، وسيُرفع رابط الاستماع والتنزيل عند عودة الإنترنت.','success');
+        await shareFile(item.id);return;
+      }
       const ready=await flushItem(item.id);await renderQueue();
-      if(ready?.signedUrl){say('تم رفع الصوت وتجهيز رابط خاص لولي الأمر. سيتم فتح محادثته الآن؛ اضغط إرسال داخل واتساب.','success');await openChat(ready);}
-      else say(authReady()?'حُفظ الملف، لكن تعذر رفع الرابط الآن. سيظهر زر إعادة المحاولة.':'حُفظ الملف. يلزم اتصال بحساب المحفظ لرفع رابط مباشر؛ يمكنك مشاركة MP3 من القائمة.','warn');
+      if(ready?.signedUrl)say('تم تجهيز ملف الفويس ورابط الاستماع والتنزيل. اختر واتساب ثم محادثة ولي الأمر من نافذة المشاركة.','success');
+      else say('تم حفظ ملف الفويس. سأفتح مشاركته الآن، وسيُرفع رابط الاستماع والتنزيل عند نجاح الاتصال.','warn');
+      await shareFile(item.id);
     }catch(err){if(err?.name!=='AbortError'){console.warn('[teacher assignment audio]',err);say(g.ImamOfflineAudio?.message(err)||'تعذر تجهيز ملف الصوت. إذا كنت دون إنترنت فتأكد من تنزيل تلاوة القارئ المحدد مسبقًا.','error');}}
     finally{if(btn){btn.disabled=false;btn.textContent=original;}await renderQueue();}
   }
   async function shareLatestAssignmentAudioFile(){const rows=await all();if(!rows.length)return say('لا يوجد ملف صوت محفوظ للمشاركة.','warn');return shareFile(rows[0].id);}
   async function handleQueueClick(e){const b=e.target.closest('[data-taa-open],[data-taa-file],[data-taa-confirm],[data-taa-retry],[data-taa-delete]');if(!b)return;const id=b.dataset.taaOpen||b.dataset.taaFile||b.dataset.taaConfirm||b.dataset.taaRetry||b.dataset.taaDelete;if(b.dataset.taaOpen){const item=await get(id);await openChat(item);return;}if(b.dataset.taaFile){await shareFile(id);return;}if(b.dataset.taaRetry){const item=await flushItem(id);await renderQueue();if(item?.signedUrl)say('الرابط جاهز. اضغط فتح واتساب لإرساله للرقم المرتبط بالطالب.','success');else say('تعذرت إعادة الرفع؛ بقي الملف محفوظًا محليًا.','warn');return;}if(b.dataset.taaConfirm){const item=await get(id);if(item){item.status='sent';item.confirmedAt=Date.now();await put(item);await renderQueue();say('سُجل تأكيدك لإرسال رسالة واتساب.','success');}return;}if(b.dataset.taaDelete){if(g.confirm?.('حذف ملف الصوت من الجهاز والتخزين الخاص؟ قد يتوقف الرابط المرسل لولي الأمر.'))await queueDelete(id);}}
-  function bindQueue(){const host=$('teacherAssignmentAudioOutbox');if(host&&!host.dataset.bound){host.dataset.bound='1';host.addEventListener('click',e=>void handleQueueClick(e));}g.addEventListener?.('online',()=>void flushQueue());}
-  populateReciters();bindQueue();void renderQueue();if(g.document?.readyState==='loading')g.document.addEventListener('DOMContentLoaded',()=>{bindQueue();void renderQueue();},{once:true});
+  function bindQueue(){
+    const host=$('teacherAssignmentAudioOutbox');
+    if(host&&!host.dataset.bound){host.dataset.bound='1';host.addEventListener('click',e=>void handleQueueClick(e));}
+    g.addEventListener?.('online',()=>void flushQueue());
+    g.addEventListener?.('focus',()=>void flushQueue());
+    g.document?.addEventListener?.('visibilitychange',()=>{if(g.document.visibilityState==='visible')void flushQueue();});
+  }
+  populateReciters();bindQueue();void renderQueue();
+  g.setTimeout?.(()=>void flushQueue(),1500);
+  if(g.document?.readyState==='loading')g.document.addEventListener('DOMContentLoaded',()=>{bindQueue();void renderQueue();},{once:true});
   g.ImamTeacherAssignmentAudio={share,shareFile,shareLatestAssignmentAudioFile,flushQueue,renderQueue};g.shareCurrentAssignmentAudio=share;g.shareLatestAssignmentAudioFile=shareLatestAssignmentAudioFile;
 })(globalThis);
