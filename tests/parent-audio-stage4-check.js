@@ -18,4 +18,11 @@ ok(view.includes('data-pronounce-row')&&view.includes('portalShowCorrections')&&
 ok(index.includes('teacherAssignmentAudioReciter')&&index.includes('shareCurrentAssignmentAudio()'),'teacher assignment audio action missing');
 ok(sw.includes('quran-pwa-v11.2.0-parent-audio4')&&sw.includes("'./guardian-manifest.json?v=11.2.0-s4'")&&sw.includes("'./js/features/guardian-audio-assist.js?v=11.2.0-s4'"),'Stage 4 offline shell missing');
 ok(view.includes('رمز PIN نفسه يظل صالحًا حتى يغيّره المحفظ'),'PIN/session wording not clarified');
+
+ok(teacher.includes('function assignmentText(item)')&&teacher.includes('رابط الاستماع والتنزيل'),'WhatsApp file share must carry the listen/download link when available');
+ok(teacher.includes('await shareFile(item.id)')&&teacher.includes('data-taa-file')&&teacher.includes('إرسال الفويس'),'new assignment action must open the native MP3 share flow');
+ok(teacher.includes('g.navigator?.onLine===false')&&teacher.includes('await shareFile(item.id);return;'),'offline assignment audio must remain shareable from local storage');
+ok(teacher.includes('فتح واتساب بالرابط')&&teacher.includes('data-taa-open'),'direct guardian chat with the signed listen/download link must remain available');
+ok(teacher.includes('رفع رابط الاستماع')&&teacher.includes('data-taa-retry'),'queued offline audio must retain a manual upload retry');
+
 console.log('PASS parent-audio-stage4-check');
