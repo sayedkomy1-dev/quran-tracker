@@ -690,7 +690,7 @@ e01a93d8d04968399b5713a75a975bb4eab74fe5a3f27e8dd595d9b095ca043d  ./tests/beta28
 cdbee286a67bd80b7e45efedfd6c1418fd4b86fab922f651936ad2b702c9bfbf  ./tests/beta28-rc14-tahfeez-flow-check.js
 5177153fefc8bed9f2a0cdcc778d1b8ae2f6b94f8492d9f9b67c74e1ea478a2b  ./tests/beta28-rc16-combined-release-check.js
 04ba63d115539bf13d96d9e69d4c47ceee22ecad1908a6e15666900b388db662  ./tests/beta28-rc3-experience-check.js
-9c97e8f3a675b5c88ec1a728203fdcbdea360922ec0919b44fb8eddd5bbfd727  ./tests/beta28-rc4-guardian-handoff-check.js
+36929dacc80d748092228c57b30b5d2531531c7dfc04b839060dc7d4980559e1  ./tests/beta28-rc4-guardian-handoff-check.js
 c5ae767a06cc144c0fa4902cdf7ca385b6c764caa7e851f491d98f127be09710  ./tests/beta28-rc5-feedback-check.js
 55a37d8c8637fb1e8c50ebadb2a867b7ad08616faed533a4cc09ace193ec7e04  ./tests/beta28-rc6-quiet-lesson-check.js
 6bae20ce41baf5d661e89787d289199b18a75fa3b043ef38a81969b5dbda3f29  ./tests/beta28-rc7-finance-auth-behavior.js
