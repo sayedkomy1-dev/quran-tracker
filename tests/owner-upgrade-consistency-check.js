@@ -78,7 +78,7 @@ async function testWorker({staleIndex=false,offlineRuntime=false}={}){
  const currentHtml=await newCache.match(base+'index.html');
  assert(currentRoot && currentHtml,'both root and index paths must have current HTML');
  assert((await currentRoot.text()).includes('name="application-version" content="11.12.1-beta.30"'),'root may not serve stale HTML');
- assert((await currentHtml.text()).includes('app.js?v=beta29-rc17'),'index may not serve old app.js');
+ assert((await currentHtml.text()).includes('app.js?v=rc30-2-update-fix'),'index may not serve old app.js');
 }
 (async()=>{
  await testWorker({staleIndex:true});

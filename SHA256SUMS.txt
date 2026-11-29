@@ -766,7 +766,7 @@ ade3ee95a451a457225b51067ece10fe89b105d8e7b13268e0621ce4a8bfabb9  ./tests/offlin
 44253e22f9a502b620016431d3f59d2585253750eb4638034256292c46e9701d  ./tests/offline-safety-snapshot-check.js
 e5e0e8cd7a548b418414487ab5febabade0bd866b11c9d64889a5c83a6b8a90d  ./tests/offline-style-fallback-check.js
 87132f6120cfb2ffd6777a5a27fe4aa3c7d6d57a316ab2c8a225e5fcd50eb677  ./tests/offline-whatsapp-check.js
-de9bdf5945230b3002ad49ff0272c9f0ee2f8dccb2ecd162a2e5b1ba3e9cff21  ./tests/owner-upgrade-consistency-check.js
+a98772275b627301e065b768d59a30da4cd0829f2785a7c9aff1dfa1d80a0abe  ./tests/owner-upgrade-consistency-check.js
 c9855fb584e2db2544a03fecfef43e0030f23720faa05d38cba4ab25c39d495e  ./tests/parent-audio-stage4-check.js
 a82d3906e1de69c4e6398df520c07ad0bd57db7f125f8df770b6fafe1f0e10e1  ./tests/placement-center-1191-check.js
 137008dc70cc91b8ca2c78a070bcf217c544c9f2326883c8841d1667afb3bb7a  ./tests/platform-design-system-check.js
