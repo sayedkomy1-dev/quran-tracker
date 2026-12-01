@@ -262,7 +262,7 @@ assert(app.includes('function markStudentCascadeDeletion')&&!v9.includes('markSt
 assert(app.includes("markSyncDeletion('tasks',t)"),'task deletion tombstone missing');
 assert(v8.includes('safeSyncVersion:2')&&v8.includes('settings.sync.auto=false'),'safe-sync migration must disable legacy auto-sync once');
 assert(v8.includes("callAccountSyncRpc('account_sync_pull_v2'")&&v8.includes("callAccountSyncRpc('account_sync_push_v2'"),'v2 sync RPC calls missing');
-assert(v8.indexOf("await pullRemoteIntoLocal()")<v8.indexOf("callAccountSyncRpc('account_sync_push_v2'"),'push must pull/merge before uploading');
+assert(v8.indexOf("await pullRemoteIntoLocal({cheap:attempt===0})")<v8.indexOf("callAccountSyncRpc('account_sync_push_v2'"),'push must pull/merge before uploading');
 assert(v8.includes('isSyncRevisionConflict')&&v8.includes('attempt<3'),'sync conflict retry missing');
 assert(v8.includes('sourceDeviceId')&&v8.includes('tombstones:'),'cloud payload must include device identity and deletion tombstones');
 
