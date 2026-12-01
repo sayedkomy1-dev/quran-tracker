@@ -24,7 +24,10 @@ body.imam-portal-refresh #portalContent #portalAssignmentCard{border-radius:18px
 body.imam-portal-refresh #portalContent #portalAssignmentCard .portal-card-head{padding-bottom:10px;border-bottom:1px solid #e2eee6;margin-bottom:12px}
 body.imam-portal-refresh #portalContent #portalAssignmentCard .portal-card-head b{font-size:17px;font-weight:900;color:#164c3a}
 body.imam-portal-refresh #portalContent .portal-tahfeez-entry{min-height:82px!important;border:1px solid #c5dfd0!important;border-radius:16px!important;background:linear-gradient(115deg,#e9f7ef,#f7fbf8)!important;box-shadow:0 6px 18px #174c3510!important}
-body.imam-portal-refresh #portalContent .portal-tahfeez-copy b{font-size:17px!important;font-weight:900}
+body.imam-portal-refresh #portalContent .portal-tahfeez-entry{color:#164c3a!important}
+body.imam-portal-refresh #portalContent .portal-tahfeez-copy b{font-size:17px!important;font-weight:900;color:#164c3a!important}
+body.imam-portal-refresh #portalContent .portal-tahfeez-copy small{color:#3f6a56!important}
+body.imam-portal-refresh #portalContent .portal-tahfeez-mark{background:#176c4d14!important;border-color:#176c4d2e!important;color:#176c4d!important}
 body.imam-portal-refresh #portalContent .portal-tahfeez-start{border-radius:99px!important;padding:9px 14px!important;background:#176c4d!important;color:#fff!important;font-weight:900}
 body.imam-portal-refresh #portalContent .portal-card{transition:transform .18s ease,border-color .18s ease}
 body.imam-portal-refresh #portalContent .portal-card:focus-within{border-color:#7bbd98!important}
