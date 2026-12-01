@@ -5,7 +5,7 @@ const source=fs.readFileSync('js/features/supervisor-dashboard.js','utf8');
 const auth=fs.readFileSync('auth.js','utf8');
 assert.match(html,/src="auth\.js\?v=beta28-rc13"/);
 assert.match(sw,/\.\/auth\.js\?v=beta28\-rc13/);
-assert.match(sw,/\.\/js\/features\/supervisor-dashboard\.js\?v=beta30\.1-roster-delete-repair/);
+assert.match(sw,/\.\/js\/features\/supervisor-dashboard\.js\?v=rc30-3-ui-polish/);
 assert.match(auth,/ImamApp\?\.Supervision\?\.initialize/);
 
 const css=fs.readFileSync('teacher-rating.css','utf8');
