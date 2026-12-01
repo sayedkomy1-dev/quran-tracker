@@ -595,8 +595,18 @@ async function rc30UploadBackup(snapshot,actor,revision,force=false){
   rc30AssertActor(actor);const result=await callAccountSyncRpc('app_teacher_backup_save_v1',{p_payload:rc30BackupPayload(snapshot,actor),p_revision:revision,p_force:force||!sameRevision});
   if(result?.ok!==true)throw Error('BACKUP_NOT_CONFIRMED');rc30AssertActor(actor);settings.sync.rc30BackupAt=result.saved_at||v8Now();settings.sync.rc30BackupRevision=revision;__IMAM_BASE__.save();
 }
-async function pullRemoteIntoLocal(){
+async function fetchRemoteRevision(){
+  // RC30.4: tiny revision-only call (a few bytes) instead of downloading the whole encrypted snapshot.
+  if(V8.revisionRpcMissing)return null;
+  try{const r=await callAccountSyncRpc('account_sync_revision_v1',{});const v=Number(Array.isArray(r)?r[0]:r);return Number.isFinite(v)?v:null;}
+  catch(e){if(/HTTP (400|404)|PGRST202|account_sync_revision_v1/i.test(String(e?.message||e)))V8.revisionRpcMissing=true;return null;}
+}
+async function pullRemoteIntoLocal(opts={}){
   const actor=rc30Actor();rc30AssertActor(actor);
+  if(opts.cheap&&settings.sync.lastSyncedFp&&Number(settings.sync.serverRevision)>0){
+    const current=await fetchRemoteRevision();rc30AssertActor(actor);
+    if(current!==null&&current===Number(settings.sync.serverRevision))return{found:true,revision:current,remote:null,unchanged:true};
+  }
   const rows=await callAccountSyncRpc('account_sync_pull_v2',{}),row=Array.isArray(rows)?rows[0]:rows;
   if(!row?.payload){if(Number(settings.sync.serverRevision)>0)throw Error('CLOUD_SNAPSHOT_MISSING');settings.sync.serverRevision=0;return{found:false,revision:0,remote:null};}
   const remote=rc30ValidateSnapshot(await decryptSyncPayload(row.payload,settings.sync.passphrase));rc30AssertActor(actor);
@@ -626,16 +636,19 @@ async function pushCloudSync(opts={}){
   try{
     rc30AssertActor(actor);
     for(let attempt=0;attempt<3;attempt++){
-      const pulled=await pullRemoteIntoLocal();rc30AssertActor(actor);
+      const pulled=await pullRemoteIntoLocal({cheap:attempt===0});rc30AssertActor(actor);
       const expected=Number(settings.sync.serverRevision)||0,snapshot=rc30ValidateSnapshot(cloudPayload());
       if(!rc30HasData(snapshot)){renderSyncStatus('لا توجد بيانات جاهزة للرفع؛ لن نرسل نسخة فارغة.');return false;}
       let revision=expected;
       try{
-        if(!pulled.remote||rc30Fingerprint(snapshot)!==rc30Fingerprint(pulled.remote)){
+        const fp=rc30Fingerprint(snapshot);
+        const needPush=pulled.unchanged?fp!==settings.sync.lastSyncedFp:(!pulled.remote||fp!==rc30Fingerprint(pulled.remote));
+        if(!needPush&&settings.sync.lastSyncedFp!==fp){settings.sync.lastSyncedFp=fp;if(__IMAM_BASE__.save()===false)throw Error('LOCAL_SAVE_FAILED');}
+        if(needPush){
           const payload=await encryptSyncPayload(snapshot,settings.sync.passphrase);rc30AssertActor(actor);
           const result=await callAccountSyncRpc('account_sync_push_v2',{p_payload:payload,p_expected_revision:expected});
           if(result?.ok!==true||Number(result.revision)!==expected+1)throw Error('SYNC_NOT_CONFIRMED');revision=Number(result.revision);
-          settings.sync.serverRevision=revision;settings.sync.lastPush=v8Now();if(__IMAM_BASE__.save()===false)throw Error('LOCAL_SAVE_FAILED');
+          settings.sync.serverRevision=revision;settings.sync.lastSyncedFp=fp;settings.sync.lastPush=v8Now();if(__IMAM_BASE__.save()===false)throw Error('LOCAL_SAVE_FAILED');
         }
         // A backup failure must not be presented as a successful backup.
         let backupError=false;try{await rc30UploadBackup(snapshot,actor,revision,!opts.silent);}catch(e){backupError=true;console.warn('[academy backup]',e?.message||e);}
@@ -660,7 +673,10 @@ function rc30StartSync(){
   if(V8.rc30Started)return;V8.rc30Started=true;
   const wake=()=>{scheduleAutoBackup();if(settings.sync?.auto)scheduleCloudPush();};
   globalThis.addEventListener('online',wake);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake();});
-  globalThis.setInterval(wake,120000);setTimeout(wake,1000);
+  // RC30.4: periodic sync only while the tab is visible and the user was active in the last 5 minutes.
+  V8.lastActivity=Date.now();
+  ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{V8.lastActivity=Date.now();},{passive:true}));
+  globalThis.setInterval(()=>{if(document.visibilityState==='hidden')return;if(Date.now()-V8.lastActivity>300000)return;wake();},120000);setTimeout(wake,1000);
 }
 
 // ──────────────────────────────────────
