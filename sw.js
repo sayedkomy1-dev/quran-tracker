@@ -14,7 +14,7 @@ const CACHE_NAME = 'quran-pwa-v11.12.1-beta.30-workspace-workflow' + '-candidate
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
 // New reader-only shell must not overwrite an already-installed offline release.
-const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish';
+const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-4-sync-optimization';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
 const APP_VERSION = '11.12.1-beta.30';
@@ -40,7 +40,7 @@ const CRITICAL_FRESH_SHELL = [
   './css/platform/rc14-tahfeez-flow.css?v=beta28-rc14',
   './sync-core.js?v=beta28-rc7-data-safety',
   './app.js?v=rc30-2-update-fix',
-  './v8.js?v=beta30-sync-recovery',
+  './v8.js?v=rc30-4-sync-optimization',
   './css/platform/rc8-premium-workspace.css?v=beta28-rc8',
   './css/platform/rc9-lesson-flow.css?v=beta28-rc9',
   './js/features/rc9-lesson-flow.js?v=beta28-rc9',
