@@ -61,9 +61,9 @@
   function updateStudentMeta(){
     const box=document.getElementById('v11HeroExtra-students');if(!box)return;
     const all=Array.isArray(state().students)?state().students:[];
-    const visible=document.querySelectorAll('#stList .stc').length;
+    const visible=document.querySelectorAll('#stList .stc, #stList .v9-student-card').length;
     const archived=all.filter(x=>x?.studentStatus==='archived').length;
-    box.innerHTML=`<strong>${visible}</strong><small>ظاهر الآن${archived?` · ${archived} مؤرشف`:''}</small>`;
+    box.innerHTML=`<strong>${visible.toLocaleString('ar-EG')}</strong><small>ظاهر الآن${archived?` · ${archived.toLocaleString('ar-EG')} مؤرشف`:''}</small>`;
   }
 
   function ensureSessionNavigator(){
