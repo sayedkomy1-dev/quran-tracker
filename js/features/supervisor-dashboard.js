@@ -308,9 +308,15 @@
         rosterMessage(`✅ مزامنة ${rows.length} طالبًا نجحت ${automatic?'تلقائيًا':'يدويًا'}. آخر تحديث: ${new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}.`);
         return true;
       }catch(err){
-        console.warn('[supervision roster sync]',err?.message||err);
-        if(automatic){retryAfter=Date.now()+MIN_RETRY_MS;rosterMessage('تعذرت المزامنة التلقائية مؤقتًا؛ ستُعاد المحاولة عند توفر الاتصال. بياناتك المحلية محفوظة.');}
-        else rosterMessage('لم يتم تأكيد المزامنة. راجع الإنترنت وتحديث قاعدة البيانات ثم أعد المحاولة.');
+        const code=String(err?.message||err||'');
+        console.warn('[supervision roster sync]',code);
+        let msg;
+        if(/INTERNET_LOGIN_REQUIRED/i.test(code)||g.navigator?.onLine===false)msg='المزامنة تحتاج اتصالًا بالإنترنت وحساب محفظ مسجل الدخول على هذا الجهاز. بياناتك المحلية محفوظة ولم تتغير.';
+        else if(/PARTIAL_ROSTER_BLOCKED/i.test(code))msg='أُوقفت المزامنة حمايةً من فقد البيانات: الكشف المنشور يحتوي طلابًا غير موجودين على هذا الجهاز. راجع الإدارة قبل إعادة المحاولة؛ بياناتك المحلية محفوظة.';
+        else if(/NOT_CONFIRMED/i.test(code))msg='أُرسلت المزامنة ولم يؤكدها الخادم؛ أعد المحاولة بعد قليل. بياناتك المحلية محفوظة ولم تتغير.';
+        else msg=automatic?'تعذرت المزامنة التلقائية مؤقتًا؛ ستُعاد المحاولة تلقائيًا عند توفر الاتصال. بياناتك المحلية محفوظة.':'لم تكتمل المزامنة. تحقق من الإنترنت ثم اضغط «مزامنة الآن»؛ بياناتك المحلية محفوظة.';
+        if(automatic)retryAfter=Date.now()+MIN_RETRY_MS;
+        rosterMessage(msg);
         return false;
       }finally{if(button)button.disabled=false;}
     })();
