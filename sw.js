@@ -14,7 +14,7 @@ const CACHE_NAME = 'quran-pwa-v11.12.1-beta.30-workspace-workflow' + '-candidate
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
 // New reader-only shell must not overwrite an already-installed offline release.
-const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio';
+const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
 const APP_VERSION = '11.12.1-beta.30';
@@ -33,7 +33,7 @@ const CRITICAL_FRESH_SHELL = [
   './css/platform/rc14-tahfeez-flow.css?v=beta28-rc14',
   './js/features/guardian-tahfeez.js?v=beta28-rc14',
   './js/features/beta28-portal-ux.js?v=beta28-rc13',
-  './css/platform/rc13-portal-learning.css?v=beta28-rc13',
+  './css/platform/rc13-portal-learning.css?v=rc30-3-ui-polish',
   './css/platform/temporary-media.css?v=beta28-rc13',
   './maqraa.html',
   './js/features/tahfeez-flow-rc14.js?v=beta28-rc14',
@@ -48,7 +48,7 @@ const CRITICAL_FRESH_SHELL = [
   './css/platform/rc11-teacher-flow.css?v=beta28-rc11',
   './js/features/rc11-teacher-flow.js?v=beta28-rc11',
   './js/features/rc10-teacher-fast-path.js?v=beta28-rc10',
-  './v9.js?v=beta28-rc13',
+  './v9.js?v=rc30-3-ui-polish',
   './js/features/rc8-premium-workspace.js?v=beta28-rc8',
   './css/platform/quiet-lesson-rc6.css?v=beta28-rc6',
   './js/features/quiet-lesson-rc6.js?v=beta28-rc6',
@@ -137,7 +137,7 @@ const CRITICAL_FRESH_SHELL = [
   './js/features/platform-workflow.js?v=11.12.1-beta.27',
   './js/features/guardian-portal-share.js?v=rc16',
   './js/features/assignment-audio-share.js?v=beta29-rc17',
-  './v9.js?v=beta28-rc13',
+  './v9.js?v=rc30-3-ui-polish',
   './v8.js?v=11.12.1-beta.27-error-followup-candidate',
   './js/features/error-followup-engine.js?v=11.12.1-beta.27-error-followup-candidate',
   './error-followup.css?v=11.12.1-beta.27-error-followup-candidate',
@@ -146,7 +146,7 @@ const CRITICAL_FRESH_SHELL = [
   './js/core/boot-health.js?v=11.12.1-beta.30',
   './js/core/offline-bootstrap.js?v=11.12.1-beta.30',
   './js/features/role-home.js?v=beta29-rc17',
-  './js/features/supervisor-dashboard.js?v=beta30.1-roster-delete-repair',
+  './js/features/supervisor-dashboard.js?v=rc30-3-ui-polish',
   './role-home.css?v=11.12.1-beta.27',
   './teacher-rating.css?v=11.12.1-beta.27',
   './v10.js?v=11.12.1-beta.27',
@@ -240,7 +240,7 @@ const APP_SHELL = [
   './imam-board-display.js?v=11.12.1-beta.27',
   './guest-practice.html',
   './maqraa.html',
-  './css/platform/rc13-portal-learning.css?v=beta28-rc13',
+  './css/platform/rc13-portal-learning.css?v=rc30-3-ui-polish',
   './js/features/beta28-portal-ux.js?v=beta28-rc13',
   './guest-practice.css?v=11.7.4.2',
   './js/features/guest-practice.js?v=beta28-rc13',
@@ -257,7 +257,7 @@ const APP_SHELL = [
   './v8.js?v=11.12.1-beta.27-error-followup-candidate',
   './js/features/error-followup-engine.js?v=11.12.1-beta.27-error-followup-candidate',
   './error-followup.css?v=11.12.1-beta.27-error-followup-candidate',
-  './v9.js?v=beta28-rc13',
+  './v9.js?v=rc30-3-ui-polish',
   './js/features/mushaf-offline.js?v=11.7.4.2',
 
 
@@ -282,7 +282,7 @@ const APP_SHELL = [
   './guardian-finance.css?v=11.5.1-s2',
   './guardian-messages.css?v=11.6.0-s1',
   './teacher-rating.css?v=11.12.1-beta.27',
-  './js/features/supervisor-dashboard.js?v=beta30.1-roster-delete-repair',
+  './js/features/supervisor-dashboard.js?v=rc30-3-ui-polish',
   './js/features/teacher-inbox.js?v=11.6.0-s1',
   './js/features/guardian-messages.js?v=11.6.0-s1',
   './v10.js?v=11.12.1-beta.27',
@@ -299,7 +299,7 @@ const APP_SHELL = [
   './js/features/guardian-portal-share.js?v=rc16',
   './js/features/quran-audio-export.js?v=beta29-rc17',
   './js/features/assignment-audio-share.js?v=beta29-rc17',
-  './js/features/v11-ui.js?v=11.12.1-beta.27',
+  './js/features/v11-ui.js?v=rc30-3-ui-polish',
   './achievement-certificates.css?v=11.8.0',
   './js/features/achievement-certificates.js?v=11.9.0',
   './guardian-portal.html',
@@ -311,7 +311,7 @@ const APP_SHELL = [
   './js/features/guardian-tahfeez.js?v=beta29-rc17',
   './js/features/rc3-experience.js?v=beta28-rc13',
   './css/platform/rc3-experience.css?v=beta29-rc17',
-  './guardian-portal.css?v=11.2.0-s4.1',
+  './guardian-portal.css?v=rc30-3-ui-polish',
   './guardian-tahfeez.css?v=11.2.0-s4.1',
   './js/features/guardian-engagement.js?v=11.2.0-s4.1',
   './js/features/guardian-portal-experience.js?v=11.2.0-s4.1',
@@ -390,7 +390,7 @@ const CORE_SHELL = [
   './js/features/guardian-tahfeez.js?v=beta29-rc17',
   './guest-practice.html',
   './maqraa.html',
-  './css/platform/rc13-portal-learning.css?v=beta28-rc13',
+  './css/platform/rc13-portal-learning.css?v=rc30-3-ui-polish',
   './js/features/beta28-portal-ux.js?v=beta28-rc13',
   './guest-practice.css?v=11.7.4.2',
   './js/features/guest-practice.js?v=beta28-rc13',
@@ -414,7 +414,7 @@ const CORE_SHELL = [
   './student-finance.css?v=11.5.1-s2',
   './guardian-messages.css?v=11.6.0-s1',
   './teacher-rating.css?v=11.12.1-beta.27',
-  './js/features/supervisor-dashboard.js?v=beta30.1-roster-delete-repair',
+  './js/features/supervisor-dashboard.js?v=rc30-3-ui-polish',
   './js/features/teacher-inbox.js?v=11.6.0-s1',
   './js/features/guardian-messages.js?v=11.6.0-s1',
   './js/features/academy-suite.js?v=rc16',
@@ -438,7 +438,7 @@ const CORE_SHELL = [
   './js/features/smart-revision.js?v=11.9.2',
   './js/features/goal-planning.js?v=11.12.1-beta.27-guardian-both-hotfix3',
   './js/features/student-finance.js?v=11.5.1-s2',
-  './js/features/v11-ui.js?v=11.12.1-beta.27',
+  './js/features/v11-ui.js?v=rc30-3-ui-polish',
   './js/features/teacher-error-marking.js?v=beta29-rc17',
   './js/features/teacher-correction-document.js?v=11.7.4.5',
   './app.js?v=beta29-rc17',
