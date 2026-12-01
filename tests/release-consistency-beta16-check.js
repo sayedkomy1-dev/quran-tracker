@@ -32,7 +32,7 @@ for(const [name,ref] of requiredAssets){
  assert(sw.includes(`'./${ref}'`),`SW missing fresh ${ref}`);
 }
 for(const name of ['v9.js','v10.js','role-home.css','teacher-rating.css']){
- assert(sw.includes(`'./${name}?v=11.12.1-beta.27'`)||sw.includes(`'./${name}?v=11.12.1-beta.27-guardian-reactivation-hotfix4'`)||sw.includes(`'./${name}?v=beta28-rc13'`),`critical/offline shell missing retained ${name}`);
+ assert(sw.includes(`'./${name}?v=11.12.1-beta.27'`)||sw.includes(`'./${name}?v=11.12.1-beta.27-guardian-reactivation-hotfix4'`)||sw.includes(`'./${name}?v=beta28-rc13'`)||sw.includes(`'./${name}?v=rc30-3-ui-polish'`),`critical/offline shell missing retained ${name}`);
 }
 assert(read('imam-board-display.html').includes('imam-smart-board.css?v=rc16'));
 for(const htmlFile of ['guardian-login.html','guardian-portal.html','guest-practice.html'])
