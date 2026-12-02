@@ -1,0 +1,11 @@
+const fs=require('fs');const assert=require('assert');
+const app=fs.readFileSync('app.js','utf8'),sg=fs.readFileSync('js/features/storage-governor.js','utf8'),sw=fs.readFileSync('sw.js','utf8');
+const i=app.indexOf('console.error(\'تعذر حفظ بيانات الحصة على الجهاز\'');
+assert(i>0,'save failure branch');
+const seg=app.slice(i-400,i+700);
+assert(/idbWriteSnapshot\(stamp\)/.test(seg),'IndexedDB mirror still written when localStorage is full');
+assert(seg.indexOf('idbWriteSnapshot(stamp)')<seg.indexOf('return false'),'mirror before return');
+assert(/LOCAL_WARN_BYTES=6\*1024\*1024,LOCAL_CRITICAL_BYTES=8\*1024\*1024/.test(sg),'realistic thresholds');
+assert(/localTopKeys/.test(sg)&&!/تقترب من حد المتصفح/.test(sg),'breakdown present, alarmist wording removed');
+assert(sw.includes('-rc30-5-storage-safety'),'cache bust');
+console.log('rc30-5 storage safety static check passed');
