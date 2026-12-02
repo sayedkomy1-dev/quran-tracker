@@ -628,7 +628,7 @@ function save(){
       medium='legacy-localStorage-fallback';
     }catch(err){
       console.error('تعذر حفظ بيانات الحصة على الجهاز',err);
-      globalThis.ImamApp.SaveHealth={ok:false,error:String(err?.name||'StorageError'),at:Date.now()};
+      try{idbWriteSnapshot(stamp);}catch(_){} globalThis.ImamApp.SaveHealth={ok:false,error:String(err?.name||'StorageError'),at:Date.now(),idbMirrored:true};
       queueMicrotask(()=>{try{document.dispatchEvent(new Event('imam:local-save-failed'));}catch(_){}});
       return false;
     }
