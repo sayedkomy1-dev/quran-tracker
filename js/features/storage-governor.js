@@ -7,7 +7,7 @@
   const LEGACY_AUDIO_CACHE='imam-guardian-tahfeez-audio-v1';
   const AUDIO_DB='imam-quran-audio-library-v1';
   const MIN_AUDIO_HEADROOM=32*1024*1024;
-  const WARN_RATIO=.82,CRITICAL_RATIO=.92,LOCAL_WARN_BYTES=3.5*1024*1024,LOCAL_CRITICAL_BYTES=4.5*1024*1024;
+  const WARN_RATIO=.82,CRITICAL_RATIO=.92,LOCAL_WARN_BYTES=6*1024*1024,LOCAL_CRITICAL_BYTES=8*1024*1024;
   const AUTO_CLEAN_KEY='imam-storage-auto-clean-rc13';
   const $=id=>g.document?.getElementById(id)||null;
   const fmt=n=>{n=Number(n)||0;if(n<1024)return `${Math.round(n)} بايت`;const units=['KB','MB','GB','TB'];let i=-1;do{n/=1024;i++;}while(n>=1024&&i<units.length-1);return `${n.toFixed(n>=100?0:n>=10?1:2)} ${units[i]}`;};
@@ -15,6 +15,7 @@
   function ratioOf(e){return e?.quota>0?Math.min(1,Math.max(0,(Number(e.usage)||0)/e.quota)):null;}
   async function estimate(){try{return await g.navigator?.storage?.estimate?.()||{usage:0,quota:0};}catch(_){return{usage:0,quota:0};}}
   async function persistence(){try{return await g.navigator?.storage?.persisted?.()??false;}catch(_){return false;}}
+  function localTopKeys(storage,n=5){const rows=[];try{for(let i=0;i<storage.length;i++){const k=storage.key(i)||'',v=storage.getItem(k)||'';rows.push([k,(k.length+v.length)*2]);}}catch(_){}return rows.sort((a,b)=>b[1]-a[1]).slice(0,n);}
   function localBytes(storage){let total=0;try{for(let i=0;i<storage.length;i++){const k=storage.key(i)||'',v=storage.getItem(k)||'';total+=(k.length+v.length)*2;}}catch(_){}return total;}
   async function cacheInventory(){const out=[];if(!g.caches?.keys)return out;let names=[];try{names=await g.caches.keys();}catch(_){return out;}
     for(const name of names){let count=0;try{const c=await g.caches.open(name);count=(await c.keys()).length;}catch(_){}
@@ -34,7 +35,7 @@
     // Scan the full audio library only when the teacher explicitly refreshes the settings manager.
     if(options.includeAudio)try{audioLibrary=await g.ImamOfflineAudio?.statsAll?.()||[];}catch(_){}
     const localStorageLevel=localStorageBytes>=LOCAL_CRITICAL_BYTES?'critical':localStorageBytes>=LOCAL_WARN_BYTES?'warning':'normal';
-    return {usage,quota,available:Math.max(0,quota-usage),ratio,persisted,caches,databases,localStorageBytes,sessionStorageBytes,localStorageLevel,audioLibrary,usageDetails:details,
+    return {usage,quota,available:Math.max(0,quota-usage),ratio,persisted,caches,databases,localStorageBytes,sessionStorageBytes,localStorageLevel,localTopKeys:(()=>{try{return localTopKeys(g.localStorage);}catch(_){return[];}})(),audioLibrary,usageDetails:details,
       warning:ratio!==null&&ratio>=CRITICAL_RATIO?'critical':ratio!==null&&ratio>=WARN_RATIO?'warning':'normal',
       audioCachePresent:caches.some(x=>x.name===LEGACY_AUDIO_CACHE),audioDatabasePresent:databases.some(x=>x.name===AUDIO_DB)};
   }
@@ -80,7 +81,7 @@
     const pct=report.ratio===null?null:Math.round(report.ratio*100);
     status.textContent=pct===null?'تعذر تقدير مساحة التخزين من هذا المتصفح':`المستخدم ${fmt(report.usage)} من ${fmt(report.quota)} (${pct}%)`;
     if(bar){bar.style.width=`${pct??0}%`;bar.dataset.level=report.warning;bar.parentElement?.setAttribute('aria-valuenow',String(pct??0));}
-    const note=report.warning==='critical'?'المساحة قاربت الحد الحرج. سيحاول التطبيق تنظيف كاش التشغيل القديم بأمان، وأوقف تنزيلات الصوت حتى تتوفر مساحة كافية.':report.warning==='warning'?'استخدام التخزين مرتفع. يُفضّل تنظيف كاش التشغيل المؤقت قبل تنزيل حزم كبيرة.':report.localStorageLevel==='critical'?'مساحة LocalStorage تقترب من حد المتصفح؛ تم تقليل النسخ المكررة، ولا تمسح بيانات التطبيق يدويًا.':report.localStorageLevel==='warning'?'حجم LocalStorage مرتفع نسبيًا؛ ستتم مراقبته لتجنب فشل حفظ الحصص.':'حالة المساحة ضمن النطاق المعتاد.';
+    const note=report.warning==='critical'?'المساحة قاربت الحد الحرج. سيحاول التطبيق تنظيف كاش التشغيل القديم بأمان، وأوقف تنزيلات الصوت حتى تتوفر مساحة كافية.':report.warning==='warning'?'استخدام التخزين مرتفع. يُفضّل تنظيف كاش التشغيل المؤقت قبل تنزيل حزم كبيرة.':report.localStorageLevel==='critical'?'حجم LocalStorage مرتفع. بياناتك محفوظة أيضًا في نسخة ثانية على الجهاز وعلى السحابة؛ لا تمسح بيانات التطبيق يدويًا.':report.localStorageLevel==='warning'?'حجم LocalStorage مرتفع نسبيًا؛ ستتم مراقبته لتجنب فشل حفظ الحصص.':'حالة المساحة ضمن النطاق المعتاد.';
     const cacheRows=report.caches.length?report.caches.map(x=>`<li><b>${esc(x.name)}</b> — ${x.count} عنصر ${x.kind==='app'?'(كاش تشغيل)':x.kind==='legacy-audio'?'(تلاوات قديمة محفوظة)':'(محمي)'}</li>`).join(''):'<li>لا توجد Cache Storage مسجلة.</li>';
     const dbRows=report.databases.length?report.databases.map(x=>`<li><b>${esc(x.name)}</b> — الإصدار ${x.version}</li>`).join(''):'<li>قائمة قواعد البيانات غير متاحة في هذا المتصفح.</li>';
     const detailRows=Object.entries(report.usageDetails||{}).filter(([,v])=>Number(v)>0).map(([k,v])=>`<li>${esc(k)}: ${fmt(v)}</li>`).join('');
@@ -88,6 +89,7 @@
     const audioTotal=(report.audioLibrary||[]).reduce((n,x)=>n+(Number(x.bytes)||0),0);
     detail.innerHTML=`<div class="sg-alert" data-level="${report.warning}">${note}</div>
       <div class="sg-grid"><div><small>الحالة الدائمة</small><b>${report.persisted?'ممنوحة':'غير مضمونة'}</b></div><div><small>المساحة المتاحة</small><b>${report.quota?fmt(report.available):'غير معروفة'}</b></div><div><small>LocalStorage التقريبي</small><b>${fmt(report.localStorageBytes)} · ${report.localStorageLevel==='critical'?'حرج':report.localStorageLevel==='warning'?'مرتفع':'طبيعي'}</b></div><div><small>SessionStorage التقريبي</small><b>${fmt(report.sessionStorageBytes)}</b></div></div>
+      ${report.localTopKeys?.length?`<div class="sg-alert" dir="ltr" style="font-size:.8em">${report.localTopKeys.map(([k,b])=>`${String(k).replace(/[<>&]/g,'').slice(0,48)}: ${fmt(b)}`).join('<br>')}</div>`:''}
       <details><summary>تفاصيل كاش التشغيل (${report.caches.length})</summary><ul>${cacheRows}</ul></details>
       <details><summary>قواعد البيانات المحلية (${report.databases.length})</summary><ul>${dbRows}</ul></details>
       ${audioRows?`<details><summary>مكتبة التلاوات المحمّلة (${fmt(audioTotal)})</summary><ul>${audioRows}</ul></details>`:''}
@@ -100,7 +102,7 @@
     if(already)return;
     try{g.sessionStorage?.setItem('imam-storage-critical-notice-rc13','1');}catch(_){}
     const notice=g.document.createElement('div');notice.id='imamStorageCriticalNotice';notice.className='sg-global-alert';notice.setAttribute('role','alert');
-    const message=g.document.createElement('span');message.textContent=report.warning==='critical'?'تنبيه: مساحة الجهاز قاربت الحد الحرج. أوقف تنزيلات المصحف مؤقتًا؛ سيُنظف التطبيق كاش التشغيل القديم فقط إذا تأكدت سلامة ملفات العمل دون لمس التلاوات أو البيانات التعليمية.':'تنبيه: مساحة LocalStorage تقترب من حد المتصفح. لا تمسح بيانات التطبيق؛ افتح الإعدادات لمراجعة التخزين، واحتفظ بمسودة الحصة حتى تأكيد الحفظ.';
+    const message=g.document.createElement('span');message.textContent=report.warning==='critical'?'تنبيه: مساحة الجهاز قاربت الحد الحرج. أوقف تنزيلات المصحف مؤقتًا؛ سيُنظف التطبيق كاش التشغيل القديم فقط إذا تأكدت سلامة ملفات العمل دون لمس التلاوات أو البيانات التعليمية.':'تنبيه: حجم LocalStorage مرتفع. بياناتك محفوظة أيضًا في نسخة ثانية وعلى السحابة. لا تمسح بيانات التطبيق؛ افتح الإعدادات لمراجعة التخزين.';
     const close=g.document.createElement('button');close.type='button';close.textContent='إغلاق';close.setAttribute('aria-label','إغلاق تنبيه التخزين');close.addEventListener('click',()=>notice.remove());
     notice.append(message,close);g.document.body.prepend(notice);
   }
