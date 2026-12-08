@@ -122,6 +122,88 @@
     return true;
   }
   function storageChars(){let n=0;try{for(let i=0;i<g.localStorage.length;i++){const k=g.localStorage.key(i)||'';n+=k.length+String(g.localStorage.getItem(k)||'').length;}}catch(_){}return n;}
+  const SAFETY_KEY='wlq.offline.last-good.v1';
+  function isLegacySafetyKey(key){
+    const k=String(key||'');
+    if(!k||k===SAFETY_KEY)return false;
+    if(!/^wlq[.:]/i.test(k))return false;
+    return /safety/i.test(k);
+  }
+  function snapshotShape(value){
+    // Older safety copies were stored either bare or inside a wrapper; accept both
+    // and never guess: a value that does not parse to a students/sessions pair is
+    // not treated as a copy of anything.
+    const seen=new Set();
+    const walk=(node,depth)=>{
+      if(!node||typeof node!=='object'||depth>3||seen.has(node))return null;
+      seen.add(node);
+      if(Array.isArray(node.students)&&Array.isArray(node.sessions))return node;
+      for(const k of ['snapshot','data','payload','backup']){
+        const found=walk(node[k],depth+1);
+        if(found)return found;
+      }
+      return null;
+    };
+    return walk(value,0);
+  }
+  function legacySafetyCandidates(){
+    const out=[];
+    try{
+      for(let i=0;i<g.localStorage.length;i++){
+        const key=g.localStorage.key(i)||'';
+        if(!isLegacySafetyKey(key))continue;
+        const raw=String(g.localStorage.getItem(key)||'');
+        if(!raw)continue;
+        let shape=null;
+        try{shape=snapshotShape(JSON.parse(raw));}catch(_){shape=null;}
+        out.push({key,chars:key.length+raw.length,students:shape?.students?.length||0,sessions:shape?.sessions?.length||0,parsed:!!shape});
+      }
+    }catch(_){}
+    return out;
+  }
+  function accountIdFromAnyKey(){
+    // A stuck install may have no snapshot.v2 key at all; the account id still
+    // shows up in its remaining account keys.
+    try{
+      for(let i=0;i<g.localStorage.length;i++){
+        const m=String(g.localStorage.key(i)||'').match(/^wlq\.account\.([^.]+)\./);
+        if(m&&m[1])return m[1];
+      }
+    }catch(_){}
+    return '';
+  }
+  async function currentCopyCounts(record){
+    if(record?.snapshot&&Array.isArray(record.snapshot.sessions)&&Array.isArray(record.snapshot.students))
+      return {students:record.snapshot.students.length,sessions:record.snapshot.sessions.length,from:'snapshot'};
+    const id=accountId()||accountIdFromAnyKey();
+    if(!id)return null;
+    const db=await openDb();
+    if(!db)return null;
+    try{
+      const students=JSON.parse(String(await idbGet(db,`acct:${id}:students`)||'[]'));
+      const sessions=JSON.parse(String(await idbGet(db,`acct:${id}:sessions`)||'[]'));
+      if(Array.isArray(students)&&Array.isArray(sessions)&&students.length&&sessions.length)
+        return {students:students.length,sessions:sessions.length,from:'indexeddb'};
+    }catch(_){}
+    return null;
+  }
+  async function retireLegacySafetyCopies(record){
+    // Nothing is removed unless a current copy of the account covers everything the
+    // old copy holds. A copy with more students or sessions than we can see now is
+    // left exactly where it is and reported instead.
+    const candidates=legacySafetyCandidates();
+    if(!candidates.length)return {removed:0,freedChars:0,kept:[]};
+    const current=await currentCopyCounts(record);
+    if(!current||!current.students)return {removed:0,freedChars:0,kept:candidates.map(c=>c.key),reason:'NO_CURRENT_COPY'};
+    let removed=0,freedChars=0;const kept=[];
+    for(const c of candidates){
+      const covered=c.parsed&&current.students>=c.students&&current.sessions>=c.sessions;
+      if(!covered){kept.push(c.key);continue;}
+      try{g.localStorage.removeItem(c.key);removed++;freedChars+=c.chars;}catch(_){kept.push(c.key);}
+    }
+    return {removed,freedChars,kept,current};
+  }
+
   async function run(opts={}){
     // Redundant copies of the same account data are the cheapest space to reclaim
     // and the safest: app.js removes one only when the complete snapshot already
@@ -129,17 +211,29 @@
     const charsBefore=storageChars();
     let mirrorsRemoved=0;
     try{mirrorsRemoved=Number(root.compactRedundantAccountMirrors?.()||0);}catch(_){}
-    const freedChars=Math.max(0,charsBefore-storageChars());
     const key=snapshotKey();
-    if(!key)return {ok:false,reason:'NO_ACCOUNT',freedChars,mirrorsRemoved,message:'لم أجد نسخة الحساب على هذا الجهاز.'};
-    let raw='';try{raw=String(g.localStorage.getItem(key)||'');}catch(_){return {ok:false,reason:'STORAGE_UNREADABLE',message:'تعذر قراءة نسخة الحساب.'};}
-    if(!raw)return {ok:false,reason:'NO_SNAPSHOT',freedChars,mirrorsRemoved,message:'لم أجد نسخة الحساب على هذا الجهاز.'};
+    let raw='';
+    if(key){try{raw=String(g.localStorage.getItem(key)||'');}catch(_){raw='';}}
+    let record=null;
+    if(raw){try{record=JSON.parse(raw);}catch(_){record=null;}}
+    // A full account copy written by an older build under a safety key this version
+    // no longer reads. On a long-lived install it is the largest value in
+    // LocalStorage, nothing else can reclaim it, and it blocks every later save.
+    let legacy={removed:0,freedChars:0,kept:[]};
+    try{legacy=await retireLegacySafetyCopies(record);}catch(_){}
+    // A stuck install cannot write a snapshot while that copy holds the quota; once
+    // it is gone, write the snapshot the app should already have had.
+    if(legacy.removed&&!snapshotKey()){try{if(typeof g.save==='function')g.save();}catch(_){}}
+    const freedChars=Math.max(0,charsBefore-storageChars());
+    const legacyRemoved=legacy.removed||0,legacyKept=legacy.kept||[];
+    if(!key)return {ok:false,reason:'NO_ACCOUNT',freedChars,mirrorsRemoved,legacyRemoved,legacyKept,message:'لم أجد نسخة الحساب على هذا الجهاز.'};
+    if(!raw)return {ok:false,reason:'NO_SNAPSHOT',freedChars,mirrorsRemoved,legacyRemoved,legacyKept,message:'لم أجد نسخة الحساب على هذا الجهاز.'};
     const before=raw.length;
-    if(!opts.force&&before<HIGH_WATER)return {ok:true,skipped:true,reason:'BELOW_HIGH_WATER',chars:before,freedChars,mirrorsRemoved};
-    let record=null;try{record=JSON.parse(raw);}catch(_){return {ok:false,reason:'SNAPSHOT_UNREADABLE',message:'نسخة الحساب غير مقروءة، لم أحذف شيئًا.'};}
+    if(!record)return {ok:false,reason:'SNAPSHOT_UNREADABLE',freedChars,mirrorsRemoved,legacyRemoved,legacyKept,message:'نسخة الحساب غير مقروءة، لم أحذف شيئًا.'};
+    if(!opts.force&&before<HIGH_WATER)return {ok:true,skipped:true,reason:legacyRemoved?'LEGACY_SAFETY_RETIRED':'BELOW_HIGH_WATER',chars:before,freedChars,mirrorsRemoved,legacyRemoved,legacyKept};
     if(!record?.snapshot||!Array.isArray(record.snapshot.sessions))return {ok:false,reason:'SNAPSHOT_INCOMPLETE',message:'نسخة الحساب غير مكتملة، لم أحذف شيئًا.'};
     const planned=plan(record.snapshot,Date.now());
-    if(!planned.rows.length)return {ok:true,skipped:mirrorsRemoved===0,reason:mirrorsRemoved>0?'MIRRORS_FREED':'NOTHING_TO_TRIM',chars:before,freedChars,mirrorsRemoved,floorCount:planned.floorCount};
+    if(!planned.rows.length)return {ok:true,skipped:mirrorsRemoved===0&&legacyRemoved===0,reason:legacyRemoved?'LEGACY_SAFETY_RETIRED':mirrorsRemoved>0?'MIRRORS_FREED':'NOTHING_TO_TRIM',chars:before,freedChars,mirrorsRemoved,legacyRemoved,legacyKept,floorCount:planned.floorCount};
     const at=new Date().toISOString();
     const archived=await archive(planned.rows,{at});
     if(!archived.ok)return {ok:false,reason:archived.reason,chars:before,freedChars,mirrorsRemoved,message:'لم أستطع أرشفة التفاصيل القديمة على الجهاز، لذلك لم أحذف شيئًا. صدّر نسخة JSON ثم حاول مرة أخرى.'};
@@ -161,7 +255,9 @@
     // Stays ahead of the ceiling instead of waiting for the first failed save:
     // the check runs after every successful save, throttled to once every ten minutes.
     try{
-      if(snapshotChars()<HIGH_WATER)return {ok:true,skipped:true,reason:'BELOW_HIGH_WATER'};
+      let hasLegacy=false;
+      try{hasLegacy=legacySafetyCandidates().length>0;}catch(_){}
+      if(!hasLegacy&&snapshotChars()<HIGH_WATER)return {ok:true,skipped:true,reason:'BELOW_HIGH_WATER'};
       if(Date.now()-lastAttempt<10*60000)return {ok:true,skipped:true,reason:'THROTTLED'};
       lastAttempt=Date.now();
       const result=await run({});
@@ -169,7 +265,7 @@
       return result;
     }catch(err){console.warn('[storage reclaim] automatic reclaim skipped',err);return {ok:false,reason:'ERROR'};}
   }
-  root.StorageReclaim={run,autoRun,plan,inspect:()=>({chars:snapshotChars(),highWater:HIGH_WATER,floorDays:FLOOR_DAYS,floorSessions:FLOOR_SESSIONS}),constants:{HIGH_WATER,FLOOR_DAYS,FLOOR_SESSIONS}};
+  root.StorageReclaim={run,autoRun,plan,retireLegacySafetyCopies,inspect:()=>({chars:snapshotChars(),highWater:HIGH_WATER,floorDays:FLOOR_DAYS,floorSessions:FLOOR_SESSIONS}),constants:{HIGH_WATER,FLOOR_DAYS,FLOOR_SESSIONS}};
   if(g.document){
     setTimeout(()=>{void autoRun();},6000);
     // app.js dispatches imam:local-save after every successful write, so a teacher

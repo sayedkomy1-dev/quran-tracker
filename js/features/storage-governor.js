@@ -125,7 +125,14 @@
       if(!tool?.run){if(status)status.textContent='أداة تحرير المساحة لم تُحمّل بعد. أعد تحميل التطبيق.';return;}
       const result=await tool.run({force:true});
       if(!result?.ok){if(status)status.textContent=result?.message||'لم أستطع تحرير مساحة آمنة الآن؛ لم يُحذف شيء.';return;}
-      if(result.skipped){if(status)status.textContent=result.reason==='NOTHING_TO_TRIM'?'لا توجد تفاصيل قديمة قابلة للأرشفة؛ كل الحصص الحديثة تبقى كما هي.':'المساحة ضمن النطاق المعتاد؛ لم يُحذف شيء.';return;}
+      if(result.legacyRemoved&&result.reason==='LEGACY_SAFETY_RETIRED'){if(status)status.textContent=`تمت إزالة ${result.legacyRemoved} نسخة أمان قديمة لم يكن التطبيق يقرأها، وتحرير ${fmt((result.freedChars||0)*2)}. لم تُمس أي حصة أو طالب أو خطأ غير مُعالج.`;await refresh(true);return;}
+      if(result.skipped){
+        if(Array.isArray(result.legacyKept)&&result.legacyKept.length&&!(result.legacyRemoved>0)){
+          if(status)status.textContent='توجد نسخة أمان قديمة كبيرة على الجهاز، لكنها تحتوي بيانات أكثر من النسخة الحالية، لذلك لم أمسّها. صدّر JSON ثم أعد فتح التطبيق.';
+          await refresh(true);return;
+        }
+        if(status)status.textContent=result.reason==='NOTHING_TO_TRIM'?'لا توجد تفاصيل قديمة قابلة للأرشفة؛ كل الحصص الحديثة تبقى كما هي.':'المساحة ضمن النطاق المعتاد؛ لم يُحذف شيء.';return;
+      }
       if(status)status.textContent=`تم أرشفة ${result.archivedErrors} علامة تصحيح قديمة من ${result.archivedSessions} حصة داخل الجهاز، ثم تحرير مساحة. لم تُحذف أي حصة أو طالب أو خطأ غير مُعالج. المساحة: ${fmt(result.chars)} ← ${fmt(result.afterChars)}.`;
       await refresh(true);
     }catch(err){if(status)status.textContent='تعذر تحرير المساحة الآن؛ لم يُحذف شيء.';}
