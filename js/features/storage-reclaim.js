@@ -154,9 +154,9 @@
         if(!isLegacySafetyKey(key))continue;
         const raw=String(g.localStorage.getItem(key)||'');
         if(!raw)continue;
-        let shape=null;
-        try{shape=snapshotShape(JSON.parse(raw));}catch(_){shape=null;}
-        out.push({key,chars:key.length+raw.length,students:shape?.students?.length||0,sessions:shape?.sessions?.length||0,parsed:!!shape});
+        let value=null,shape=null;
+        try{value=JSON.parse(raw);shape=snapshotShape(value);}catch(_){value=null;shape=null;}
+        out.push({key,chars:key.length+raw.length,students:shape?.students?.length||0,sessions:shape?.sessions?.length||0,parsed:!!shape,shape,scope:value?copyScope(value):''});
       }
     }catch(_){}
     return out;
@@ -196,6 +196,10 @@
       return {students:record.snapshot.students.length,sessions:record.snapshot.sessions.length,from:'snapshot'};
     const best=bestSnapshotCounts();
     if(best&&best.students)return best;
+    // Rule 3: the device store may only stand in for a copy when this boot actually
+    // read it. If the boot fell back to LocalStorage, the store's contents were
+    // never seen, so they cannot be used to judge anything.
+    if(root.DeviceStore?.read!==true)return null;
     const id=accountId()||accountIdFromAnyKey();
     if(!id)return null;
     const db=await openDb();
@@ -208,27 +212,74 @@
     }catch(_){}
     return null;
   }
-  // beta.35 stopgap: the legacy-copy retire is switched off entirely while the
-  // incident on 2026-12-08 is understood. Freeing space must never be a reason to
-  // delete a copy we cannot prove is redundant, so until the guard is rebuilt
-  // behind the four invariants this function does nothing at all.
-  const LEGACY_RETIRE_DISABLED=true;
+  function liveScope(){
+    // The scope this app is actually running in, for rule 4.
+    const owner=root.State?.settings?.accountOwner;
+    return String(owner?.userId||'')||accountId()||accountIdFromAnyKey()||'';
+  }
+  function copyScope(value){
+    // Where older builds recorded which account a copy belongs to, if anywhere.
+    const seen=new Set();
+    const walk=(node,depth)=>{
+      if(!node||typeof node!=='object'||depth>3||seen.has(node))return '';
+      seen.add(node);
+      for(const k of ['userId','accountId','user_id']){const v=node[k];if(typeof v==='string'&&v)return v;}
+      for(const k of ['owner','accountOwner']){const v=node[k];if(v&&typeof v==='object'&&typeof v.userId==='string'&&v.userId)return v.userId;}
+      for(const k of ['snapshot','data','payload','backup','settings']){const found=walk(node[k],depth+1);if(found)return found;}
+      return '';
+    };
+    return walk(value,0);
+  }
+  function loadedRoster(){
+    // Rule 2 measures the roster the teacher is looking at, never a copy's own
+    // claim about itself.
+    const state=root.State;
+    const students=Array.isArray(state?.students)?state.students:[];
+    const sessions=Array.isArray(state?.sessions)?state.sessions:[];
+    return {students,sessions,count:{students:students.length,sessions:sessions.length}};
+  }
+  function copyHoldsOnlyRosterData(shape,roster){
+    // A copy with no declared account scope may only go when every student and
+    // session in it is already in the loaded roster. An id the roster does not
+    // hold is data this build cannot see, so the copy stays.
+    const students=Array.isArray(shape?.students)?shape.students:[];
+    const sessions=Array.isArray(shape?.sessions)?shape.sessions:[];
+    if(!students.length)return false;
+    const studentIds=new Set(roster.students.map(st=>st&&st.id).filter(Boolean));
+    for(const st of students){if(!st||!st.id||!studentIds.has(st.id))return false;}
+    const sessionIds=new Set(roster.sessions.map(se=>se&&se.id).filter(Boolean));
+    for(const se of sessions){if(!se||!se.id||!sessionIds.has(se.id))return false;}
+    return true;
+  }
+  /* Retiring an old safety copy, guarded by four invariants (2026-12-08 incident:
+     a copy was retired on a boot that could not see the roster, and the empty
+     state that followed was then saved over the good one).
+       1. this module never calls save(): freeing space is never a reason to write.
+       2. the copy goes only when the loaded, rendered roster is non-empty and its
+          student and session counts equal the covering copy's counts.
+       3. a device-store copy is coverage only when this boot actually read the
+          device store (enforced in currentCopyCounts).
+       4. a copy that belongs to another account is never touched. */
   async function retireLegacySafetyCopies(record){
-    if(LEGACY_RETIRE_DISABLED)return {removed:0,freedChars:0,kept:[],reason:'DISABLED'};
-    // Nothing is removed unless a current copy of the account covers everything the
-    // old copy holds. A copy with more students or sessions than we can see now is
-    // left exactly where it is and reported instead.
     const candidates=legacySafetyCandidates();
-    if(!candidates.length)return {removed:0,freedChars:0,kept:[]};
+    if(!candidates.length)return {removed:0,freedChars:0,kept:[],reason:'NO_CANDIDATES'};
+    const keptAll=candidates.map(c=>c.key);
+    const roster=loadedRoster();
+    if(!roster.count.students)return {removed:0,freedChars:0,kept:keptAll,reason:'EMPTY_ROSTER',loaded:roster.count};
     const current=await currentCopyCounts(record);
-    if(!current||!current.students)return {removed:0,freedChars:0,kept:candidates.map(c=>c.key),reason:'NO_CURRENT_COPY'};
+    if(!current||!current.students)return {removed:0,freedChars:0,kept:keptAll,reason:'NO_CURRENT_COPY',loaded:roster.count};
+    if(current.students!==roster.count.students||current.sessions!==roster.count.sessions)
+      return {removed:0,freedChars:0,kept:keptAll,reason:'ROSTER_MISMATCH',loaded:roster.count,current};
+    const scope=liveScope();
     let removed=0,freedChars=0;const kept=[];
     for(const c of candidates){
-      const covered=c.parsed&&current.students>=c.students&&current.sessions>=c.sessions;
-      if(!covered){kept.push(c.key);continue;}
+      if(!c.parsed||!c.students){kept.push(c.key);continue;}
+      const copyScopeId=String(c.scope||'');
+      if(copyScopeId&&copyScopeId!==scope){kept.push(c.key);continue;}
+      if(!copyHoldsOnlyRosterData(c.shape,roster)){kept.push(c.key);continue;}
       try{g.localStorage.removeItem(c.key);removed++;freedChars+=c.chars;}catch(_){kept.push(c.key);}
     }
-    return {removed,freedChars,kept,current};
+    return {removed,freedChars,kept,current,scope,reason:removed?'LEGACY_SAFETY_RETIRED':'COPY_NOT_COVERED'};
   }
 
   async function run(opts={}){
@@ -249,15 +300,15 @@
     let legacy={removed:0,freedChars:0,kept:[]};
     try{legacy=await retireLegacySafetyCopies(record);}catch(_){}
     const freedChars=Math.max(0,charsBefore-storageChars());
-    const legacyRemoved=legacy.removed||0,legacyKept=legacy.kept||[];
-    if(!key)return {ok:false,reason:'NO_ACCOUNT',freedChars,mirrorsRemoved,legacyRemoved,legacyKept,message:'لم أجد نسخة الحساب على هذا الجهاز.'};
-    if(!raw)return {ok:false,reason:'NO_SNAPSHOT',freedChars,mirrorsRemoved,legacyRemoved,legacyKept,message:'لم أجد نسخة الحساب على هذا الجهاز.'};
+    const legacyRemoved=legacy.removed||0,legacyKept=legacy.kept||[],legacyReason=legacy.reason||'';
+    if(!key)return {ok:false,reason:'NO_ACCOUNT',freedChars,mirrorsRemoved,legacyRemoved,legacyKept,legacyReason,message:'لم أجد نسخة الحساب على هذا الجهاز.'};
+    if(!raw)return {ok:false,reason:'NO_SNAPSHOT',freedChars,mirrorsRemoved,legacyRemoved,legacyKept,legacyReason,message:'لم أجد نسخة الحساب على هذا الجهاز.'};
     const before=raw.length;
-    if(!record)return {ok:false,reason:'SNAPSHOT_UNREADABLE',freedChars,mirrorsRemoved,legacyRemoved,legacyKept,message:'نسخة الحساب غير مقروءة، لم أحذف شيئًا.'};
-    if(!opts.force&&before<HIGH_WATER)return {ok:true,skipped:true,reason:legacyRemoved?'LEGACY_SAFETY_RETIRED':'BELOW_HIGH_WATER',chars:before,freedChars,mirrorsRemoved,legacyRemoved,legacyKept};
+    if(!record)return {ok:false,reason:'SNAPSHOT_UNREADABLE',freedChars,mirrorsRemoved,legacyRemoved,legacyKept,legacyReason,message:'نسخة الحساب غير مقروءة، لم أحذف شيئًا.'};
+    if(!opts.force&&before<HIGH_WATER)return {ok:true,skipped:true,reason:legacyRemoved?'LEGACY_SAFETY_RETIRED':'BELOW_HIGH_WATER',chars:before,freedChars,mirrorsRemoved,legacyRemoved,legacyKept,legacyReason};
     if(!record?.snapshot||!Array.isArray(record.snapshot.sessions))return {ok:false,reason:'SNAPSHOT_INCOMPLETE',message:'نسخة الحساب غير مكتملة، لم أحذف شيئًا.'};
     const planned=plan(record.snapshot,Date.now());
-    if(!planned.rows.length)return {ok:true,skipped:mirrorsRemoved===0&&legacyRemoved===0,reason:legacyRemoved?'LEGACY_SAFETY_RETIRED':mirrorsRemoved>0?'MIRRORS_FREED':'NOTHING_TO_TRIM',chars:before,freedChars,mirrorsRemoved,legacyRemoved,legacyKept,floorCount:planned.floorCount};
+    if(!planned.rows.length)return {ok:true,skipped:mirrorsRemoved===0&&legacyRemoved===0,reason:legacyRemoved?'LEGACY_SAFETY_RETIRED':mirrorsRemoved>0?'MIRRORS_FREED':'NOTHING_TO_TRIM',chars:before,freedChars,mirrorsRemoved,legacyRemoved,legacyKept,legacyReason,floorCount:planned.floorCount};
     const at=new Date().toISOString();
     const archived=await archive(planned.rows,{at});
     if(!archived.ok)return {ok:false,reason:archived.reason,chars:before,freedChars,mirrorsRemoved,message:'لم أستطع أرشفة التفاصيل القديمة على الجهاز، لذلك لم أحذف شيئًا. صدّر نسخة JSON ثم حاول مرة أخرى.'};

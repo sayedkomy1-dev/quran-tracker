@@ -45,7 +45,7 @@ const rows=new Map(),backups=new Map();
 const record=id=>({id,name:id,updatedAt:'2026-01-01T00:00:00Z'});
 function world(actor,local=[],options={}){
   let online=true,uid=actor,failBackup=false,failPull=false,failSave=false,clock=0;const events={},timers=[];let pushCount=0,pullCount=0,backupCount=0,revCount=0;
-  const w={console:{warn(){},log(){}},Date,Intl,JSON,Set,Map,Number,String,Array,Object,Promise,Error,RegExp,crypto:{subtle:{}},APP_VERSION:'11.12.1-beta.35',SCHEMA_VERSION:12,
+  const w={console:{warn(){},log(){}},Date,Intl,JSON,Set,Map,Number,String,Array,Object,Promise,Error,RegExp,crypto:{subtle:{}},APP_VERSION:'11.12.1-beta.36',SCHEMA_VERSION:12,
     storageScopeUserId:actor,students:clone(local),sessions:[],tasks:[],settings:{sync:{auto:true,passphrase:'password1',serverRevision:0},security:{},syncTombstones:{students:{},sessions:{},tasks:{}}},V8:{syncing:false},curPage:'home',
     navigator:{get onLine(){return online;}},document:{visibilityState:'visible',addEventListener:(k,f)=>events[k]=f},addEventListener:(k,f)=>events[k]=f,setInterval:()=>1,setTimeout:f=>{timers.push(f);return timers.length;},clearTimeout(){},
     WeLiveQuranAuth:{getAccess:()=>({user_id:uid,role:'teacher',status:'active'})},syncConfigValid:()=>true,v8Now:()=>new Date().toISOString(),renderSyncStatus(){},renderHome(){},renderSt(){},renderV8Settings(){},v8Toast(){},migrateV8Data(){},

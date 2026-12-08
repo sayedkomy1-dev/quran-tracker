@@ -1,4 +1,4 @@
-// WLQ_RELEASE_11.12.1-beta.35 — Account-independent app version and safe upgrade hotfix.
+// WLQ_RELEASE_11.12.1-beta.36 — Account-independent app version and safe upgrade hotfix.
 
 'use strict';
 
@@ -78,6 +78,9 @@ let juzChips=[];
 let surahReviewChips=[];
 let reviewDirections={new:1,rec:1,far:1,juz:1,surahReview:1};
 let db=null;
+// Whether this boot actually read the device store (IndexedDB). Storage reclaim
+// may only treat a device-store copy as coverage when this is true.
+let deviceStoreBoot={read:false,reason:'NOT_STARTED'};
 let editingSessionId=null;
 let draftTimer=null;
 let draftSuspend=false;
@@ -96,6 +99,12 @@ Object.defineProperties(__imamState,{
   sessions:{enumerable:true,get:()=>sessions},
   settings:{enumerable:true,get:()=>settings},
   curStId:{enumerable:true,get:()=>curStId}
+});
+// Read-only bridge for the storage reclaim: which account this app is running in,
+// and whether the boot could actually read the device store.
+Object.defineProperty(globalThis.ImamApp,'DeviceStore',{
+  enumerable:true,
+  get:()=>({read:deviceStoreBoot.read===true,reason:deviceStoreBoot.reason,scope:storageScopeUserId||''})
 });
 
 function makeId(prefix){
@@ -570,6 +579,7 @@ async function initDB(){
     // splash forever: fall back after a short deterministic timeout.
     db=await wlqTimeout(openQuranDB(),1400,'IDB_OPEN_TIMEOUT');
     rows=await wlqTimeout(idbGetAll(db),1400,'IDB_READ_TIMEOUT');
+    deviceStoreBoot={read:true,reason:'OK'};
     rows.forEach(r=>{if(r&&r.key!=null)map[r.key]=r.val;});
     const idbSnapshot=snapshotFromMap(map,`acct:${storageScopeUserId}:`);
     const localSnapshot=accountSnapshotFromLocalStorage();
@@ -581,6 +591,7 @@ async function initDB(){
   }catch(e){
     console.warn('IndexedDB غير متاح؛ سيتم استخدام النسخة المحلية الخاصة بالحساب',e);
     db=null;
+    deviceStoreBoot={read:false,reason:String((e&&e.message)||e||'IDB_UNAVAILABLE')};
     accountSnapshot=accountSnapshotFromLocalStorage();
     legacySnapshot=legacySnapshotFromLocalStorage();
   }

@@ -125,10 +125,11 @@
       if(!tool?.run){if(status)status.textContent='أداة تحرير المساحة لم تُحمّل بعد. أعد تحميل التطبيق.';return;}
       const result=await tool.run({force:true});
       if(!result?.ok){if(status)status.textContent=result?.message||'لم أستطع تحرير مساحة آمنة الآن؛ لم يُحذف شيء.';return;}
-      if(result.legacyRemoved&&result.reason==='LEGACY_SAFETY_RETIRED'){if(status)status.textContent=`تمت إزالة ${result.legacyRemoved} نسخة أمان قديمة لم يكن التطبيق يقرأها، وتحرير ${fmt((result.freedChars||0)*2)}. لم تُمس أي حصة أو طالب أو خطأ غير مُعالج.`;await refresh(true);return;}
+      if(result.legacyRemoved&&result.reason==='LEGACY_SAFETY_RETIRED'){if(status)status.textContent=`تمت إزالة نسخة الأمان القديمة (${result.legacyRemoved}) وتحرير ${fmt((result.freedChars||0)*2)} من LocalStorage. لم يتغيّر ما تعرضه الشاشة: كل طالب وحصة موجودة كما هي.`;await refresh(true);return;}
       if(result.skipped){
         if(Array.isArray(result.legacyKept)&&result.legacyKept.length&&!(result.legacyRemoved>0)){
-          if(status)status.textContent='توجد نسخة أمان قديمة كبيرة على الجهاز، لكنها تحتوي بيانات أكثر من النسخة الحالية، لذلك لم أمسّها. صدّر JSON ثم أعد فتح التطبيق.';
+          const why=result.legacyReason;
+          if(status)status.textContent=why==='EMPTY_ROSTER'?'لم أحذف نسخة الأمان القديمة: الشاشة لا تعرض أي طالب الآن، ولن أحذف نسخة لا أستطيع مطابقتها بما تراه. أعد فتح التطبيق حتى تعود القائمة ثم حاول مرة أخرى.':why==='ROSTER_MISMATCH'?'لم أحذف نسخة الأمان القديمة: عدد الطلاب أو الحصص المعروض لا يطابق محتواها، لذلك بقيت كما هي.':why==='NO_CURRENT_COPY'?'لم أحذف نسخة الأمان القديمة: لا توجد نسخة حساب مكتملة على هذا الجهاز أطابقها بها.':'توجد نسخة أمان قديمة كبيرة على الجهاز، لكنها تحتوي بيانات لا أراها الآن، لذلك لم أمسّها. صدّر JSON ثم أعد فتح التطبيق.';
           await refresh(true);return;
         }
         if(status)status.textContent=result.reason==='NOTHING_TO_TRIM'?'لا توجد تفاصيل قديمة قابلة للأرشفة؛ كل الحصص الحديثة تبقى كما هي.':'المساحة ضمن النطاق المعتاد؛ لم يُحذف شيء.';return;
