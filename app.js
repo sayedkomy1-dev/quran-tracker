@@ -1,4 +1,4 @@
-// WLQ_RELEASE_11.12.1-beta.42 — Account-independent app version and safe upgrade hotfix.
+// WLQ_RELEASE_11.12.1-beta.43 — Account-independent app version and safe upgrade hotfix.
 
 'use strict';
 
@@ -651,8 +651,8 @@ function save(){
   // readwrite transaction. Never remove a last-good copy before commit.
   const stamp=nextSnapshotStamp();
   let medium='atomic-localStorage';
-  try{
-    const snapshot={students,sessions,tasks,settings};
+  const snapshot={students,sessions,tasks,settings};
+  const commitAtomic=()=>{
     localStorage.setItem(accountLocalKey('snapshot.v2'),JSON.stringify({format:2,userId:storageScopeUserId,stamp,snapshot}));
     // Best-effort metadata only. The complete committed record is authoritative.
     try{localStorage.setItem(accountLocalKey('savedAt'),String(stamp));}catch(_){}
@@ -660,7 +660,31 @@ function save(){
     // Old four-key mirror is retired AFTER a full atomic value exists; migration
     // and recovery code still reads it if an older install didn't finish migration.
     ['students','sessions','tasks','settings'].forEach(k=>{try{localStorage.removeItem(accountLocalKey(k));}catch(_){}});
-  }catch(e){
+  };
+  let commitError=null;
+  try{commitAtomic();}
+  catch(e){
+    commitError=e;
+    // Space deadlock: the last-good copy holds the same account data the atomic
+    // commit needs room for, and only a committed snapshot may retire it, so the
+    // write can never fit beside it. Move it aside once, retry the commit, and put
+    // the exact value back if the retry does not land.
+    const quotaError=/QuotaExceeded/i.test(String(e?.name||'')+' '+String(e?.message||''));
+    const checkpoint=readAccountAtomicSnapshot();
+    const hasCheckpoint=!!(checkpoint&&snapshotHasData(checkpoint.snapshot));
+    let safetyRaw=null;try{safetyRaw=localStorage.getItem(WLQ_OFFLINE_SAFETY_KEY);}catch(_){safetyRaw=null;}
+    let safety=null;try{safety=safetyRaw?JSON.parse(safetyRaw)?.snapshot:null;}catch(_){safety=null;}
+    // Never trade the last-good copy for a state that is empty or smaller than it.
+    const stateCoversSafety=!!(safety&&Array.isArray(safety.students)&&Array.isArray(safety.sessions)&&students.length>=safety.students.length&&sessions.length>=safety.sessions.length);
+    if(quotaError&&!hasCheckpoint&&snapshotHasData(snapshot)&&stateCoversSafety){
+      if(safetyRaw){
+        try{localStorage.removeItem(WLQ_OFFLINE_SAFETY_KEY);commitAtomic();commitError=null;}
+        catch(_){try{localStorage.setItem(WLQ_OFFLINE_SAFETY_KEY,safetyRaw);}catch(_){}}
+      }
+    }
+  }
+  if(commitError){
+    const e=commitError;
     // Space-constrained browsers may fail allocation of the new key while older
     // mirrors still occupy quota. Retain a safe fallback rather than losing work.
     try{

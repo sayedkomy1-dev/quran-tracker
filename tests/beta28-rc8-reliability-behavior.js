@@ -25,6 +25,7 @@ function contextWithStorage(){
  };
  const c={
   console:{warn(){},error(){}},Date,JSON,localStorage,storageScopeUserId:'teacher-A',
+  WLQ_OFFLINE_SAFETY_KEY:'wlq.offline.last-good.v1',
   students:[{id:'student-1',name:'طالب'}],sessions:[{id:'ses-1',studentId:'student-1'}],tasks:[],settings:{theme:'light'},
   accountLocalKey:k=>'wlq.account.teacher-A.'+k,
   parseJSONSafe:(s,def)=>{try{return JSON.parse(s);}catch(_){return def;}},
