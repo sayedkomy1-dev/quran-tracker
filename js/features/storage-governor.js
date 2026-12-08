@@ -95,6 +95,15 @@
       ${audioRows?`<details><summary>مكتبة التلاوات المحمّلة (${fmt(audioTotal)})</summary><ul>${audioRows}</ul></details>`:''}
       ${detailRows?`<details><summary>تفصيل المساحة حسب المتصفح</summary><ul>${detailRows}</ul></details>`:''}
       <p class="sg-protection">التنظيف الآمن لا يحذف الطلاب أو الحصص أو الملاحظات الصوتية أو المصحف أو التلاوات المحمّلة. التلاوات القديمة محفوظة ولا تُمس تلقائيًا.</p>`;
+    // What the automatic move did at boot, so the teacher sees it happened without
+    // having to press anything.
+    let movedNow=null;try{movedNow=g.ImamApp?.StorageReclaim?.lastMove?.();}catch(_){movedNow=null;}
+    if(movedNow&&movedNow.moved){
+      const line=g.document.createElement('div');
+      line.className='sg-alert';line.dataset.level='normal';
+      line.textContent=`نُقلت نسخة الأمان القديمة إلى مخزن الجهاز والتحقق منها (${movedNow.moved})، وتحرير ${fmt((movedNow.freedChars||0)*2)} من LocalStorage. النسخة ما زالت على جهازك.`;
+      detail.prepend(line);
+    }
     // The manual override only appears while an old wlq safety copy is actually on
     // the device, and it says what it will free.
     const manual=$('imamStorageLegacyMove');

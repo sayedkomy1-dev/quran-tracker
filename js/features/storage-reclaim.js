@@ -317,8 +317,14 @@
     // A full account copy written by an older build under a safety key this version
     // no longer reads. On a long-lived install it is the largest value in
     // LocalStorage, nothing else can reclaim it, and it blocks every later save.
-    let legacy={removed:0,freedChars:0,kept:[]};
-    try{legacy=await retireLegacySafetyCopies(record);}catch(_){}
+    let legacy={removed:0,freedChars:0,kept:[],reason:''};
+    try{
+      // The move is lossless, so it runs on every path that reclaims space: the value
+      // is copied into the device store, read back, compared, and only then released.
+      // No roster check, no counts to match, nothing to infer.
+      const moved=await moveLegacyCopies();
+      legacy={removed:moved.moved||0,freedChars:moved.freedChars||0,kept:moved.kept||[],reason:moved.reason||''};
+    }catch(_){}
     const freedChars=Math.max(0,charsBefore-storageChars());
     const legacyRemoved=legacy.removed||0,legacyKept=legacy.kept||[],legacyReason=legacy.reason||'';
     if(!key)return {ok:false,reason:'NO_ACCOUNT',freedChars,mirrorsRemoved,legacyRemoved,legacyKept,legacyReason,message:'لم أجد نسخة الحساب على هذا الجهاز.'};
@@ -360,6 +366,7 @@
       return result;
     }catch(err){console.warn('[storage reclaim] automatic reclaim skipped',err);return {ok:false,reason:'ERROR'};}
   }
+  let lastMove=null;
   function legacyCopies(){
     // The storage panel asks this to decide whether to offer the move button.
     return legacySafetyCandidates().map(c=>({key:c.key,chars:c.chars,students:c.students,sessions:c.sessions}));
@@ -380,11 +387,12 @@
       if(result.ok){moved++;freedChars+=result.freedChars;movedKeys.push(c.key);}
       else kept.push(c.key);
     }
+    if(moved)lastMove={moved,freedChars,movedKeys,at:new Date().toISOString()};
     return {moved,freedChars,movedKeys,kept,reason:moved?'LEGACY_SAFETY_MOVED':'NOT_MOVED'};
   }
-  root.StorageReclaim={run,autoRun,plan,retireLegacySafetyCopies,legacyCopies,moveLegacyCopies,inspect:()=>({chars:snapshotChars(),highWater:HIGH_WATER,floorDays:FLOOR_DAYS,floorSessions:FLOOR_SESSIONS}),constants:{HIGH_WATER,FLOOR_DAYS,FLOOR_SESSIONS}};
+  root.StorageReclaim={run,autoRun,plan,retireLegacySafetyCopies,legacyCopies,moveLegacyCopies,lastMove:()=>lastMove,inspect:()=>({chars:snapshotChars(),highWater:HIGH_WATER,floorDays:FLOOR_DAYS,floorSessions:FLOOR_SESSIONS}),constants:{HIGH_WATER,FLOOR_DAYS,FLOOR_SESSIONS}};
   if(g.document){
-    setTimeout(()=>{void autoRun();},6000);
+    setTimeout(()=>{void autoRun();},2500);
     // app.js dispatches imam:local-save after every successful write, so a teacher
     // who never opens the storage panel is still kept below the ceiling.
     g.document.addEventListener('imam:local-save',()=>{void autoRun();});
