@@ -301,13 +301,69 @@
       if(choice==='approve'){const latest=validateCurrent();if(latest.critical.length){close();focusMissing(latest.critical[0].target);g.toast?.('يوجد خطأ حرج لا يمكن تجاوزه؛ تم فتح الحقل المطلوب','error');return;}state.overrideReason=reason||'تم تخطي تنبيه النواقص باختيار المحفظ';state.overrideAt=new Date().toISOString();state.overrideIssues=latest.outstanding.map(x=>x.id);close();execute(action);}
     });
   }
+  function reportTextForGuardian(){
+    // Built from the live editor, so a lesson that failed to save can still be
+    // kept or sent by hand. Nothing here writes to storage.
+    try{
+      const st=(app().students||[]).find(x=>String(x.id)===studentId());if(!st)return '';
+      const data=editor();
+      const ses={...data,studentId:String(st.id),sessionDate:by('sesDate')?.value||'',date:new Date().toISOString()};
+      const build=typeof g.buildWAMsg==='function'?g.buildWAMsg:g.buildWAMsgMode;
+      return typeof build==='function'?String(build.call(g,st,ses)||''):'';
+    }catch(err){console.warn('[session intelligence] guardian report text failed',err);return '';}
+  }
+  async function copyText(text){
+    try{if(g.navigator?.clipboard?.writeText){await g.navigator.clipboard.writeText(text);return true;}}catch(_){}
+    try{
+      const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');
+      area.style.position='fixed';area.style.top='-1000px';area.style.opacity='0';
+      document.body.appendChild(area);area.select();
+      const ok=typeof document.execCommand==='function'&&document.execCommand('copy');
+      area.remove();return !!ok;
+    }catch(_){return false;}
+  }
+  function showSaveRecovery(action){
+    // A failed save must never read as a WhatsApp problem: name the real reason and
+    // give the teacher two ways out that do not touch stored data.
+    const host=by('v9SessionFooter')||by('sesContent')||document.body;
+    by('im119SaveRecovery')?.remove();
+    const box=document.createElement('div');box.id='im119SaveRecovery';box.className='ia31-inline-warning';box.setAttribute('role','alert');
+    box.innerHTML=`<div class="mo-box"><h3>⚠️ الحصة لم تُحفظ على الجهاز</h3><p>الحصة موجودة الآن في هذه الشاشة فقط، وواتساب لم يُفتح. لا تغلق التطبيق. حرّر مساحة على الجهاز ثم أعد الحفظ، أو احتفظ بنسخة من التقرير أولًا.</p><div class="im119-actions"><button type="button" class="btn btn-g" data-recovery="space">🗜️ تحرير مساحة وإعادة المحاولة</button><button type="button" class="btn btn-out" data-recovery="export">📤 تصدير نسخة JSON</button><button type="button" class="btn btn-out" data-recovery="copy">📋 نسخ تقرير ولي الأمر</button><button type="button" class="btn btn-out" data-recovery="close">إغلاق</button></div><small id="im119SaveRecoveryStatus" role="status" aria-live="polite"></small></div>`;
+    host.appendChild(box);
+    const say=text=>{const line=by('im119SaveRecoveryStatus');if(line)line.textContent=text;};
+    box.querySelectorAll('[data-recovery]').forEach(button=>button.onclick=async()=>{
+      const choice=button.dataset.recovery;
+      if(choice==='close'){box.remove();return;}
+      if(choice==='export'){try{if(typeof g.exportData==='function'){g.exportData();say('تم تنزيل نسخة JSON من البيانات الحالية.');return;}}catch(err){console.warn('[session intelligence] export failed',err);}say('تعذر التصدير من هنا؛ افتح الإعدادات ثم تنزيل نسخة JSON.');return;}
+      if(choice==='copy'){const text=reportTextForGuardian();if(!text){say('لا توجد بيانات كافية لبناء التقرير بعد.');return;}const done=await copyText(text);say(done?'تم نسخ التقرير. الصقه في واتساب عند الحاجة.':'تعذر النسخ؛ حدّد النص وانسخه يدويًا.');return;}
+      if(choice==='space'){
+        const reclaim=root.StorageReclaim;
+        if(!reclaim?.run){say('أداة تحرير المساحة لم تُحمّل. أعد تحميل التطبيق ثم حاول مرة أخرى.');return;}
+        say('جارٍ أرشفة التفاصيل القديمة ثم تحرير المساحة…');
+        button.disabled=true;
+        let result=null;try{result=await reclaim.run({force:true});}catch(err){console.warn('[session intelligence] reclaim failed',err);}
+        button.disabled=false;
+        if(!result?.ok){say(result?.message||'لم أستطع تحرير مساحة آمنة الآن، ولم أحذف شيئًا.');return;}
+        if(result.skipped){say(result.reason==='NOTHING_TO_TRIM'?'لا توجد تفاصيل قديمة يمكن أرشفتها. صدّر نسخة JSON ثم راجع مساحة الجهاز.':'المساحة كافية بالفعل؛ أعيد المحاولة.');}
+        box.remove();
+        execute(action);
+      }
+    });
+    try{box.scrollIntoView?.({block:'center',behavior:'smooth'});}catch(_){}
+  }
   function execute(action){
     const fn=action==='send'?g.saveAndSendWA:(action==='short'||action==='detailed'?g.saveAndSendWAMode:g.saveSession);
     if(typeof fn!=='function'){g.toast?.('وظيفة الحفظ أو الإرسال لم تكتمل بعد. أعد تحميل الأكاديمية ثم حاول مرة أخرى.','error');return false;}
     state.bypass=true;
     try{
       const out=(action==='short'||action==='detailed')?fn.call(g,action):fn.call(g);
-      if(out===false){const health=root.SaveHealth;g.toast?.(health?.message||'لم تكتمل العملية. لم يتم فتح واتساب؛ راجع حالة الحفظ والنواقص.','error');return false;}
+      const health=root.SaveHealth;
+      // A plain save that failed returns null; the send path returns false.
+      if(out===false||(out==null&&health?.ok===false)){
+        // A storage failure is a save failure; saying "WhatsApp did not open" hides it.
+        if(health?.ok===false){g.toast?.(health.message||'لم تُحفظ الحصة على الجهاز، لذلك لم يُفتح واتساب. حرّر مساحة ثم أعد الحفظ.','error');showSaveRecovery(action);return out===false?false:out;}
+        g.toast?.('لم يكتمل الإرسال ولم تُفتح محادثة ولي الأمر. راجع حالة الحفظ ثم أعد المحاولة.','error');return false;
+      }
       return out;
     }catch(err){console.error('[session intelligence] action failed',err);g.toast?.('حدث خطأ أثناء حفظ الحصة أو تجهيز رسالة ولي الأمر. لم يتم تأكيد الإرسال.','error');return false;}
     finally{state.bypass=false;state.overrideReason='';state.overrideIssues=[];}
@@ -380,7 +436,7 @@
     },true);
   }
   function install(){g.addEventListener?.('online',render);g.addEventListener?.('offline',render);initSessionUi();installStudentForm();installProfileAction();installBridges();installActions();loadSessionMetadata();}
-  root.SessionIntelligence={evaluate,rangeValid,normalizedRange,DECISIONS,TYPES,openRange,addRange,render,playGuardianWarning,getState:()=>state,validateCurrent};
+  root.SessionIntelligence={evaluate,rangeValid,normalizedRange,DECISIONS,TYPES,openRange,addRange,render,playGuardianWarning,getState:()=>state,validateCurrent,reportTextForGuardian,showSaveRecovery};
   if(typeof module!=='undefined'&&module.exports)module.exports={evaluate,rangeValid,normalizedRange,DECISIONS,TYPES};
   if(typeof document!=='undefined'){
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(install,180),{once:true});else setTimeout(install,180);

@@ -628,7 +628,9 @@ function save(){
       medium='legacy-localStorage-fallback';
     }catch(err){
       console.error('تعذر حفظ بيانات الحصة على الجهاز',err);
-      try{idbWriteSnapshot(stamp);}catch(_){} globalThis.ImamApp.SaveHealth={ok:false,error:String(err?.name||'StorageError'),at:Date.now(),idbMirrored:true};
+      try{idbWriteSnapshot(stamp);}catch(_){}
+      const saveError=String(err?.name||'StorageError'),saveQuota=/QuotaExceeded/i.test(saveError+' '+String(err?.message||''));
+      globalThis.ImamApp.SaveHealth={ok:false,error:saveError,quotaExceeded:saveQuota,at:Date.now(),idbMirrored:true,message:(saveQuota?'مساحة التخزين ممتلئة، فلم تُحفظ الحصة ولم يُفتح واتساب. ':'تعذر حفظ الحصة على الجهاز ('+saveError+'). ')+'الحصة في هذه الشاشة فقط: حرّر مساحة وأعد الحفظ، أو صدّر JSON قبل الإغلاق.'};
       queueMicrotask(()=>{try{document.dispatchEvent(new Event('imam:local-save-failed'));}catch(_){}});
       return false;
     }

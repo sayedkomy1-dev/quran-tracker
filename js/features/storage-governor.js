@@ -117,9 +117,23 @@
   async function refresh(eventOrIncludeAudio){const includeAudio=eventOrIncludeAudio===true||!!eventOrIncludeAudio?.type;const button=$('imamStorageRefresh');if(button)button.disabled=true;try{let report=await inspect({includeAudio});if(await autoCleanAtCritical(report))report=await inspect({includeAudio});paint(report);notifyPressure(report);return report;}catch(e){const s=$('imamStorageSummary');if(s)s.textContent='تعذر فحص التخزين حاليًا.';throw e;}finally{if(button)button.disabled=false;}}
   async function cleanFromUI(){const b=$('imamStorageClean');if(b)b.disabled=true;const status=$('imamStorageActionStatus');try{const result=await cleanSafeCaches();if(status)status.textContent=`اكتمل التنظيف الآمن: حذف ${result.deletedOldCaches||0} كاش قديم وإزالة ${result.trimmedRuntimeEntries||0} عنصر تشغيل مؤقت. لم تُمس التلاوات أو البيانات التعليمية.`;await refresh(true);}catch(e){if(status)status.textContent=e.message==='SERVICE_WORKER_NOT_ACTIVE'?'خدمة التطبيق غير جاهزة بعد. أعد فتح التطبيق ثم حاول مرة أخرى.':e.message==='SERVICE_WORKER_VERSION_MISMATCH'?'نسخة خدمة التطبيق لم تُحدّث بعد إلى RC13؛ حدّث التطبيق أولًا. لم يتم حذف أي كاش.':'تعذر التنظيف الآمن؛ لم يتم حذف بيانات المستخدم.'; }finally{if(b)b.disabled=false;}}
   async function persistFromUI(){const status=$('imamStorageActionStatus'),b=$('imamStoragePersist');if(b)b.disabled=true;try{const r=await requestPersistence();if(status)status.textContent=!r.supported?'هذا المتصفح لا يدعم طلب حماية التخزين.':r.granted?'وافق المتصفح على حماية التخزين من الإزالة التلقائية.':'لم يمنح المتصفح الحماية الدائمة؛ سنظل نراقب المساحة ونحافظ على البيانات.';await refresh(true);}finally{if(b)b.disabled=false;}}
+  async function reclaimFromUI(){
+    const b=$('imamStorageReclaim'),status=$('imamStorageActionStatus');
+    if(b)b.disabled=true;
+    try{
+      const tool=g.ImamApp?.StorageReclaim;
+      if(!tool?.run){if(status)status.textContent='أداة تحرير المساحة لم تُحمّل بعد. أعد تحميل التطبيق.';return;}
+      const result=await tool.run({force:true});
+      if(!result?.ok){if(status)status.textContent=result?.message||'لم أستطع تحرير مساحة آمنة الآن؛ لم يُحذف شيء.';return;}
+      if(result.skipped){if(status)status.textContent=result.reason==='NOTHING_TO_TRIM'?'لا توجد تفاصيل قديمة قابلة للأرشفة؛ كل الحصص الحديثة تبقى كما هي.':'المساحة ضمن النطاق المعتاد؛ لم يُحذف شيء.';return;}
+      if(status)status.textContent=`تم أرشفة ${result.archivedErrors} علامة تصحيح قديمة من ${result.archivedSessions} حصة داخل الجهاز، ثم تحرير مساحة. لم تُحذف أي حصة أو طالب أو خطأ غير مُعالج. المساحة: ${fmt(result.chars)} ← ${fmt(result.afterChars)}.`;
+      await refresh(true);
+    }catch(err){if(status)status.textContent='تعذر تحرير المساحة الآن؛ لم يُحذف شيء.';}
+    finally{if(b)b.disabled=false;}
+  }
   function bind(){
     const card=$('imamStorageManager');
-    if(card&&!card.dataset.bound){card.dataset.bound='1';$('imamStorageRefresh')?.addEventListener('click',e=>refresh(e));$('imamStorageClean')?.addEventListener('click',cleanFromUI);$('imamStoragePersist')?.addEventListener('click',persistFromUI);}
+    if(card&&!card.dataset.bound){card.dataset.bound='1';$('imamStorageRefresh')?.addEventListener('click',e=>refresh(e));$('imamStorageClean')?.addEventListener('click',cleanFromUI);$('imamStoragePersist')?.addEventListener('click',persistFromUI);$('imamStorageReclaim')?.addEventListener('click',reclaimFromUI);}
     // Inspect storage on every portal; at critical quota, trim only old/unpinned app caches once per tab.
     void refresh().catch(()=>{});
   }
