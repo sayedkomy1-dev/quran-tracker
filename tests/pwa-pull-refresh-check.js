@@ -10,7 +10,7 @@ const worker=read('sw.js');
 const app=read('app.js');
 const appVersion=read('VERSION').trim();
 const version='11.12.1-beta.27';
-const releaseVersion='11.12.1-beta.34';
+const releaseVersion='11.12.1-beta.35';
 assert.equal(appVersion,releaseVersion);
 // Both root scrolling elements are guarded; no touch-action:none or JS touchmove cancellation.
 for(const [name,source] of Object.entries({main,css,publicCSS,studentCSS})){
@@ -25,7 +25,7 @@ assert(worker.includes(`quran-pwa-v${releaseVersion}`),'SW cache namespace must 
 assert(main.includes(`css/platform/components.css?v=${version}`),'current CSS link must be refreshed');
 
 assert(worker.includes("'-rc30-2-update-detection-voice-share'"),'worker cache must change for this update');
-assert(main.includes('app.js?v=rc30-9-legacy-safety'),'HTML must fetch the update-aware app runtime');
+assert(main.includes('app.js?v=rc30-10-retire-disabled'),'HTML must fetch the update-aware app runtime');
 assert(main.includes('js/features/assignment-audio-share.js?v=rc30-2-voice-link-share'),'HTML must fetch the restored voice-share flow');
 assert(app.includes('const watchInstallingWorker=worker=>'),'late app startup must attach to an already-installing worker');
 assert(app.includes('if(reg.installing)watchInstallingWorker(reg.installing);'),'already-installing update must not be missed');

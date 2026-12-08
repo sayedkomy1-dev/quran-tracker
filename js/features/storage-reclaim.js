@@ -208,7 +208,13 @@
     }catch(_){}
     return null;
   }
+  // beta.35 stopgap: the legacy-copy retire is switched off entirely while the
+  // incident on 2026-12-08 is understood. Freeing space must never be a reason to
+  // delete a copy we cannot prove is redundant, so until the guard is rebuilt
+  // behind the four invariants this function does nothing at all.
+  const LEGACY_RETIRE_DISABLED=true;
   async function retireLegacySafetyCopies(record){
+    if(LEGACY_RETIRE_DISABLED)return {removed:0,freedChars:0,kept:[],reason:'DISABLED'};
     // Nothing is removed unless a current copy of the account covers everything the
     // old copy holds. A copy with more students or sessions than we can see now is
     // left exactly where it is and reported instead.
@@ -242,9 +248,6 @@
     // LocalStorage, nothing else can reclaim it, and it blocks every later save.
     let legacy={removed:0,freedChars:0,kept:[]};
     try{legacy=await retireLegacySafetyCopies(record);}catch(_){}
-    // A stuck install cannot write a snapshot while that copy holds the quota; once
-    // it is gone, write the snapshot the app should already have had.
-    if(legacy.removed&&!snapshotKey()){try{if(typeof g.save==='function')g.save();}catch(_){}}
     const freedChars=Math.max(0,charsBefore-storageChars());
     const legacyRemoved=legacy.removed||0,legacyKept=legacy.kept||[];
     if(!key)return {ok:false,reason:'NO_ACCOUNT',freedChars,mirrorsRemoved,legacyRemoved,legacyKept,message:'لم أجد نسخة الحساب على هذا الجهاز.'};
