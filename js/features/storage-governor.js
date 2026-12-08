@@ -95,6 +95,15 @@
       ${audioRows?`<details><summary>مكتبة التلاوات المحمّلة (${fmt(audioTotal)})</summary><ul>${audioRows}</ul></details>`:''}
       ${detailRows?`<details><summary>تفصيل المساحة حسب المتصفح</summary><ul>${detailRows}</ul></details>`:''}
       <p class="sg-protection">التنظيف الآمن لا يحذف الطلاب أو الحصص أو الملاحظات الصوتية أو المصحف أو التلاوات المحمّلة. التلاوات القديمة محفوظة ولا تُمس تلقائيًا.</p>`;
+    // The manual override only appears while an old wlq safety copy is actually on
+    // the device, and it says what it will free.
+    const manual=$('imamStorageLegacyRemove');
+    if(manual){
+      let copies=[];try{copies=g.ImamApp?.StorageReclaim?.legacyCopies?.()||[];}catch(_){copies=[];}
+      const total=copies.reduce((n,c)=>n+(Number(c.chars)||0),0);
+      manual.hidden=!copies.length;
+      if(copies.length)manual.textContent=`حذف نسخة الأمان القديمة وتحرير ${fmt(total*2)}`;
+    }
   }
   function notifyPressure(report){
     if(!report||!(report.warning==='critical'||report.localStorageLevel==='critical')||!g.document?.body||$('imamStorageCriticalNotice'))return;
@@ -117,6 +126,23 @@
   async function refresh(eventOrIncludeAudio){const includeAudio=eventOrIncludeAudio===true||!!eventOrIncludeAudio?.type;const button=$('imamStorageRefresh');if(button)button.disabled=true;try{let report=await inspect({includeAudio});if(await autoCleanAtCritical(report))report=await inspect({includeAudio});paint(report);notifyPressure(report);return report;}catch(e){const s=$('imamStorageSummary');if(s)s.textContent='تعذر فحص التخزين حاليًا.';throw e;}finally{if(button)button.disabled=false;}}
   async function cleanFromUI(){const b=$('imamStorageClean');if(b)b.disabled=true;const status=$('imamStorageActionStatus');try{const result=await cleanSafeCaches();if(status)status.textContent=`اكتمل التنظيف الآمن: حذف ${result.deletedOldCaches||0} كاش قديم وإزالة ${result.trimmedRuntimeEntries||0} عنصر تشغيل مؤقت. لم تُمس التلاوات أو البيانات التعليمية.`;await refresh(true);}catch(e){if(status)status.textContent=e.message==='SERVICE_WORKER_NOT_ACTIVE'?'خدمة التطبيق غير جاهزة بعد. أعد فتح التطبيق ثم حاول مرة أخرى.':e.message==='SERVICE_WORKER_VERSION_MISMATCH'?'نسخة خدمة التطبيق لم تُحدّث بعد إلى RC13؛ حدّث التطبيق أولًا. لم يتم حذف أي كاش.':'تعذر التنظيف الآمن؛ لم يتم حذف بيانات المستخدم.'; }finally{if(b)b.disabled=false;}}
   async function persistFromUI(){const status=$('imamStorageActionStatus'),b=$('imamStoragePersist');if(b)b.disabled=true;try{const r=await requestPersistence();if(status)status.textContent=!r.supported?'هذا المتصفح لا يدعم طلب حماية التخزين.':r.granted?'وافق المتصفح على حماية التخزين من الإزالة التلقائية.':'لم يمنح المتصفح الحماية الدائمة؛ سنظل نراقب المساحة ونحافظ على البيانات.';await refresh(true);}finally{if(b)b.disabled=false;}}
+  async function removeLegacyFromUI(){
+    const b=$('imamStorageLegacyRemove'),status=$('imamStorageActionStatus');
+    const tool=g.ImamApp?.StorageReclaim;
+    let copies=[];try{copies=tool?.legacyCopies?.()||[];}catch(_){copies=[];}
+    if(!copies.length){if(status)status.textContent='لا توجد نسخة أمان قديمة على هذا الجهاز.';return;}
+    const total=copies.reduce((n,c)=>n+(Number(c.chars)||0),0);
+    const message=`سيتم حذف نسخة الأمان القديمة التي لم يعد التطبيق يقرأها (${copies.map(c=>c.key).join('، ')}) وتحرير ${fmt(total*2)} من مساحة LocalStorage.\n\nهذه نسخة قديمة فقط. بياناتك الحقيقية محفوظة في مخزن الجهاز (IndexedDB)، وفي نسخة السحابة، وفي ملف التصدير الذي حمّلته. لن يُحذف أي طالب أو حصة أو خطأ غير مُعالج. هل تريد المتابعة؟`;
+    let ok=false;try{ok=!!g.confirm?.(message);}catch(_){ok=false;}
+    if(!ok)return;
+    if(b)b.disabled=true;
+    try{
+      const result=tool.removeLegacyCopies();
+      if(status)status.textContent=result.removed?`تم حذف نسخة الأمان القديمة وتحرير ${fmt((result.freedChars||0)*2)} من LocalStorage. لم يُحذف أي طالب أو حصة.`:'تعذر حذف النسخة القديمة من هذا المتصفح؛ لم يتغيّر شيء.';
+      await refresh(true);
+    }catch(err){if(status)status.textContent='تعذر حذف النسخة القديمة؛ لم يتغيّر شيء.';}
+    finally{if(b)b.disabled=false;}
+  }
   async function reclaimFromUI(){
     const b=$('imamStorageReclaim'),status=$('imamStorageActionStatus');
     if(b)b.disabled=true;
@@ -141,7 +167,7 @@
   }
   function bind(){
     const card=$('imamStorageManager');
-    if(card&&!card.dataset.bound){card.dataset.bound='1';$('imamStorageRefresh')?.addEventListener('click',e=>refresh(e));$('imamStorageClean')?.addEventListener('click',cleanFromUI);$('imamStoragePersist')?.addEventListener('click',persistFromUI);$('imamStorageReclaim')?.addEventListener('click',reclaimFromUI);}
+    if(card&&!card.dataset.bound){card.dataset.bound='1';$('imamStorageRefresh')?.addEventListener('click',e=>refresh(e));$('imamStorageClean')?.addEventListener('click',cleanFromUI);$('imamStoragePersist')?.addEventListener('click',persistFromUI);$('imamStorageReclaim')?.addEventListener('click',reclaimFromUI);$('imamStorageLegacyRemove')?.addEventListener('click',removeLegacyFromUI);}
     // Inspect storage on every portal; at critical quota, trim only old/unpinned app caches once per tab.
     void refresh().catch(()=>{});
   }

@@ -340,7 +340,23 @@
       return result;
     }catch(err){console.warn('[storage reclaim] automatic reclaim skipped',err);return {ok:false,reason:'ERROR'};}
   }
-  root.StorageReclaim={run,autoRun,plan,retireLegacySafetyCopies,inspect:()=>({chars:snapshotChars(),highWater:HIGH_WATER,floorDays:FLOOR_DAYS,floorSessions:FLOOR_SESSIONS}),constants:{HIGH_WATER,FLOOR_DAYS,FLOOR_SESSIONS}};
+  function legacyCopies(){
+    // The storage panel asks this to decide whether to offer the manual override.
+    return legacySafetyCandidates().map(c=>({key:c.key,chars:c.chars,students:c.students,sessions:c.sessions}));
+  }
+  function removeLegacyCopies(){
+    // The teacher's own decision, taken with a button in the storage panel: remove
+    // the old safety copies and nothing else. No roster check and no coverage check,
+    // because the guard is exactly what cannot prove coverage here. Still no save():
+    // freeing space is never a reason to write.
+    const candidates=legacySafetyCandidates();
+    let removed=0,freedChars=0;const keys=[],kept=[];
+    for(const c of candidates){
+      try{g.localStorage.removeItem(c.key);removed++;freedChars+=c.chars;keys.push(c.key);}catch(_){kept.push(c.key);}
+    }
+    return {removed,freedChars,keys,kept};
+  }
+  root.StorageReclaim={run,autoRun,plan,retireLegacySafetyCopies,legacyCopies,removeLegacyCopies,inspect:()=>({chars:snapshotChars(),highWater:HIGH_WATER,floorDays:FLOOR_DAYS,floorSessions:FLOOR_SESSIONS}),constants:{HIGH_WATER,FLOOR_DAYS,FLOOR_SESSIONS}};
   if(g.document){
     setTimeout(()=>{void autoRun();},6000);
     // app.js dispatches imam:local-save after every successful write, so a teacher

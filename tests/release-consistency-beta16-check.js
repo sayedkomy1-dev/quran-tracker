@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=path.resolve(__dirname,'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const version=read('VERSION').trim();
-assert.equal(version,'11.12.1-beta.36');
+assert.equal(version,'11.12.1-beta.37');
 assert.equal(JSON.parse(read('package.json')).version,version);
 assert.equal(JSON.parse(read('manifest.json')).version,version);
 const html=read('index.html'),portal=read('guardian-portal.html'),sw=read('sw.js');
@@ -13,7 +13,7 @@ assert(sw.includes(`const CACHE_NAME = 'quran-pwa-v${version}-workspace-workflow
 for(const name of ['app.js','js/core/runtime.js','js/core/boot-health.js','js/core/offline-bootstrap.js','js/features/platform-workflow.js'])
  assert(!read(name).includes('11.12.1-beta.14'),`${name} has old release marker`);
 const requiredAssets=[
- ['app.js','app.js?v=rc30-11-retire-guarded'],
+ ['app.js','app.js?v=rc30-12-manual-override'],
  ['js/core/runtime.js',`js/core/runtime.js?v=${version}`],
  ['js/core/boot-health.js',`js/core/boot-health.js?v=${version}`],
  ['js/core/offline-bootstrap.js',`js/core/offline-bootstrap.js?v=${version}`],

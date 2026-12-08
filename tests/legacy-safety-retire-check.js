@@ -177,11 +177,37 @@ const orphan=JSON.stringify({userId:'u1',savedAt:'2026-12-01T00:00:00.000Z',snap
     assert.equal(store.has('wlq.offline.last-good.v1'),true,'H: the live safety copy stays');
   }
 
+  // J. The manual override: orphan present, loaded roster empty (the state the guard
+  //    cannot judge), the teacher presses the button. The old copy goes, nothing else
+  //    is touched, and save() is never called.
+  {
+    const {tool,store,saved}=sandbox({'wlq.account.u1.snapshot.v2':copy(2,3),[legacyKey]:orphan},{roster:{students:0,sessions:0}});
+    const others=[...store.keys()].filter(k=>k!==legacyKey).sort().join('|');
+    const copies=tool.legacyCopies();
+    assert.equal(copies.length,1,'J: the panel can see the old copy');
+    assert.equal(copies[0].key,legacyKey,'J: it names the old copy');
+    const res=tool.removeLegacyCopies();
+    assert.equal(res.removed,1,'J: the old copy is removed');
+    assert.equal(store.has(legacyKey),false,'J: the key is gone');
+    assert.equal([...store.keys()].sort().join('|'),others,'J: no other key is touched');
+    assert.equal(saved.length,0,'J: save() is never called');
+    assert(res.freedChars>0,'J: the freed amount is reported');
+    assert.equal(tool.legacyCopies().length,0,'J: the panel no longer offers the button');
+  }
+
   // I. The panel can say how much was freed and why a copy was kept.
   const ui=read('js/features/storage-governor.js');
   assert(ui.includes('legacyKept')&&ui.includes('legacyReason'),'I: the panel explains a kept copy');
   assert(ui.includes('freedChars')&&ui.includes('تحرير'),'I: the panel states how much was freed');
   assert(read('app.js').includes('DeviceStore'),'I: the app publishes the boot device-store status');
+  // The manual override is wired end to end: a button in the storage card, shown
+  // only while an old copy exists, that calls the removal and reports the freed space.
+  const html=read('index.html');
+  assert(html.includes('id="imamStorageLegacyRemove"'),'I: the storage card has the manual override button');
+  assert(/id="imamStorageLegacyRemove"[^>]*hidden/.test(html),'I: the button starts hidden');
+  assert(ui.includes('imamStorageLegacyRemove')&&ui.includes('removeLegacyCopies'),'I: the button calls the removal');
+  assert(ui.includes('legacyCopies'),'I: the button only appears while an old copy exists');
+  assert(ui.includes('IndexedDB')&&ui.includes('نسخة السحابة')&&ui.includes('التصدير'),'I: the confirmation names where the data is held');
 
   console.log('PASS legacy safety retire: four invariants hold in every device shape, and the reclaim never writes');
 })().catch(e=>{console.error('FAIL legacy safety retire:',e.message);process.exit(1);});
