@@ -172,9 +172,30 @@
     }catch(_){}
     return '';
   }
+  function bestSnapshotCounts(){
+    // A device can hold more than one account snapshot (an empty one for a
+    // signed-out scope next to the real one). Coverage must be judged against the
+    // most complete copy on the device, never against whichever key happened to
+    // come first, or a full safety copy would be kept forever on a stuck install.
+    let best=null;
+    try{
+      for(let i=0;i<g.localStorage.length;i++){
+        const key=String(g.localStorage.key(i)||'');
+        if(!/^wlq\.account\..*\.snapshot\.v2$/.test(key))continue;
+        let rec=null;
+        try{rec=JSON.parse(String(g.localStorage.getItem(key)||''));}catch(_){continue;}
+        const snap=rec&&rec.snapshot;
+        if(!snap||!Array.isArray(snap.students)||!Array.isArray(snap.sessions))continue;
+        if(!best||snap.sessions.length>best.sessions)best={students:snap.students.length,sessions:snap.sessions.length,from:'snapshot'};
+      }
+    }catch(_){}
+    return best;
+  }
   async function currentCopyCounts(record){
-    if(record?.snapshot&&Array.isArray(record.snapshot.sessions)&&Array.isArray(record.snapshot.students))
+    if(record?.snapshot&&Array.isArray(record.snapshot.sessions)&&Array.isArray(record.snapshot.students)&&record.snapshot.students.length)
       return {students:record.snapshot.students.length,sessions:record.snapshot.sessions.length,from:'snapshot'};
+    const best=bestSnapshotCounts();
+    if(best&&best.students)return best;
     const id=accountId()||accountIdFromAnyKey();
     if(!id)return null;
     const db=await openDb();

@@ -84,6 +84,17 @@ const snapshot=(students,sessions)=>JSON.stringify({format:2,userId:'u1',stamp:1
     assert.equal(store.has('wlq:offline-safety-snapshot.v1'),true,'unparseable values are left alone');
   }
 
+  // 8. An empty account key next to the real one must not block the cleanup.
+  {
+    const {tool,store}=sandboxWith({
+      'wlq.account..snapshot.v2':JSON.stringify({format:2,userId:'',stamp:2,snapshot:{students:[],sessions:[],tasks:[],settings:{}}}),
+      'wlq.account.u1.snapshot.v2':snapshot(2,3),
+      'wlq:offline-safety-snapshot.v1':JSON.stringify({snapshot:{students:[{id:'st0'}],sessions:[{id:'s0'}],tasks:[],settings:{}}})
+    });
+    await tool.run({force:true});
+    assert.equal(store.has('wlq:offline-safety-snapshot.v1'),false,'an empty account key must not block retirement when a fuller copy exists');
+  }
+
   // 7. The panel explains the removal instead of claiming there was nothing to trim.
   const ui=read('js/features/storage-governor.js');
   assert(ui.includes('LEGACY_SAFETY_RETIRED'),'the storage panel must report a legacy-copy cleanup');
