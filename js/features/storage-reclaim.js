@@ -156,7 +156,7 @@
         if(!raw)continue;
         let value=null,shape=null;
         try{value=JSON.parse(raw);shape=snapshotShape(value);}catch(_){value=null;shape=null;}
-        out.push({key,chars:key.length+raw.length,students:shape?.students?.length||0,sessions:shape?.sessions?.length||0,parsed:!!shape,shape,scope:value?copyScope(value):''});
+        out.push({key,raw,chars:key.length+raw.length,students:shape?.students?.length||0,sessions:shape?.sessions?.length||0,parsed:!!shape,shape,scope:value?copyScope(value):''});
       }
     }catch(_){}
     return out;
@@ -251,15 +251,32 @@
     for(const se of sessions){if(!se||!se.id||!sessionIds.has(se.id))return false;}
     return true;
   }
+  const LEGACY_ARCHIVE_PREFIX='legacy-safety-archive:';
+  async function moveLegacyCopyToDeviceStore(c,db){
+    // Nothing is destroyed: the value is written into the device store under a
+    // named archive key, read back, and compared byte for byte before the
+    // LocalStorage key is released. If the write or the read-back fails, the key
+    // stays exactly where it is. This never calls save().
+    if(!db)return {ok:false,reason:'NO_DEVICE_STORE'};
+    const archiveKey=LEGACY_ARCHIVE_PREFIX+c.key;
+    try{
+      await idbPut(db,archiveKey,c.raw);
+      const back=String((await idbGet(db,archiveKey))||'');
+      if(back!==c.raw)return {ok:false,reason:'VERIFY_MISMATCH',archiveKey};
+      g.localStorage.removeItem(c.key);
+      return {ok:true,archiveKey,freedChars:c.chars};
+    }catch(err){return {ok:false,reason:'DEVICE_STORE_WRITE_FAILED',archiveKey};}
+  }
   /* Retiring an old safety copy, guarded by four invariants (2026-12-08 incident:
      a copy was retired on a boot that could not see the roster, and the empty
      state that followed was then saved over the good one).
        1. this module never calls save(): freeing space is never a reason to write.
-       2. the copy goes only when the loaded, rendered roster is non-empty and its
-          student and session counts equal the covering copy's counts.
+       2. the copy is only moved when the loaded, rendered roster is non-empty and
+          its student and session counts equal the covering copy's counts.
        3. a device-store copy is coverage only when this boot actually read the
           device store (enforced in currentCopyCounts).
-       4. a copy that belongs to another account is never touched. */
+       4. a copy that belongs to another account is never touched.
+     The copy is moved into the device store and verified, never destroyed. */
   async function retireLegacySafetyCopies(record){
     const candidates=legacySafetyCandidates();
     if(!candidates.length)return {removed:0,freedChars:0,kept:[],reason:'NO_CANDIDATES'};
@@ -271,15 +288,18 @@
     if(current.students!==roster.count.students||current.sessions!==roster.count.sessions)
       return {removed:0,freedChars:0,kept:keptAll,reason:'ROSTER_MISMATCH',loaded:roster.count,current};
     const scope=liveScope();
+    const db=await openDb();
     let removed=0,freedChars=0;const kept=[];
     for(const c of candidates){
       if(!c.parsed||!c.students){kept.push(c.key);continue;}
       const copyScopeId=String(c.scope||'');
       if(copyScopeId&&copyScopeId!==scope){kept.push(c.key);continue;}
       if(!copyHoldsOnlyRosterData(c.shape,roster)){kept.push(c.key);continue;}
-      try{g.localStorage.removeItem(c.key);removed++;freedChars+=c.chars;}catch(_){kept.push(c.key);}
+      const moved=await moveLegacyCopyToDeviceStore(c,db);
+      if(moved.ok){removed++;freedChars+=moved.freedChars;}
+      else kept.push(c.key);
     }
-    return {removed,freedChars,kept,current,scope,reason:removed?'LEGACY_SAFETY_RETIRED':'COPY_NOT_COVERED'};
+    return {removed,freedChars,kept,current,scope,reason:removed?'LEGACY_SAFETY_MOVED':'COPY_NOT_COVERED'};
   }
 
   async function run(opts={}){
@@ -305,10 +325,10 @@
     if(!raw)return {ok:false,reason:'NO_SNAPSHOT',freedChars,mirrorsRemoved,legacyRemoved,legacyKept,legacyReason,message:'لم أجد نسخة الحساب على هذا الجهاز.'};
     const before=raw.length;
     if(!record)return {ok:false,reason:'SNAPSHOT_UNREADABLE',freedChars,mirrorsRemoved,legacyRemoved,legacyKept,legacyReason,message:'نسخة الحساب غير مقروءة، لم أحذف شيئًا.'};
-    if(!opts.force&&before<HIGH_WATER)return {ok:true,skipped:true,reason:legacyRemoved?'LEGACY_SAFETY_RETIRED':'BELOW_HIGH_WATER',chars:before,freedChars,mirrorsRemoved,legacyRemoved,legacyKept,legacyReason};
+    if(!opts.force&&before<HIGH_WATER)return {ok:true,skipped:true,reason:legacyRemoved?'LEGACY_SAFETY_MOVED':'BELOW_HIGH_WATER',chars:before,freedChars,mirrorsRemoved,legacyRemoved,legacyKept,legacyReason};
     if(!record?.snapshot||!Array.isArray(record.snapshot.sessions))return {ok:false,reason:'SNAPSHOT_INCOMPLETE',message:'نسخة الحساب غير مكتملة، لم أحذف شيئًا.'};
     const planned=plan(record.snapshot,Date.now());
-    if(!planned.rows.length)return {ok:true,skipped:mirrorsRemoved===0&&legacyRemoved===0,reason:legacyRemoved?'LEGACY_SAFETY_RETIRED':mirrorsRemoved>0?'MIRRORS_FREED':'NOTHING_TO_TRIM',chars:before,freedChars,mirrorsRemoved,legacyRemoved,legacyKept,legacyReason,floorCount:planned.floorCount};
+    if(!planned.rows.length)return {ok:true,skipped:mirrorsRemoved===0&&legacyRemoved===0,reason:legacyRemoved?'LEGACY_SAFETY_MOVED':mirrorsRemoved>0?'MIRRORS_FREED':'NOTHING_TO_TRIM',chars:before,freedChars,mirrorsRemoved,legacyRemoved,legacyKept,legacyReason,floorCount:planned.floorCount};
     const at=new Date().toISOString();
     const archived=await archive(planned.rows,{at});
     if(!archived.ok)return {ok:false,reason:archived.reason,chars:before,freedChars,mirrorsRemoved,message:'لم أستطع أرشفة التفاصيل القديمة على الجهاز، لذلك لم أحذف شيئًا. صدّر نسخة JSON ثم حاول مرة أخرى.'};
@@ -341,22 +361,28 @@
     }catch(err){console.warn('[storage reclaim] automatic reclaim skipped',err);return {ok:false,reason:'ERROR'};}
   }
   function legacyCopies(){
-    // The storage panel asks this to decide whether to offer the manual override.
+    // The storage panel asks this to decide whether to offer the move button.
     return legacySafetyCandidates().map(c=>({key:c.key,chars:c.chars,students:c.students,sessions:c.sessions}));
   }
-  function removeLegacyCopies(){
-    // The teacher's own decision, taken with a button in the storage panel: remove
-    // the old safety copies and nothing else. No roster check and no coverage check,
-    // because the guard is exactly what cannot prove coverage here. Still no save():
-    // freeing space is never a reason to write.
+  async function moveLegacyCopies(){
+    // The teacher's own decision, taken with a button in the storage panel: move the
+    // old safety copies into the device store and free the LocalStorage space. No
+    // roster check and no coverage check, because the guard is exactly what cannot
+    // prove coverage here. Each value is written and read back before its key is
+    // released, so nothing is lost, and this never calls save().
     const candidates=legacySafetyCandidates();
-    let removed=0,freedChars=0;const keys=[],kept=[];
+    if(!candidates.length)return {moved:0,freedChars:0,movedKeys:[],kept:[],reason:'NO_CANDIDATES'};
+    const db=await openDb();
+    if(!db)return {moved:0,freedChars:0,movedKeys:[],kept:candidates.map(c=>c.key),reason:'NO_DEVICE_STORE'};
+    let moved=0,freedChars=0;const movedKeys=[],kept=[];
     for(const c of candidates){
-      try{g.localStorage.removeItem(c.key);removed++;freedChars+=c.chars;keys.push(c.key);}catch(_){kept.push(c.key);}
+      const result=await moveLegacyCopyToDeviceStore(c,db);
+      if(result.ok){moved++;freedChars+=result.freedChars;movedKeys.push(c.key);}
+      else kept.push(c.key);
     }
-    return {removed,freedChars,keys,kept};
+    return {moved,freedChars,movedKeys,kept,reason:moved?'LEGACY_SAFETY_MOVED':'NOT_MOVED'};
   }
-  root.StorageReclaim={run,autoRun,plan,retireLegacySafetyCopies,legacyCopies,removeLegacyCopies,inspect:()=>({chars:snapshotChars(),highWater:HIGH_WATER,floorDays:FLOOR_DAYS,floorSessions:FLOOR_SESSIONS}),constants:{HIGH_WATER,FLOOR_DAYS,FLOOR_SESSIONS}};
+  root.StorageReclaim={run,autoRun,plan,retireLegacySafetyCopies,legacyCopies,moveLegacyCopies,inspect:()=>({chars:snapshotChars(),highWater:HIGH_WATER,floorDays:FLOOR_DAYS,floorSessions:FLOOR_SESSIONS}),constants:{HIGH_WATER,FLOOR_DAYS,FLOOR_SESSIONS}};
   if(g.document){
     setTimeout(()=>{void autoRun();},6000);
     // app.js dispatches imam:local-save after every successful write, so a teacher
