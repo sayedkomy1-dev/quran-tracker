@@ -23,5 +23,14 @@ assert(app.includes('60*60*1000'),'resume worker checks throttled');
 assert(app.includes("ImamBootHealth?.log('sw-reload-approved')"));
 assert(index.includes('showRestartDiagnostics()')&&index.includes('pwaRestartDiagnostics'));
 assert(index.indexOf('boot-health.js')<index.indexOf('offline-bootstrap.js'));
-assert(swSrc.includes("'./js/core/boot-health.js?v=11.12.1-beta.40'"));
+assert(swSrc.includes("'./js/core/boot-health.js?v=11.12.1-beta.41'"));
+// The shell must be able to reach a waiting worker without a tap, and a release
+// that is live on the server must be noticed even when the browser would keep
+// the old copy in its HTTP cache.
+assert(swSrc.includes('fetchCriticalShellWithRetries')&&swSrc.includes('attempt<=3'),'critical shell install retries before failing');
+assert(!swSrc.includes('for(const url of CRITICAL_FRESH_SHELL)await cacheVerifiedCurrentShell(cache,url);'),'install no longer aborts the whole release on one slow fetch');
+assert(app.includes('autoActivateAtBoot'),'a waiting worker is activated at boot without a tap');
+assert(app.includes("sessionStorage.getItem('wlq:sw-auto-reload')"),'the automatic reload is rate limited');
+assert(app.includes('probePublishedVersion')&&app.includes("./VERSION?cb=")&&app.includes("cache:'no-store'"),'the version check bypasses the HTTP cache');
+assert(app.includes("ImamBootHealth?.log('sw-version-drift')"),'version drift is recorded in the boot diagnostics');
 console.log('pwa-automatic-restart-check: PASS');

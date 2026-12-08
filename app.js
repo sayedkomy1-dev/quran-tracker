@@ -1,4 +1,4 @@
-// WLQ_RELEASE_11.12.1-beta.40 — Account-independent app version and safe upgrade hotfix.
+// WLQ_RELEASE_11.12.1-beta.41 — Account-independent app version and safe upgrade hotfix.
 
 'use strict';
 
@@ -2657,6 +2657,21 @@ async function registerSW(){
     reg.addEventListener('updatefound',()=>watchInstallingWorker(reg.installing));
     if(reg.installing)watchInstallingWorker(reg.installing);
     if(reg.waiting)announceWaiting(reg.waiting);
+    // An update that finished installing while the app was closed needs no tap.
+    // At this point the page has just opened and nothing has been typed, so the
+    // safe moment to activate the waiting worker and reload is now. Guarded so a
+    // stubborn update can never turn into a reload loop.
+    const autoActivateAtBoot=worker=>{
+      if(!worker||!navigator.serviceWorker.controller)return false;
+      let last=0;try{last=Number(sessionStorage.getItem('wlq:sw-auto-reload')||0);}catch(_){last=0;}
+      if(Date.now()-last<10*60*1000)return false;
+      try{sessionStorage.setItem('wlq:sw-auto-reload',String(Date.now()));}catch(_){}
+      globalThis.ImamBootHealth?.log('sw-auto-activate');
+      userApprovedSWUpdate=true;
+      try{worker.postMessage('SKIP_WAITING');}catch(_){return false;}
+      return true;
+    };
+    if(reg.waiting)autoActivateAtBoot(reg.waiting);
 
     let lastUpdateCheck=0;
     const checkForUpdate=()=>{
@@ -2668,7 +2683,26 @@ async function registerSW(){
         if(reg.installing)watchInstallingWorker(reg.installing);
       }).catch(()=>{});
     };
+    // The version file is fetched with the HTTP cache bypassed, so a release that
+    // is live on the server is noticed even when the browser would happily keep
+    // the old copy for another ten minutes. Drift forces an update check past the
+    // hourly throttle above.
+    const probePublishedVersion=async()=>{
+      try{
+        const res=await fetch('./VERSION?cb='+Date.now(),{cache:'no-store'});
+        if(!res||!res.ok)return false;
+        const published=String(await res.text()).trim();
+        if(!published||published===APP_VERSION)return false;
+        globalThis.ImamBootHealth?.log('sw-version-drift');
+        lastUpdateCheck=0;
+        await reg.update();
+        if(reg.waiting)return autoActivateAtBoot(reg.waiting);
+        if(reg.installing)watchInstallingWorker(reg.installing);
+        return true;
+      }catch(_){return false;}
+    };
     checkForUpdate();
+    probePublishedVersion();
     document.addEventListener('visibilitychange',()=>{
       if(document.visibilityState==='visible')checkForUpdate();
     });
