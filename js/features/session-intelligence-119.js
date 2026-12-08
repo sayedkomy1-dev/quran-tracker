@@ -339,14 +339,25 @@
       if(choice==='space'){
         const reclaim=root.StorageReclaim;
         if(!reclaim?.run){say('أداة تحرير المساحة لم تُحمّل. أعد تحميل التطبيق ثم حاول مرة أخرى.');return;}
-        say('جارٍ أرشفة التفاصيل القديمة ثم تحرير المساحة…');
+        say('جارٍ إزالة النسخ المكررة وأرشفة التفاصيل القديمة ثم إعادة المحاولة…');
         button.disabled=true;
         let result=null;try{result=await reclaim.run({force:true});}catch(err){console.warn('[session intelligence] reclaim failed',err);}
         button.disabled=false;
         if(!result?.ok){say(result?.message||'لم أستطع تحرير مساحة آمنة الآن، ولم أحذف شيئًا.');return;}
-        if(result.skipped){say(result.reason==='NOTHING_TO_TRIM'?'لا توجد تفاصيل قديمة يمكن أرشفتها. صدّر نسخة JSON ثم راجع مساحة الجهاز.':'المساحة كافية بالفعل؛ أعيد المحاولة.');}
+        const freed=Number(result.freedChars)||0;
+        const trimmed=Number(result.archivedSessions)||0;
+        const sizeText=n=>n>=1024?`${Math.round(n/1024)} كيلوبايت`:`${n} حرفًا`;
+        const what=freed>0?`حُرّر ${sizeText(freed)} من نسخ مكررة`:(trimmed>0?`أُرشف تفصيل ${trimmed} حصة قديمة`:'');
+        // Retry once, and only close the box on a save that actually landed.
+        const out=execute(action);
+        const health=root.SaveHealth;
+        if(health?.ok===false||out===false){
+          const why=what?`${what}، لكن المساحة ما زالت غير كافية لحفظ هذه الحصة.`:'لا يوجد ما يمكن تحريره: لا تفاصيل أخطاء أقدم من ٩٠ يومًا، ولا نسخ مكررة يمكن حذفها.';
+          say(`${why} لا تغلق التطبيق: صدّر نسخة JSON الآن، أو احذف بيانات قديمة من الإعدادات ثم أعد الحفظ.`);
+          return;
+        }
         box.remove();
-        execute(action);
+        g.toast?.(`${what?what+'، ':''}تم حفظ الحصة على الجهاز.`,'success');
       }
     });
     try{box.scrollIntoView?.({block:'center',behavior:'smooth'});}catch(_){}

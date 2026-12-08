@@ -16,7 +16,7 @@ assert(library.includes('QuotaExceeded')&&library.includes('storageLimited'));
 assert(share.includes('navigator.share')&&!share.includes('data-chat'));
 assert(sw.includes('missingProtectedShellAssets')&&sw.includes('trimRuntimeCache(cache,0)'));
 assert(sw.includes('5.9-guardian-home-recitation-rc17-offline-outbox'));
-assert(app.includes('compactRedundantAccountMirrors')&&app.includes('byte-for-byte duplicates'));
+assert(app.includes('compactRedundantAccountMirrors')&&app.includes('sameStoredData')&&app.includes('canonicalJson'),'duplicate local copies are removed only when their parsed data matches the complete snapshot');
 
 // All supported EveryAyah reciters are aligned between the player, local library and exporter.
 const ctx={globalThis:null,console,Blob,URL,TextEncoder,Uint8Array,AbortController,document:{readyState:'loading',addEventListener(){}},navigator:{onLine:true}};ctx.globalThis=ctx;vm.createContext(ctx);vm.runInContext(read('js/features/quran-reciter-registry.js'),ctx);vm.runInContext(library,ctx);vm.runInContext(exporter,ctx);

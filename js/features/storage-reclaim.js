@@ -121,20 +121,28 @@
     if(meta&&state.settings&&typeof state.settings==='object')state.settings.storageReclaim=meta;
     return true;
   }
+  function storageChars(){let n=0;try{for(let i=0;i<g.localStorage.length;i++){const k=g.localStorage.key(i)||'';n+=k.length+String(g.localStorage.getItem(k)||'').length;}}catch(_){}return n;}
   async function run(opts={}){
+    // Redundant copies of the same account data are the cheapest space to reclaim
+    // and the safest: app.js removes one only when the complete snapshot already
+    // holds the same parsed data.
+    const charsBefore=storageChars();
+    let mirrorsRemoved=0;
+    try{mirrorsRemoved=Number(root.compactRedundantAccountMirrors?.()||0);}catch(_){}
+    const freedChars=Math.max(0,charsBefore-storageChars());
     const key=snapshotKey();
-    if(!key)return {ok:false,reason:'NO_ACCOUNT',message:'لم أجد نسخة الحساب على هذا الجهاز.'};
+    if(!key)return {ok:false,reason:'NO_ACCOUNT',freedChars,mirrorsRemoved,message:'لم أجد نسخة الحساب على هذا الجهاز.'};
     let raw='';try{raw=String(g.localStorage.getItem(key)||'');}catch(_){return {ok:false,reason:'STORAGE_UNREADABLE',message:'تعذر قراءة نسخة الحساب.'};}
-    if(!raw)return {ok:false,reason:'NO_SNAPSHOT',message:'لم أجد نسخة الحساب على هذا الجهاز.'};
+    if(!raw)return {ok:false,reason:'NO_SNAPSHOT',freedChars,mirrorsRemoved,message:'لم أجد نسخة الحساب على هذا الجهاز.'};
     const before=raw.length;
-    if(!opts.force&&before<HIGH_WATER)return {ok:true,skipped:true,reason:'BELOW_HIGH_WATER',chars:before};
+    if(!opts.force&&before<HIGH_WATER)return {ok:true,skipped:true,reason:'BELOW_HIGH_WATER',chars:before,freedChars,mirrorsRemoved};
     let record=null;try{record=JSON.parse(raw);}catch(_){return {ok:false,reason:'SNAPSHOT_UNREADABLE',message:'نسخة الحساب غير مقروءة، لم أحذف شيئًا.'};}
     if(!record?.snapshot||!Array.isArray(record.snapshot.sessions))return {ok:false,reason:'SNAPSHOT_INCOMPLETE',message:'نسخة الحساب غير مكتملة، لم أحذف شيئًا.'};
     const planned=plan(record.snapshot,Date.now());
-    if(!planned.rows.length)return {ok:true,skipped:true,reason:'NOTHING_TO_TRIM',chars:before,floorCount:planned.floorCount};
+    if(!planned.rows.length)return {ok:true,skipped:mirrorsRemoved===0,reason:mirrorsRemoved>0?'MIRRORS_FREED':'NOTHING_TO_TRIM',chars:before,freedChars,mirrorsRemoved,floorCount:planned.floorCount};
     const at=new Date().toISOString();
     const archived=await archive(planned.rows,{at});
-    if(!archived.ok)return {ok:false,reason:archived.reason,chars:before,message:'لم أستطع أرشفة التفاصيل القديمة على الجهاز، لذلك لم أحذف شيئًا. صدّر نسخة JSON ثم حاول مرة أخرى.'};
+    if(!archived.ok)return {ok:false,reason:archived.reason,chars:before,freedChars,mirrorsRemoved,message:'لم أستطع أرشفة التفاصيل القديمة على الجهاز، لذلك لم أحذف شيئًا. صدّر نسخة JSON ثم حاول مرة أخرى.'};
     const trimmedCount=planned.rows.length;
     record.snapshot.sessions=planned.next;
     const meta={at,archiveKey:archived.key,archivedSessions:trimmedCount,archivedErrors:archived.errors,beforeChars:before};
@@ -143,10 +151,10 @@
     try{g.localStorage.setItem(key,out);}
     catch(err){
       console.warn('[storage reclaim] trimmed snapshot did not fit',err);
-      return {ok:false,reason:'WRITE_FAILED',chars:before,archiveKey:archived.key,message:'أُرشفِت التفاصيل، لكن النسخة الأصغر لم تُكتب. لم يُحذف شيء من بيانات الحصص.'};
+      return {ok:false,reason:'WRITE_FAILED',chars:before,freedChars,mirrorsRemoved,archiveKey:archived.key,message:'أُرشفِت التفاصيل، لكن النسخة الأصغر لم تُكتب. لم يُحذف شيء من بيانات الحصص.'};
     }
     syncMemory(planned.next,meta);
-    return {ok:true,chars:before,afterChars:out.length,archivedSessions:trimmedCount,archivedErrors:archived.errors,archiveKey:archived.key,floorCount:planned.floorCount};
+    return {ok:true,chars:before,afterChars:out.length,archivedSessions:trimmedCount,archivedErrors:archived.errors,archiveKey:archived.key,floorCount:planned.floorCount,freedChars,mirrorsRemoved};
   }
   let lastAttempt=0;
   async function autoRun(){

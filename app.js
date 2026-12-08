@@ -393,18 +393,52 @@ function writeOfflineSafetySnapshot(){
     if(!snapshotHasData(prior)&&snapshotHasData(next))localStorage.setItem(WLQ_OFFLINE_SAFETY_KEY,JSON.stringify({userId:storageScopeUserId,email:storageScopeEmail,savedAt:new Date().toISOString(),snapshot:next}));
   }catch(e){console.warn('تعذر حفظ نسخة الأوفلاين الاحتياطية',e);}
 }
+function canonicalJson(value){
+  // Stable text for a value, so two copies that differ only in key order or
+  // whitespace compare as the same data. Never used to write anything.
+  try{
+    const seen=new WeakSet();
+    const walk=x=>{
+      if(x===null||typeof x!=='object')return x;
+      if(seen.has(x))return null;
+      seen.add(x);
+      if(Array.isArray(x))return x.map(walk);
+      const out={};
+      Object.keys(x).sort().forEach(k=>{const v=walk(x[k]);if(v!==undefined)out[k]=v;});
+      return out;
+    };
+    return JSON.stringify(walk(value));
+  }catch(_){return null;}
+}
+function sameStoredData(a,b){
+  const ca=canonicalJson(a),cb=canonicalJson(b);
+  return ca!==null&&cb!==null&&ca===cb;
+}
+function localStorageChars(){
+  let n=0;
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||'';n+=k.length+String(localStorage.getItem(k)||'').length;}}catch(_){}
+  return n;
+}
 function compactRedundantAccountMirrors(){
-  // Reclaim only byte-for-byte duplicates whose complete atomic replacement is
-  // already validated for this exact account. Never remove a unique last-good copy.
+  // Remove a local copy only when the complete atomic snapshot already holds the
+  // same data. Comparison is by parsed content, so a mirror written in another key
+  // order or with different whitespace still counts as a duplicate. Anything that
+  // cannot be proven equal is left exactly where it is.
   try{
     const atomic=readAccountAtomicSnapshot();if(!atomic||atomic.userId!==storageScopeUserId)return 0;
-    let removed=0;const snap=atomic.snapshot;
+    const snap=atomic.snapshot;let removed=0;
+    const parsedOf=raw=>{try{return JSON.parse(raw);}catch(_){return null;}};
     for(const key of ['students','sessions','tasks','settings']){
-      const mirrorKey=accountLocalKey(key),mirror=localStorage.getItem(mirrorKey);
-      if(mirror!==null&&mirror===JSON.stringify(snap[key])){localStorage.removeItem(mirrorKey);removed++;}
+      const mirrorKey=accountLocalKey(key),raw=localStorage.getItem(mirrorKey);
+      if(raw===null)continue;
+      const parsed=parsedOf(raw);
+      if(parsed!==null&&snapshotHasData(snap)&&sameStoredData(parsed,snap[key])){localStorage.removeItem(mirrorKey);removed++;}
     }
     const safety=readOfflineSafetySnapshot();
-    if(safety&&snapshotHasData(snap)){localStorage.removeItem(WLQ_OFFLINE_SAFETY_KEY);removed++;}
+    if(safety&&snapshotHasData(snap)){
+      const same=sameStoredData({students:safety.students,sessions:safety.sessions,tasks:safety.tasks,settings:safety.settings},{students:snap.students,sessions:snap.sessions,tasks:snap.tasks,settings:snap.settings});
+      if(same){localStorage.removeItem(WLQ_OFFLINE_SAFETY_KEY);removed++;}
+    }
     return removed;
   }catch(_){return 0;}
 }
