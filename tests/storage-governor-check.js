@@ -33,10 +33,10 @@ const context={
   assert.equal(deleted,0,'inspection and capacity checks must never delete storage');
   const text=fs.readFileSync('index.html','utf8');
   assert(text.includes('id="imamStorageManager"')&&text.includes('imamStorageClean'),'settings must expose storage manager');
-  assert(text.includes('storage-governor.js?v=rc30-16-self-update'),'main shell must load storage governor');
+  assert(text.includes('storage-governor.js?v=rc30-17-install-retry'),'main shell must load storage governor');
   assert(text.includes('id="imamStorageManager"')&&text.includes('data-imam-audio-library'),'teacher settings must expose the audio library manager');
   for(const page of ['guardian-portal.html','guest-practice.html'])assert(!fs.readFileSync(page,'utf8').includes('data-imam-audio-library'),`${page} must not expose full-library administration`);assert(fs.readFileSync('maqraa.html','utf8').includes('data-imam-audio-library'),'the independent public Maqraa must expose its own offline recitation library');
-  for(const page of ['guardian-portal.html','guest-practice.html','maqraa.html'])assert(fs.readFileSync(page,'utf8').includes('storage-governor.js?v=rc30-16-self-update'),`${page} must enforce the audio download headroom guard`);
+  for(const page of ['guardian-portal.html','guest-practice.html','maqraa.html'])assert(fs.readFileSync(page,'utf8').includes('storage-governor.js?v=rc30-17-install-retry'),`${page} must enforce the audio download headroom guard`);
   const audio=fs.readFileSync('js/features/offline-audio-library.js','utf8');
   assert(audio.includes('canContinueAudioDownload')&&audio.includes('storageLimited'),'audio library must stop safely when storage headroom is low');
   const worker=fs.readFileSync('sw.js','utf8');

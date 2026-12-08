@@ -1,4 +1,4 @@
-// WLQ_RELEASE_11.12.1-beta.41 — Account-independent app version and safe upgrade hotfix.
+// WLQ_RELEASE_11.12.1-beta.42 — Account-independent app version and safe upgrade hotfix.
 
 'use strict';
 
