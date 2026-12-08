@@ -387,7 +387,13 @@
       if(result.ok){moved++;freedChars+=result.freedChars;movedKeys.push(c.key);}
       else kept.push(c.key);
     }
-    if(moved)lastMove={moved,freedChars,movedKeys,at:new Date().toISOString()};
+    if(moved){
+      lastMove={moved,freedChars,movedKeys,at:new Date().toISOString()};
+      // The storage panel is painted at DOMContentLoaded, before this boot-time move
+      // runs. Without this the panel keeps showing the old key and its button until
+      // someone presses refresh.
+      try{g.document?.dispatchEvent(new CustomEvent('imam:storage-moved',{detail:{moved,freedChars}}));}catch(_){}
+    }
     return {moved,freedChars,movedKeys,kept,reason:moved?'LEGACY_SAFETY_MOVED':'NOT_MOVED'};
   }
   root.StorageReclaim={run,autoRun,plan,retireLegacySafetyCopies,legacyCopies,moveLegacyCopies,lastMove:()=>lastMove,inspect:()=>({chars:snapshotChars(),highWater:HIGH_WATER,floorDays:FLOOR_DAYS,floorSessions:FLOOR_SESSIONS}),constants:{HIGH_WATER,FLOOR_DAYS,FLOOR_SESSIONS}};

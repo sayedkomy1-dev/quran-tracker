@@ -223,6 +223,9 @@ const orphan=JSON.stringify({userId:'u1',savedAt:'2026-12-01T00:00:00.000Z',snap
   assert(/id="imamStorageLegacyMove"[^>]*hidden/.test(html),'I: the button starts hidden');
   assert(ui.includes('imamStorageLegacyMove')&&ui.includes('moveLegacyCopies'),'I: the button calls the move');
   assert(ui.includes('lastMove'),'I: the panel shows what the automatic move did');
+  assert(reclaim.includes('imam:storage-moved'),'I: the reclaim announces a move so the panel can repaint');
+  assert(ui.includes("addEventListener('imam:storage-moved'"),'I: the panel repaints after an automatic move');
+  assert(ui.includes('NO_CANDIDATES'),'I: pressing the button after an automatic move says it is already done');
   assert(ui.includes('legacyReason')&&ui.includes('freedChars'),'I: the panel explains what happened and how much was freed');
   assert(ui.includes('IndexedDB')&&ui.includes('نسخة السحابة')&&ui.includes('التصدير'),'I: the confirmation says where the data is held');
   assert(!/حذف نسخة الأمان/.test(ui)&&!/حذف نسخة الأمان/.test(html),'I: the move is never worded as a delete');

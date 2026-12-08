@@ -147,7 +147,7 @@
     if(b)b.disabled=true;
     try{
       const result=await tool.moveLegacyCopies();
-      if(status)status.textContent=result.moved?`تم نقل نسخة الأمان القديمة إلى مخزن الجهاز والتحقق منها، وتحرير ${fmt((result.freedChars||0)*2)} من LocalStorage. النسخة ما زالت على جهازك.`:(result.reason==='NO_DEVICE_STORE'?'تعذر الوصول إلى مخزن الجهاز الآن؛ النسخة القديمة بقيت في مكانها ولم يتغيّر شيء.':'لم يكتمل النقل والتحقق، لذلك بقيت النسخة القديمة في مكانها ولم يتغيّر شيء.');
+      if(status)status.textContent=result.reason==='NO_CANDIDATES'?'نُقلت نسخة الأمان القديمة عند فتح التطبيق والتحقق منها؛ لا توجد نسخة قديمة متبقية على هذا الجهاز.':result.moved?`تم نقل نسخة الأمان القديمة إلى مخزن الجهاز والتحقق منها، وتحرير ${fmt((result.freedChars||0)*2)} من LocalStorage. النسخة ما زالت على جهازك.`:(result.reason==='NO_DEVICE_STORE'?'تعذر الوصول إلى مخزن الجهاز الآن؛ النسخة القديمة بقيت في مكانها ولم يتغيّر شيء.':'لم يكتمل النقل والتحقق، لذلك بقيت النسخة القديمة في مكانها ولم يتغيّر شيء.');
       await refresh(true);
     }catch(err){if(status)status.textContent='لم يكتمل النقل؛ النسخة القديمة بقيت في مكانها.';}
     finally{if(b)b.disabled=false;}
@@ -176,7 +176,10 @@
   }
   function bind(){
     const card=$('imamStorageManager');
-    if(card&&!card.dataset.bound){card.dataset.bound='1';$('imamStorageRefresh')?.addEventListener('click',e=>refresh(e));$('imamStorageClean')?.addEventListener('click',cleanFromUI);$('imamStoragePersist')?.addEventListener('click',persistFromUI);$('imamStorageReclaim')?.addEventListener('click',reclaimFromUI);$('imamStorageLegacyMove')?.addEventListener('click',moveLegacyFromUI);}
+    if(card&&!card.dataset.bound){card.dataset.bound='1';$('imamStorageRefresh')?.addEventListener('click',e=>refresh(e));$('imamStorageClean')?.addEventListener('click',cleanFromUI);$('imamStoragePersist')?.addEventListener('click',persistFromUI);$('imamStorageReclaim')?.addEventListener('click',reclaimFromUI);$('imamStorageLegacyMove')?.addEventListener('click',moveLegacyFromUI);
+      // The old safety copy can be moved during boot, after this panel was painted.
+      // Repaint so the panel shows what was moved and stops offering the button.
+      g.document.addEventListener('imam:storage-moved',()=>{void refresh().catch(()=>{});});}
     // Inspect storage on every portal; at critical quota, trim only old/unpinned app caches once per tab.
     void refresh().catch(()=>{});
   }
