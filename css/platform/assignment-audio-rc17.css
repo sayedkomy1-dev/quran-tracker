@@ -18,3 +18,8 @@
 .taa-outbox-actions button{min-height:34px;padding:6px 10px;border-radius:9px;border:1px solid var(--ui-line);background:var(--ui-primary);color:#fff;font-size:11px;font-weight:800}
 .taa-outbox-actions button.danger{background:transparent;color:#a43e35;border-color:#d7b2ae}
 @media(max-width:650px){#pg-session .assignment-audio-share{grid-template-columns:1fr}.taa-outbox-item{align-items:flex-start;flex-direction:column}.taa-outbox-actions{width:100%}.taa-outbox-actions button{flex:1}}
+/* RC31 — one voice-assignment button per type, beside the text (النص) button. */
+#pg-session .assignment-audio-quick{border-color:var(--ui-primary);color:var(--ui-primary);background:var(--ui-soft);font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+#pg-session .assignment-audio-quick:active{transform:scale(.97)}
+#pg-session .assignment-audio-quick:focus-visible{outline:2px solid var(--ui-primary);outline-offset:2px}
+@media(max-width:520px){#pg-session .assignment-audio-quick{min-height:44px;padding:8px 10px;font-size:12px}}

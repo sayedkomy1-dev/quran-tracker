@@ -1,0 +1,99 @@
+/* Portal clarity + motion layer (Dec 2026).
+   Restyles each portal's existing hero in place into a real banner, adds a plain-Arabic how-to
+   strip, larger touch targets and transitions. Presentation only: no data, no storage writes,
+   no handler replacement. Honors prefers-reduced-motion. */
+:root{
+  --pc-green:#145A3A;--pc-green-2:#1d7a4f;--pc-gold:#C9A227;--pc-ink:#15291d;
+  --pc-soft:#f2f7f2;--pc-line:#d5e3d6;--pc-muted:#4c6355;--pc-radius:18px;
+}
+
+/* ---------- banner: the page's own hero, restyled ---------- */
+.pc-hero{
+  position:relative;overflow:hidden;border-radius:var(--pc-radius)!important;
+  padding:20px!important;margin-bottom:14px;display:flex!important;flex-wrap:wrap;align-items:flex-start!important;justify-content:space-between;gap:10px;
+  color:#fff!important;border:0!important;
+  background:
+    radial-gradient(120% 140% at 100% 0%,rgba(201,162,39,.38) 0%,rgba(201,162,39,0) 55%),
+    linear-gradient(135deg,var(--pc-green) 0%,var(--pc-green-2) 100%)!important;
+  box-shadow:0 10px 24px rgba(20,90,58,.18);
+}
+.pc-hero::after{
+  content:"";position:absolute;inset-inline-start:-40px;bottom:-70px;width:190px;height:190px;
+  border-radius:50%;border:14px solid rgba(255,255,255,.08);pointer-events:none;
+}
+.pc-hero h1,.pc-hero h2,.pc-hero b,.pc-hero strong{color:#fff!important}
+.pc-hero p,.pc-hero small,.pc-hero span{color:#eaf4ee}
+.pc-hero-kicker{
+  display:inline-block;font-size:12px;font-weight:900;letter-spacing:.04em;
+  color:#f6e7ba!important;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;
+}
+.pc-hero>div:first-child{flex:1 1 240px;min-width:0}
+.pc-hero-sub{margin:8px 0 0!important;font-size:13.5px!important;line-height:1.85!important;max-width:56ch;color:#eaf4ee!important}
+.pc-hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;position:relative;z-index:1;flex:1 1 100%;order:9}
+.pc-hero-actions button{
+  min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.55);
+  background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;transition:transform .18s ease,background .18s ease;
+}
+.pc-hero-actions button:hover{background:rgba(255,255,255,.24)}
+.pc-hero-actions button:active{transform:scale(.97)}
+.pc-hero-actions button.pc-primary{background:#fff;color:var(--pc-green)!important;border-color:#fff}
+.pc-hero-actions button:focus-visible{outline:3px solid var(--pc-gold);outline-offset:2px}
+
+/* ---------- plain-Arabic how-to ---------- */
+.pc-guide{border:1px solid var(--pc-line);border-radius:var(--pc-radius);background:var(--pc-soft);margin:0 0 16px;overflow:hidden}
+.pc-guide>summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;
+  font-weight:900;font-size:15px;color:var(--pc-ink);min-height:48px;
+}
+.pc-guide>summary::-webkit-details-marker{display:none}
+.pc-guide>summary::after{content:"⌄";margin-inline-start:auto;font-size:18px;color:var(--pc-muted);transition:transform .2s ease}
+.pc-guide[open]>summary::after{transform:rotate(180deg)}
+.pc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 14px 14px}
+.pc-step{background:#fff;border:1px solid var(--pc-line);border-radius:14px;padding:12px;display:grid;gap:6px}
+.pc-step-num{
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;
+  background:var(--pc-green);color:#fff;
+}
+.pc-step b{font-size:14px;color:var(--pc-ink)}
+.pc-step span{font-size:12.5px;line-height:1.75;color:var(--pc-muted)}
+.pc-guide-note{padding:0 16px 14px;margin:0;font-size:12px;line-height:1.8;color:var(--pc-muted)}
+
+/* ---------- readable-text switch ---------- */
+.pc-font-toggle{
+  flex:0 0 auto;min-height:44px;min-width:48px;padding:8px 12px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;
+  font:inherit;font-weight:900;font-size:15px;cursor:pointer;
+}
+.pc-font-toggle[aria-pressed="true"]{background:var(--pc-gold);border-color:var(--pc-gold);color:#231a00}
+body.pc-large{font-size:18px}
+body.pc-large .portal-card p,body.pc-large .portal-card small,body.pc-large .pc-step span{font-size:15px}
+body.pc-large .pc-hero-sub{font-size:15.5px!important}
+body.pc-large .pc-hero h1{font-size:26px!important}
+body.pc-large .pc-hero-actions button{font-size:15px;min-height:52px}
+
+/* ---------- bigger, calmer touch targets on the portal surfaces ---------- */
+@media (max-width:640px){
+  .pc-hero{padding:16px!important}
+  .pc-hero-actions{width:100%}
+  .pc-hero-actions button{flex:1 1 44%}
+  .pc-steps{grid-template-columns:1fr}
+  .portal-quick-nav button,.rc3-portal-tabs button,.ia28-start-actions button{min-height:48px}
+  .portal-card .portal-card-head small{line-height:1.7}
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .pc-hero{animation:pc-rise .45s cubic-bezier(.2,.7,.3,1) both}
+  .pc-reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.3,1)}
+  .pc-reveal.pc-in{opacity:1;transform:none}
+  .pc-stagger>*{opacity:0;transform:translateY(12px);animation:pc-rise .45s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--pc-i,0) * 60ms)}
+  .portal-quick-nav button,.rc3-portal-tabs button,.portal-tahfeez-entry{transition:transform .16s ease,box-shadow .2s ease,background .2s ease}
+  .portal-quick-nav button:active,.rc3-portal-tabs button:active,.portal-tahfeez-entry:active{transform:scale(.97)}
+  .pc-fading{animation:pc-fade .28s ease both}
+}
+@keyframes pc-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pc-fade{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .pc-hero,.pc-reveal,.pc-stagger>*{animation:none!important;opacity:1!important;transform:none!important;transition:none!important}
+}

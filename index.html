@@ -465,7 +465,7 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 
     <div class="card">
       <div class="fb mb8">
-        <div class="session-badge-actions"><span class="badge b-new">📖 حفظ جديد</span><button type="button" class="btn btn-out btn-xs quran-text-btn" onclick="ia27OpenAssignmentText('new')">📖 النص</button></div>
+        <div class="session-badge-actions"><span class="badge b-new">📖 حفظ جديد</span><button type="button" class="btn btn-out btn-xs quran-text-btn" onclick="ia27OpenAssignmentText('new')">📖 النص</button><button type="button" class="btn btn-out btn-xs assignment-audio-quick" data-audio-kind="new" onclick="shareAssignmentAudio('new')" title="إرسال صوت تكليف الحفظ الجديد لولي الأمر" aria-label="إرسال صوت تكليف الحفظ الجديد لولي الأمر">🎧 الصوت</button></div>
         <div class="tog on" id="tog-new" onclick="togSec('new')"></div>
       </div>
       <div id="bod-new">
@@ -499,7 +499,7 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 
     <div class="card">
       <div class="fb mb8">
-        <div class="session-badge-actions"><span class="badge b-rec">📚 مراجعة قريبة</span><button type="button" class="btn btn-out btn-xs quran-text-btn" onclick="ia27OpenAssignmentText('rec')">📖 النص</button></div>
+        <div class="session-badge-actions"><span class="badge b-rec">📚 مراجعة قريبة</span><button type="button" class="btn btn-out btn-xs quran-text-btn" onclick="ia27OpenAssignmentText('rec')">📖 النص</button><button type="button" class="btn btn-out btn-xs assignment-audio-quick" data-audio-kind="rec" onclick="shareAssignmentAudio('rec')" title="إرسال صوت تكليف المراجعة القريبة لولي الأمر" aria-label="إرسال صوت تكليف المراجعة القريبة لولي الأمر">🎧 الصوت</button></div>
         <div class="tog" id="tog-rec" onclick="togSec('rec')"></div>
       </div>
       <div id="bod-rec" style="display:none">
@@ -533,7 +533,7 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 
     <div class="card">
       <div class="fb mb8">
-        <div class="session-badge-actions"><span class="badge b-far">📘 مراجعة بعيدة</span><button type="button" class="btn btn-out btn-xs quran-text-btn" onclick="ia27OpenAssignmentText('far')">📖 النص</button></div>
+        <div class="session-badge-actions"><span class="badge b-far">📘 مراجعة بعيدة</span><button type="button" class="btn btn-out btn-xs quran-text-btn" onclick="ia27OpenAssignmentText('far')">📖 النص</button><button type="button" class="btn btn-out btn-xs assignment-audio-quick" data-audio-kind="far" onclick="shareAssignmentAudio('far')" title="إرسال صوت تكليف المراجعة البعيدة لولي الأمر" aria-label="إرسال صوت تكليف المراجعة البعيدة لولي الأمر">🎧 الصوت</button></div>
         <div class="tog" id="tog-far" onclick="togSec('far')"></div>
       </div>
       <div id="bod-far" style="display:none">
@@ -605,7 +605,7 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 
     <div class="card">
       <div class="fb mb8">
-        <div class="session-badge-actions"><span class="badge b-juz">🕌 مراجعة السور</span><button type="button" class="btn btn-out btn-xs quran-text-btn" onclick="ia27OpenReviewListText('surah')">📖 النص</button></div>
+        <div class="session-badge-actions"><span class="badge b-juz">🕌 مراجعة السور</span><button type="button" class="btn btn-out btn-xs quran-text-btn" onclick="ia27OpenReviewListText('surah')">📖 النص</button><button type="button" class="btn btn-out btn-xs assignment-audio-quick" data-audio-kind="surah" onclick="shareAssignmentAudio('surah')" title="إرسال صوت السورة المحددة لولي الأمر" aria-label="إرسال صوت السورة المحددة لولي الأمر">🎧 صوت السورة</button></div>
         <div class="tog" id="tog-surahReview" onclick="togSec('surahReview')"></div>
       </div>
       <div id="bod-surahReview" style="display:none">

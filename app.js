@@ -3740,3 +3740,10 @@ function shareCurrentAssignmentAudio(){
   if(!section?.surahId){toast('حدد الحفظ الجديد أولًا','error');return;}
   toast('مكوّن الصوت لم يكتمل تحميله بعد — حاول مرة أخرى','error');
 }
+
+// One voice-assignment button per assignment type: new, near revision, far revision, surah.
+function shareAssignmentAudio(kind){
+  const impl=globalThis.ImamTeacherAssignmentAudio?.shareSection;
+  if(typeof impl==='function')return impl(kind||'new');
+  toast('مكوّن الصوت لم يكتمل تحميله بعد — حاول مرة أخرى','error');
+}
