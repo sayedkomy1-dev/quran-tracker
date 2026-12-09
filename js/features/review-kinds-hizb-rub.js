@@ -46,6 +46,9 @@
       const text=typeof chip==='function'?chip(juzName,q):'';
       if(text&&!juzChips.includes(text)){juzChips.push(text);added++;}
     }
+    // The review list only reaches the saved session when the الأجزاء section is on,
+    // so adding from here switches that section on without opening its panel.
+    try{if(typeof secOn!=='undefined'&&secOn&&!secOn.juz){secOn.juz=true;if(typeof updateTogs==='function')updateTogs();}}catch(_){}
     try{if(typeof renderJuzChips==='function')renderJuzChips();}catch(_){}
     try{g.scheduleDraftSave?.();}catch(_){}
     if(!added){g.toast?.('هذا المقدار مضاف بالفعل إلى قائمة المراجعة','info');return;}

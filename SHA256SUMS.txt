@@ -550,7 +550,7 @@ decb747eb57253390ae8de208947dbe16c4cc11c1ffe8b42b702caea89c5eb3b  ./js/features/
 4d02a70a00b2839f2e99064972fbfd9ef13f74f206de50353d5597d7a39dc8b3  ./js/features/rc8-premium-workspace.js
 7e22c67e450b637e367d00ca4ab0ce2b225ce022054a35f1ffde3ddd9402ab7b  ./js/features/rc9-lesson-flow.js
 156b97975c649282746e98c0a4c515572751fd58c924eeda451ef2ab29081173  ./js/features/recitation-carry.js
-583d25dddea09fb3d45ac987cdc18b722d97b3702425812d34b88d76e2c00af3  ./js/features/review-kinds-hizb-rub.js
+007e194079d5f23a64dc43085e84e2e090288167601765f80b8dda7d0b3666a7  ./js/features/review-kinds-hizb-rub.js
 585e16380d675cc7b32bb7a1d7e621549bed93d5b63ebd79604be63431a7db78  ./js/features/revision-quran-text.js
 7b5f9dc41a810814af519c19e40ecc08fc433520502da641d559693e4f79c561  ./js/features/role-home.js
 2d3743d47c7f9f3ce965ab454ec72bbe1578087ac32146decfcddce3a11f82f1  ./js/features/session-intelligence-119.js
