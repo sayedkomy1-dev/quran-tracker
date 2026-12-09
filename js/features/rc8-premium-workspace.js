@@ -45,6 +45,7 @@
      const sync=typeof g.ImamSyncInfo==='function'?g.ImamSyncInfo():null;
      if(!online)net.textContent='○ دون إنترنت — التغييرات تُحفظ على الجهاز فقط';
      else if(sync&&sync.auto===false)net.textContent='● متصل — المزامنة التلقائية غير مفعّلة، ارفع النسخة من الإعدادات';
+     else if(sync&&sync.needsPassphrase)net.textContent='● متصل — نسخة سحابية موجودة، اكتب كلمة التشفير في الإعدادات';
      else if(sync&&sync.valid===false)net.textContent='● متصل — النسخة السحابية غير مفعّلة على هذا الجهاز';
      else if(sync&&sync.error)net.textContent='● متصل — تعذر رفع النسخة السحابية، التفاصيل في الإعدادات';
      else if(sync&&sync.pending)net.textContent='● متصل — تغييرات بانتظار الرفع';

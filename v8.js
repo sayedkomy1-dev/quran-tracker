@@ -520,7 +520,7 @@ function save(){if(!V8.syncing)stampLocalSyncChanges();const stored=__IMAM_BASE_
 // passphrase is required on another device; it never leaves the browser.
 // ──────────────────────────────────────
 function syncConfigValid(){const s=settings.sync||{};return !!globalThis.WeLiveQuranAuth?.isActive?.()&&String(s.passphrase||'').length>=8;}
-function renderSyncStatus(msg='',isErr=false){const el=document.getElementById('syncStatus');if(!el)return;const s=settings.sync||{},dev=String(s.deviceId||'').replace(/^device-/,'').slice(0,8)||'—',rev=Number(s.serverRevision)||0;const reviews=Array.isArray(s.financeReview)?s.financeReview:[];const clockIssues=Array.isArray(s.clockSkewReview)?s.clockSkewReview:[];el.className=isErr||reviews.length||clockIssues.length?'sync-err':'txt-mut';const base=msg||(s.lastPull||s.lastPush?`مزامنة آمنة · الجهاز ${dev} · إصدار السحابة ${rev} · رفع: ${s.lastPush?new Date(s.lastPush).toLocaleString('ar-EG'):'—'} · تنزيل: ${s.lastPull?new Date(s.lastPull).toLocaleString('ar-EG'):'—'}`:`مزامنة آمنة جاهزة · الجهاز ${dev}. ضع كلمة تشفير من 8 أحرف على الأقل، ثم ارفع نسخة مشفرة للحساب.`);el.textContent=base+(reviews.length?` ⚠️ توجد ${reviews.length} دورة مالية مغلقة تحتاج مراجعة دفعات بعد المزامنة: ${reviews.map(r=>r.month).join('، ')}. لم يتم تغيير كشوفها المغلقة.`:'')+(clockIssues.length?` ⚠️ ساعة جهاز غير مضبوطة: ${clockIssues.length} سجلًا بتوقيت مستقبلي يحتاج مراجعة. لا تعتمد على ترتيب الجهاز لحل التعارضات.`:'');}
+function renderSyncStatus(msg='',isErr=false){const el=document.getElementById('syncStatus');if(!el)return;const s=settings.sync||{},dev=String(s.deviceId||'').replace(/^device-/,'').slice(0,8)||'—',rev=Number(s.serverRevision)||0;const reviews=Array.isArray(s.financeReview)?s.financeReview:[];const clockIssues=Array.isArray(s.clockSkewReview)?s.clockSkewReview:[];el.className=isErr||reviews.length||clockIssues.length?'sync-err':'txt-mut';const needsPass=!!V8.syncKeyNeedsPassphrase&&String(s.passphrase||'').length<8;const base=msg||(needsPass?'نسخة سحابية موجودة لهذا الحساب — اكتب كلمة التشفير التي تستخدمها في الإعدادات لفتحها على هذا الجهاز.':(s.lastPull||s.lastPush?`مزامنة آمنة · الجهاز ${dev} · إصدار السحابة ${rev} · رفع: ${s.lastPush?new Date(s.lastPush).toLocaleString('ar-EG'):'—'} · تنزيل: ${s.lastPull?new Date(s.lastPull).toLocaleString('ar-EG'):'—'}`:`مزامنة آمنة جاهزة · الجهاز ${dev}. ضع كلمة تشفير من 8 أحرف على الأقل، ثم ارفع نسخة مشفرة للحساب.`));el.textContent=base+(reviews.length?` ⚠️ توجد ${reviews.length} دورة مالية مغلقة تحتاج مراجعة دفعات بعد المزامنة: ${reviews.map(r=>r.month).join('، ')}. لم يتم تغيير كشوفها المغلقة.`:'')+(clockIssues.length?` ⚠️ ساعة جهاز غير مضبوطة: ${clockIssues.length} سجلًا بتوقيت مستقبلي يحتاج مراجعة. لا تعتمد على ترتيب الجهاز لحل التعارضات.`:'');}
 function bytesToB64(arr){let s='';const u=arr instanceof Uint8Array?arr:new Uint8Array(arr);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode(...u.subarray(i,i+0x8000));return btoa(s);}
 function b64ToBytes(s){const b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0));}
 async function deriveSyncKey(pass,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
@@ -602,7 +602,7 @@ async function fetchRemoteRevision(){
   try{const r=await callAccountSyncRpc('account_sync_revision_v1',{});const v=Number(Array.isArray(r)?r[0]:r);return Number.isFinite(v)?v:null;}
   catch(e){if(/HTTP (400|404)|PGRST202|account_sync_revision_v1/i.test(String(e?.message||e)))V8.revisionRpcMissing=true;return null;}
 }
-globalThis.ImamSyncInfo=function(){try{const s=settings.sync||{};return{auto:!!s.auto,lastPush:s.lastPush||'',lastPull:s.lastPull||'',revision:Number(s.serverRevision)||0,pending:!!V8.rc30Pending,valid:(typeof syncConfigValid==='function'?!!syncConfigValid():false),error:V8.syncLastError?{at:V8.syncLastError.at,kind:V8.syncLastError.kind}:null};}catch(_){return null;}};
+globalThis.ImamSyncInfo=function(){try{const s=settings.sync||{};return{auto:!!s.auto,lastPush:s.lastPush||'',lastPull:s.lastPull||'',revision:Number(s.serverRevision)||0,pending:!!V8.rc30Pending,needsPassphrase:(!!V8.syncKeyNeedsPassphrase&&String(s.passphrase||'').length<8),valid:(typeof syncConfigValid==='function'?!!syncConfigValid():false),error:V8.syncLastError?{at:V8.syncLastError.at,kind:V8.syncLastError.kind}:null};}catch(_){return null;}};
 async function pullRemoteIntoLocal(opts={}){
   const actor=rc30Actor();rc30AssertActor(actor);
   if(opts.cheap&&settings.sync.lastSyncedFp&&Number(settings.sync.serverRevision)>0){
@@ -679,6 +679,7 @@ async function rc30AutoProvisionSyncKey(){
   try{
     if(!globalThis.WeLiveQuranAuth?.isActive?.())return false;
     if(String(settings.sync?.passphrase||'').length>=8){
+      V8.syncKeyNeedsPassphrase=false;
       if(!settings.sync.auto){settings.sync.auto=true;__IMAM_BASE__.save();}
       return true;
     }
@@ -689,13 +690,20 @@ async function rc30AutoProvisionSyncKey(){
       const key=String(Array.isArray(raw)?(raw[0]??''):(raw??'')).trim();
       if(key.length<8)throw Error('SYNC_KEY_BOOTSTRAP_FAILED');
       rc30AssertActor(rc30Actor());
-      settings.sync={...(settings.sync||{}),mode:'account',id:'',authSecret:'',passphrase:key,auto:true,keySource:'server'};
+      V8.syncKeyNeedsPassphrase=false;settings.sync={...(settings.sync||{}),mode:'account',id:'',authSecret:'',passphrase:key,auto:true,keySource:'server'};
       if(__IMAM_BASE__.save()===false)throw Error('LOCAL_SAVE_FAILED');
       renderV8Settings();renderSyncStatus();
       return true;
     }finally{V8.keyProvisioning=false;}
   }catch(e){
-    console.warn('[auto sync key]',e?.message||e);
+    // RC32: the account already holds a cloud copy encrypted with a passphrase the
+    // teacher typed. A server key cannot open it, so it must not be minted; ask for
+    // the passphrase instead of leaving a dead end on this device.
+    if(/SYNC_KEY_REQUIRES_PASSPHRASE/i.test(String(e?.message||e))){
+      if(!V8.syncKeyNeedsPassphrase){V8.syncKeyNeedsPassphrase=true;renderV8Settings();renderSyncStatus();}
+    }else{
+      console.warn('[auto sync key]',e?.message||e);
+    }
     return false;
   }
 }
