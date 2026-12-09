@@ -185,7 +185,7 @@
       if(profile?.status!=='active'){
         trustedClear();access=profile||null;onlineVerified=true;
         if(profile?.status==='blocked')setGate({state:'تم إيقاف هذا الحساب',note:'تواصل مع إدارة We Live Quran إذا كنت تعتقد أن هذا الإجراء غير صحيح.',signout:true,kind:'blocked'});
-        else setGate({state:'الحساب في انتظار التفعيل',note:'يلزم تفعيل الحساب من الإدارة قبل متابعة الاستخدام.',signout:true,retry:true,kind:'pending'});
+        else{setGate({state:'الحساب في انتظار التفعيل',note:'يلزم تفعيل الحساب من الإدارة قبل متابعة الاستخدام.',signout:true,retry:true,kind:'pending'});offerPhoneStep(profile);}
         return;
       }
       access=profile;trustedWrite(profile);onlineVerified=true;
@@ -254,7 +254,7 @@
       if(profile.status!=='active'){
         trustedClear();
         if(profile.status==='blocked') setGate({state:'تم إيقاف هذا الحساب',note:'تواصل مع إدارة We Live Quran إذا كنت تعتقد أن هذا الإجراء غير صحيح.',signout:true,kind:'blocked'});
-        else setGate({state:'الحساب في انتظار التفعيل',note:`تم تسجيل ${profile.email||session.user.email||'الحساب'} بنجاح. سيصبح التطبيق متاحًا بعد موافقة الإدارة.`,signout:true,retry:true,kind:'pending'});
+        else{setGate({state:'الحساب في انتظار التفعيل',note:`تم تسجيل ${profile.email||session.user.email||'الحساب'} بنجاح. سيصبح التطبيق متاحًا بعد موافقة الإدارة.`,signout:true,retry:true,kind:'pending'});offerPhoneStep(profile);}
         return false;
       }
       trustedWrite(profile);onlineVerified=true;unlockGate();document.documentElement.dataset.wlqAuth='verified';return true;
@@ -274,7 +274,7 @@
     host.prepend(wrap);const btn=wrap.querySelector('.wlq-user-btn'),pop=wrap.querySelector('.wlq-user-pop');btn.addEventListener('click',e=>{e.stopPropagation();pop.hidden=!pop.hidden;});wrap.querySelector('[data-auth-signout]').addEventListener('click',signOut);document.addEventListener('click',e=>{if(!wrap.contains(e.target))pop.hidden=true;});
   }
   async function loadAdminUsers(){
-    if(access?.role!=='owner'||!adminCard)return;
+    if(access?.role!=='owner'||!adminCard||adminCard===true)return;
     const list=adminCard.querySelector('[data-auth-users]');if(!list)return;
     if(!navigator.onLine){list.innerHTML='<div class="wlq-access-empty">إدارة المستخدمين تحتاج اتصالًا بالإنترنت.</div>';return;}
     const sb=getClient();if(!sb){list.innerHTML='<div class="wlq-access-empty">تعذر تحميل خدمة الدخول.</div>';return;}
@@ -294,9 +294,27 @@
     const {error}=await sb.from('app_users').update(patch).eq('user_id',userId);
     if(error){alert('تعذر تحديث المستخدم: '+error.message);return;}await loadAdminUsers();
   }
+  // New teacher accounts must prove a WhatsApp number before the owner activates
+  // them. The step itself lives in js/features/teacher-admin.js; if that module
+  // has not loaded yet, retry briefly instead of dropping the requirement.
+  function offerPhoneStep(profile){
+    let tries=0;
+    const tick=()=>{
+      const mod=globalThis.ImamApp?.TeacherAdmin;
+      if(mod?.renderPhoneStep){try{Promise.resolve(mod.renderPhoneStep(profile)).catch(()=>{});}catch(_){ }return;}
+      if(++tries<15)setTimeout(tick,400);
+    };
+    setTimeout(tick,150);
+  }
   function injectAdminCard(){
     if(access?.role!=='owner'||adminCard)return;
     const pg=document.getElementById('pg-settings');if(!pg)return;
+    const mod=globalThis.ImamApp?.TeacherAdmin;
+    if(mod?.refresh){
+      adminCard=true;
+      try{Promise.resolve(mod.refresh()).catch(()=>{});}catch(_){ }
+      return;
+    }
     adminCard=document.createElement('div');adminCard.className='card wlq-access-card';adminCard.id='wlqAccessAdmin';
     adminCard.innerHTML=`<div class="ch">👥 صلاحيات الدخول</div><p class="txt-mut mb8" style="font-size:12px">أي حساب Google جديد يبدأ بحالة «في الانتظار». فعّل فقط المحفظين المصرح لهم باستخدام التطبيق.</p><div class="settings-actions mb8"><button type="button" class="btn btn-out btn-sm" data-auth-refresh>تحديث المستخدمين</button></div><div data-auth-users></div>`;
     pg.prepend(adminCard);adminCard.querySelector('[data-auth-refresh]').addEventListener('click',loadAdminUsers);loadAdminUsers();

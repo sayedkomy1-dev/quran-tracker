@@ -238,6 +238,20 @@
   }
   function open(){if(!g.WeLiveQuranAuth?.isOwner?.()&&!allowed)return;ensure();$('supervisionDialog').hidden=false;document.body.classList.add('supervision-open');authorizeAndReload();}
   function close(){if($('supervisionDialog'))$('supervisionDialog').hidden=true;document.body.classList.remove('supervision-open');}
+  // Owner entry from the teacher-accounts card: open the panel and focus that
+  // teacher's row. Returns false when the teacher is not in the list (pending
+  // or blocked accounts are deliberately absent from supervision).
+  async function openTeacher(id){
+    if(!g.WeLiveQuranAuth?.isOwner?.()&&!allowed)return false;
+    ensure();$('supervisionDialog').hidden=false;document.body.classList.add('supervision-open');
+    await authorizeAndReload();
+    const row=document.querySelector(`[data-supervision-row="${String(id).replace(/"/g,'')}"]`);
+    if(!row)return false;
+    try{row.scrollIntoView?.({behavior:'smooth',block:'center'});}catch(_){ }
+    row.style.outline='3px solid #145a3a';row.style.outlineOffset='2px';
+    g.setTimeout?.(()=>{row.style.outline='';row.style.outlineOffset='';},4000);
+    return true;
+  }
   async function initialize(){ensureShortcut();if(!g.WeLiveQuranAuth?.isActive?.())return false;ensureRosterEntry();startAutoRosterSync();return verifyAccess();}
   function ensureRosterEntry(){const pg=$('pg-students');if(!pg||$('supervisorRosterSync'))return;
     const entry=document.createElement('div');entry.id='supervisorRosterSync';entry.className='supervision-roster-sync';entry.dir='rtl';
@@ -329,5 +343,5 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{g.setTimeout?.(initialize,1500);g.setTimeout?.(initialize,6000);},{once:true});
   else{g.setTimeout?.(initialize,1500);g.setTimeout?.(initialize,6000);}
   g.addEventListener?.('online',initialize);
-  g.ImamApp=g.ImamApp||{};g.ImamApp.Supervision={initialize,open,close,syncRoster,startAutoRosterSync,scheduleAutoRosterSync};
+  g.ImamApp=g.ImamApp||{};g.ImamApp.Supervision={initialize,open,openTeacher,close,syncRoster,startAutoRosterSync,scheduleAutoRosterSync};
 })(globalThis);
