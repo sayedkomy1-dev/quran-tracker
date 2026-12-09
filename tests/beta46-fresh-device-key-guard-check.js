@@ -46,7 +46,7 @@ function world(srv,uid,local=[],opts={}){
   let online=true;const timers=[];
   const w={
     console:{warn(){},log(){}},Date,Intl,JSON,Set,Map,Number,String,Array,Object,Promise,Error,RegExp,
-    crypto:{subtle:{}},APP_VERSION:'11.12.1-beta.46',SCHEMA_VERSION:12,
+    crypto:{subtle:{}},APP_VERSION:'11.12.1-beta.47',SCHEMA_VERSION:12,
     storageScopeUserId:uid,students:clone(local),sessions:[],tasks:[],
     settings:{sync:{mode:'account',passphrase:opts.passphrase||'',auto:!!opts.auto,deviceId:'device-'+uid,serverRevision:0},security:{},syncTombstones:{students:{},sessions:{},tasks:{}}},
     V8:{syncing:false,keyProvisioning:false},curPage:'home',
