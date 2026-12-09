@@ -336,3 +336,58 @@ grant execute on function public.app_owner_set_teacher_phone(uuid,text) to authe
 -- 5) Owner reads every account row including phone (existing RLS already
 --    allows app owners to select all rows; nothing new to widen).
 -- ─────────────────────────────────────────────────────────────
+
+-- ─────────────────────────────────────────────────────────────
+-- 6) Activation guard — SHIPPED OFF.
+--    While app_settings.phone_require_activation is not '1' this trigger does
+--    nothing at all, so activating a teacher works exactly as it does today.
+--    Turn it on only once the phone step is live and proven:
+--      select public.app_owner_settings_set('phone_require_from', now()::text);
+--      select public.app_owner_settings_set('phone_require_activation','1');
+--    Accounts created before phone_require_from are never blocked, so existing
+--    teachers and anyone who registered before the cutover keep working.
+-- ─────────────────────────────────────────────────────────────
+insert into public.app_settings(key,value) values('phone_require_activation','')
+  on conflict (key) do nothing;
+insert into public.app_settings(key,value) values('phone_require_from','')
+  on conflict (key) do nothing;
+
+create or replace function public.app_guard_teacher_activation()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, extensions, pg_temp
+as $$
+declare
+  v_on text;
+  v_from timestamptz;
+begin
+  if new.status is not distinct from old.status then return new; end if;
+  if new.status <> 'active' then return new; end if;
+  if coalesce(new.role,'teacher') = 'owner' then return new; end if;
+
+  select value into v_on from public.app_settings where key = 'phone_require_activation';
+  if coalesce(v_on,'') <> '1' then return new; end if;
+
+  begin
+    select nullif(value,'')::timestamptz into v_from
+      from public.app_settings where key = 'phone_require_from';
+  exception when others then
+    v_from := null;
+  end;
+
+  if v_from is not null and new.created_at < v_from then return new; end if;
+
+  if new.phone_verified_at is null then
+    raise exception 'PHONE_VERIFICATION_REQUIRED';
+  end if;
+  return new;
+end;
+$$;
+
+revoke all on function public.app_guard_teacher_activation() from public;
+
+drop trigger if exists app_users_guard_activation on public.app_users;
+create trigger app_users_guard_activation
+  before update of status on public.app_users
+  for each row execute function public.app_guard_teacher_activation();

@@ -97,6 +97,22 @@
     }
     return settings;
   }
+  /* ── activation guard (off until the phone step is proven) ── */
+  function activationGuard(){
+    const s=settings||{};
+    const on=String(s.phone_require_activation||'')==='1';
+    const from=Date.parse(String(s.phone_require_from||''))||0;
+    return {on,from};
+  }
+  function guardBlocks(u){
+    const guard=activationGuard();
+    if(!guard.on)return false;
+    if(String(u?.role||'teacher')==='owner')return false;
+    if(u?.phone_verified_at)return false;
+    const created=Date.parse(String(u?.created_at||''))||0;
+    if(guard.from&&created&&created<guard.from)return false;
+    return true;
+  }
   function summaryHtml(){
     const teachers=rows.filter(r=>r.role==='teacher');
     const pending=teachers.filter(r=>r.status==='pending').length;
@@ -154,6 +170,7 @@
     card.innerHTML=`<div class="ch">👥 حسابات المحفظين</div>
       <p class="wta-note">كل حساب Google جديد يبدأ «في الانتظار» ولا يستخدم التطبيق قبل التفعيل. رقم الواتساب يظهر هنا، ويؤكده المحفظ بإرسال الكود من واتسابه أو تؤكده أنت.</p>
       ${settingsHtml()}
+      ${activationGuard().on?'<p class="wta-note">🔒 تفعيل المحفظين الجدد يحتاج رقم واتساب موثّقًا. الحسابات المسجّلة قبل تفعيل القاعدة تُفعّل كالمعتاد.</p>':''}
       ${summaryHtml()}
       ${lastError?`<div class="wta-empty">${esc(lastError)}</div>`:''}
       <div class="wta-list">${listHtml()}</div>`;
@@ -185,6 +202,12 @@
     busy=true;btn.disabled=true;
     try{
       if(action==='activate'){
+        const target=rows.find(r=>r.user_id===userId);
+        if(guardBlocks(target)){
+          lastError='لا يمكن تفعيل محفظ جديد قبل تأكيد رقم واتسابه. اطلب منه الرقم والكود أولًا، أو أضف الرقم وأكّده من هنا.';
+          render();
+          return;
+        }
         const c=client();
         const {error}=await c.from('app_users').update({status:'active',approved_at:new Date().toISOString()}).eq('user_id',userId);
         if(error)throw error;
@@ -236,6 +259,7 @@
     if(/RATE_LIMITED/.test(code))return 'تم إرسال كود قبل قليل. انتظر دقيقة.';
     if(/function .* does not exist|schema cache|PGRST202/i.test(code))return 'قاعدة البيانات تحتاج تشغيل ملف SQL الخاص بالتحقق قبل استخدام هذه الأزرار.';
     if(/TEACHER_NOT_FOUND/.test(code))return 'الحساب غير موجود.';
+    if(/PHONE_VERIFICATION_REQUIRED/.test(code))return 'لا يمكن تفعيل محفظ جديد قبل تأكيد رقم واتسابه.';
     return 'تعذر تنفيذ العملية: '+code;
   }
 
