@@ -3,14 +3,17 @@ const fs=require('fs'),vm=require('vm');
 const read=f=>fs.readFileSync(f,'utf8');const ok=(v,m)=>{if(!v)throw new Error(m)};
 const index=read('index.html'),app=read('app.js'),feature=read('js/features/assignment-audio-share.js'),css=read('css/platform/assignment-audio-rc17.css'),sw=read('sw.js');
 new vm.Script(feature);new vm.Script(app);
-for(const kind of ['new','rec','far','surah']){
+for(const kind of ['new','rec','far','surah','juz','hizb','rub']){
   ok(index.includes(`data-audio-kind="${kind}"`),`missing voice-assignment button for ${kind}`);
   ok(index.includes(`data-audio-kind="${kind}" onclick="shareAssignmentAudio('${kind}')"`),`voice button for ${kind} must call shareAssignmentAudio('${kind}')`);
 }
-ok((index.match(/class="btn btn-out btn-xs assignment-audio-quick"/g)||[]).length===4,'exactly four voice-assignment buttons');
+ok((index.match(/class="btn btn-out btn-xs assignment-audio-quick"/g)||[]).length===7,'exactly seven voice-assignment buttons (new, near, far, surah, juz, hizb, rub)');
 ok((index.match(/id="teacherAssignmentAudioBtn"/g)||[]).length===1,'the original single audio panel button must stay singular');
 ok(index.indexOf("data-audio-kind=\"new\"")>index.indexOf("ia27OpenAssignmentText('new')"),'the new-memorization voice button sits after the text button');
 ok(index.indexOf("data-audio-kind=\"surah\"")>index.indexOf("ia27OpenReviewListText('surah')"),'the surah voice button sits after the surah text button');
+ok(index.indexOf("data-audio-kind=\"juz\"")>index.indexOf("ia27OpenReviewListText('juz')"),'the juz voice button sits after the juz text button');
+ok(index.indexOf("data-audio-kind=\"hizb\"")>index.indexOf("reviewKindOpenText('hizb')"),'the hizb voice button sits after the hizb text button');
+ok(index.indexOf("data-audio-kind=\"rub\"")>index.indexOf("reviewKindOpenText('rub')"),'the rub voice button sits after the rub text button');
 ok(app.includes('function shareAssignmentAudio(kind)'),'app.js must expose shareAssignmentAudio(kind)');
 ok(app.includes('ImamTeacherAssignmentAudio?.shareSection'),'app.js must delegate to the section-aware implementation');
 ok(feature.includes('shareSection:share'),'feature must expose shareSection');

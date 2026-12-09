@@ -143,6 +143,7 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 <link rel="stylesheet" href="css/platform/rc9-lesson-flow.css?v=beta28-rc9">
 <link rel="stylesheet" href="css/platform/rc10-teacher-fast-path.css?v=beta28-rc10">
 <link rel="stylesheet" href="css/platform/rc11-teacher-flow.css?v=beta28-rc11">
+<link rel="stylesheet" href="css/platform/review-kinds-2026-12.css?v=audio-quick-portals-rc1">
 <style id="imam-storage-governor-style">
 .sg-meter{height:10px;background:var(--line,#e5e7eb);border-radius:99px;overflow:hidden;margin:10px 0}.sg-meter i{display:block;height:100%;width:0;background:var(--gm,#16845b);transition:width .2s}.sg-meter i[data-level="warning"]{background:#c58a16}.sg-meter i[data-level="critical"]{background:#c0392b}.sg-details{font-size:12px;line-height:1.8}.sg-alert{padding:9px 11px;border-radius:9px;background:var(--soft,#f4f6f5);margin:8px 0}.sg-alert[data-level="warning"]{border-inline-start:4px solid #c58a16}.sg-alert[data-level="critical"]{border-inline-start:4px solid #c0392b}.sg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.sg-grid>div{padding:8px;border:1px solid var(--line,#e5e7eb);border-radius:8px;display:grid}.sg-grid small{color:var(--muted,#667085)}.sg-details details{border-top:1px solid var(--line,#e5e7eb);padding:6px 0}.sg-details summary{cursor:pointer;font-weight:600}.sg-details ul{margin:5px 0;padding-inline-start:20px;overflow-wrap:anywhere}.sg-protection{color:var(--muted,#667085);font-size:11px;margin-top:9px}.sg-global-alert{position:sticky;top:0;z-index:10050;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 14px;background:#fff2d8;color:#694500;border-bottom:1px solid #e4bd6d;font-size:12px;line-height:1.7}.sg-global-alert button{border:0;border-radius:7px;padding:5px 10px;background:#ead3a4;color:#503800;white-space:nowrap}
 </style>
@@ -567,7 +568,7 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 
     <div class="card">
       <div class="fb mb8">
-        <div class="session-badge-actions"><span class="badge b-juz">📜 مراجعة الأجزاء</span><button type="button" class="btn btn-out btn-xs quran-text-btn" onclick="ia27OpenReviewListText('juz')">📖 النص</button></div>
+        <div class="session-badge-actions"><span class="badge b-juz">📜 مراجعة الأجزاء</span><button type="button" class="btn btn-out btn-xs quran-text-btn" onclick="ia27OpenReviewListText('juz')">📖 النص</button><button type="button" class="btn btn-out btn-xs assignment-audio-quick" data-audio-kind="juz" onclick="shareAssignmentAudio('juz')" title="إرسال صوت تكليف مراجعة الأجزاء لولي الأمر" aria-label="إرسال صوت تكليف مراجعة الأجزاء لولي الأمر">🎧 الصوت</button></div>
         <div class="tog" id="tog-juz" onclick="togSec('juz')"></div>
       </div>
       <div id="bod-juz" style="display:none">
@@ -626,6 +627,30 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
           <small id="dir-surahReview-text">اختر اتجاه المتابعة</small>
         </div>
       </div>
+    </div>
+
+    <div class="card">
+      <div class="fb mb8">
+        <div class="session-badge-actions"><span class="badge b-juz">🧩 مراجعة الأحزاب</span><button type="button" class="btn btn-out btn-xs quran-text-btn" onclick="reviewKindOpenText('hizb')">📖 النص</button><button type="button" class="btn btn-out btn-xs assignment-audio-quick" data-audio-kind="hizb" onclick="shareAssignmentAudio('hizb')" title="إرسال صوت تكليف مراجعة الأحزاب لولي الأمر" aria-label="إرسال صوت تكليف مراجعة الأحزاب لولي الأمر">🎧 الصوت</button></div>
+      </div>
+      <div class="review-kind-picker">
+        <div class="fld"><label for="hizb-j">الجزء</label><select id="hizb-j"></select></div>
+        <div class="fld"><label for="hizb-h">الحزب</label><select id="hizb-h"><option value="1">الحزب الأول</option><option value="2">الحزب الثاني</option></select></div>
+        <button type="button" class="btn btn-g btn-sm" onclick="reviewKindAdd('hizb')">+ إضافة للمراجعة</button>
+      </div>
+      <small class="review-kind-note">الحزب = أربعة أرباع من الجزء نفسه. الإضافة تظهر في قائمة مراجعة الأجزاء.</small>
+    </div>
+
+    <div class="card">
+      <div class="fb mb8">
+        <div class="session-badge-actions"><span class="badge b-juz">🧭 مراجعة الأرباع</span><button type="button" class="btn btn-out btn-xs quran-text-btn" onclick="reviewKindOpenText('rub')">📖 النص</button><button type="button" class="btn btn-out btn-xs assignment-audio-quick" data-audio-kind="rub" onclick="shareAssignmentAudio('rub')" title="إرسال صوت تكليف مراجعة الأرباع لولي الأمر" aria-label="إرسال صوت تكليف مراجعة الأرباع لولي الأمر">🎧 الصوت</button></div>
+      </div>
+      <div class="review-kind-picker">
+        <div class="fld"><label for="rub-j">الجزء</label><select id="rub-j"></select></div>
+        <div class="fld"><label for="rub-q">الربع</label><select id="rub-q"></select></div>
+        <button type="button" class="btn btn-g btn-sm" onclick="reviewKindAdd('rub')">+ إضافة للمراجعة</button>
+      </div>
+      <small class="review-kind-note">الربع = ثمن الجزء. الإضافة تظهر في قائمة مراجعة الأجزاء.</small>
     </div>
 
     <div class="card">
@@ -1230,6 +1255,7 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 <script src="js/features/temporary-media-share.js?v=beta28-rc13" defer></script>
 <script src="js/features/quran-audio-export.js?v=beta29-rc17" defer></script>
 <script src="js/features/assignment-audio-share.js?v=rc30-2-voice-link-share" defer></script>
+<script src="js/features/review-kinds-hizb-rub.js?v=audio-quick-portals-rc1" defer></script>
 <script src="js/features/v11-ui.js?v=rc30-3-ui-polish" defer></script>
 <script src="js/core/mobile-navigation.js?v=11.12.1-beta.27" defer></script>
 <script src="js/features/achievement-certificates.js?v=11.9.0" defer></script>

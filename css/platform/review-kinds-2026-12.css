@@ -1,0 +1,5 @@
+/* RC31 — مراجعة الأحزاب والأرباع: صفوف اختيار فقط، لا تمس أي عنصر قائم. */
+.review-kind-picker{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:6px 0 8px}
+.review-kind-picker .fld{flex:1 1 120px;min-width:110px;margin:0}
+.review-kind-picker .btn{flex:0 0 auto;white-space:nowrap}
+.review-kind-note{display:block;color:#5d6f63;font-size:12px;line-height:1.7;margin:0 0 4px}

@@ -14,7 +14,55 @@
     return {student,phone,valid:/^20(10|11|12|15)\d{8}$/.test(phone)};
   }
   function populateReciters(){const select=$('teacherAssignmentAudioReciter'),map=g.ImamQuranAudioExport?.RECITERS;if(!select||!map)return;const current=select.value||'mishary';select.replaceChildren(...Object.entries(map).map(([id,row])=>{const o=g.document.createElement('option');o.value=id;o.textContent=String(row.label||id).replace(/^الشيخ\s*/,'');return o;}));select.value=map[current]?current:(map.mishary?'mishary':Object.keys(map)[0]);}
-  function sectionSignature(section){return section?[section.surahId,section.surah,section.from,section.to,section.full?'1':'0'].join('|'):'';}
+  function sectionSignature(section){
+    if(section?.segments?.length)return section.segments.map(x=>`${x.chapter}:${x.from}-${x.to}`).join(',');
+    return section?[section.surahId,section.surah,section.from,section.to,section.full?'1':'0'].join('|'):'';
+  }
+  function juzNames(){return (typeof JZ!=='undefined'&&Array.isArray(JZ))?JZ:[];}
+  // A hizb or a rub' can cross a surah boundary: build the exact ordered segments
+  // from the app's own structure metadata, never from a guess.
+  function reviewSegments(kind){
+    const rt=g.ImamApp?.RevisionQuranText;if(!rt?.segments)return null;
+    const collect=(juz,quarters)=>{const out=[];for(const q of quarters){for(const r of rt.segments(juz,q)){if(r&&r.chapter&&r.to>=r.from)out.push({chapter:Number(r.chapter),from:Number(r.from),to:Number(r.to)});}}return out;};
+    let segs=null;
+    if(kind==='hizb'){
+      const juz=Number($('hizb-j')?.value||0),hizb=Number($('hizb-h')?.value||0);
+      if(!juz||!hizb)return null;
+      segs=collect(juz,hizb===1?[1,2,3,4]:[5,6,7,8]);
+    }else if(kind==='rub'){
+      const juz=Number($('rub-j')?.value||0),quarter=Number($('rub-q')?.value||0);
+      if(!juz||!quarter)return null;
+      segs=collect(juz,[quarter]);
+    }else if(kind==='juz'){
+      const list=(typeof juzChips!=='undefined'&&Array.isArray(juzChips))?juzChips:[];
+      const carry=g.ImamApp?.RecitationCarry,names=juzNames();
+      if(!carry?.parseJuzChip||!list.length)return null;
+      const out=[];
+      for(const chip of list){
+        const parsed=carry.parseJuzChip(chip,names);if(!parsed)continue;
+        const idx=names.indexOf(parsed.juzName)+1;if(idx<=0)continue;
+        out.push(...collect(idx,parsed.quarter?[parsed.quarter]:[1,2,3,4,5,6,7,8]));
+      }
+      segs=out;
+    }
+    if(!segs||!segs.length)return null;
+    const seen=new Set(),uniq=[];
+    for(const seg of segs){const key=`${seg.chapter}:${seg.from}-${seg.to}`;if(seen.has(key))continue;seen.add(key);uniq.push(seg);}
+    return uniq;
+  }
+  function reviewLabel(kind){
+    const names=juzNames(),ord=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن'];
+    if(kind==='hizb'){
+      const juz=Number($('hizb-j')?.value||0),hizb=Number($('hizb-h')?.value||0);
+      return `مراجعة الحزب ${hizb===1?'الأول':'الثاني'} من ${names[juz-1]||''}`.trim();
+    }
+    if(kind==='rub'){
+      const juz=Number($('rub-j')?.value||0),quarter=Number($('rub-q')?.value||0);
+      return `مراجعة الربع ${ord[quarter-1]||quarter} (${quarter}/8) من ${names[juz-1]||''}`.trim();
+    }
+    const list=(typeof juzChips!=='undefined'&&Array.isArray(juzChips))?juzChips:[];
+    return `مراجعة ${list.join('، ')}`.trim();
+  }
   function currentSignature(key){try{return sectionSignature(typeof g.readSection==='function'?g.readSection(key||'new'):null);}catch(_){return '';}}
   function resolveSection(kind){
     if(kind==='surah'){
@@ -23,6 +71,11 @@
       const list=(typeof S!=='undefined'&&Array.isArray(S))?S:[];const idx=list.findIndex(x=>x&&x.n===name);
       if(idx<0)return null;const total=Number(list[idx].a)||0;if(!total)return null;
       return {surahId:idx+1,surah:name,from:1,to:total,full:true};
+    }
+    if(kind==='juz'||kind==='hizb'||kind==='rub'){
+      const segs=reviewSegments(kind);if(!segs)return null;
+      const first=segs[0],list=(typeof S!=='undefined'&&Array.isArray(S))?S:[];
+      return {segments:segs,label:reviewLabel(kind),surahId:first.chapter,surah:list[first.chapter-1]?.n||'',from:first.from,to:first.to,full:false};
     }
     return typeof g.readSection==='function'?g.readSection(kind):null;
   }
@@ -52,10 +105,16 @@
     new:{heading:'تكليف الحفظ الجديد',short:'حفظ جديد',empty:'حدد الحفظ الجديد أولًا'},
     rec:{heading:'تكليف المراجعة القريبة',short:'مراجعة قريبة',empty:'حدد المراجعة القريبة أولًا'},
     far:{heading:'تكليف المراجعة البعيدة',short:'مراجعة بعيدة',empty:'حدد المراجعة البعيدة أولًا'},
-    surah:{heading:'تكليف السورة',short:'سورة',empty:'اختر سورة من مراجعة السور أولًا'}
+    surah:{heading:'تكليف السورة',short:'سورة',empty:'اختر سورة من مراجعة السور أولًا'},
+    juz:{heading:'تكليف مراجعة الأجزاء',short:'مراجعة أجزاء',empty:'أضف الجزء أو الحزب أو الربع إلى قائمة المراجعة أولًا'},
+    hizb:{heading:'تكليف مراجعة الأحزاب',short:'مراجعة أحزاب',empty:'اختر الجزء والحزب أولًا'},
+    rub:{heading:'تكليف مراجعة الأرباع',short:'مراجعة أرباع',empty:'اختر الجزء والربع أولًا'}
   };
   function kindOf(item){const k=String(item?.kind||'new');return KINDS[k]?k:'new';}
-  function rangeText(assignment){return assignment?.full?`سورة ${assignment.surah} كاملة`:`سورة ${assignment.surah}، الآيات ${assignment.from}–${assignment.to}`;}
+  function rangeText(assignment){
+    if(assignment?.label)return assignment.label;
+    return assignment?.full?`سورة ${assignment.surah} كاملة`:`سورة ${assignment.surah}، الآيات ${assignment.from}–${assignment.to}`;
+  }
   function assignmentText(item){
     const meta=KINDS[kindOf(item)];
     const lines=[
@@ -79,7 +138,7 @@
       host.innerHTML=`<div class="taa-outbox-head"><b>قائمة صوت التكليف</b><span>${rows.length}</span></div>${rows.map(x=>{
         const ready=!!x.signedUrl&&Number(x.expiresAt||0)>Date.now();
         const status=x.status==='sent'?'تم تأكيد الإرسال':ready?(x.lastFileShareAt?'تم فتح مشاركة الفويس — بانتظار التأكيد':'رابط الاستماع والتنزيل جاهز'):g.navigator?.onLine===false?'محفوظ محليًا — بانتظار الإنترنت':'الملف محفوظ — بانتظار رفع الرابط';
-        return `<article class="taa-outbox-item"><div><b>${esc(KINDS[kindOf(x)].short)} · ${esc(x.studentName)} · سورة ${esc(x.assignment?.surah||'—')} ${x.assignment?.full?'كاملة':`(${Number(x.assignment?.from)||1}–${Number(x.assignment?.to)||1})`}</b><small>${esc(status)} · ${esc(new Date(x.createdAt||Date.now()).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}))}</small></div><div class="taa-outbox-actions">${x.status!=='sent'&&x.blob?`<button type="button" data-taa-file="${esc(x.id)}">إرسال الفويس${ready?' + الرابط':''}</button>`:''}${ready&&x.status!=='sent'?`<button type="button" data-taa-open="${esc(x.id)}">فتح واتساب بالرابط</button>`:''}${x.lastFileShareAt&&x.status!=='sent'?`<button type="button" data-taa-confirm="${esc(x.id)}">تم الإرسال</button>`:''}${!ready&&x.status!=='sent'&&g.navigator?.onLine!==false?`<button type="button" data-taa-retry="${esc(x.id)}">رفع رابط الاستماع</button>`:''}<button type="button" class="danger" data-taa-delete="${esc(x.id)}">حذف</button></div></article>`;
+        return `<article class="taa-outbox-item"><div><b>${esc(KINDS[kindOf(x)].short)} · ${esc(x.studentName)} · ${x.assignment?.label?esc(x.assignment.label):`سورة ${esc(x.assignment?.surah||'—')} ${x.assignment?.full?'كاملة':`(${Number(x.assignment?.from)||1}–${Number(x.assignment?.to)||1})`}`}</b><small>${esc(status)} · ${esc(new Date(x.createdAt||Date.now()).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}))}</small></div><div class="taa-outbox-actions">${x.status!=='sent'&&x.blob?`<button type="button" data-taa-file="${esc(x.id)}">إرسال الفويس${ready?' + الرابط':''}</button>`:''}${ready&&x.status!=='sent'?`<button type="button" data-taa-open="${esc(x.id)}">فتح واتساب بالرابط</button>`:''}${x.lastFileShareAt&&x.status!=='sent'?`<button type="button" data-taa-confirm="${esc(x.id)}">تم الإرسال</button>`:''}${!ready&&x.status!=='sent'&&g.navigator?.onLine!==false?`<button type="button" data-taa-retry="${esc(x.id)}">رفع رابط الاستماع</button>`:''}<button type="button" class="danger" data-taa-delete="${esc(x.id)}">حذف</button></div></article>`;
       }).join('')}`;
     }catch(err){host.hidden=false;host.textContent='تعذر قراءة قائمة صوت التكليف المحفوظة.';console.warn('[assignment audio queue render]',err);}
   }
@@ -112,10 +171,13 @@
     const reciter=$('teacherAssignmentAudioReciter')?.value||'mishary',sectionAtStart=sectionSignature(section),btn=$('teacherAssignmentAudioBtn'),original=btn?.textContent;if(btn)btn.disabled=true;
     try{
       say(g.navigator?.onLine===false?'جارٍ إنشاء ملف التكليف من الصوت المحفوظ على الجهاز…':'جارٍ تجهيز صوت التكليف…');
-      const file=await g.ImamQuranAudioExport.buildFile({chapter:section.surahId,surah:section.surah,from:section.from,to:section.to,reciter},p=>{if(btn)btn.textContent=`تجهيز ${p.done}/${p.total}`;});
+      const buildInput=section.segments?.length
+        ?{segments:section.segments,title:section.label,reciter}
+        :{chapter:section.surahId,surah:section.surah,from:section.from,to:section.to,reciter};
+      const file=await g.ImamQuranAudioExport.buildFile(buildInput,p=>{if(btn)btn.textContent=`تجهيز ${p.done}/${p.total}`;});
       if($('sesSt')?.value!==selectedStudent||$('sesDate')?.value!==selectedDate||(key==='new'?currentSignature()!==sectionAtStart:sectionSignature(resolveSection(key))!==sectionAtStart)||($('teacherAssignmentAudioReciter')?.value||'mishary')!==reciter){say('تغير الطالب أو التاريخ أو نطاق الآيات أو القارئ أثناء تجهيز الصوت؛ أعد المحاولة من الحصة الحالية','info');return;}
       const latest=resolveGuardian(selectedStudent);if(!latest.valid||latest.phone!==guardian.phone)return say('تغير رقم ولي الأمر أثناء تجهيز الصوت؛ راجعه وأعد المشاركة','info');
-      const item={id:localId(),kind:key,studentId:String(selectedStudent),studentName:String(guardian.student.name||'الطالب'),phone:guardian.phone,assignment:{surah:String(section.surah),number:Number(section.surahId),from:Number(section.from),to:Number(section.to),full:!!section.full},reciter,reciterLabel:String(g.ImamQuranAudioExport.RECITERS[reciter]?.label||reciter),fileName:file.name,blob:file,createdAt:Date.now(),status:'queued',path:'',uploaded:false,signedUrl:'',expiresAt:0};
+      const item={id:localId(),kind:key,studentId:String(selectedStudent),studentName:String(guardian.student.name||'الطالب'),phone:guardian.phone,assignment:{surah:String(section.surah),number:Number(section.surahId),from:Number(section.from),to:Number(section.to),full:!!section.full,...(section.segments?.length?{label:section.label,segments:section.segments.map(x=>({chapter:x.chapter,from:x.from,to:x.to}))}:{})},reciter,reciterLabel:String(g.ImamQuranAudioExport.RECITERS[reciter]?.label||reciter),fileName:file.name,blob:file,createdAt:Date.now(),status:'queued',path:'',uploaded:false,signedUrl:'',expiresAt:0};
       await put(item);lastItemId=item.id;await renderQueue();
       if(g.navigator?.onLine===false){
         say('تم حفظ ملف التكليف محليًا. يمكنك مشاركة الفويس الآن، وسيُرفع رابط الاستماع والتنزيل عند عودة الإنترنت.','success');

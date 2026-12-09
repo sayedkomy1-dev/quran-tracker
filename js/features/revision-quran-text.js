@@ -88,10 +88,25 @@
       const nav=q('v1181RangeParts');if(nav)nav.hidden=true;
     }
   },true);
+  function openQuarterSpan(j,firstQ,lastQ){
+    j=Number(j);firstQ=Number(firstQ);lastQ=Number(lastQ);
+    if(!(j>=1&&j<=30)||!(firstQ>=1)||!(lastQ>=firstQ))return;
+    const merged=[];
+    for(let q=firstQ;q<=lastQ;q++){
+      for(const r of segments(j,q)){
+        const prev=merged[merged.length-1];
+        if(prev&&prev.chapter===r.chapter&&prev.to+1===r.from)prev.to=r.to;
+        else merged.push({...r});
+      }
+    }
+    if(!merged.length){g.toast?.('تعذر تحديد بداية ونهاية النطاق','error');return;}
+    parts=merged;openPart(0);
+  }
+  g.openQuarterSpan=openQuarterSpan;
   g.v1181OpenCurrentSection=openSection;
   g.v1181OpenQuarterText=openQuarter;
   g.v1181OpenJuzChipText=openJuzChip;
   g.v1181OpenSurahReviewChip=openSurahReviewChip;
-  app().RevisionQuranText={rangeForSection,segments,openSection,openQuarter,openJuzChip,openSurahReviewChip};
+  app().RevisionQuranText={rangeForSection,segments,openSection,openQuarter,openQuarterSpan,openJuzChip,openSurahReviewChip};
   if(typeof module!=='undefined'&&module.exports)module.exports={segments};
 })(globalThis);
