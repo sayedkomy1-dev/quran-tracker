@@ -49,3 +49,4 @@ body.imam-design-bridge :is(button,.btn,.quick-action){touch-action:manipulation
 }
 @media(prefers-reduced-motion:reduce){body.imam-design-bridge #pg-session :is(button,.btn){transition:none;animation:none}}
 @media print{.ia8-teacher-status,.ia8-session-toolbar{display:none}}
+.ia8-teacher-status [data-ia8-save][data-level=pending]{color:var(--ui-warn,#8a5a00)}

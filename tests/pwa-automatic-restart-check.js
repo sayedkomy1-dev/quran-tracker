@@ -23,7 +23,7 @@ assert(app.includes('60*60*1000'),'resume worker checks throttled');
 assert(app.includes("ImamBootHealth?.log('sw-reload-approved')"));
 assert(index.includes('showRestartDiagnostics()')&&index.includes('pwaRestartDiagnostics'));
 assert(index.indexOf('boot-health.js')<index.indexOf('offline-bootstrap.js'));
-assert(swSrc.includes("'./js/core/boot-health.js?v=11.12.1-beta.43'"));
+assert(swSrc.includes("'./js/core/boot-health.js?v=11.12.1-beta.44'"));
 // The shell must be able to reach a waiting worker without a tap, and a release
 // that is live on the server must be noticed even when the browser would keep
 // the old copy in its HTTP cache.

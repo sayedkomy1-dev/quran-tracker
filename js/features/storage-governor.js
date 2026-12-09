@@ -69,7 +69,14 @@
   async function cleanSafeCaches(){
     // Never ask an older controlling worker to clean caches for a newer shell.
     const info=await readActiveWorkerVersion();
-    if(!String(info.offlineStage||'').includes('5.7-storage-audio-portal-rc13')||!String(info.cache||'').endsWith('-rc13-storage-audio-portal'))throw new Error('SERVICE_WORKER_VERSION_MISMATCH');
+    // The controlling worker must belong to the same release as this page. Compare the
+    // versions the two sides actually run instead of a frozen stage literal, which drifted
+    // once the stage names moved on and made this button refuse to work for good.
+    const pageVersion=String(g.document?.querySelector?.('meta[name="application-version"]')?.content||'').trim();
+    const workerVersion=String(info.version||'').trim();
+    const cacheName=String(info.cache||'');
+    if(!workerVersion||!cacheName.startsWith(APP_CACHE_PREFIX))throw new Error('SERVICE_WORKER_VERSION_MISMATCH');
+    if(pageVersion&&workerVersion!==pageVersion)throw new Error('SERVICE_WORKER_VERSION_MISMATCH');
     return sendWorker('IMAM_STORAGE_SAFE_CLEAN');
   }
   async function requestPersistence(){
@@ -133,7 +140,7 @@
     catch(err){console.warn('[storage governor] automatic safe cache cleanup skipped',err);return false;}
   }
   async function refresh(eventOrIncludeAudio){const includeAudio=eventOrIncludeAudio===true||!!eventOrIncludeAudio?.type;const button=$('imamStorageRefresh');if(button)button.disabled=true;try{let report=await inspect({includeAudio});if(await autoCleanAtCritical(report))report=await inspect({includeAudio});paint(report);notifyPressure(report);return report;}catch(e){const s=$('imamStorageSummary');if(s)s.textContent='تعذر فحص التخزين حاليًا.';throw e;}finally{if(button)button.disabled=false;}}
-  async function cleanFromUI(){const b=$('imamStorageClean');if(b)b.disabled=true;const status=$('imamStorageActionStatus');try{const result=await cleanSafeCaches();if(status)status.textContent=`اكتمل التنظيف الآمن: حذف ${result.deletedOldCaches||0} كاش قديم وإزالة ${result.trimmedRuntimeEntries||0} عنصر تشغيل مؤقت. لم تُمس التلاوات أو البيانات التعليمية.`;await refresh(true);}catch(e){if(status)status.textContent=e.message==='SERVICE_WORKER_NOT_ACTIVE'?'خدمة التطبيق غير جاهزة بعد. أعد فتح التطبيق ثم حاول مرة أخرى.':e.message==='SERVICE_WORKER_VERSION_MISMATCH'?'نسخة خدمة التطبيق لم تُحدّث بعد إلى RC13؛ حدّث التطبيق أولًا. لم يتم حذف أي كاش.':'تعذر التنظيف الآمن؛ لم يتم حذف بيانات المستخدم.'; }finally{if(b)b.disabled=false;}}
+  async function cleanFromUI(){const b=$('imamStorageClean');if(b)b.disabled=true;const status=$('imamStorageActionStatus');try{const result=await cleanSafeCaches();if(status)status.textContent=`اكتمل التنظيف الآمن: حذف ${result.deletedOldCaches||0} كاش قديم وإزالة ${result.trimmedRuntimeEntries||0} عنصر تشغيل مؤقت. لم تُمس التلاوات أو البيانات التعليمية.`;await refresh(true);}catch(e){if(status)status.textContent=e.message==='SERVICE_WORKER_NOT_ACTIVE'?'خدمة التطبيق غير جاهزة بعد. أعد فتح التطبيق ثم حاول مرة أخرى.':e.message==='SERVICE_WORKER_VERSION_MISMATCH'?'خدمة التطبيق على نسخة مختلفة عن هذه الصفحة؛ أعد فتح التطبيق حتى تكتمل التحديثات ثم أعد المحاولة. لم يتم حذف أي كاش.':'تعذر التنظيف الآمن؛ لم يتم حذف بيانات المستخدم.'; }finally{if(b)b.disabled=false;}}
   async function persistFromUI(){const status=$('imamStorageActionStatus'),b=$('imamStoragePersist');if(b)b.disabled=true;try{const r=await requestPersistence();if(status)status.textContent=!r.supported?'هذا المتصفح لا يدعم طلب حماية التخزين.':r.granted?'وافق المتصفح على حماية التخزين من الإزالة التلقائية.':'لم يمنح المتصفح الحماية الدائمة؛ سنظل نراقب المساحة ونحافظ على البيانات.';await refresh(true);}finally{if(b)b.disabled=false;}}
   async function moveLegacyFromUI(){
     const b=$('imamStorageLegacyMove'),status=$('imamStorageActionStatus');

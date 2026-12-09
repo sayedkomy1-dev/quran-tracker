@@ -601,6 +601,7 @@ async function fetchRemoteRevision(){
   try{const r=await callAccountSyncRpc('account_sync_revision_v1',{});const v=Number(Array.isArray(r)?r[0]:r);return Number.isFinite(v)?v:null;}
   catch(e){if(/HTTP (400|404)|PGRST202|account_sync_revision_v1/i.test(String(e?.message||e)))V8.revisionRpcMissing=true;return null;}
 }
+globalThis.ImamSyncInfo=function(){try{const s=settings.sync||{};return{auto:!!s.auto,lastPush:s.lastPush||'',lastPull:s.lastPull||'',revision:Number(s.serverRevision)||0,pending:!!V8.rc30Pending,valid:(typeof syncConfigValid==='function'?!!syncConfigValid():false)};}catch(_){return null;}};
 async function pullRemoteIntoLocal(opts={}){
   const actor=rc30Actor();rc30AssertActor(actor);
   if(opts.cheap&&settings.sync.lastSyncedFp&&Number(settings.sync.serverRevision)>0){

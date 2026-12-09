@@ -46,6 +46,13 @@
   const host=$('v9SessionFooter')||$('sesContent');if(!host)return;
   let item=$('ia31ActionStatus');if(!item){item=d.createElement('p');item.id='ia31ActionStatus';item.className='ia31-action-status';item.setAttribute('role','status');item.setAttribute('aria-live','polite');host.append(item);}
   item.className='ia31-action-status '+(type||'info');item.textContent=text;
+  const stale=item.querySelector('.ia31-actions');if(stale)stale.remove();
+  if(type==='error'){
+   const row=d.createElement('span');row.className='ia31-actions';
+   const retry=d.createElement('button');retry.type='button';retry.className='ia31-retry';retry.textContent='إعادة المحاولة';retry.onclick=()=>{try{g.saveSession?.();}catch(_){}};
+   const exp=d.createElement('button');exp.type='button';exp.className='ia31-export';exp.textContent='تصدير JSON';exp.onclick=()=>{try{g.exportData?.();}catch(_){}};
+   row.append(retry,exp);item.append(row);
+  }
  }
  function wrapAction(name,type){
   const original=g[name];if(typeof original!=='function'||original.__ia31Wrapped)return;

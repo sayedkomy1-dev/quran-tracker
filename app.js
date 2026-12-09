@@ -1,4 +1,4 @@
-// WLQ_RELEASE_11.12.1-beta.43 — Account-independent app version and safe upgrade hotfix.
+// WLQ_RELEASE_11.12.1-beta.44 — Account-independent app version and safe upgrade hotfix.
 
 'use strict';
 
@@ -1336,7 +1336,7 @@ function onSesSt(){
 
   draftSuspend=true;
   if(existing) applySessionToEditor(existing);
-  const restored=restoreDraft(existing);
+  if(typeof clearSessionDirty==='function')clearSessionDirty();const restored=restoreDraft(existing);
   draftSuspend=false;
   if(restored) setDraftState('تم استعادة مسودة أحدث','editing');
   else if(existing) setDraftState('تعديل حصة مسجلة','editing');
@@ -1422,9 +1422,22 @@ function captureDraft(){
   ['new','rec','far'].forEach(k=>{fields[k]={surah:document.getElementById(k+'-s')?.value||'',from:document.getElementById(k+'-f')?.value||'',to:document.getElementById(k+'-t')?.value||'',full:!!document.getElementById(k+'-full')?.checked};});
   return {savedAt:new Date().toISOString(),editingSessionId,sesStatus,secOn:{...secOn},grades:{...grades},prevGrades:{...prevGrades},juzChips:[...juzChips],notes:document.getElementById('sesNotes')?.value||'',fields};
 }
+let sessionDirty=false;
+function markSessionDirty(){
+  if(sessionDirty)return;
+  sessionDirty=true;
+  try{document.dispatchEvent(new Event('imam:session-dirty'));}catch(_){}
+}
+function clearSessionDirty(){
+  if(!sessionDirty)return;
+  sessionDirty=false;
+  try{document.dispatchEvent(new Event('imam:session-clean'));}catch(_){}
+}
+globalThis.ImamSessionDirty=function(){return sessionDirty;};
 function scheduleDraftSave(){
   if(draftSuspend)return;
   const key=draftKey();if(!key)return;
+  if(typeof markSessionDirty==='function')markSessionDirty();
   setDraftState('حفظ تلقائي…','editing');
   clearTimeout(draftTimer);draftTimer=setTimeout(saveDraftNow,450);
 }
@@ -1456,7 +1469,7 @@ function restoreDraft(existing){
     const raw=localStorage.getItem(key);if(!raw)return false;
     const d=JSON.parse(raw);
     if(existing&&new Date(d.savedAt||0)<=new Date(existing.updatedAt||existing.date||0))return false;
-    applyDraft(d);return true;
+    applyDraft(d);if(typeof markSessionDirty==='function')markSessionDirty();return true;
   }catch(e){return false;}
 }
 function clearDraft(){
@@ -3036,7 +3049,7 @@ function onSesSt(){
   }else rb.style.display='none';
   draftSuspend=true;
   if(existing)applySessionToEditor(existing);
-  const restored=restoreDraft(existing);
+  if(typeof clearSessionDirty==='function')clearSessionDirty();const restored=restoreDraft(existing);
   if(!existing&&!restored)autoSuggestSections();
   draftSuspend=false;
   if(restored)setDraftState('تم استعادة مسودة أحدث','editing');
@@ -3144,7 +3157,7 @@ function saveSession(opts={}){
   const core={id:existing?.id||makeId('ses'),studentId:sid,sessionDate:dateKey,date:existing?.date||makeSessionISO(dateKey),status:sesStatus,createdAt:existing?.createdAt||now,updatedAt:now,source:'session',completed:true,...data,...(attendance?.fields||{})};core.summary=buildSumText(core);
   if(existing){const idx=sessions.findIndex(x=>x.id===existing.id);sessions[idx]=core;}else sessions.push(core);editingSessionId=core.id;
   if(save()===false){if(existing){const idx=sessions.findIndex(x=>x.id===core.id);if(idx>=0)sessions[idx]=existing;}else sessions=sessions.filter(x=>x.id!==core.id);editingSessionId=existing?.id||null;toast('تعذر حفظ الحصة على الجهاز، احتفظ ببيانات المسودة وحاول مرة أخرى','error');return null;}
-  clearDraft();const btn=document.getElementById('saveSessionBtn');if(btn)btn.textContent='💾 تحديث الحصة';setDraftState('تم حفظ الحصة ✓','saved');
+  clearDraft();if(typeof clearSessionDirty==='function')clearSessionDirty();const btn=document.getElementById('saveSessionBtn');if(btn)btn.textContent='💾 تحديث الحصة';setDraftState('تم حفظ الحصة ✓','saved');
   if(!opts.silent){vibrate([50,25,100]);toast(existing?'تم تحديث الحصة بنجاح ✓':'تم حفظ الحصة بنجاح ✓','success');}if(sesStatus==='حضر'&&data.juz&&grades.juz==='ممتاز'&&!opts.noCelebrate)setTimeout(celebrate,350);renderHome();return core;
 }
 function fillFromLast(){
@@ -3533,7 +3546,7 @@ function onSesSt(){
   const rb=document.getElementById('repeatBar');if(prev&&(prev.new||prev.rec||prev.far||prev.juz||prev.surahReview)){const d=new Date(prev.date).toLocaleDateString('ar-EG',{month:'short',day:'numeric'});document.getElementById('repeatHint').textContent=`آخر حصة: ${d} — اضغط لملء الحقول`;rb.style.display='flex';}else rb.style.display='none';
   draftSuspend=true;if(existing)applySessionToEditor(existing);
   globalThis.ImamAbsenceMakeup?.setRecord(existing);
-  const restored=restoreDraft(existing);draftSuspend=false;
+  if(typeof clearSessionDirty==='function')clearSessionDirty();const restored=restoreDraft(existing);draftSuspend=false;
   globalThis.ImamAbsenceMakeup?.render({studentId:curStId,dateKey,status:sesStatus,records:sessions,existing});
   if(restored)setDraftState('تم استعادة مسودة أحدث','editing');else if(existing)setDraftState('تعديل حصة مسجلة','editing');else setDraftState(prev?'قيّم التسميع وسيُقترح التكليف التالي تلقائياً':'جاهز — ابدأ بإدخال التكليف','saved');
 }

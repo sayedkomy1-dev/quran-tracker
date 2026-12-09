@@ -39,3 +39,6 @@ body.imam-design-bridge #pg-session :is(.ia31-student-details>summary,.ia30-next
 }
 @media(min-width:651px){body.imam-design-bridge #pg-session .ia30-step-next{position:static;}}
 @media(prefers-reduced-motion:reduce){body.imam-design-bridge #pg-session .ia30-step-next{transition:none;}}
+body.imam-design-bridge #pg-session .ia31-action-status .ia31-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+body.imam-design-bridge #pg-session .ia31-action-status .ia31-actions button{font:inherit;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #c5decf;background:#fff;color:#174734;cursor:pointer}
+body.imam-design-bridge #pg-session .ia31-action-status .ia31-actions .ia31-retry{background:#174734;color:#fff;border-color:#174734}

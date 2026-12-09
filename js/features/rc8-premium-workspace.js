@@ -37,9 +37,17 @@
    const wizard=$('v9SessionSteps');if(wizard)wizard.insertAdjacentElement('afterend',flow);else outer.insertAdjacentElement('afterend',flow);
    function update(){
      const health=g.ImamApp?.SaveHealth;
-     if(health){saved.dataset.level=health.ok?'good':'error';saved.textContent=health.ok?'✓ محفوظ محليًا على الجهاز':'تعذر الحفظ المحلي — لا تغلق الحصة';}
+     const dirty=typeof g.ImamSessionDirty==='function'?!!g.ImamSessionDirty():false;
+     if(health&&health.ok===false){saved.dataset.level='error';saved.textContent='تعذر الحفظ المحلي — بياناتك في المسودة، أعد المحاولة';}
+     else if(dirty){saved.dataset.level='pending';saved.textContent='مسودة غير محفوظة — الحصة لم تُحفظ بعد';}
+     else{saved.dataset.level='good';saved.textContent='✓ محفوظة على الجهاز';}
      const online=g.navigator?.onLine!==false;net.dataset.level=online?'online':'offline';
-     net.textContent=online?'● الجهاز متصل — المزامنة منفصلة':'○ دون إنترنت — البيانات محلية';
+     const sync=typeof g.ImamSyncInfo==='function'?g.ImamSyncInfo():null;
+     if(!online)net.textContent='○ دون إنترنت — التغييرات تُحفظ على الجهاز فقط';
+     else if(sync&&sync.auto===false)net.textContent='● متصل — المزامنة التلقائية غير مفعّلة، ارفع النسخة من الإعدادات';
+     else if(sync&&sync.pending)net.textContent='● متصل — تغييرات بانتظار الرفع';
+     else if(sync&&sync.lastPush)net.textContent='● متصل — آخر رفع '+new Date(sync.lastPush).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+     else net.textContent='● متصل — لم يُرفع شيء بعد';
      const key=page.getAttribute('data-ia-session-step')||'assessment';
      const idx=steps.indexOf(key);counter.textContent=`${Math.max(1,idx+1)} من 4 · ${stepNames[key]||'التسميع'}`;
      const student=$('sesSt')?.selectedOptions?.[0]?.textContent?.trim();
@@ -47,6 +55,10 @@
    }
    d.addEventListener('imam:local-save',update);
    d.addEventListener('imam:local-save-failed',update);
+   d.addEventListener('imam:session-dirty',update);
+   d.addEventListener('imam:session-clean',update);
+   page.addEventListener('input',update);
+   page.addEventListener('change',update);
    g.addEventListener?.('online',update);g.addEventListener?.('offline',update);
    $('sesSt')?.addEventListener('change',update);
    if(g.MutationObserver){
