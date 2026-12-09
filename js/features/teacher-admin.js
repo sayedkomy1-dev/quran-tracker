@@ -21,7 +21,7 @@
   const BASE_FIELDS='user_id,email,display_name,role,status,created_at,approved_at';
   const PHONE_FIELDS=BASE_FIELDS+',phone,phone_verified_at,phone_verified_via';
 
-  let card=null,rows=[],phoneColumns=true,settings=null,verifyNumber='',busy=false,pollTimer=null,lastError='';
+  let card=null,rows=[],phoneColumns=true,settings=null,verifyNumber='',settingsMissing=false,busy=false,pollTimer=null,lastError='';
 
   function client(){return g.WeLiveQuranAuth?.getClient?.()||null;}
   function access(){return g.WeLiveQuranAuth?.getAccess?.()||null;}
@@ -88,7 +88,13 @@
     return verifyNumber;
   }
   async function fetchSettings(){
-    try{settings=await rpc('app_owner_settings_get');}catch(err){settings=null;}
+    try{settings=await rpc('app_owner_settings_get');settingsMissing=false;}
+    catch(err){
+      settings=null;
+      // Before the SQL is applied the RPC does not exist; hide the field rather
+      // than offer a button that cannot work.
+      settingsMissing=/does not exist|schema cache|PGRST202|Could not find the function/i.test(String(err?.message||err||''));
+    }
     return settings;
   }
   function summaryHtml(){
@@ -136,6 +142,7 @@
     return sorted.map(rowHtml).join('')||'<div class="wta-empty">لا يوجد مستخدمون.</div>';
   }
   function settingsHtml(){
+    if(settingsMissing)return '';
     const configured=Boolean(digits(settings?.whatsapp_verify_number));
     return `<div class="wta-settings"><label for="wtaWaNumber" style="font-size:12px;font-weight:700">رقم واتساب الأكاديمية (يُستقبل عليه كود التحقق):</label>
       <input id="wtaWaNumber" type="tel" inputmode="tel" placeholder="2010xxxxxxxx" value="${esc(settings?.whatsapp_verify_number||'')}">

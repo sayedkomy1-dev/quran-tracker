@@ -9,7 +9,7 @@
 // Compatibility marker for Tahfeez Stage 1 offline checks: './guardian-tahfeez.css?v=11.2.0-s1.1' | './js/features/guardian-tahfeez.js?v=11.2.0-s1.1'
 // Compatibility markers for historical static regression checks: quran-pwa-v11.2.0-error1.1 | uiStage:'11.2-error-marking-1.1' | './js/features/teacher-error-marking.js?v=beta48-banner'
 // Stage 1 compatibility: quran-pwa-v11.5.0-student-finance1 ./student-finance.css?v=11.5.0-s1 ./js/features/student-finance.js?v=11.5.0-s1
-const CACHE_NAME = 'quran-pwa-v11.12.1-beta.48-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow' + '-rc30-1-roster-delete-repair' + '-rc30-1-local-tombstone-backup' + '-rc30-2-update-detection-voice-share';
+const CACHE_NAME = 'quran-pwa-v11.12.1-beta.49-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow' + '-rc30-1-roster-delete-repair' + '-rc30-1-local-tombstone-backup' + '-rc30-2-update-detection-voice-share';
 // Review5 candidate cache is separate from installed Review4; failed installation keeps the old shell.
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
@@ -17,7 +17,7 @@ const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3'
 const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
-const APP_VERSION = '11.12.1-beta.48';
+const APP_VERSION = '11.12.1-beta.49';
 const SUPABASE_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 // Never populate a new release's essential code from an old offline cache.
 // A temporarily unreachable deployment must leave the previous worker active.
@@ -97,7 +97,7 @@ const CRITICAL_FRESH_SHELL = [
   './js/features/teacher-correction-document.js?v=11.7.4.5',
   './js/features/guardian-tahfeez.js?v=beta29-rc17',
   './js/features/guardian-tahfeez.js?v=beta29-rc17',
-  './manifest.json?v=11.12.1-beta.48',
+  './manifest.json?v=11.12.1-beta.49',
   './guardian-manifest.json?v=11.2.0-s4.1',
   './academy-mushaf.html',
   './css/platform/academy-mushaf.css?v=11.12.1-beta.27-hd-only',
@@ -148,9 +148,9 @@ const CRITICAL_FRESH_SHELL = [
   './js/features/error-followup-engine.js?v=11.12.1-beta.27-error-followup-candidate',
   './error-followup.css?v=11.12.1-beta.27-error-followup-candidate',
   './app.js?v=beta48-banner',
-  './js/core/runtime.js?v=11.12.1-beta.48',
-  './js/core/boot-health.js?v=11.12.1-beta.48',
-  './js/core/offline-bootstrap.js?v=11.12.1-beta.48',
+  './js/core/runtime.js?v=11.12.1-beta.49',
+  './js/core/boot-health.js?v=11.12.1-beta.49',
+  './js/core/offline-bootstrap.js?v=11.12.1-beta.49',
   './js/features/role-home.js?v=beta29-rc17',
   './js/features/supervisor-dashboard.js?v=rc30-3-ui-polish',
   './js/features/teacher-admin.js?v=teacher-admin-rc1',
@@ -336,9 +336,9 @@ const APP_SHELL = [
   './guardian-login.js?v=11.0.0',
   './js/features/quran-engine.js?v=11.0.0',
   './js/features/quran-structure.js?v=11.0.0',
-  './js/core/runtime.js?v=11.12.1-beta.48',
-  './js/core/boot-health.js?v=11.12.1-beta.48',
-  './js/core/offline-bootstrap.js?v=11.12.1-beta.48',
+  './js/core/runtime.js?v=11.12.1-beta.49',
+  './js/core/boot-health.js?v=11.12.1-beta.49',
+  './js/core/offline-bootstrap.js?v=11.12.1-beta.49',
   './js/core/mobile-navigation.js?v=11.12.1-beta.27',
   './js/features/v10-data.js?v=11.0.0',
   './js/features/recitation-carry.js?v=11.0.0',
@@ -349,7 +349,7 @@ const APP_SHELL = [
   './js/features/academy-workspaces.js?v=11.7.4-foundation',
   './privacy.html',
   './terms.html',
-  './manifest.json?v=11.12.1-beta.48',
+  './manifest.json?v=11.12.1-beta.49',
   './guardian-manifest.json?v=11.2.0-s4.1',
   './favicon.png',
   './icon-96.png',
@@ -464,8 +464,8 @@ const CORE_SHELL = [
   './revision-quran-text.css?v=11.8.1',
   './js/features/revision-quran-text.js?v=11.8.1',
   './auth.js?v=beta28-rc13',
-  './js/core/runtime.js?v=11.12.1-beta.48',
-  './js/core/offline-bootstrap.js?v=11.12.1-beta.48',
+  './js/core/runtime.js?v=11.12.1-beta.49',
+  './js/core/offline-bootstrap.js?v=11.12.1-beta.49',
 
   './maqraa.webmanifest?v=beta29-rc17',
   './js/features/quran-reciter-registry.js?v=beta29-rc17',
@@ -822,7 +822,7 @@ self.addEventListener('notificationclick', event => {
 
 self.addEventListener('message', event => {
   if(event.data==='SKIP_WAITING')self.skipWaiting();
-  if(event.data==='GET_VERSION'&&event.ports?.[0])event.ports[0].postMessage({version:APP_VERSION,cache:ACTIVE_CACHE_NAME,offlineStage:'5.9-guardian-home-recitation-rc17-offline-outbox',uiStage:'11.12.1-beta.48-rc17-integrated-offline-teaching'});
+  if(event.data==='GET_VERSION'&&event.ports?.[0])event.ports[0].postMessage({version:APP_VERSION,cache:ACTIVE_CACHE_NAME,offlineStage:'5.9-guardian-home-recitation-rc17-offline-outbox',uiStage:'11.12.1-beta.49-rc17-integrated-offline-teaching'});
   if(event.data?.type==='IMAM_STORAGE_SAFE_CLEAN'&&event.ports?.[0]){
     const port=event.ports[0];
     event.waitUntil((async()=>{
