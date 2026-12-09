@@ -485,7 +485,7 @@ a5621b720d653801b0475f1b58786b1f9ab7ccdd0e46a8f0ee845e2dc253fcdf  ./imam-board-d
 03345b61e6cbe1fe97225df1518d1f515110c970558a477468195db71f4340fb  ./imam-makeup-agenda.css
 ab43bcc77b04737e386edfcaef421a461c34b86864e6727d3c12222fb1612ed3  ./imam-smart-board.css
 4846b74dfd4aebb06a1844a43fa591c0e388642c5caf2a1f829512a46e4328cc  ./imam-teaching-insights.css
-2a126c7f629c92691ccfdedc28dbb4fce3f8d42b0e4c5ed613589aa1e484497b  ./index.html
+e439e490dcaee75f821bcb33108b6f56818d96fcf1fa4187e645883f3f861887  ./index.html
 47ce4d055146c84c6c71ef1029f8e029112dba8ea016ce13f096a1754bea7608  ./integrated-teacher-brief.css
 1d9d25c946c65c747d64a983daabe810df50f62b06011075074864e7a540de40  ./js/core/boot-health.js
 c75ba2bd9578a52755e58ea22687299960ff68da1ccd08760fbd1facdcaa279b  ./js/core/mobile-navigation.js
@@ -544,7 +544,7 @@ d5f9447027677ea3c230c991f9968ca75f74fb6226f6ddcfe4886e8818a38758  ./js/features/
 4433a83e3d931dc98e91f2524ef1b500598ccf501c361e62d46c43a7f9216ec7  ./js/features/rc10-teacher-fast-path.js
 a293b0ad86db838618397acfbdf7f8367483ee45977605fd2ac7f31f4ae446f4  ./js/features/rc11-teacher-flow.js
 decb747eb57253390ae8de208947dbe16c4cc11c1ffe8b42b702caea89c5eb3b  ./js/features/rc3-experience.js
-4d2903afcf28142deefc5d7dcce981713f9f280f030a6064c038228b691faa4e  ./js/features/rc8-premium-workspace.js
+e1982dd2192c3a99d1d724a05c3e66ee5193f115b45865971ae32dea4b045ed3  ./js/features/rc8-premium-workspace.js
 7e22c67e450b637e367d00ca4ab0ce2b225ce022054a35f1ffde3ddd9402ab7b  ./js/features/rc9-lesson-flow.js
 156b97975c649282746e98c0a4c515572751fd58c924eeda451ef2ab29081173  ./js/features/recitation-carry.js
 60b3781ea69a00972316965ede0df4c3c6d35d57e7943c49cda06647d19d115a  ./js/features/revision-quran-text.js
@@ -572,7 +572,7 @@ ca76b47aca5c2b391895e4396b5f7a24aad0c6d4cc208b8476cbc52882792ca4  ./js/features/
 f6103d7d78c4bd460e090eabe616f9e422d97e3b5b9d663d92b470ec1767afb6  ./manifest.json
 61b59d2d9bd1a44b2d833cd9705eb077e7af25ce006fba3e75673d3f33711e1c  ./maqraa.html
 c42287c90742813c63bcb99043537358f028c2c3313f57eb1f836d9e92b5979d  ./maqraa.webmanifest
-705bff96cfaf78ead8e424f18b2446b001085af2dd11c6d138d90de1f3cd73d0  ./package.json
+5bf336b2fc06653e24b2ce125992f9d697225edd609e8934623814e0cf8838be  ./package.json
 006233681e5b9057b512f30a2d188752516a20b1d0c3728d5f463922d2c2e255  ./placement-center-1191.css
 714c0006dae19e65c61e5a4e353adc0e89317871d33ddbf4425dc48cdde72a80  ./privacy.html
 c328381c6471d948a58ff4542ada95bc77bebe7c3ac2842cc0faab347fd591cc  ./progress-bridge-1111.css
@@ -703,6 +703,7 @@ a6abfb0083829f77ed72a7c84a77b304871e30edbaf247cd778d3dcc9f8854cc  ./tests/beta28
 750db4c59227e424f0434eae5c7ec9a92e6ada5b0229ee9387ac54c1316baf58  ./tests/beta29-integrated-feature-contract.js
 d4509ae4b5b323e7a3f0c999a933591fd4486c48776f6cb9bd733c953c226c6d  ./tests/beta44-honest-labels-check.js
 4769fd244ef13240ebcae03c0cabef9d8c62b50536ad6d589a8eca9de43db953  ./tests/beta44-honest-labels-runtime-check.js
+d343cc9601d8eed89a37ff47b56b44facfe3aa9d6ece54e5c117c4e164794241  ./tests/beta45-always-on-sync-check.js
 6a0667e9d1f3db486ecc2f411e3a6c12a924b24a2ee2fcb643638d0856144852  ./tests/board-visual-fixture.html
 469a45fa05b13fd9c84c6ffb9db2a0f909118e403ec5956023a2bfc5fc083e29  ./tests/certificates-inspector-stage1-check.js
 7177668b6cf8bc70d3846b1309e54af3c0c6f4a945609e91fb261fbb404f95dc  ./tests/circle-analytics-check.js
@@ -813,5 +814,5 @@ a409529f24ba766188f97e1913cf3b5c89fe8d2b3991c65e1c014fcdc4106539  ./tests/v11-pr
 c6d17354f3fd48aa82a42e33d9aa538969c6e0a74b116db6c5693bbd6c6b5823  ./tests/version-debt-beta11-check.js
 6bf2ddc51edfa02e54e1baa1bd078f37de3c9cbe7e83c9f87b32c583f84ea6b7  ./ux-guidance.css
 06e305a1222d8eba6ae1d32f165377b04aca412a84866d66b1455e0cb4c19f50  ./v10.js
-32dfe17ffd82233660405c876711fa94ebb6baefd1e73ac528a572a85be788d9  ./v8.js
+6a8bfa9d996f26f98174b4058e07e8d7bda4baf9e227e0610aaf07d50438355d  ./v8.js
 8a4f07162721d0ebbde5763830db254cc5f371ee652d4e00bd90ef37fcda0993  ./v9.js

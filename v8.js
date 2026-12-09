@@ -108,7 +108,8 @@ function migrateV8Data(){
   const syncCore=globalThis.WLQSyncCore;
   if(syncCore?.normalizeTombstones){const normalized=syncCore.normalizeTombstones(settings.syncTombstones);if(JSON.stringify(normalized)!==JSON.stringify(settings.syncTombstones||{}))changed=true;settings.syncTombstones=normalized;}
   for(const list of [students,sessions,tasks])for(const item of list){if(item&&!item.updatedByDevice){item.updatedByDevice=settings.sync.deviceId;changed=true;}}
-  if(!settings.sync.rc30AutoConfigured){settings.sync.rc30AutoConfigured=true;settings.sync.auto=true;changed=true;}
+  if(!settings.sync.rc30AutoConfigured){settings.sync.rc30AutoConfigured=true;changed=true;}
+  if(settings.sync.auto!==true){settings.sync.auto=true;changed=true;}
   settings.schemaVersion=SCHEMA_VERSION;
   return changed;
 }
@@ -452,12 +453,12 @@ function renderV8Settings(){
   const w=settings.weeklyGoals||{},account=globalThis.WeLiveQuranAuth?.getAccess?.();
   const map={goalNewAyat:w.newAyat??40,goalReviews:w.reviews??6,goalSessions:w.sessions??8,goalAttendance:w.attendance??8,syncAccount:account?.email||'',syncPassphrase:settings.sync?.passphrase||''};
   Object.entries(map).forEach(([id,v])=>{const el=document.getElementById(id);if(el&&document.activeElement!==el)el.value=v;});
-  const a=document.getElementById('syncAuto');if(a)a.checked=!!settings.sync?.auto;renderSecurityStatus();renderSyncStatus();renderAutoBackupStatus();
+  const a=document.getElementById('syncAuto');if(a)a.checked=true;renderSecurityStatus();renderSyncStatus();renderAutoBackupStatus();
 }
 function saveV8Settings(){
   const num=(id,def,max)=>v8Clamp(document.getElementById(id)?.value??def,0,max);
   settings.weeklyGoals={newAyat:num('goalNewAyat',40,5000),reviews:num('goalReviews',6,500),sessions:num('goalSessions',8,500),attendance:num('goalAttendance',8,500)};
-  settings.sync={...(settings.sync||{}),mode:'account',id:'',authSecret:'',passphrase:document.getElementById('syncPassphrase')?.value||'',auto:!!document.getElementById('syncAuto')?.checked};
+  settings.sync={...(settings.sync||{}),mode:'account',id:'',authSecret:'',passphrase:document.getElementById('syncPassphrase')?.value||'',auto:true};
   save();renderWeeklyGoals();renderSyncStatus();if(settings.sync.auto)scheduleCloudPush();
 }
 async function hashText(v){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(v)));return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');}

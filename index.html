@@ -808,7 +808,7 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
     <div class="fld"><label>الحساب الحالي</label><input type="text" id="syncAccount" readonly></div>
     <div class="fld"><label>كلمة تشفير النسخة السحابية</label><input type="password" id="syncPassphrase" autocomplete="new-password" placeholder="8 أحرف على الأقل — احتفظ بها لاستعادة البيانات على جهاز جديد" oninput="saveV8Settings()"></div>
     <p class="txt-mut" style="font-size:11px">عند فتح الحساب على جهاز جديد، اكتب نفس كلمة التشفير ثم اختر «تنزيل ودمج». لا يتم إرسال كلمة التشفير إلى Supabase.</p>
-    <label class="switch-line"><input type="checkbox" id="syncAuto" onchange="saveV8Settings()"><span>مزامنة تلقائية آمنة بعد التغييرات</span></label>
+    <p class="txt-mut" id="syncAlwaysOn" style="font-size:12px">المزامنة التلقائية مفعّلة دائمًا لكل حساب، ولا يمكن إيقافها من أي جهاز.</p>
     <div class="settings-actions mt8"><button class="btn btn-g btn-sm" onclick="pushCloudSync()">⬆️ رفع نسخة مشفرة</button><button class="btn btn-out btn-sm" onclick="pullCloudSync()">⬇️ تنزيل ودمج</button></div>
     <div id="syncStatus" class="txt-mut mt8"></div>
   </div>
