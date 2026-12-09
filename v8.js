@@ -17,7 +17,7 @@ const V8_PASS_GRADES=new Set(['ممتاز','جيد جداً','جيد']);
 const V8={
   inited:false,sessionErrors:[],voiceNoteId:'',pendingVoiceBlob:null,mediaRecorder:null,mediaChunks:[],recordStartedAt:0,
   quranRange:null,quranVerses:[],quranAudioQueue:[],quranAudioIndex:-1,quranFetchController:null,quranObjectURL:'',
-  backupTimer:null,syncTimer:null,syncing:false,lastSyncWrite:0,hiddenAt:0,lockOpen:false,webAuthnChallenge:null,
+  backupTimer:null,syncTimer:null,syncing:false,keyProvisioning:false,lastSyncWrite:0,hiddenAt:0,lockOpen:false,webAuthnChallenge:null,
   currentReportPrint:null
 };
 
@@ -458,7 +458,7 @@ function renderV8Settings(){
 function saveV8Settings(){
   const num=(id,def,max)=>v8Clamp(document.getElementById(id)?.value??def,0,max);
   settings.weeklyGoals={newAyat:num('goalNewAyat',40,5000),reviews:num('goalReviews',6,500),sessions:num('goalSessions',8,500),attendance:num('goalAttendance',8,500)};
-  settings.sync={...(settings.sync||{}),mode:'account',id:'',authSecret:'',passphrase:document.getElementById('syncPassphrase')?.value||'',auto:true};
+  settings.sync={...(settings.sync||{}),mode:'account',id:'',authSecret:'',passphrase:(document.getElementById('syncPassphrase')?.value||settings.sync?.passphrase||''),auto:true};
   save();renderWeeklyGoals();renderSyncStatus();if(settings.sync.auto)scheduleCloudPush();
 }
 async function hashText(v){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(v)));return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');}
@@ -670,10 +670,39 @@ async function pullCloudSync(opts={}){
   catch(e){renderSyncStatus('فشل التنزيل: '+(e.message||e),true);if(!opts.silent)v8Toast('تعذر تنزيل النسخة السحابية','error');return false;}finally{V8.syncing=false;if(V8.rc30Pending){V8.rc30Pending=false;if(settings.sync?.auto)scheduleCloudPush();}}
 }
 function scheduleCloudPush(){clearTimeout(V8.syncTimer);V8.syncTimer=setTimeout(()=>autoCloudSync(),5000);}
+// RC31: a teacher must never have to type a sync passphrase. The account keeps
+// one random key on the server; every device of that account reads the same key
+// back, so the first upload happens by itself and a second device can decrypt it.
+// An existing local passphrase is never overwritten. If the server function is
+// not deployed yet the call fails quietly and the manual field keeps working.
+async function rc30AutoProvisionSyncKey(){
+  try{
+    if(!globalThis.WeLiveQuranAuth?.isActive?.())return false;
+    if(String(settings.sync?.passphrase||'').length>=8){
+      if(!settings.sync.auto){settings.sync.auto=true;__IMAM_BASE__.save();}
+      return true;
+    }
+    if(navigator.onLine===false||V8.keyProvisioning)return false;
+    V8.keyProvisioning=true;
+    try{
+      const raw=await callAccountSyncRpc('app_sync_key_bootstrap_v1',{});
+      const key=String(Array.isArray(raw)?(raw[0]??''):(raw??'')).trim();
+      if(key.length<8)throw Error('SYNC_KEY_BOOTSTRAP_FAILED');
+      rc30AssertActor(rc30Actor());
+      settings.sync={...(settings.sync||{}),mode:'account',id:'',authSecret:'',passphrase:key,auto:true,keySource:'server'};
+      if(__IMAM_BASE__.save()===false)throw Error('LOCAL_SAVE_FAILED');
+      renderV8Settings();renderSyncStatus();
+      return true;
+    }finally{V8.keyProvisioning=false;}
+  }catch(e){
+    console.warn('[auto sync key]',e?.message||e);
+    return false;
+  }
+}
 async function autoCloudSync(){if(!settings.sync?.auto||!syncConfigValid()||navigator.onLine===false)return;await pushCloudSync({silent:true});}
 function rc30StartSync(){
   if(V8.rc30Started)return;V8.rc30Started=true;
-  const wake=()=>{scheduleAutoBackup();if(settings.sync?.auto)scheduleCloudPush();};
+  const wake=()=>{scheduleAutoBackup();if(settings.sync?.auto)scheduleCloudPush();rc30AutoProvisionSyncKey().catch(()=>{});};
   globalThis.addEventListener('online',wake);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake();});
   // RC30.4: periodic sync only while the tab is visible and the user was active in the last 5 minutes.
   V8.lastActivity=Date.now();

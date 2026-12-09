@@ -572,7 +572,7 @@ ca76b47aca5c2b391895e4396b5f7a24aad0c6d4cc208b8476cbc52882792ca4  ./js/features/
 f6103d7d78c4bd460e090eabe616f9e422d97e3b5b9d663d92b470ec1767afb6  ./manifest.json
 61b59d2d9bd1a44b2d833cd9705eb077e7af25ce006fba3e75673d3f33711e1c  ./maqraa.html
 c42287c90742813c63bcb99043537358f028c2c3313f57eb1f836d9e92b5979d  ./maqraa.webmanifest
-e60dd9bfe1916caa480210871bc5a9cd79ce9635dd4ac431451e6449aa3dc015  ./package.json
+e36192dda860ee9bc8b1e043cdae887e9b519c37039f5ee8f068064dd2b97471  ./package.json
 006233681e5b9057b512f30a2d188752516a20b1d0c3728d5f463922d2c2e255  ./placement-center-1191.css
 714c0006dae19e65c61e5a4e353adc0e89317871d33ddbf4425dc48cdde72a80  ./privacy.html
 c328381c6471d948a58ff4542ada95bc77bebe7c3ac2842cc0faab347fd591cc  ./progress-bridge-1111.css
@@ -630,6 +630,7 @@ e8df053de6fc84d46db83cf8bf4e4c16ff251d86dc8db1ae28c291faebe45031  ./sql/RC29_Com
 eba2bf317657b5068e6779586e668cc6040e13d1f0d4af04b4370bf5f5e302bc  ./sql/RC30_1_roster_permissions.sql
 f513b9c3ae0ae40b2180bd845292cdac073a9fdc09926ea1b85bf2a66bf64371  ./sql/RC30_4_sync_optimization.sql
 2762e0c547aed9cafee5825559c80d6c47fab4625b9ecd498ad1cb1691abd8ba  ./sql/RC30_sync_recovery_candidate.sql
+2b320af900545a88bf56f2160f9c072e50fc347138a88958de539f89280580a3  ./sql/RC31_auto_sync_key.sql
 70e4d1fd8544c25bedd4fd6428eb4d342eabdba35fcb949824a0f5eb14e33b74  ./sql/academic-progress-1111-OPTIONAL.sql
 b190b1331f117ff8fe4eb8439eb8500e35262d72c3c607bde4ed81070d2f980c  ./sql/academy-tenants-foundation.sql
 27ac552080bc4a581eba62b141968aa69f4449423da2d24dd6c8552839e44e25  ./sql/account-sync.sql
@@ -789,6 +790,7 @@ ea53e3bb44ef1bad0ca85f096a3aa03fc3694de70a12e35f1fff9704276a7941  ./tests/quran-
 62818fc58b339a62e0b5d8f66e403ecc8ada9a942ec32b64d00e10fb8437f71d  ./tests/rc30-4-sync-optimization-check.js
 b06edf2fe565d846b6fa5ec05744c2375a156f4495d4a5379c5e7b56d1bc2634  ./tests/rc30-5-storage-safety-check.js
 190ba03d441ef93509704639b50399cdb04686715459e1c27cbfd1ab88034304  ./tests/rc30-sync-recovery-check.js
+078114d0a265b9560306a2924be63b0cd092b8aac758ec22f5a496b15eb2c89b  ./tests/rc31-auto-sync-key-check.js
 1f9caa66a1bcdd6021aed913cc55e862253db4cb59fd21ab364c62ae089b19f4  ./tests/recitation-carry-check.js
 1d655d734e63eca9c1b7bfae474b3aab91f6ffbe29c2796139ac9b62535f8589  ./tests/release-consistency-beta16-check.js
 2dc5ecdf27e2692ff446b47bfcdf9ed62642a431cbfb5c8c660b198e22512da8  ./tests/repository-cleanup-stage1-check.js
@@ -816,5 +818,5 @@ a409529f24ba766188f97e1913cf3b5c89fe8d2b3991c65e1c014fcdc4106539  ./tests/v11-pr
 c6d17354f3fd48aa82a42e33d9aa538969c6e0a74b116db6c5693bbd6c6b5823  ./tests/version-debt-beta11-check.js
 6bf2ddc51edfa02e54e1baa1bd078f37de3c9cbe7e83c9f87b32c583f84ea6b7  ./ux-guidance.css
 06e305a1222d8eba6ae1d32f165377b04aca412a84866d66b1455e0cb4c19f50  ./v10.js
-6a8bfa9d996f26f98174b4058e07e8d7bda4baf9e227e0610aaf07d50438355d  ./v8.js
+e275c718cc3aa5a7fd3f6589fdf407ca8ba90184abe011988b9eac725d1c9a76  ./v8.js
 8a4f07162721d0ebbde5763830db254cc5f371ee652d4e00bd90ef37fcda0993  ./v9.js
