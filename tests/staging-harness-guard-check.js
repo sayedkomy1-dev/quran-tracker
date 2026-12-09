@@ -12,6 +12,13 @@ assert.match(src, /if \(url\.includes\(PROD_REF\)\) stop\(/, 'a production URL i
 assert.match(src, /if \(!url \|\| !key\) stop\(/, 'missing staging config is refused, not guessed');
 assert.doesNotMatch(src, /console\.log\((?:password|key|token)\b/, 'credentials are never printed');
 assert.match(src, /summary/, 'the run prints a summary object');
+assert.match(src, /function describe\(value\)/, 'values are described, never printed');
+assert.match(src, /sha256_8/, 'a key is identified by a short digest so two accounts can be compared without printing it');
+assert.match(src, /else if \(process\.argv\[i\] === '--roundtrip'\) roundtrip = true/, 'writing needs an explicit flag');
+assert.equal((src.match(/account_sync_push_v2/g) || []).length, 1, 'exactly one push call exists');
+assert.ok(src.indexOf('if (roundtrip) {') < src.indexOf('account_sync_push_v2'), 'the push lives inside the opt-in roundtrip block');
+assert.match(src, /ciphertext_contains_marker/, 'the run proves the ciphertext does not carry the plaintext');
+assert.match(src, /decrypt_with_wrong_key_fails/, 'the run proves a wrong key cannot open the snapshot');
 
 // Run it with the production URL and no network access needed: it must exit non-zero
 // before making a request.
