@@ -3717,7 +3717,19 @@ function broadcastPresetText(type){
     reminder:`السلام عليكم ورحمة الله وبركاته 🌿\n\nتذكير لولي أمر الطالب {{اسم_الطالب}}:\n[اكتب التذكير هنا]\n\nجزاكم الله خيرًا.\n${footer}`
   };return map[type]||map.general;
 }
-function personalizeBroadcast(text,st){const last=[...sessions].filter(x=>x.studentId===st.id&&x.status==='حضر').sort((a,b)=>new Date(b.date)-new Date(a.date))[0],level=last?gradeLabel(getAssessmentAverage(last)):'—',ayat=calcTotalAyat(st.id);return String(text||'').replace(/{{اسم_الطالب}}/g,st.name||'').replace(/{{اسم_ولي_الأمر}}/g,st.parent||'ولي الأمر').replace(/{{مستوى_التسميع}}/g,level).replace(/{{إجمالي_الآيات}}/g,`${ayat} آية`).replace(/{{نسبة_الحفظ}}/g,level).replace(/{{نسبة_الإنجاز}}/g,`${ayat} آية`).replace(/{{اسم_المحفظ}}/g,settings.name||'').replace(/{{اسم_الأكاديمية}}/g,settings.circle||ACADEMY_NAME);}
+function errorPositionText(ses){
+  const list=Array.isArray(ses&&ses.recitationErrors)?ses.recitationErrors:[];const clean=v=>String(v==null?'':v).trim();
+  const byChar=list.find(e=>clean(e&&e.charText));if(byChar)return clean(byChar.charText);
+  const byWord=list.find(e=>clean(e&&(e.word||e.text)));if(byWord)return clean(byWord.word||byWord.text);
+  const byNote=list.find(e=>clean(e&&e.notes));return byNote?clean(byNote.notes):'';
+}
+function personalizeBroadcast(text,st){
+  const last=[...sessions].filter(x=>x.studentId===st.id&&x.status==='حضر').sort((a,b)=>new Date(b.date)-new Date(a.date))[0],level=last?gradeLabel(getAssessmentAverage(last)):'—',ayat=calcTotalAyat(st.id);
+  const newSection=last&&last.new?fmtSection(last.new):'',errPos=errorPositionText(last);
+  let base=String(text||'');
+  [['{{الحفظ_الجديد_نص}}',newSection],['{{موضع_الخطأ}}',errPos]].forEach(([tok,val])=>{if(!val)base=base.split('\n').filter(line=>line.indexOf(tok)===-1).join('\n');});
+  return base.replace(/{{اسم_الطالب}}/g,st.name||'').replace(/{{اسم_ولي_الأمر}}/g,st.parent||'ولي الأمر').replace(/{{مستوى_التسميع}}/g,level).replace(/{{إجمالي_الآيات}}/g,`${ayat} آية`).replace(/{{نسبة_الحفظ}}/g,level).replace(/{{نسبة_الإنجاز}}/g,`${ayat} آية`).replace(/{{اسم_المحفظ}}/g,settings.name||'').replace(/{{اسم_الأكاديمية}}/g,settings.circle||ACADEMY_NAME).replace(/{{الحفظ_الجديد_نص}}/g,newSection).replace(/{{موضع_الخطأ}}/g,errPos);
+}
 
 // v7.1 — واجهات بلا نسب مئوية
 function renderSt(q='',lvl='',group=''){

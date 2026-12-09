@@ -1163,9 +1163,17 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
             <option value="holiday">إجازة / تعليق الحصص</option>
             <option value="greeting">تهنئة بمناسبة</option>
             <option value="reminder">تذكير مهم</option>
+            <optgroup label="رسائل جاهزة — اختر ثم عدّل" id="broadcastPresetReadyGroup">
+              <option value="preset:slow-retention">بعد حصة ظهر فيها أن الحفظ الجديد لم يثبت</option>
+              <option value="preset:high-energy">بعد حصة طالب كثير الحركة أو قصير التركيز</option>
+              <option value="preset:reading-foundation">تُرسل عند بداية خطة تأسيس في القراءة</option>
+              <option value="preset:letter-swap">تُرسل بعد حصة تكرر فيها تبديل حرف بحرف</option>
+              <option value="preset:hesitant-child">تُرسل بعد حصة توقف فيها الطالب خوفًا من الخطأ</option>
+            </optgroup>
           </select>
         </div>
         <div class="fld guardian-message-field">
+          <div class="preset-when" id="broadcastPresetWhen" hidden></div>
           <label>نص الرسالة</label>
           <textarea id="broadcastText" rows="7" oninput="updateBroadcastPreview()"></textarea>
         </div>
@@ -1255,6 +1263,7 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 <script src="js/features/temporary-media-share.js?v=beta28-rc13" defer></script>
 <script src="js/features/quran-audio-export.js?v=beta29-rc17" defer></script>
 <script src="js/features/assignment-audio-share.js?v=rc30-2-voice-link-share" defer></script>
+<script src="js/features/guardian-message-presets.js?v=guardian-presets-rc1" defer></script>
 <script src="js/features/review-kinds-hizb-rub.js?v=audio-quick-portals-rc1" defer></script>
 <script src="js/features/v11-ui.js?v=rc30-3-ui-polish" defer></script>
 <script src="js/core/mobile-navigation.js?v=11.12.1-beta.27" defer></script>

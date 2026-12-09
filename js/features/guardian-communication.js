@@ -154,7 +154,13 @@
     el.innerHTML=`<div class="preview-title"><span>معاينة: ${safe(st.name)}</span><small>${safe(st.parent||'ولي الأمر')}</small></div><div class="preview-msg">${safe(msg).replace(/\n/g,'<br>')}</div>`;
   }
 
+  function presetById(id){
+    const P=globalThis.GuardianMessagePresets;if(!P||!Array.isArray(P.templates))return null;
+    const key=String(id||'');return P.templates.find(t=>t&&t.id===key)||null;
+  }
   function broadcastPresetText(type){
+    const rawType=String(type||'');
+    if(rawType.indexOf('preset:')===0){const t=presetById(rawType.slice(7));if(t)return String(t.body||'');}
     const academy=settings.circle||((typeof ACADEMY_NAME!=='undefined'&&ACADEMY_NAME)||'');
     const footer=[academy,(typeof ACADEMY_TAGLINE!=='undefined'?ACADEMY_TAGLINE:'')].filter(Boolean).join('\n');
     const map={
@@ -166,7 +172,13 @@
     };return map[type]||map.general;
   }
 
-  function applyBroadcastPreset(){const ta=$('broadcastText');if(ta)ta.value=broadcastPresetText($('broadcastPreset')?.value||'general');updateBroadcastPreview();}
+  function applyBroadcastPreset(){
+    const ta=$('broadcastText'),val=$('broadcastPreset')?.value||'general';
+    if(ta)ta.value=broadcastPresetText(val);
+    const box=$('broadcastPresetWhen'),preset=val.indexOf('preset:')===0?presetById(val.slice(7)):null;
+    if(box){if(preset&&preset.whenToSend){box.textContent=preset.whenToSend;box.hidden=false;}else{box.textContent='';box.hidden=true;}}
+    updateBroadcastPreview();
+  }
   function insertBroadcastVar(v){const ta=$('broadcastText');if(!ta)return;const a=ta.selectionStart||0,b=ta.selectionEnd||a;ta.value=ta.value.slice(0,a)+v+ta.value.slice(b);ta.focus();ta.setSelectionRange(a+v.length,a+v.length);updateBroadcastPreview();}
 
   async function copyBroadcastMessage(){
