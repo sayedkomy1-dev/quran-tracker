@@ -55,10 +55,10 @@ async function runClean(worker,pageVersion,sent){const ctx={APP_CACHE_PREFIX:'qu
   vm.runInContext(govM[0]+';this._clean=cleanSafeCaches;',ctx);return ctx._clean();}
 (async()=>{
   const sent=[];
-  const same=await runClean({version:'11.12.1-beta.44',cache:'quran-pwa-v11.12.1-beta.44-x'},'11.12.1-beta.44',sent);
+  const same=await runClean({version:'11.12.1-beta.45',cache:'quran-pwa-v11.12.1-beta.45-x'},'11.12.1-beta.45',sent);
   assert.equal(same.ok,true);assert.deepEqual(sent,['IMAM_STORAGE_SAFE_CLEAN']);
-  await assert.rejects(()=>runClean({version:'11.12.1-beta.42',cache:'quran-pwa-v11.12.1-beta.42-x'},'11.12.1-beta.44',[]),/SERVICE_WORKER_VERSION_MISMATCH/);
-  await assert.rejects(()=>runClean({version:'',cache:'quran-pwa-v11.12.1-beta.44-x'},'11.12.1-beta.44',[]),/SERVICE_WORKER_VERSION_MISMATCH/);
-  await assert.rejects(()=>runClean({version:'11.12.1-beta.44',cache:'other-cache'},'11.12.1-beta.44',[]),/SERVICE_WORKER_VERSION_MISMATCH/);
+  await assert.rejects(()=>runClean({version:'11.12.1-beta.42',cache:'quran-pwa-v11.12.1-beta.42-x'},'11.12.1-beta.45',[]),/SERVICE_WORKER_VERSION_MISMATCH/);
+  await assert.rejects(()=>runClean({version:'',cache:'quran-pwa-v11.12.1-beta.45-x'},'11.12.1-beta.45',[]),/SERVICE_WORKER_VERSION_MISMATCH/);
+  await assert.rejects(()=>runClean({version:'11.12.1-beta.45',cache:'other-cache'},'11.12.1-beta.45',[]),/SERVICE_WORKER_VERSION_MISMATCH/);
   console.log('beta44 honest labels: ok');
 })();

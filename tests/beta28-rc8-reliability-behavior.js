@@ -76,8 +76,8 @@ assert.equal(C.mergeById([recent],[],'tasks',futureDeletion).length,1,'future-da
 
 assert(auth.includes('requestDurableStorage()'),'best-effort storage persistence missing');
 assert(html.includes('rc8-premium-workspace.css?v=beta28-rc8'));
-assert(html.includes('rc8-premium-workspace.js?v=beta28-rc8'));
+assert(html.includes('rc8-premium-workspace.js?v=beta45-honest-sync'));
 assert(sw.includes('rc8-premium-workspace.css?v=beta28-rc8'));
-assert(sw.includes('rc8-premium-workspace.js?v=beta28-rc8'));
+assert(sw.includes('rc8-premium-workspace.js?v=beta45-honest-sync'));
 assert(/rc\.8 \(اختباري\)/.test(html));
 console.log('PASS RC8: atomic account backup, legacy compatibility, failed-save recovery, device-clock skew, PWA wiring');

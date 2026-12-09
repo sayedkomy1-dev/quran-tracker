@@ -602,7 +602,7 @@ async function fetchRemoteRevision(){
   try{const r=await callAccountSyncRpc('account_sync_revision_v1',{});const v=Number(Array.isArray(r)?r[0]:r);return Number.isFinite(v)?v:null;}
   catch(e){if(/HTTP (400|404)|PGRST202|account_sync_revision_v1/i.test(String(e?.message||e)))V8.revisionRpcMissing=true;return null;}
 }
-globalThis.ImamSyncInfo=function(){try{const s=settings.sync||{};return{auto:!!s.auto,lastPush:s.lastPush||'',lastPull:s.lastPull||'',revision:Number(s.serverRevision)||0,pending:!!V8.rc30Pending,valid:(typeof syncConfigValid==='function'?!!syncConfigValid():false)};}catch(_){return null;}};
+globalThis.ImamSyncInfo=function(){try{const s=settings.sync||{};return{auto:!!s.auto,lastPush:s.lastPush||'',lastPull:s.lastPull||'',revision:Number(s.serverRevision)||0,pending:!!V8.rc30Pending,valid:(typeof syncConfigValid==='function'?!!syncConfigValid():false),error:V8.syncLastError?{at:V8.syncLastError.at,kind:V8.syncLastError.kind}:null};}catch(_){return null;}};
 async function pullRemoteIntoLocal(opts={}){
   const actor=rc30Actor();rc30AssertActor(actor);
   if(opts.cheap&&settings.sync.lastSyncedFp&&Number(settings.sync.serverRevision)>0){
@@ -656,11 +656,11 @@ async function pushCloudSync(opts={}){
         let backupError=false;try{await rc30UploadBackup(snapshot,actor,revision,!opts.silent);}catch(e){backupError=true;console.warn('[academy backup]',e?.message||e);}
         rc30AssertActor(actor);renderHome();if(curPage==='students')renderSt();renderV8Settings();renderSyncStatus(backupError?'تمت المزامنة؛ النسخة الإدارية لم تتأكد وستُعاد المحاولة.':'',backupError);
         if(rc30Fingerprint(cloudPayload())!==rc30Fingerprint(snapshot))V8.rc30Pending=true;
-        if(!opts.silent)v8Toast(backupError?'تمت المزامنة؛ تعذر تأكيد النسخة الإدارية':'تمت مزامنة الحساب بأمان',backupError?'info':'success');return true;
+        V8.syncLastError=null;if(!opts.silent)v8Toast(backupError?'تمت المزامنة؛ تعذر تأكيد النسخة الإدارية':'تمت مزامنة الحساب بأمان',backupError?'info':'success');return true;
       }catch(e){if(isSyncRevisionConflict(e)&&attempt<2)continue;throw e;}
     }
     throw new Error('SYNC_RETRY_EXHAUSTED');
-  }catch(e){const wrong=e?.name==='OperationError'||String(e?.message||'').includes('ACCOUNT_MISMATCH');renderSyncStatus(wrong?'تعذر فك النسخة — تحقق من كلمة التشفير والحساب':'فشل الرفع الآمن: '+(e.message||e),true);if(!opts.silent)v8Toast('تعذر مزامنة النسخة السحابية','error');return false;}finally{V8.syncing=false;if(V8.rc30Pending){V8.rc30Pending=false;if(settings.sync?.auto)scheduleCloudPush();}}
+  }catch(e){const wrong=e?.name==='OperationError'||String(e?.message||'').includes('ACCOUNT_MISMATCH');V8.syncLastError={at:v8Now(),kind:wrong?'auth':'push',message:String(e?.message||e).slice(0,120)};renderSyncStatus(wrong?'تعذر فك النسخة — تحقق من كلمة التشفير والحساب':'فشل الرفع الآمن: '+(e.message||e),true);if(!opts.silent)v8Toast('تعذر مزامنة النسخة السحابية','error');return false;}finally{V8.syncing=false;if(V8.rc30Pending){V8.rc30Pending=false;if(settings.sync?.auto)scheduleCloudPush();}}
 }
 async function pullCloudSync(opts={}){
   if(V8.syncing){V8.rc30Pending=true;return false;}

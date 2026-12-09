@@ -4,6 +4,6 @@ assert(/account_sync_revision_v1/.test(v8)&&/cheap:attempt===0/.test(v8),'revisi
 assert(/V8\.revisionRpcMissing/.test(v8),'falls back to full pull if the revision function is missing');
 assert(/lastSyncedFp/.test(v8)&&/needPush/.test(v8),'skips push when nothing changed');
 assert(/lastActivity>300000/.test(v8)&&/visibilityState==='hidden'/.test(v8),'periodic sync pauses when hidden or idle');
-assert(idx.includes('v8.js?v=rc30-4-sync-optimization')&&sw.includes("'./v8.js?v=rc30-4-sync-optimization'")&&sw.includes('-rc30-5-storage-safety'),'cache bust');
+assert(idx.includes('v8.js?v=rc31-auto-sync-key')&&sw.includes("'./v8.js?v=rc31-auto-sync-key'")&&sw.includes('-rc30-5-storage-safety'),'cache bust');
 assert(/account_sync_revision_v1/.test(sql)&&/app_account_sync_history_prune/.test(sql)&&!/phone/.test(sql.match(/!~ '\(.*?\)';/)[0])&&!/update public.app_teacher_recovery_backups/.test(sql),'sql parts');
 console.log('rc30-4 sync optimization static checks passed');

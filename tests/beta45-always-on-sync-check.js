@@ -29,6 +29,13 @@ assert.match(html, /id="syncAlwaysOn"/, 'the page states that sync is always on'
 assert.match(rc8, /sync\.valid===false\)net\.textContent='● متصل — النسخة السحابية غير مفعّلة على هذا الجهاز'/,
   'caption must name the cause, not only the state');
 
+// 4b. a refused push is recorded in memory only, exposed to the caption, and cleared on success
+assert.match(v8, /V8\.syncLastError=\{at:v8Now\(\),kind:wrong\?'auth':'push'/, 'a refused push records its kind');
+assert.match(v8, /V8\.syncLastError=null;/, 'a successful push clears the recorded failure');
+assert.doesNotMatch(v8, /settings\.sync\.lastError/, 'the failure is never written to settings: that would schedule another push');
+assert.match(v8, /error:V8\.syncLastError\?\{at:V8\.syncLastError\.at,kind:V8\.syncLastError\.kind\}:null/, 'the failure is exposed to the lesson screen');
+assert.match(rc8, /sync\.error\)net\.textContent='● متصل — تعذر رفع النسخة السحابية/, 'the caption states a refused push');
+
 // 5. runtime: the caption follows valid / pending / lastPush
 function makeEl(tag) {
   const el = {
@@ -80,5 +87,9 @@ assert.match(caption({ auto: true, valid: true, pending: true, lastPush: '' }), 
   'a pending push is shown');
 assert.match(caption({ auto: true, valid: true, pending: false, lastPush: '' }), /لم يُرفع شيء بعد/,
   'a never-pushed account says so');
+assert.match(caption({ auto: true, valid: true, error: { at: '2026-12-09T08:00:00.000Z', kind: 'push' }, lastPush: '2026-12-09T05:36:17.000Z' }), /تعذر رفع النسخة السحابية/,
+  'a refused push outranks the last successful push');
+assert.match(caption({ auto: true, valid: false, error: { at: 'x', kind: 'auth' } }), /غير مفعّلة على هذا الجهاز/,
+  'a missing key is stated before a stale error');
 
 console.log('beta45 always-on sync: ok');
