@@ -4,7 +4,8 @@
 // WhatsApp", and two wrappers turned all three into a red banner blaming the save.
 // This runs the real app.js send path and pins the exact wording for each outcome.
 const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
-const read = p => fs.readFileSync('/tmp/qt/' + p, 'utf8');
+const root = path.join(__dirname, '..');
+const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 
 function makeEl(id) {
   const el = {
