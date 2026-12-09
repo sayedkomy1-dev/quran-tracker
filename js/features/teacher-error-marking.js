@@ -339,7 +339,7 @@
   }
   function safeOpenWhatsApp(st,msg){
     try{
-      if(typeof g.openWhatsApp==='function')return g.openWhatsApp(st,msg);
+      if(typeof g.openWhatsApp==='function')return g.openWhatsApp(st,msg,{quiet:true});
       if(typeof openWhatsApp==='function')return openWhatsApp(st,msg);
     }catch(e){console.warn('[qmark] WhatsApp handoff failed',e);}
     try{toast('تعذر فتح واتساب — جرّب مرة أخرى','error');}catch(_){}
@@ -412,22 +412,29 @@
       if(!beginSend())return false;let success=false;
       try{
         let ses=null;try{ses=typeof g.saveSession==='function'?g.saveSession({silent:true,noCelebrate:true}):null;}catch(e){console.error('[qmark] save before WhatsApp failed',e);}
-        if(!ses){toast('لم يُرسل التقرير: تعذر حفظ الحصة. راجع النواقص ومساحة التخزين؛ لم يتم فتح واتساب.','error');return false;}
-        const st=findStudent(ses.studentId);if(!st){toast('حُفظت الحصة، لكن تعذر العثور على الطالب لإرسال التقرير.','error');return false;}
+        const app=g.ImamApp||(g.ImamApp={});
+        // Only the layer that knows the reason speaks: name it once, and let the panel and the footer stay quiet.
+        const namedSave=()=>{const health=app.SaveHealth;
+          if(health&&health.ok===false)return {ok:false,reason:'storage',message:health.message||'مساحة التخزين ممتلئة، فلم تُحفظ الحصة ولم تُفتح واتساب. حرّر مساحة وأعد الحفظ، أو صدّر JSON قبل الإغلاق.'};
+          const why=String(app.LastSaveRefusal||'').trim();
+          return {ok:false,reason:'refused',message:'لم تُحفظ الحصة.'+(why?' '+why+'.':'')+' لم تُفتح واتساب؛ أكمل الحقل ثم اضغط حفظ وإرسال.'};};
+        if(!ses){const outcome=namedSave();app.SendOutcome=outcome;toast(outcome.message,'error');return false;}
+        const st=findStudent(ses.studentId);if(!st){const outcome={ok:false,reason:'student',message:'حُفظت الحصة على الجهاز، لكن ملف الطالب غير متاح الآن. افتح ملف الطالب ثم أعد المشاركة؛ الحصة محفوظة.'};app.SendOutcome=outcome;toast(outcome.message,'error');return false;}
         const msg=typeof g.buildWAMsg==='function'?g.buildWAMsg(st,ses):'';const opened=safeOpenWhatsApp(st,msg);
-        if(!opened){toast('حُفظت الحصة، لكن تعذر فتح محادثة ولي الأمر. يمكنك إعادة المحاولة دون حفظ جديد.','error');return false;}
-        success=true;toast('تم حفظ الحصة وفتح محادثة ولي الأمر. راجع الرسالة واضغط إرسال داخل واتساب.','success');return true;
+        if(!opened){const bad=['phone','missing'].includes(String(app.LastWhatsAppRefusal||''));const outcome={ok:false,reason:bad?'phone':'handoff',canReshare:true,message:bad?'حُفظت الحصة على الجهاز. لم تُفتح محادثة ولي الأمر لأن رقم الواتساب غير صالح. صحّح الرقم من ملف الطالب ثم أعد المشاركة؛ الحصة محفوظة.':'حُفظت الحصة على الجهاز، لكن تعذر فتح واتساب. يمكنك إعادة مشاركة التقرير دون حفظ الحصة من جديد.'};app.SendOutcome=outcome;toast(outcome.message,'error');return false;}
+        success=true;app.SendOutcome={ok:true,reason:'sent',message:''};toast('تم حفظ الحصة وفتح محادثة ولي الأمر. راجع الرسالة واضغط إرسال داخل واتساب.','success');return true;
       }finally{endSendLater(success);}
     },'v11.2.0-error1.3');
     if(typeof g.saveAndSendWAMode==='function')legacy.override('saveAndSendWAMode',function(mode){
       if(!beginSend())return false;let success=false;
       try{
         let ses=null;try{ses=typeof g.saveSession==='function'?g.saveSession({silent:true,noCelebrate:true}):null;}catch(e){console.error('[qmark] save mode before WhatsApp failed',e);}
-        if(!ses){toast('لم يتم إرسال التقرير: تعذر حفظ الحصة. راجع النواقص ومساحة التخزين.','error');return false;}
-        const st=findStudent(ses.studentId);if(!st){toast('الحصة محفوظة، لكن ملف الطالب غير متاح للمشاركة.','error');return false;}
+        const appM=g.ImamApp||(g.ImamApp={});
+        if(!ses){const health=appM.SaveHealth;const outcome=(health&&health.ok===false)?{ok:false,reason:'storage',message:health.message||'مساحة التخزين ممتلئة، فلم تُحفظ الحصة ولم تُفتح واتساب. حرّر مساحة وأعد الحفظ، أو صدّر JSON قبل الإغلاق.'}:{ok:false,reason:'refused',message:'لم تُحفظ الحصة.'+(String(appM.LastSaveRefusal||'').trim()?' '+String(appM.LastSaveRefusal).trim()+'.':'')+' لم تُفتح واتساب؛ أكمل الحقل ثم اضغط حفظ وإرسال.'};appM.SendOutcome=outcome;toast(outcome.message,'error');return false;}
+        const st=findStudent(ses.studentId);if(!st){const outcome={ok:false,reason:'student',message:'حُفظت الحصة على الجهاز، لكن ملف الطالب غير متاح الآن. افتح ملف الطالب ثم أعد المشاركة؛ الحصة محفوظة.'};appM.SendOutcome=outcome;toast(outcome.message,'error');return false;}
         const msg=typeof g.buildWAMsgMode==='function'?g.buildWAMsgMode(st,ses,mode):(typeof g.buildWAMsg==='function'?g.buildWAMsg(st,ses):'');
-        if(!safeOpenWhatsApp(st,msg)){toast('الحصة محفوظة، لكن واتساب لم يُفتح. أعد المشاركة من الحصة.','error');return false;}
-        success=true;toast('تم فتح محادثة ولي الأمر. يلزم الضغط على إرسال داخل واتساب.','success');return true;
+        if(!safeOpenWhatsApp(st,msg)){const bad=['phone','missing'].includes(String(appM.LastWhatsAppRefusal||''));const outcome={ok:false,reason:bad?'phone':'handoff',canReshare:true,message:bad?'حُفظت الحصة على الجهاز. لم تُفتح محادثة ولي الأمر لأن رقم الواتساب غير صالح. صحّح الرقم من ملف الطالب ثم أعد المشاركة؛ الحصة محفوظة.':'حُفظت الحصة على الجهاز، لكن تعذر فتح واتساب. يمكنك إعادة مشاركة التقرير دون حفظ الحصة من جديد.'};appM.SendOutcome=outcome;toast(outcome.message,'error');return false;}
+        success=true;appM.SendOutcome={ok:true,reason:'sent',message:''};toast('تم فتح محادثة ولي الأمر. يلزم الضغط على إرسال داخل واتساب.','success');return true;
       }finally{endSendLater(success);}
     },'v11.2.0-error1.3');
   }

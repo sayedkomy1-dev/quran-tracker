@@ -59,7 +59,8 @@
   const wrapped=function(...args){
    let result;try{result=original.apply(this,args);}catch(err){status('حدث خطأ أثناء '+(type==='send'?'تجهيز رسالة ولي الأمر':'حفظ الحصة')+': '+(err?.message||'خطأ غير معروف'),'error');throw err;}
    const feedback=ok=>{
-    if(ok===false||ok==null)status(explainError(type),'error');
+    const outcome=g.ImamApp?.SendOutcome;
+    if(ok===false||ok==null)status(type==='send'&&outcome&&outcome.message?outcome.message:explainError(type),'error');
     else if(type==='send')status('حُفظت الحصة وجُهز فتح واتساب. راجع المحادثة واضغط «إرسال» بنفسك؛ التطبيق لا يؤكد التسليم.','success');
     else status('تم حفظ الحصة محليًا. المزامنة السحابية حالة مستقلة.','success');
     return ok;

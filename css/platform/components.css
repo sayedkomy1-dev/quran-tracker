@@ -100,6 +100,10 @@ button:disabled,[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
   font-size:13px;box-shadow:var(--ui-shadow-high);overflow-wrap:anywhere;
   pointer-events:none}
 .toast.show{display:block}
+/* An error stays until the teacher closes it: it needs its own hit area, and it must stay clear of the nav. */
+.toast.has-close{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;text-align:start;max-height:min(42vh,300px);overflow:auto}
+.toast-close{flex:none;width:44px;height:44px;margin:-6px -10px -6px 0;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:15px;line-height:1;display:inline-grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.toast-close:active{background:rgba(255,255,255,.3)}
 .toast.t-success{background:#236946}.toast.t-error{background:#a43332}
 .toast.t-info{background:#173e69}.toast.t-gold{background:#75530b}
 @media(max-width:799px){.toast{bottom:calc(90px + env(safe-area-inset-bottom));font-size:12px}}

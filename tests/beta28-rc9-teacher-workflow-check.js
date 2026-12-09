@@ -9,7 +9,7 @@ const style=read('css/platform/rc9-lesson-flow.css');
 assert(html.includes('js/features/rc9-lesson-flow.js?v=beta28-rc9'));
 assert(html.includes('css/platform/rc9-lesson-flow.css?v=beta28-rc9'));
 for(const file of ['js/features/rc9-lesson-flow.js','css/platform/rc9-lesson-flow.css','js/features/offline-audio-library.js','js/features/quran-audio-export.js','js/features/session-intelligence-119.js','js/features/teacher-error-marking.js']){
-  const version=file==='js/features/session-intelligence-119.js'?'rc30-17-install-retry':['js/features/offline-audio-library.js','js/features/quran-audio-export.js','js/features/teacher-error-marking.js'].includes(file)?'beta29-rc17':'beta28-rc9';
+  const version=['js/features/session-intelligence-119.js','js/features/teacher-error-marking.js'].includes(file)?'beta48-banner':['js/features/offline-audio-library.js','js/features/quran-audio-export.js'].includes(file)?'beta29-rc17':'beta28-rc9';
   assert(sw.includes(`'./${file}?v=${version}'`),`${file}: latest offline asset not included`);
 }
 assert(flow.includes("student.insertAdjacentElement('afterend',wizard)"),'lesson steps should follow student selector');
@@ -20,7 +20,7 @@ assert(flow.includes("g.setSessionMode?.('guided',false)"),'default is guided, n
 assert(style.includes('grid-template-columns:repeat(4,minmax(0,1fr))'),'four lesson tabs must be available without horizontal swiping');
 assert(read('v9.js').includes("const nextHeading='ابدأ الحصة الآن'"),'home start must be generic');
 const marker=read('js/features/teacher-error-marking.js');
-assert(marker.includes('if(!opened)')&&marker.includes('تعذر فتح محادثة ولي الأمر'),'send should distinguish saved from WhatsApp-open failure');
+assert(marker.includes('if(!opened)')&&marker.includes('حُفظت الحصة على الجهاز'),'send should distinguish saved from WhatsApp-open failure');
 assert(!marker.includes("toast('تم حفظ الحصة وفتح رسالة ولي الأمر'"),'do not claim success without checking handoff');
 const checks=read('js/features/session-intelligence-119.js');
 assert(checks.includes('const reconciled=checks.map('),'selected visible grade must be considered');

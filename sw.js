@@ -5,11 +5,11 @@
 /* أكاديمية الإمام — Service Worker v11.3.0 Smart Revision Stage 1 + Stable Offline Shell */
 // Stage 4.1 compatibility: quran-pwa-v11.2.0-guardian-engagement4.1
 // Stage 4 compatibility: quran-pwa-v11.2.0-parent-audio4 | './guardian-manifest.json?v=11.2.0-s4' | './js/features/guardian-audio-assist.js?v=11.2.0-s4'
-// Regression compatibility refs: quran-pwa-v11.2.0-error2 | uiStage:'11.2-error-marking-2' | './teacher-error-marking.css?v=11.2.0-s2' | './js/features/teacher-error-marking.js?v=11.2.0-s2' | './guardian-portal.css?v=11.2.0-s2' | './js/features/guardian-portal-view.js?v=11.2.0-s2' | './guardian-tahfeez.css?v=11.2.0-s4' | './js/features/guardian-tahfeez.js?v=11.2.0-s1.1'
+// Regression compatibility refs: quran-pwa-v11.2.0-error2 | uiStage:'11.2-error-marking-2' | './teacher-error-marking.css?v=11.2.0-s2' | './js/features/teacher-error-marking.js?v=beta48-banner' | './guardian-portal.css?v=11.2.0-s2' | './js/features/guardian-portal-view.js?v=11.2.0-s2' | './guardian-tahfeez.css?v=11.2.0-s4' | './js/features/guardian-tahfeez.js?v=11.2.0-s1.1'
 // Compatibility marker for Tahfeez Stage 1 offline checks: './guardian-tahfeez.css?v=11.2.0-s1.1' | './js/features/guardian-tahfeez.js?v=11.2.0-s1.1'
-// Compatibility markers for historical static regression checks: quran-pwa-v11.2.0-error1.1 | uiStage:'11.2-error-marking-1.1' | './js/features/teacher-error-marking.js?v=11.2.0-s1.1'
+// Compatibility markers for historical static regression checks: quran-pwa-v11.2.0-error1.1 | uiStage:'11.2-error-marking-1.1' | './js/features/teacher-error-marking.js?v=beta48-banner'
 // Stage 1 compatibility: quran-pwa-v11.5.0-student-finance1 ./student-finance.css?v=11.5.0-s1 ./js/features/student-finance.js?v=11.5.0-s1
-const CACHE_NAME = 'quran-pwa-v11.12.1-beta.47-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow' + '-rc30-1-roster-delete-repair' + '-rc30-1-local-tombstone-backup' + '-rc30-2-update-detection-voice-share';
+const CACHE_NAME = 'quran-pwa-v11.12.1-beta.48-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow' + '-rc30-1-roster-delete-repair' + '-rc30-1-local-tombstone-backup' + '-rc30-2-update-detection-voice-share';
 // Review5 candidate cache is separate from installed Review4; failed installation keeps the old shell.
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
@@ -17,7 +17,7 @@ const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3'
 const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
-const APP_VERSION = '11.12.1-beta.47';
+const APP_VERSION = '11.12.1-beta.48';
 const SUPABASE_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 // Never populate a new release's essential code from an old offline cache.
 // A temporarily unreachable deployment must leave the previous worker active.
@@ -40,14 +40,14 @@ const CRITICAL_FRESH_SHELL = [
   './js/features/tahfeez-flow-rc14.js?v=beta28-rc14',
   './css/platform/rc14-tahfeez-flow.css?v=beta28-rc14',
   './sync-core.js?v=beta28-rc7-data-safety',
-  './app.js?v=rc30-17-install-retry',
+  './app.js?v=beta48-banner',
   './v8.js?v=rc32-key-guard',
   './css/platform/rc8-premium-workspace.css?v=beta28-rc8',
   './css/platform/rc9-lesson-flow.css?v=beta28-rc9',
   './js/features/rc9-lesson-flow.js?v=beta28-rc9',
   './css/platform/rc10-teacher-fast-path.css?v=beta28-rc10',
   './css/platform/rc11-teacher-flow.css?v=beta28-rc11',
-  './js/features/rc11-teacher-flow.js?v=beta28-rc11',
+  './js/features/rc11-teacher-flow.js?v=beta48-banner',
   './js/features/rc10-teacher-fast-path.js?v=beta28-rc10',
   './v9.js?v=rc30-3-ui-polish',
   './js/features/rc8-premium-workspace.js?v=beta46-passphrase-chip',
@@ -59,7 +59,7 @@ const CRITICAL_FRESH_SHELL = [
   './css/platform/temporary-media.css?v=beta28-rc13',
   './js/features/temporary-media-share.js?v=beta28-rc13',
   './js/features/assignment-audio-share.js?v=beta29-rc17',
-  './js/features/session-intelligence-119.js?v=rc30-17-install-retry',
+  './js/features/session-intelligence-119.js?v=beta48-banner',
   './css/platform/rc3-experience.css?v=beta29-rc17',
   './js/features/rc3-experience.js?v=beta28-rc13',
   './js/features/guest-palette.js?v=beta28-candidate2',
@@ -80,7 +80,7 @@ const CRITICAL_FRESH_SHELL = [
   './guardian-home-recitation-rc16.css?v=rc17',
   './js/features/guardian-portal-view.js?v=rc16',
   './js/features/guest-practice.js?v=beta28-rc13',
-  './js/features/session-intelligence-119.js?v=rc30-17-install-retry',
+  './js/features/session-intelligence-119.js?v=beta48-banner',
   './js/features/offline-audio-library.js?v=beta29-rc17',
   './js/features/temporary-media-share.js?v=beta28-rc13',
   './css/platform/temporary-media.css?v=beta28-rc13',
@@ -96,7 +96,7 @@ const CRITICAL_FRESH_SHELL = [
   './js/features/teacher-correction-document.js?v=11.7.4.5',
   './js/features/guardian-tahfeez.js?v=beta29-rc17',
   './js/features/guardian-tahfeez.js?v=beta29-rc17',
-  './manifest.json?v=11.12.1-beta.47',
+  './manifest.json?v=11.12.1-beta.48',
   './guardian-manifest.json?v=11.2.0-s4.1',
   './academy-mushaf.html',
   './css/platform/academy-mushaf.css?v=11.12.1-beta.27-hd-only',
@@ -135,7 +135,7 @@ const CRITICAL_FRESH_SHELL = [
   './index.html',
   './css/platform/tokens.css?v=11.12.1-beta.27',
   './css/platform/legacy-features.css?v=11.12.1-beta.27',
-  './css/platform/components.css?v=11.12.1-beta.27-more-scroll-hotfix2',
+  './css/platform/components.css?v=beta48-banner',
   './css/platform/responsive.css?v=11.12.1-beta.27',
   './css/platform/surah-picker.css?v=11.12.1-beta.27',
   './js/features/platform-ux.js?v=11.12.1-beta.27',
@@ -146,10 +146,10 @@ const CRITICAL_FRESH_SHELL = [
   './v8.js?v=11.12.1-beta.27-error-followup-candidate',
   './js/features/error-followup-engine.js?v=11.12.1-beta.27-error-followup-candidate',
   './error-followup.css?v=11.12.1-beta.27-error-followup-candidate',
-  './app.js?v=beta29-rc17',
-  './js/core/runtime.js?v=11.12.1-beta.47',
-  './js/core/boot-health.js?v=11.12.1-beta.47',
-  './js/core/offline-bootstrap.js?v=11.12.1-beta.47',
+  './app.js?v=beta48-banner',
+  './js/core/runtime.js?v=11.12.1-beta.48',
+  './js/core/boot-health.js?v=11.12.1-beta.48',
+  './js/core/offline-bootstrap.js?v=11.12.1-beta.48',
   './js/features/role-home.js?v=beta29-rc17',
   './js/features/supervisor-dashboard.js?v=rc30-3-ui-polish',
   './role-home.css?v=11.12.1-beta.27',
@@ -169,7 +169,7 @@ const CRITICAL_FRESH_SHELL = [
   './imam-board-display.js?v=11.12.1-beta.27',
   './js/features/quran-reciter-registry.js?v=beta29-rc17',
   './js/features/quran-engine.js?v=beta29-rc17',
-  './js/features/teacher-error-marking.js?v=beta29-rc17',
+  './js/features/teacher-error-marking.js?v=beta48-banner',
   './teacher-error-marking.css?v=beta29-rc17',
   './js/features/teacher-correction-document.js?v=beta29-rc17',
   './js/features/imam-board-tafsir.js?v=beta29-rc17',
@@ -227,7 +227,7 @@ const APP_SHELL = [
   './js/features/imam-makeup-agenda.js?v=11.12.1-beta.27-combined-review4',
   './css/platform/tokens.css?v=11.12.1-beta.27',
   './css/platform/legacy-features.css?v=11.12.1-beta.27',
-  './css/platform/components.css?v=11.12.1-beta.27-more-scroll-hotfix2',
+  './css/platform/components.css?v=beta48-banner',
   './css/platform/responsive.css?v=11.12.1-beta.27',
   './css/platform/public-experience.css?v=11.12.1-beta.27',
   './css/platform/student-display.css?v=11.12.1-beta.27',
@@ -258,7 +258,7 @@ const APP_SHELL = [
   './js/features/ux-guidance.js?v=11.12.1-beta.27',
 
 
-  './app.js?v=beta29-rc17',
+  './app.js?v=beta48-banner',
   './v8.js?v=11.12.1-beta.27-error-followup-candidate',
   './js/features/error-followup-engine.js?v=11.12.1-beta.27-error-followup-candidate',
   './error-followup.css?v=11.12.1-beta.27-error-followup-candidate',
@@ -278,7 +278,7 @@ const APP_SHELL = [
   './js/features/circle-management-1110.js?v=11.11.1',
   './placement-center-1191.css?v=11.9.2',
   './js/features/placement-center-1191.js?v=11.9.2',
-  './js/features/session-intelligence-119.js?v=rc30-17-install-retry',
+  './js/features/session-intelligence-119.js?v=beta48-banner',
   './teacher-error-marking.css?v=11.8.0',
   './correction-document.css?v=11.7.4.5',
   './smart-revision.css?v=11.3.0-s1',
@@ -293,7 +293,7 @@ const APP_SHELL = [
   './v10.js?v=11.12.1-beta.27',
   './revision-quran-text.css?v=11.8.1',
   './js/features/revision-quran-text.js?v=11.8.1',
-  './js/features/teacher-error-marking.js?v=beta29-rc17',
+  './js/features/teacher-error-marking.js?v=beta48-banner',
   './js/features/teacher-correction-document.js?v=11.7.4.5',
   './js/features/guardian-communication.js?v=11.0.0',
   './js/features/student-progress.js?v=11.12.1-beta.27-coverage-review3',
@@ -333,9 +333,9 @@ const APP_SHELL = [
   './guardian-login.js?v=11.0.0',
   './js/features/quran-engine.js?v=11.0.0',
   './js/features/quran-structure.js?v=11.0.0',
-  './js/core/runtime.js?v=11.12.1-beta.47',
-  './js/core/boot-health.js?v=11.12.1-beta.47',
-  './js/core/offline-bootstrap.js?v=11.12.1-beta.47',
+  './js/core/runtime.js?v=11.12.1-beta.48',
+  './js/core/boot-health.js?v=11.12.1-beta.48',
+  './js/core/offline-bootstrap.js?v=11.12.1-beta.48',
   './js/core/mobile-navigation.js?v=11.12.1-beta.27',
   './js/features/v10-data.js?v=11.0.0',
   './js/features/recitation-carry.js?v=11.0.0',
@@ -346,7 +346,7 @@ const APP_SHELL = [
   './js/features/academy-workspaces.js?v=11.7.4-foundation',
   './privacy.html',
   './terms.html',
-  './manifest.json?v=11.12.1-beta.47',
+  './manifest.json?v=11.12.1-beta.48',
   './guardian-manifest.json?v=11.2.0-s4.1',
   './favicon.png',
   './icon-96.png',
@@ -365,7 +365,7 @@ const APP_SHELL = [
   './maqraa.webmanifest?v=beta29-rc17',
   './js/features/quran-reciter-registry.js?v=beta29-rc17',
   './js/features/quran-engine.js?v=beta29-rc17',
-  './js/features/teacher-error-marking.js?v=beta29-rc17',
+  './js/features/teacher-error-marking.js?v=beta48-banner',
   './teacher-error-marking.css?v=beta29-rc17',
   './js/features/teacher-correction-document.js?v=beta29-rc17',
   './js/features/imam-board-tafsir.js?v=beta29-rc17',
@@ -421,7 +421,7 @@ const CORE_SHELL = [
   './js/features/circle-management-1110.js?v=11.11.1',
   './placement-center-1191.css?v=11.9.2',
   './js/features/placement-center-1191.js?v=11.9.2',
-  './js/features/session-intelligence-119.js?v=rc30-17-install-retry',
+  './js/features/session-intelligence-119.js?v=beta48-banner',
   './teacher-error-marking.css?v=11.8.0',
   './correction-document.css?v=11.7.4.5',
   './smart-revision.css?v=11.3.0-s1',
@@ -454,19 +454,19 @@ const CORE_SHELL = [
   './js/features/goal-planning.js?v=11.12.1-beta.27-guardian-both-hotfix3',
   './js/features/student-finance.js?v=11.5.1-s2',
   './js/features/v11-ui.js?v=rc30-3-ui-polish',
-  './js/features/teacher-error-marking.js?v=beta29-rc17',
+  './js/features/teacher-error-marking.js?v=beta48-banner',
   './js/features/teacher-correction-document.js?v=11.7.4.5',
-  './app.js?v=beta29-rc17',
+  './app.js?v=beta48-banner',
   './revision-quran-text.css?v=11.8.1',
   './js/features/revision-quran-text.js?v=11.8.1',
   './auth.js?v=beta28-rc13',
-  './js/core/runtime.js?v=11.12.1-beta.47',
-  './js/core/offline-bootstrap.js?v=11.12.1-beta.47',
+  './js/core/runtime.js?v=11.12.1-beta.48',
+  './js/core/offline-bootstrap.js?v=11.12.1-beta.48',
 
   './maqraa.webmanifest?v=beta29-rc17',
   './js/features/quran-reciter-registry.js?v=beta29-rc17',
   './js/features/quran-engine.js?v=beta29-rc17',
-  './js/features/teacher-error-marking.js?v=beta29-rc17',
+  './js/features/teacher-error-marking.js?v=beta48-banner',
   './teacher-error-marking.css?v=beta29-rc17',
   './js/features/teacher-correction-document.js?v=beta29-rc17',
   './js/features/imam-board-tafsir.js?v=beta29-rc17',
@@ -524,7 +524,7 @@ async function cacheVerifiedCurrentShell(cache,url){
   const body=await response.clone().text();
   if(url==='./index.html' &&
      (!body.includes(`name="application-version" content="${APP_VERSION}"`)
-      ||!body.includes('app.js?v=rc30-17-install-retry')
+      ||!body.includes('app.js?v=beta48-banner')
       ||!body.includes(`runtime.js?v=${APP_VERSION}`)))
     throw new Error('[SW] index.html is an older release');
   if(['./index.html','./guardian-portal.html','./guest-practice.html','./maqraa.html'].includes(url) && !body.includes('offline-audio-library.js?v=beta29-rc17'))
@@ -538,14 +538,14 @@ async function cacheVerifiedCurrentShell(cache,url){
     throw new Error('[SW] RC9 teacher lesson assets missing from current HTML');
   if(url==='./index.html' && (!body.includes('rc10-teacher-fast-path.css?v=beta28-rc10')||!body.includes('rc10-teacher-fast-path.js?v=beta28-rc10')))
     throw new Error('[SW] RC10 teacher fast-path assets missing from current HTML');
-  if(url==='./index.html' && (!body.includes('rc11-teacher-flow.css?v=beta28-rc11')||!body.includes('rc11-teacher-flow.js?v=beta28-rc11')))
+  if(url==='./index.html' && (!body.includes('rc11-teacher-flow.css?v=beta28-rc11')||!body.includes('rc11-teacher-flow.js?v=beta48-banner')))
     throw new Error('[SW] RC11 compact teacher flow assets missing from current HTML');
   if(url==='./index.html' && !body.includes('storage-governor.js?v=rc30-17-install-retry'))
     throw new Error('[SW] RC12 storage governor is missing from the current settings shell');
   if(url==='./maqraa.html' && !body.includes('data-maqraa="1"')) throw new Error('[SW] maqraa.html is not the RC13 independent entry');
   if(['./index.html','./guardian-portal.html','./guest-practice.html','./maqraa.html'].includes(url) && !body.includes('quran-reciter-registry.js?v=beta29-rc17'))throw new Error('[SW] shared Quran reciter registry is missing');
   if(url==='./maqraa.html' && !body.includes('maqraa.webmanifest?v=beta29-rc17'))throw new Error('[SW] standalone Maqraa manifest is missing');
-  if(url==='./index.html' && (!body.includes('teacher-error-marking.js?v=beta29-rc17')||!body.includes('imam-board-tafsir.js?v=beta29-rc17')||!body.includes('assignment-audio-rc17.css?v=beta29-rc17')))throw new Error('[SW] RC17 teacher correction/audio assets are missing');
+  if(url==='./index.html' && (!body.includes('teacher-error-marking.js?v=beta48-banner')||!body.includes('imam-board-tafsir.js?v=beta29-rc17')||!body.includes('assignment-audio-rc17.css?v=beta29-rc17')))throw new Error('[SW] RC17 teacher correction/audio assets are missing');
   if(url.startsWith('./js/core/runtime.js') && !body.includes(`version:'${APP_VERSION}'`))
     throw new Error('[SW] runtime.js is an older release');
   if(url.startsWith('./app.js') && !body.includes(`WLQ_RELEASE_${APP_VERSION}`))
@@ -818,7 +818,7 @@ self.addEventListener('notificationclick', event => {
 
 self.addEventListener('message', event => {
   if(event.data==='SKIP_WAITING')self.skipWaiting();
-  if(event.data==='GET_VERSION'&&event.ports?.[0])event.ports[0].postMessage({version:APP_VERSION,cache:ACTIVE_CACHE_NAME,offlineStage:'5.9-guardian-home-recitation-rc17-offline-outbox',uiStage:'11.12.1-beta.47-rc17-integrated-offline-teaching'});
+  if(event.data==='GET_VERSION'&&event.ports?.[0])event.ports[0].postMessage({version:APP_VERSION,cache:ACTIVE_CACHE_NAME,offlineStage:'5.9-guardian-home-recitation-rc17-offline-outbox',uiStage:'11.12.1-beta.48-rc17-integrated-offline-teaching'});
   if(event.data?.type==='IMAM_STORAGE_SAFE_CLEAN'&&event.ports?.[0]){
     const port=event.ports[0];
     event.waitUntil((async()=>{

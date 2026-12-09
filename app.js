@@ -1,4 +1,4 @@
-// WLQ_RELEASE_11.12.1-beta.47 — Account-independent app version and safe upgrade hotfix.
+// WLQ_RELEASE_11.12.1-beta.48 — Account-independent app version and safe upgrade hotfix.
 
 'use strict';
 
@@ -1623,10 +1623,12 @@ function normalizeWhatsAppPhone(value){
   if(/^01[0125]\d{8}$/.test(p))p='20'+p.slice(1);
   return p;
 }
-function openWhatsApp(student,msg){
-  if(!student?.phone){toast('لا يوجد رقم واتساب مسجل','error');return false;}
+function openWhatsApp(student,msg,opts={}){
+  const quiet=opts.quiet===true;
+  if(!student?.phone){(globalThis.ImamApp=globalThis.ImamApp||{}).LastWhatsAppRefusal='missing';if(!quiet)toast('لا يوجد رقم واتساب مسجل','error');return false;}
   const phone=normalizeWhatsAppPhone(student.phone);
-  if(!/^20\d{10}$/.test(phone)){toast('رقم واتساب غير صحيح','error');return false;}
+  if(!/^20\d{10}$/.test(phone)){(globalThis.ImamApp=globalThis.ImamApp||{}).LastWhatsAppRefusal='phone';if(!quiet)toast('رقم واتساب غير صحيح','error');return false;}
+  (globalThis.ImamApp=globalThis.ImamApp||{}).LastWhatsAppRefusal='';
   const text=encodeURIComponent(String(msg||''));
   const webUrl=`https://wa.me/${phone}?text=${text}`;
   const offlineComposer=`whatsapp://send?text=${text}`;
@@ -1667,14 +1669,37 @@ function sendWA(){
   openWhatsApp(st,buildWAMsg(st,ses));
 }
 function saveAndSendWA(){
+  // One outcome, one message: the layer that knows why the send did not open the
+  // conversation is this one, so it names the reason and the other layers stay quiet.
+  const app=globalThis.ImamApp||(globalThis.ImamApp={});
   const ses=saveSession({silent:true,noCelebrate:true});
-  if(!ses){toast('لم يتم إرسال التقرير: تعذر اعتماد الحصة. راجع الحقول المحددة أو حالة الحفظ المحلي.','error');return false;}
+  if(!ses){
+    const health=app.SaveHealth;
+    let outcome;
+    if(health&&health.ok===false){
+      outcome={ok:false,reason:'storage',message:health.message||'مساحة التخزين ممتلئة، فلم تُحفظ الحصة ولم تُفتح واتساب. حرّر مساحة وأعد الحفظ، أو صدّر JSON قبل الإغلاق.'};
+    }else{
+      const why=String(app.LastSaveRefusal||'').trim();
+      outcome={ok:false,reason:'refused',message:'لم تُحفظ الحصة.'+(why?' '+why+'.':'')+' لم تُفتح واتساب؛ أكمل الحقل ثم اضغط حفظ وإرسال.'};
+    }
+    app.SendOutcome=outcome;toast(outcome.message,'error');return false;
+  }
   const st=students.find(x=>x.id===ses.studentId);
-  if(!st){toast('حُفظت الحصة على الجهاز، لكن ملف الطالب غير متاح لإرسال التقرير.','error');return false;}
+  if(!st){
+    const outcome={ok:false,reason:'student',message:'حُفظت الحصة على الجهاز، لكن ملف الطالب غير متاح الآن. افتح ملف الطالب ثم أعد المشاركة؛ الحصة محفوظة.'};
+    app.SendOutcome=outcome;toast(outcome.message,'error');return false;
+  }
   let opened=false;
-  try{opened=openWhatsApp(st,buildWAMsg(st,ses));}
+  try{opened=openWhatsApp(st,buildWAMsg(st,ses),{quiet:true});}
   catch(err){console.warn('[guardian-handoff] could not open WhatsApp',err);}
-  if(!opened){toast('حُفظت الحصة بنجاح، لكن تعذر فتح واتساب. يمكنك إعادة مشاركة التقرير دون حفظ الحصة من جديد.','error');return false;}
+  if(!opened){
+    const badNumber=['phone','missing'].includes(String(app.LastWhatsAppRefusal||''));
+    const outcome={ok:false,reason:badNumber?'phone':'handoff',canReshare:true,message:badNumber
+      ?'حُفظت الحصة على الجهاز. لم تُفتح محادثة ولي الأمر لأن رقم الواتساب غير صالح. صحّح الرقم من ملف الطالب ثم أعد المشاركة؛ الحصة محفوظة.'
+      :'حُفظت الحصة على الجهاز، لكن تعذر فتح واتساب. يمكنك إعادة مشاركة التقرير دون حفظ الحصة من جديد.'};
+    app.SendOutcome=outcome;toast(outcome.message,'error');return false;
+  }
+  app.SendOutcome={ok:true,reason:'sent',message:''};
   toast('تم حفظ الحصة وتجهيز واتساب. أكمل إرسال الرسالة من المحادثة بنفسك.','success');
   return true;
 }
@@ -2619,8 +2644,18 @@ function toast(msg,type){
   const t=document.getElementById('toast');
   t.textContent=msg;
   t.className='toast show'+(type?' t-'+type:'');
-  if(toastTimer) clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+  if(toastTimer){clearTimeout(toastTimer);toastTimer=null;}
+  if(type==='error'){
+    // A long Arabic sentence cannot be read in three seconds: an error stays until the teacher closes it.
+    t.classList.add('has-close');
+    const close=document.createElement('button');
+    close.type='button';close.className='toast-close';close.setAttribute('aria-label','إغلاق الرسالة');close.textContent='✕';
+    close.addEventListener('click',()=>{t.classList.remove('show');t.classList.remove('has-close');});
+    t.appendChild(close);
+    return;
+  }
+  t.classList.remove('has-close');
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
 }
 
 // ══════════════════════════════════════
@@ -3146,18 +3181,18 @@ function buildSesData(){
   return d;
 }
 function saveSession(opts={}){
-  const sid=document.getElementById('sesSt').value,dateKey=document.getElementById('sesDate')?.value||localDateKey();if(!sid){toast('اختر الطالب أولاً','error');return null;}if(!dateKey){toast('اختر تاريخ الحصة','error');return null;}
-  if(sesStatus==='حضر'){const err=validateSessionSections();if(err){toast(err,'error');return null;}}
+  const sid=document.getElementById('sesSt').value,dateKey=document.getElementById('sesDate')?.value||localDateKey();if(!sid){(globalThis.ImamApp=globalThis.ImamApp||{}).LastSaveRefusal='اختر الطالب أولاً';if(!opts.silent)toast('اختر الطالب أولاً','error');return null;}if(!dateKey){toast('اختر تاريخ الحصة','error');return null;}
+  if(sesStatus==='حضر'){const err=validateSessionSections();if(err){(globalThis.ImamApp=globalThis.ImamApp||{}).LastSaveRefusal=err;if(!opts.silent)toast(err,'error');return null;}}
   const data=sesStatus==='حضر'?buildSesData():{},now=new Date().toISOString(),existing=(editingSessionId&&sessions.find(x=>x.id===editingSessionId))||findDailySession(sid,dateKey);
   const attendance=globalThis.ImamAbsenceMakeup?.prepare({studentId:sid,dateKey,status:sesStatus,existing,records:sessions});
-  if(attendance&&!attendance.ok){toast(attendance.error,'error');return null;}
-  if(attendance?.fields?.makeupForSessionId&&!globalThis.ImamAbsenceMakeup?.hasRecitationEvidence(data)){toast('لتسجيل التعويض المنفذ، سجّل تسميعًا أو تقييمًا فعليًا أولًا','error');return null;}
+  if(attendance&&!attendance.ok){(globalThis.ImamApp=globalThis.ImamApp||{}).LastSaveRefusal=attendance.error;if(!opts.silent)toast(attendance.error,'error');return null;}
+  if(attendance?.fields?.makeupForSessionId&&!globalThis.ImamAbsenceMakeup?.hasRecitationEvidence(data)){(globalThis.ImamApp=globalThis.ImamApp||{}).LastSaveRefusal='لتسجيل التعويض المنفذ، سجّل تسميعًا أو تقييمًا فعليًا أولاً';if(!opts.silent)toast('لتسجيل التعويض المنفذ، سجّل تسميعًا أو تقييمًا فعليًا أولاً','error');return null;}
   // Attendances stay as recorded attendance, not earned Quran progress. A linked makeup
   // is only attached to an actually attended session; its original absence remains.
   const core={id:existing?.id||makeId('ses'),studentId:sid,sessionDate:dateKey,date:existing?.date||makeSessionISO(dateKey),status:sesStatus,createdAt:existing?.createdAt||now,updatedAt:now,source:'session',completed:true,...data,...(attendance?.fields||{})};core.summary=buildSumText(core);
   if(existing){const idx=sessions.findIndex(x=>x.id===existing.id);sessions[idx]=core;}else sessions.push(core);editingSessionId=core.id;
-  if(save()===false){if(existing){const idx=sessions.findIndex(x=>x.id===core.id);if(idx>=0)sessions[idx]=existing;}else sessions=sessions.filter(x=>x.id!==core.id);editingSessionId=existing?.id||null;toast('تعذر حفظ الحصة على الجهاز، احتفظ ببيانات المسودة وحاول مرة أخرى','error');return null;}
-  clearDraft();if(typeof clearSessionDirty==='function')clearSessionDirty();const btn=document.getElementById('saveSessionBtn');if(btn)btn.textContent='💾 تحديث الحصة';setDraftState('تم حفظ الحصة ✓','saved');
+  if(save()===false){if(existing){const idx=sessions.findIndex(x=>x.id===core.id);if(idx>=0)sessions[idx]=existing;}else sessions=sessions.filter(x=>x.id!==core.id);editingSessionId=existing?.id||null;if(!opts.silent)toast('تعذر حفظ الحصة على الجهاز، احتفظ ببيانات المسودة وحاول مرة أخرى','error');return null;}
+  clearDraft();if(typeof clearSessionDirty==='function')clearSessionDirty();(globalThis.ImamApp=globalThis.ImamApp||{}).LastSaveRefusal='';const btn=document.getElementById('saveSessionBtn');if(btn)btn.textContent='💾 تحديث الحصة';setDraftState('تم حفظ الحصة ✓','saved');
   if(!opts.silent){vibrate([50,25,100]);toast(existing?'تم تحديث الحصة بنجاح ✓':'تم حفظ الحصة بنجاح ✓','success');}if(sesStatus==='حضر'&&data.juz&&grades.juz==='ممتاز'&&!opts.noCelebrate)setTimeout(celebrate,350);renderHome();return core;
 }
 function fillFromLast(){

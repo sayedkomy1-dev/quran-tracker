@@ -3,9 +3,10 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm');
 const read=p=>fs.readFileSync(p,'utf8');
 const index=read('index.html'),sw=read('sw.js'),css=read('css/platform/rc11-teacher-flow.css'),js=read('js/features/rc11-teacher-flow.js');
-for(const name of ['css/platform/rc11-teacher-flow.css','js/features/rc11-teacher-flow.js']){
- assert(index.includes(`${name}?v=beta28-rc11`),'must load '+name);
- assert(sw.includes(`'./${name}?v=beta28-rc11'`),'must cache '+name);
+const TOKEN={'css/platform/rc11-teacher-flow.css':'beta28-rc11','js/features/rc11-teacher-flow.js':'beta48-banner'};
+for(const name of Object.keys(TOKEN)){
+ assert(index.includes(`${name}?v=${TOKEN[name]}`),'must load '+name);
+ assert(sw.includes(`'./${name}?v=${TOKEN[name]}'`),'must cache '+name);
 }
 assert.equal((index.match(/id="saveSendSessionBtn"/g)||[]).length,1,'guardian-send button must not be cloned');
 assert.equal((index.match(/id="saveSessionBtn"/g)||[]).length,1,'official save button stays single');

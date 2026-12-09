@@ -20,7 +20,7 @@ const roleHome=read('js/features/role-home.js');
 const sql=read('sql/RC29_Complete_Offline_Recitation_And_Assignment_Audio.sql');
 
 assert(index.includes('id="quranOpeningGuide"'),'teacher mushaf must show opening guidance');
-assert(index.includes('teacher-error-marking.js?v=beta29-rc17'));
+assert(index.includes('teacher-error-marking.js?v=beta48-banner'));
 assert(teacher.includes('function bindContent()')&&teacher.includes('installAyahActions();installWordActions(c)'),'dynamic Quran container must install verse-number and delegated word/letter actions');
 assert(teacher.includes('function installWordActions(c)')&&teacher.includes("closest?.('.qmark-char')"),'word and individual-letter taps must route through delegated handler');
 assert(teacher.includes("id=\"qmarkWordMeaning\"")&&teacher.includes('function openWordMeaning()'),'word/letter error panel must offer word meaning lookup');
@@ -59,9 +59,9 @@ assert(assignmentAudio.includes('await shareFile(item.id)')&&assignmentAudio.inc
 assert(roleHome.includes('role-hero-action')&&roleHome.includes('role-hero-recitation')&&roleHome.includes('role-hero-maqraa'),'first-screen hero and independent Maqraa shortcut must be present');
 assert(index.includes('role-home.js?v=beta29-rc17')&&index.includes('maqraa.html'));
 
-assert(sw.includes("const APP_VERSION = '11.12.1-beta.47'"));
+assert(sw.includes("const APP_VERSION = '11.12.1-beta.48'"));
 assert(sw.includes("'-rc17-integrated-offline-teaching-audio'"));
-for(const ref of ['js/features/teacher-error-marking.js?v=beta29-rc17','js/features/imam-board-tafsir.js?v=beta29-rc17','js/features/assignment-audio-share.js?v=rc30-2-voice-link-share','js/features/quran-reciter-registry.js?v=beta29-rc17','maqraa.webmanifest?v=beta29-rc17'])assert(sw.includes(ref),`service worker must precache ${ref}`);
+for(const ref of ['js/features/teacher-error-marking.js?v=beta48-banner','js/features/imam-board-tafsir.js?v=beta29-rc17','js/features/assignment-audio-share.js?v=rc30-2-voice-link-share','js/features/quran-reciter-registry.js?v=beta29-rc17','maqraa.webmanifest?v=beta29-rc17'])assert(sw.includes(ref),`service worker must precache ${ref}`);
 assert(sql.includes('guardian_home_recitation_complete_upload')&&sql.includes('teacher-assignment-audio')&&sql.includes('create policy'),'single additive SQL migration must cover guardian recitation and teacher audio link storage');
 
 console.log('PASS RC17 integrated contract: correction taps, tafsir/word lookup, Basmala, offline audio queue, public standalone Maqraa, reciter catalog, portal priority, PWA update and SQL migration');

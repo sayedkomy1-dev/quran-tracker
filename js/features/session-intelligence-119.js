@@ -279,7 +279,10 @@
     // must not become an extra permission gate, including in offline lessons.
     const canOverride=!critical;
     const box=document.createElement('div');box.id='im119Warning';box.className=critical?'mo open im119-dialog':'ia31-inline-warning';
-    box.innerHTML=`<div class="mo-box" role="${critical?'alertdialog':'region'}" ${critical?'aria-modal="true"':''} aria-labelledby="im119WarningTitle"><h3 id="im119WarningTitle">⚠️ ${['send','short','detailed'].includes(action)?'تحذير: تقرير ولي الأمر غير مكتمل':'تنبيه مهم: بيانات الحصة غير مكتملة'}</h3><p>انتبه يا شيخنا، راجع النواقص التالية قبل المتابعة:</p><div class="im119-warning-list">${result.outstanding.map(x=>`<button type="button" data-missing-target="${escape(x.target)}">${escape(x.label)} ${x.severity==='critical'?'(نقص حرج)':''} ← فتح الحقل</button>`).join('')}</div>${canOverride?'<label>سبب التخطي (اختياري، يُحفظ مع الحصة)<textarea id="im119OverrideReason" rows="2" maxlength="250" placeholder="مثال: لم يتم التقييم في هذه الحصة"></textarea></label>':''}<div class="im119-actions"><button type="button" class="btn btn-g" data-action="review">استكمال البيانات</button><button type="button" class="btn btn-out" data-action="draft">حفظ كمسودة</button>${canOverride?'<button type="button" class="btn btn-wa" data-action="approve">تخطي التنبيه والمتابعة</button>':''}<button type="button" class="btn btn-out" data-action="cancel">إلغاء</button></div></div>`;const warningHost=!critical&&(by('v9SessionFooter')||by('sesContent'));if(warningHost)warningHost.appendChild(box);else document.body.appendChild(box);
+    box.innerHTML=`<div class="mo-box" role="${critical?'alertdialog':'region'}" ${critical?'aria-modal="true"':''} aria-labelledby="im119WarningTitle"><h3 id="im119WarningTitle">⚠️ ${['send','short','detailed'].includes(action)?'تحذير: تقرير ولي الأمر غير مكتمل':'تنبيه مهم: بيانات الحصة غير مكتملة'}</h3><p>انتبه يا شيخنا، راجع النواقص التالية قبل المتابعة:</p><div class="im119-warning-list">${result.outstanding.map(x=>`<button type="button" data-missing-target="${escape(x.target)}">${escape(x.label)} ${x.severity==='critical'?'(نقص حرج)':''} ← فتح الحقل</button>`).join('')}</div>${canOverride?'<label>سبب التخطي (اختياري، يُحفظ مع الحصة)<textarea id="im119OverrideReason" rows="2" maxlength="250" placeholder="مثال: لم يتم التقييم في هذه الحصة"></textarea></label>':''}<div class="im119-actions"><button type="button" class="btn btn-g" data-action="review">استكمال البيانات</button><button type="button" class="btn btn-out" data-action="draft">حفظ كمسودة</button>${canOverride?'<button type="button" class="btn btn-wa" data-action="approve">تخطي التنبيه والمتابعة</button>':''}<button type="button" class="btn btn-out" data-action="cancel">إلغاء</button></div></div>`;// A hidden host made this refusal invisible on a phone: pick the first host that is actually on screen.
+    const warningHost=!critical?([by('v9SessionFooter'),by('sesContent')].find(el=>el&&el.offsetParent!==null)||document.body):null;if(warningHost)warningHost.appendChild(box);else document.body.appendChild(box);
+    // The box is appended at the end of a long form: bring it into view or the teacher sees nothing happen.
+    try{box.scrollIntoView({block:'center',behavior:'smooth'});}catch(_){try{box.scrollIntoView();}catch(__){}}
     function close(){box.remove();state.warning=false;}
     box.querySelectorAll('[data-missing-target]').forEach(btn=>btn.onclick=()=>{const target=btn.dataset.missingTarget,issue=btn.textContent;const latest=validateCurrent();close();if(!latest.outstanding.some(x=>x.target===target)){g.toast?.('تم استكمال هذا الحقل بالفعل؛ راجع ما تبقى فقط','success');render();return;}focusMissing(target);});
     box.querySelectorAll('[data-action]').forEach(btn=>btn.onclick=()=>{
@@ -370,6 +373,9 @@
       const out=(action==='short'||action==='detailed')?fn.call(g,action):fn.call(g);
       const health=root.SaveHealth;
       // A plain save that failed returns null; the send path returns false.
+      const outcome=g.ImamApp?.SendOutcome;
+      // The send path names the reason itself; a second generic line would contradict it.
+      if(outcome&&outcome.ok===false&&action!=='save'){return out===false?false:out;}
       if(out===false||(out==null&&health?.ok===false)){
         // A storage failure is a save failure; saying "WhatsApp did not open" hides it.
         if(health?.ok===false){g.toast?.(health.message||'لم تُحفظ الحصة على الجهاز، لذلك لم يُفتح واتساب. حرّر مساحة ثم أعد الحفظ.','error');showSaveRecovery(action);return out===false?false:out;}
@@ -381,9 +387,21 @@
   }
   function tryAction(action){
     let e=validateCurrent();
-    if(['send','short','detailed'].includes(action)){
+    // Order matters: an incomplete report is refused before anything is saved, even when the
+    // guardian number is also wrong. A complete report with a bad number saves the lesson first.
+    if(!e.outstanding.length&&['send','short','detailed'].includes(action)){
       const st=(app().students||[]).find(x=>String(x.id)===studentId());
-      if(st&&typeof g.normalizeWhatsAppPhone==='function'&&!/^20(10|11|12|15)\d{8}$/.test(g.normalizeWhatsAppPhone(st.phone||''))){g.toast?.(st.phone?'رقم واتساب ولي الأمر غير صحيح. افتح ملف الطالب وصحح الرقم ثم أعد الإرسال.':'رقم واتساب ولي الأمر غير مسجل. افتح ملف الطالب وأضف الرقم ثم أعد الإرسال.','error');return;}
+      if(st&&typeof g.normalizeWhatsAppPhone==='function'&&!/^20(10|11|12|15)\d{8}$/.test(g.normalizeWhatsAppPhone(st.phone||''))){
+        const saved=execute('save');
+        const health=root.SaveHealth;
+        const readBack=id=>{try{const key=Object.keys(localStorage).find(k=>k.endsWith('snapshot.v2'));if(!key)return false;const blob=JSON.parse(localStorage.getItem(key)||'null');const list=blob?.snapshot?.sessions||[];return !!list.find(x=>String(x.id)===String(id));}catch(_){return false;}};
+        if(saved&&health?.ok!==false&&readBack(saved.id)){
+          const outcome={ok:false,reason:'phone',canReshare:true,message:st.phone?'حُفظت الحصة على الجهاز. لم تُفتح محادثة ولي الأمر لأن رقم الواتساب غير صالح. صحّح الرقم من ملف الطالب ثم أعد المشاركة؛ الحصة محفوظة.':'حُفظت الحصة على الجهاز. لم تُفتح محادثة ولي الأمر لأن رقم الواتساب غير مسجل. صحّح الرقم من ملف الطالب ثم أعد المشاركة؛ الحصة محفوظة.'};
+          g.ImamApp=Object.assign(g.ImamApp||{}, {SendOutcome:outcome});
+          g.toast?.(outcome.message,'error');
+        }
+        return;
+      }
     }
     // Play synchronously within the click gesture, even if the report is complete.
     // A stronger sequence alerts the teacher when the report is incomplete.
