@@ -1,0 +1,12 @@
+{
+  "name": "حفظي — حفظك على راحتك",
+  "short_name": "حفظي",
+  "description": "مساحة حفظ ومراجعة وتلاوة، من غير حساب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF9F3",
+  "theme_color": "#6C4AE0",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
