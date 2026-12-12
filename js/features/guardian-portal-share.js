@@ -122,6 +122,73 @@
     let quranProgress=null;
     try{if(typeof g.getQuranProgressPercent==='function')quranProgress=score(g.getQuranProgressPercent(studentId));}catch(_){quranProgress=null;}
     const attention=(progress.attention||[]).slice(0,4).map(x=>({label:String(x?.label||''),score:score(x?.score),grade:String(x?.grade||'')})).filter(x=>x.label);
+    // gp-dashboard1 — عدّاد الحسنات (حروف × ١٠)، تفصيل التكليف، التقرير، وما يسمح المحفظ بعرضه.
+    const QL=g.ImamQuranLetters||null;
+    const dayKey=value=>{const t=value?new Date(value):new Date();if(Number.isNaN(t.getTime()))return '';return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;};
+    const todayKey=dayKey(Date.now());
+    const vis=Object.assign({finance:true,mistakes:true,notes:true,charts:true},(st.guardianVisibility&&typeof st.guardianVisibility==='object')?st.guardianVisibility:{});
+    const sectionsOf=ses=>[['new',ses?.new],['near',ses?.rec],['far',ses?.far]]
+      .filter(x=>x[1]&&x[1].surah)
+      .map(([kind,sec])=>({kind,surah:String(sec.surah),from:Math.max(1,Number(sec.from)||1),to:Math.max(Number(sec.from)||1,Number(sec.to)||Number(sec.from)||1),full:!!sec.full}));
+    const lettersOf=list=>{
+      if(!QL||!QL.ready||!Array.isArray(list)||!list.length)return null;
+      const sum=QL.lettersInSections(list.map(x=>({surah:x.surah,from:x.from,to:x.to,full:x.full})));
+      return sum===null?null:sum;
+    };
+    const decorate=sec=>{
+      if(!sec)return null;
+      const letters=lettersOf([sec]);
+      return {surah:sec.surah,from:sec.from,to:sec.to,full:sec.full,label:QL?.rangeLabel?QL.rangeLabel(sec):`سورة ${sec.surah} ${sec.from}–${sec.to}`,letters,hasanat:letters===null?null:QL.hasanatOf(letters)};
+    };
+    const latestSections=latest?sectionsOf(latest):[];
+    const pickSection=kind=>decorate(latestSections.find(x=>x.kind===kind)||null);
+    const juzChips=Array.isArray(latest?.juz?.chips)?latest.juz.chips.map(x=>String(x||'').trim()).filter(Boolean).slice(0,12):[];
+    const juzLetters=(()=>{
+      if(!QL||!QL.ready||!juzChips.length)return null;
+      let sum=0,counted=0;
+      for(const chip of juzChips){
+        const n=QL.juzNumberFromChip?.(chip)||0;
+        if(n){const part=QL.lettersInJuz(n);if(part!==null){sum+=part;counted++;}continue;}
+        const name=String(chip||'').replace(/^سورة\s*/,'').trim();
+        if(name&&QL.surahNumber(name)){const part=QL.lettersInSections([{surah:name,full:true}]);if(part!==null){sum+=part;counted++;}}
+      }
+      return counted?sum:null;
+    })();
+    const todaySections=rows.filter(r=>dayKey(dateValue(r))===todayKey).flatMap(sectionsOf);
+    const todayLetters=lettersOf(todaySections);
+    let memorisedSections=[];
+    try{const verified=g.getVerifiedNewSections?.(studentId)||[];memorisedSections=verified.filter(x=>x&&x.surah).map(x=>({surah:String(x.surah),from:Number(x.from)||1,to:Number(x.to)||Number(x.from)||1,full:!!x.full}));}catch(_){memorisedSections=[];}
+    const totalLetters=lettersOf(memorisedSections);
+    const hasanat=(QL&&QL.ready)?{
+      today:{date:todayKey,letters:todayLetters,hasanat:todayLetters===null?null:QL.hasanatOf(todayLetters)},
+      total:{letters:totalLetters,hasanat:totalLetters===null?null:QL.hasanatOf(totalLetters)},
+      basis:'كل حرف بعشر حسنات'
+    }:null;
+    const recentRows=recentSessions(studentId,8);
+    const assignmentDetail={
+      date:latest?dateLabel(latest):'—',
+      new:pickSection('new'),near:pickSection('near'),far:pickSection('far'),
+      juz:juzChips,
+      juzLetters,
+      juzHasanat:juzLetters===null?null:(QL?QL.hasanatOf(juzLetters):null)
+    };
+    const mistakeRows=[];
+    recentRows.forEach(r=>{(Array.isArray(r.corrections)?r.corrections:[]).forEach(c=>{if(!c)return;mistakeRows.push({label:c.surah?`سورة ${c.surah} · آية ${c.ayah}`:`آية ${c.ayah||''}`,word:String(c.word||''),type:String(c.type||''),resolved:!!c.resolved});});});
+    const ayatTotal=6236;
+    let ayatDone=0;try{ayatDone=Math.max(0,Number(g.calcTotalAyat?.(studentId))||0);}catch(_){ayatDone=0;}
+    // نسبة واحدة محسوبة مرة واحدة، والباقي = ١٠٠ − المنجز، فلا تتناقض النسبتان أبدًا.
+    const masteredPercent=Math.round(ayatDone/ayatTotal*1000)/10;
+    const remainingPercent=Math.round((100-masteredPercent)*10)/10;
+    const report={
+      lastLesson:{date:latest?dateLabel(latest):'',items:latest?assignmentItems(latest):[],attendance:latest?String(latest.status||''):''},
+      notes:String(latest?.notes||'').slice(0,800),
+      notesSource:latest?'session-notes':'',
+      notesLabel:'ملاحظات المحفظ من الحصة',
+      mistakes:mistakeRows.slice(0,20),
+      mastered:{ayat:ayatDone,percent:masteredPercent,letters:totalLetters},
+      remaining:{ayat:Math.max(0,ayatTotal-ayatDone),percent:remainingPercent},
+      series:recentRows.slice().reverse().map(r=>({date:dateLabel(r),score:sessionAverage(r)}))
+    };
     return {
       v:VERSION,
       generatedAt:new Date().toISOString(),
@@ -139,7 +206,8 @@
       smartRevision:(()=>{try{return g.ImamApp?.SmartRevision?.buildGuardian?.(studentId)||null;}catch(_){return null;}})(),
       memorizationPlan:(()=>{try{return g.ImamApp?.GoalPlanner?.buildGuardian?.(studentId)||null;}catch(_){return null;}})(),
       attention,
-      recent:recentSessions(studentId,8)
+      recent:recentRows,
+      hasanat,assignmentDetail,report,visibility:vis
     };
   }
   function encodeSnapshot(data){
@@ -474,6 +542,16 @@
       </nav>
       <div class="fld ia26-guardian-student"><label for="v1010PortalStudent">الطالب / الطالبة</label><select id="v1010PortalStudent" onchange="v1010PortalStudentChanged()"></select></div>
 
+      <section class="v1010-portal-section" id="v1010VisibilitySection" aria-label="ما يظهر لولي الأمر">
+        <div class="v1010-portal-info"><b>ما يظهر لولي الأمر</b><p>تحكّم في الأجزاء التي يراها ولي الأمر داخل بوابته. الإغلاق هنا يخفيها عند تحديث الرابط أو الدخول القادم.</p></div>
+        <div class="v1010-vis-grid">
+          <label><input type="checkbox" id="v1010VisFinance" onchange="v1010SetGuardianVisibility()"> التفاصيل المالية</label>
+          <label><input type="checkbox" id="v1010VisNotes" onchange="v1010SetGuardianVisibility()"> ملاحظات المحفظ</label>
+          <label><input type="checkbox" id="v1010VisMistakes" onchange="v1010SetGuardianVisibility()"> سجل الأخطاء</label>
+          <label><input type="checkbox" id="v1010VisCharts" onchange="v1010SetGuardianVisibility()"> الرسوم البيانية</label>
+        </div>
+        <small id="v1010VisNote" class="v1010-vis-note">اختر طالبًا أولًا.</small>
+      </section>
       <section class="v1010-portal-section v1010-access-section" id="v1010AccessSection" aria-label="حالة دخول ولي الأمر">
         <div class="v1010-portal-info"><b>١ — حالة الدخول</b><p>يستخدم ولي الأمر رقم الهاتف المسجل ورمز دخول من ٦ أرقام. إذا نسي الرمز، يمكن إنشاء رمز جديد بأمان.</p></div>
         <div id="v1010PhoneStatus" class="v1010-portal-status">اختر طالبًا لعرض حالة دخول الهاتف.</div>
@@ -717,8 +795,23 @@
     guardianReturnFocus=null;
   }
   function pickedId(){return g.document.getElementById('v1010PortalStudent')?.value||'';}
+  function visibilityOf(st){const v=(st&&st.guardianVisibility&&typeof st.guardianVisibility==='object')?st.guardianVisibility:{};return {finance:v.finance!==false,mistakes:v.mistakes!==false,notes:v.notes!==false,charts:v.charts!==false};}
+  function syncVisibility(){
+    const id=pickedId();const st=stateStudents().find(x=>String(x.id)===String(id));const v=visibilityOf(st);
+    ['finance','mistakes','notes','charts'].forEach(k=>{const el=g.document.getElementById('v1010Vis'+k.charAt(0).toUpperCase()+k.slice(1));if(el)el.checked=!!v[k];});
+    const note=g.document.getElementById('v1010VisNote');
+    if(note)note.textContent=st?'يُطبَّق عند تحديث رابط أو دخول ولي الأمر.':'اختر طالبًا أولًا.';
+  }
+  function setVisibility(){
+    const id=pickedId();const st=stateStudents().find(x=>String(x.id)===String(id));
+    if(!st)return toastSafe('اختر طالبًا أولًا','error');
+    const read=k=>{const el=g.document.getElementById('v1010Vis'+k.charAt(0).toUpperCase()+k.slice(1));return el?!!el.checked:true;};
+    st.guardianVisibility={finance:read('finance'),mistakes:read('mistakes'),notes:read('notes'),charts:read('charts')};
+    if(g.save?.()===false){toastSafe('تعذر حفظ الإعدادات','error');return;}
+    toastSafe('تم حفظ ما يظهر لولي الأمر','success');
+  }
   function studentChanged(){
-    clearGuardianSecret();const id=pickedId();renderGuardianSecret();
+    clearGuardianSecret();const id=pickedId();renderGuardianSecret();try{syncVisibility();}catch(_){}
     const calls=[refreshPhoneAccessStatus(id),refreshPickerStatus(id)];
     if(g.document.getElementById('v1010EngagementSection')?.open)calls.push(refreshEngagement({silent:true}));
     Promise.all(calls);
@@ -779,7 +872,7 @@
     v1010OpenPortal:openPortal,v1010CopyPortalLink:copyPortalLink,v1010CopySnapshotLink:copySnapshotLink,
     v1010OpenPortalPicker:openPicker,v1010ClosePortalPicker:closePicker,v1010GuardianJump:guardianJump,v1010OpenPickedPortal:openPicked,
     v1010CopyPickedPortal:copyPicked,v1010RefreshPickedPortal:refreshPicked,v1010RevokePickedPortal:revokePicked,
-    v1010CopyPickedSnapshot:copyPickedSnapshot,v1010PortalStudentChanged:studentChanged,v1010OpenSelectedGuardianPortal:openSelectedGuardian,
+    v1010CopyPickedSnapshot:copyPickedSnapshot,v1010PortalStudentChanged:studentChanged,v1010SyncGuardianVisibility:syncVisibility,v1010SetGuardianVisibility:setVisibility,v1010OpenSelectedGuardianPortal:openSelectedGuardian,
     v1010EnablePhoneAccess:enablePickedPhone,v1010ResetPhonePin:resetPickedPhone,v1010UnlinkPhoneAccess:unlinkPickedPhone,
     v1010OpenGuardianLogin:openGuardianLogin,v1010CopyGuardianLogin:copyGuardianLogin,v1010CopyGuardianCredentials:copyGuardianCredentials,v1010SendGuardianCredentials:sendGuardianCredentials,v1010SendGuardianLoginLink:sendGuardianLoginLink,v1010RefreshResetRequests:refreshResetRequests,v1010ResolveResetRequest:resolveResetRequest,v1010DismissResetRequest:dismissResetRequest,v1010RefreshEngagement:refreshEngagement,v1010EngagementDaysChanged:engagementDaysChanged
   });
