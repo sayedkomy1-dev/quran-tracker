@@ -26,7 +26,7 @@ html[data-gp-entry] body{min-height:100vh;margin:0;color:var(--gp-ink);backgroun
 .gp-entry-tools button:focus-visible{outline:3px solid rgba(20,90,58,.25);outline-offset:1px}
 
 /* ── الشبكة ── */
-.gp-entry-grid{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.gp-entry-grid{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
 
 /* ── بطاقة آية الساعة ── */
 .gp-verse-card{position:relative;border:1px solid #e8dcc2;border-radius:22px;padding:8px;background:linear-gradient(165deg,#fdf9ee 0,#f8f1de 62%,#f5edd6 100%);box-shadow:0 10px 26px rgba(120,96,45,.07)}
@@ -38,31 +38,33 @@ html[data-gp-entry] body{min-height:100vh;margin:0;color:var(--gp-ink);backgroun
 .gp-verse-watermark{position:absolute;inset:0;z-index:0;display:grid;place-items:center;color:#b18a3b;opacity:.075;pointer-events:none}
 .gp-verse-body{position:relative;z-index:1;text-align:center}
 .gp-verse-text{margin:2px 0 0;font-family:"UthmanicHafsRemote","Amiri Quran","Amiri","Noto Naskh Arabic",serif;font-size:clamp(28px,9.4vw,42px);line-height:1.9;color:#16261d;letter-spacing:0}
+.gp-verse-card[data-len="m"] .gp-verse-text{font-size:clamp(23px,7.2vw,36px);line-height:1.8}
+.gp-verse-card[data-len="l"] .gp-verse-text{font-size:clamp(20px,6.2vw,32px);line-height:1.75}
 .gp-verse-ref{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 0;color:var(--gp-gold);font:900 13.5px Tahoma,Arial,sans-serif}
 .gp-verse-ref::before,.gp-verse-ref::after{content:"";height:1px;width:38px;background:linear-gradient(90deg,rgba(217,193,134,0),var(--gp-gold-line))}
 .gp-verse-ref::after{background:linear-gradient(90deg,var(--gp-gold-line),rgba(217,193,134,0))}
-.gp-verse-hadith{margin:9px 0 0;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:15.5px;line-height:1.75;color:#33402f}
-.gp-verse-source{margin:2px 0 0;color:#1c6b45;font:900 13px Tahoma,Arial,sans-serif}
+.gp-verse-hadith{margin:12px 0 0;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:15.5px;line-height:2.05;color:#33402f}
+.gp-verse-source{margin:6px 0 0;color:#1c6b45;font:900 13px Tahoma,Arial,sans-serif}
 .gp-verse-timer{margin:8px 0 0;color:#8d897c;font:600 11.5px Tahoma,Arial,sans-serif}
 
 /* ── بطاقة الدخول ── */
 .gp-login-card{flex:1;display:flex;flex-direction:column;justify-content:center;background:#fff;border:1px solid #e5e9df;border-top:4px solid var(--gp-green);border-radius:24px;padding:16px 16px 14px;box-shadow:0 14px 34px rgba(24,67,45,.10)}
-.gp-login-card h1{margin:8px 0 4px;text-align:center;color:var(--gp-green);font-size:25px;font-weight:900;line-height:1.3}
-.gp-login-lead{margin:0 0 14px;text-align:center;color:#6f7d73;font-size:12.5px;line-height:1.6}
+.gp-login-card h1{margin:4px 0 3px;text-align:center;color:var(--gp-green);font-size:25px;font-weight:900;line-height:1.3}
+.gp-login-lead{margin:0 0 11px;text-align:center;color:#6f7d73;font-size:12.5px;line-height:1.6}
 .gp-login-card form{display:flex;flex-direction:column}
 .gp-login-card label{color:#26362c;font:700 12.5px Tahoma,Arial,sans-serif;margin:0 0 6px}
-.gp-login-card input{height:50px;margin:0 0 10px;padding:0 14px;border:1px solid #dde4da;border-radius:14px;background:#fff;color:var(--gp-ink);font-size:15px;box-shadow:inset 0 1px 2px rgba(20,58,40,.03)}
+.gp-login-card input{height:48px;margin:0 0 9px;padding:0 14px;border:1px solid #dde4da;border-radius:14px;background:#fff;color:var(--gp-ink);font-size:15px;box-shadow:inset 0 1px 2px rgba(20,58,40,.03)}
 .gp-login-card input::placeholder{color:#9aa49c}
 .gp-login-card input:focus{outline:none;border-color:#2f7a55;box-shadow:0 0 0 3px rgba(20,90,58,.12)}
-.gp-login-submit{height:54px;border:0;border-radius:14px;background:linear-gradient(180deg,#1a6444,#12513a);color:#fff;font:900 17px Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 10px 22px rgba(20,90,58,.22)}
+.gp-login-submit{height:52px;border:0;border-radius:14px;background:linear-gradient(180deg,#1a6444,#12513a);color:#fff;font:900 17px Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 10px 22px rgba(20,90,58,.22)}
 .gp-login-submit:hover{background:linear-gradient(180deg,#1d6d4a,#14563d)}
 .gp-login-submit:focus-visible{outline:3px solid rgba(20,90,58,.28);outline-offset:2px}
-.gp-gold-cta{display:flex;align-items:center;justify-content:center;height:54px;margin-top:10px;border:1px solid #d9ae5e;border-radius:14px;background:linear-gradient(180deg,#f3d693,#e6bb66);color:#4a3410;font:900 17px Tahoma,Arial,sans-serif;text-decoration:none;box-shadow:0 8px 18px rgba(196,154,68,.22)}
+.gp-gold-cta{display:flex;align-items:center;justify-content:center;height:52px;margin-top:9px;border:1px solid #d9ae5e;border-radius:14px;background:linear-gradient(180deg,#f3d693,#e6bb66);color:#4a3410;font:900 17px Tahoma,Arial,sans-serif;text-decoration:none;box-shadow:0 8px 18px rgba(196,154,68,.22)}
 .gp-gold-cta:hover{background:linear-gradient(180deg,#f6dda4,#eac272)}
 .gp-gold-cta:focus-visible{outline:3px solid rgba(196,154,68,.35);outline-offset:2px}
-.gp-free-line{display:block;margin-top:12px;text-align:center;color:#6f7d73;font:600 12px Tahoma,Arial,sans-serif;text-decoration:none}
+.gp-free-line{display:block;margin-top:10px;text-align:center;color:#6f7d73;font:600 12px Tahoma,Arial,sans-serif;text-decoration:none}
 .gp-free-line:hover{color:var(--gp-green);text-decoration:underline}
-.gp-login-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.gp-login-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
 .gp-login-foot a,.gp-login-foot button{padding:0;border:0;background:none;cursor:pointer;font:700 12px Tahoma,Arial,sans-serif;color:#33402f;text-decoration:underline;text-underline-offset:3px}
 .gp-login-foot button{color:var(--gp-green)}
 .gp-login-foot a:hover,.gp-login-foot button:hover{opacity:.8}
@@ -101,11 +103,15 @@ html[data-portal-theme="kids"] .gp-verse-chip{color:#a27a24}
   .gp-verse-card{order:1;display:flex}
   .gp-verse-frame{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 18px}
   .gp-verse-head{position:absolute;inset:16px 16px auto auto;left:16px;right:16px}
-  .gp-verse-text{font-size:clamp(34px,4.1vw,48px);margin-top:26px}
-  .gp-verse-hadith{font-size:16.5px}
+  .gp-verse-text{font-size:clamp(32px,3.7vw,44px);margin-top:26px}
+  .gp-verse-hadith{font-size:16.5px;line-height:2.1;margin-top:14px}
   .gp-login-card{order:2;padding:26px 26px 20px;justify-content:flex-start}
   .gp-login-card h1{font-size:28px;margin-top:14px}
   .gp-login-card input{height:52px}
   .gp-login-submit,.gp-gold-cta{height:56px;font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.gp-verse-card[data-len="m"] .gp-verse-hadith{font-size:14.5px;margin-top:9px;line-height:1.95}
+.gp-verse-card[data-len="l"] .gp-verse-hadith{font-size:13.5px;margin-top:8px;line-height:1.9}
+.gp-verse-card[data-len="m"] .gp-verse-timer,.gp-verse-card[data-len="l"] .gp-verse-timer{margin-top:6px}
