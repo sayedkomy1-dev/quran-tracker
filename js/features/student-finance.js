@@ -39,8 +39,8 @@
     if(!p||typeof p!=='object')return null;
     const amountCents=int(p.amountCents,-1);
     if(amountCents<=0||!dateOK(p.date)||!/^pay-[a-zA-Z0-9._-]{1,100}$/.test(String(p.id||'')))return null;
-    return {id:String(p.id),date:p.date,amountCents,method:METHODS[p.method]?p.method:'other',note:String(p.note||'').slice(0,350),createdAt:String(p.createdAt||'').slice(0,40),
-      voidedAt:String(p.voidedAt||'').slice(0,40),voidReason:String(p.voidReason||'').slice(0,200)};
+    return {id:String(p.id),date:p.date,paidAt:dateOK(p.paidAt)?p.paidAt:'',amountCents,method:METHODS[p.method]?p.method:'other',note:String(p.note||'').slice(0,350),createdAt:String(p.createdAt||'').slice(0,40),
+      voidedAt:String(p.voidedAt||'').slice(0,40),voidReason:String(p.voidReason||'').slice(0,200),prepaid:p.prepaid===true};
   }
   function cleanSnapshot(raw){
     if(!raw||typeof raw!=='object')return null;
@@ -148,6 +148,50 @@
     payment.voidedAt=new Date().toISOString();payment.voidReason=String(reason).trim().slice(0,200);
     return commit(st,finance);
   }
+  // gp-refresh1 — الدفع المقدم: دفعة تُسجَّل في الشهر الذي تغطيه، مع تاريخ دفع حقيقي (paidAt).
+  // لا تغيير في معادلة الشهر: الرصيد السالب في شهر مستقبلي هو الرصيد المقدم، ويُخصم من المستحق القادم.
+  function nextMonths(count=6){
+    const out=[];const now=new Date();
+    for(let i=1;i<=count;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1);out.push(`${d.getFullYear()}-${pad(d.getMonth()+1)}`);}
+    return out;
+  }
+  function addPrepayment(studentId,input){
+    const amountCents=int(input?.amountCents,-1);
+    const targetMonth=monthOK(input?.targetMonth)?input.targetMonth:'';
+    if(amountCents<=0||!dateOK(input?.date)||!targetMonth||!METHODS[input?.method])return false;
+    const next=ensureMutable(studentId,targetMonth);if(!next)return false;
+    const {st,finance,ledger}=next;
+    const id=g.ImamApp?.Utils?.makeId?.('pre')||`pre-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    ledger.payments.push({id,date:`${targetMonth}-01`,paidAt:input.date,amountCents,method:input.method,note:String(input.note||'').slice(0,350),createdAt:new Date().toISOString(),prepaid:true});
+    return commit(st,finance);
+  }
+  function prepayments(studentId){
+    const finance=financeFor(studentId);if(!finance)return[];
+    const current=monthNow(),out=[];
+    Object.keys(finance.months).sort().forEach(month=>{
+      if(month<=current)return;
+      (finance.months[month].payments||[]).forEach(p=>{
+        if(!p.prepaid)return;
+        out.push({id:p.id,month,date:p.paidAt||p.date,amountCents:p.amountCents,method:p.method,note:p.note,voidedAt:p.voidedAt});
+      });
+    });
+    return out;
+  }
+  function prepaidCents(studentId){
+    return prepayments(studentId).reduce((sum,p)=>sum+(p.voidedAt?0:p.amountCents),0);
+  }
+  function monthHistory(studentId,count=6){
+    const out=[];const now=new Date();const finance=financeFor(studentId);
+    for(let i=count-1;i>=0;i--){
+      const d=new Date(now.getFullYear(),now.getMonth()-i,1),month=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+      const row=calculate(studentId,month);if(!row)continue;
+      const saved=finance?.months?.[month];
+      const touched=!!saved||row.closed||row.paidCents>0||row.billedSessions>0;
+      if(!touched)continue;
+      out.push({month,dueCents:row.dueCents,paidCents:row.paidCents,balanceCents:row.balanceCents,closed:!!row.closed});
+    }
+    return out;
+  }
   function closeMonth(studentId,month){
     if(month>monthNow())return false;
     const current=calculate(studentId,month);if(current?.billingMode==='eight'&&month===monthNow()&&!current.earned)return false;
@@ -178,6 +222,8 @@
       if(action==='void')voidFromForm(btn.dataset.finId);
       if(action==='whatsapp')shareWhatsapp();
       if(action==='print')printStatement();
+      if(action==='prepay')prepayFromForm();
+      if(action==='voidpre')voidPreFromForm(btn.dataset.finId,btn.dataset.finMonth);
       if(action==='publish')publishToGuardian();
       if(action==='revoke')revokeFromGuardian();
     });
@@ -204,7 +250,11 @@
       absence:s.absence,billedSessions:s.billedSessions,plannedSessions:s.plannedSessions,rateCents:s.rateCents,
       openingCents:s.openingCents,discountCents:s.discountCents,additionCents:s.additionCents,dueCents:s.dueCents,
       paidCents:s.paidCents,balanceCents:s.balanceCents,
-      payments:s.payments.map(q=>({date:q.date,amountCents:q.amountCents,method:METHODS[q.method],voided:!!q.voidedAt})).slice(0,200)};
+      prepaidCents:prepaidCents(studentId),
+      prepayments:prepayments(studentId).map(p=>({date:p.date,amountCents:p.amountCents,method:METHODS[p.method],voided:!!p.voidedAt,note:p.note,targetMonth:p.month})).slice(0,60),
+      history:monthHistory(studentId,6),
+      netDueCents:Math.max(0,s.balanceCents-prepaidCents(studentId)),
+      payments:s.payments.map(q=>({date:q.date,paidAt:q.paidAt||'',amountCents:q.amountCents,method:METHODS[q.method],voided:!!q.voidedAt,prepaid:!!q.prepaid,note:q.note})).slice(0,200)};
   }
   function plainStatement(x){
     if(!x)return '';
@@ -214,6 +264,7 @@
       x.billingMode==='eight'?`استحقاق دورة الثماني حصص: ${x.earned?'مكتملة':'قيد الاستكمال'} | تعويضية: ${x.makeupCount} | غير محتسبة: ${x.extraCount}`:'',`سعر الحصة: ${money(x.rateCents)}`,`الرصيد السابق: ${money(x.openingCents)}`,
       `الخصم: ${money(x.discountCents)} | الإضافة: ${money(x.additionCents)}`,
       `إجمالي المستحق: ${money(x.dueCents)}`,`المدفوع: ${money(x.paidCents)}`,balance,
+      x.prepaidCents>0?`رصيد مقدم متاح: ${money(x.prepaidCents)}`:'',
       `حالة الشهر: ${x.closed?'مغلق':'مفتوح (كشف مبدئي)'}`,x.teacher?`المحفظ: ${x.teacher}`:''].filter(Boolean).join('\n');
   }
   function shareWhatsapp(){
@@ -271,6 +322,12 @@
       <div class="fin-stats"><div><strong>${s.attendance}</strong><span>حضور</span></div><div><strong>${s.absence}</strong><span>غياب</span></div><div><strong>${s.billedSessions}</strong><span>حصص محسوبة</span></div><div><strong>${s.plannedSessions||'—'}</strong><span>حصص مستهدفة</span></div></div>
       ${s.billingMode==='eight'?`<div class="fin-cycle-note"><b>دورة ٨ حصص — ${s.earned?'اكتمل استحقاق الأجر':'متبقي '+(8-s.billedSessions)+' حصص لاستكمال الاستحقاق'}</b><progress max="8" value="${s.billedSessions}"></progress><small>تعويضية: ${s.makeupCount} · غير محتسبة: ${s.extraCount} · الحصص الزائدة لا تزيد المستحق. يُحسب التعويض للشهر الأصلي إن كان مفتوحًا؛ إن كان مغلقًا تظهر إشارة للمراجعة دون تغيير كشفه.</small></div>`:''}
       <div class="fin-balances"><div><small>المستحق عن الشهر</small><strong>${money(s.dueCents)}</strong></div><div><small>المدفوع</small><strong>${money(s.paidCents)}</strong></div><div><small>${s.balanceCents<0?'رصيد دائن للطالب':'المتبقي شامل الرصيد السابق'}</small><strong class="${s.balanceCents>0?'fin-owed':'fin-credit'}">${money(Math.abs(s.balanceCents))}</strong></div></div>
+      ${(()=>{const list=prepayments(id),total=prepaidCents(id);return `<div class="fin-prepay"><div class="fin-prepay-head"><div><b>💳 الدفع المقدم</b><small>دفعة تُسجَّل الآن وتُخصم من مستحقات الشهر الذي تختاره.</small></div><strong>${money(total)}</strong></div>
+        ${list.length?`<div class="fin-prepay-list">${list.map(p=>`<div class="fin-prepay-row ${p.voidedAt?'voided':''}"><span><b>${money(p.amountCents)}</b><small>${esc(monthLabel(p.month))} · ${esc(METHODS[p.method])} · ${esc(displayDate(p.date))}</small></span>${p.voidedAt?'<em>ملغاة</em>':`<button type="button" class="fin-void-btn" data-fin-act="voidpre" data-fin-id="${esc(p.id)}" data-fin-month="${esc(p.month)}">إلغاء</button>`}</div>`).join('')}</div>`:'<p class="fin-hint">لا يوجد رصيد مقدم مسجل.</p>'}
+        <div class="fin-grid"><label class="fin-field"><span>الشهر الذي تغطيه الدفعة</span><select id="finPrepayMonth">${nextMonths(6).map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join('')}</select></label>${field('المبلغ المقدم (ج.م)','finPrepayAmount','0.00')}</div>
+        <label class="fin-field"><span>طريقة الدفع</span><select id="finPrepayMethod">${Object.entries(METHODS).filter(([k])=>k!=='prepaid').map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+        <label class="fin-field"><span>ملاحظات (اختياري)</span><input id="finPrepayNote" type="text" maxlength="350" placeholder="مثال: دفعة شهرين مقدمًا"></label>
+        <button type="button" class="fin-primary" data-fin-act="prepay">+ تسجيل دفعة مقدمة</button></div>`;})()}
       <div class="fin-export-actions"><button type="button" data-fin-act="print">🖨️ حفظ PDF / طباعة</button><button type="button" data-fin-act="whatsapp">📲 إرسال حساب WhatsApp</button></div>
       <div class="fin-guardian-actions"><div><b>🔐 كشف ولي الأمر</b><small>لا يظهر إلا بعد دخوله برقم الهاتف وPIN، وبعد مزامنتك يدويًا</small></div><button type="button" data-fin-act="publish">🔄 تحديث بوابة ولي الأمر</button><button type="button" class="fin-revoke" data-fin-act="revoke">إخفاء من البوابة</button></div>
       ${s.closed?`<p class="fin-closed-msg">🔒 تم إغلاق شهر ${esc(monthLabel(s.month))} في ${esc(displayDate(s.ledger.closedAt.slice(0,10)))}. الأرقام محفوظة ولا تتغير بأثر رجعي.</p>${s.changedAfterClosing?'<p class="fin-warning">⚠️ تغيّرت سجلات الحصص بعد إغلاق الشهر. الكشف المغلق محفوظ كما كان؛ راجع الفروق يدويًا في الشهر التالي.</p>':''}`:''}
@@ -288,6 +345,21 @@
       <div class="fin-close"><p>إغلاق الشهر يثبت الكشف ماليًا ويمنع تعديل الإعدادات وإضافة دفعات إليه. الدفعات اللاحقة تُسجّل في شهرها الجديد.</p><button type="button" data-fin-act="close">🔒 إغلاق شهر ${esc(monthLabel(ui.month))}</button></div>`:''}`;
   }
   function show(text,type='info'){g.toast?.(text,type);}
+  function prepayFromForm(){
+    if(ui.editing){show('احفظ إعدادات الشهر أو ألغِ التعديل أولًا','error');return;}
+    const value=toCents($('finPrepayAmount')?.value),month=$('finPrepayMonth')?.value,method=$('finPrepayMethod')?.value;
+    if(!value||!monthOK(month)||!METHODS[method]){show('أدخل مبلغًا صحيحًا واختر الشهر الذي تغطيه الدفعة','error');return;}
+    if(!g.confirm?.(`تسجيل دفعة مقدمة بقيمة ${money(value)} تُخصم من مستحقات ${monthLabel(month)}؟`))return;
+    if(addPrepayment(ui.studentId,{amountCents:value,date:today(),method,targetMonth:month,note:$('finPrepayNote')?.value})){renderProfile();show('تم تسجيل الدفعة المقدمة','success');}
+    else show('تعذر تسجيل الدفعة المقدمة (قد يكون الشهر مغلقًا)','error');
+  }
+  function voidPreFromForm(paymentId,month){
+    if(!paymentId||!monthOK(month))return;
+    const reason=g.prompt?.('سبب إلغاء الدفعة المقدمة؟ (لن تُحذف من السجل)');
+    if(!String(reason||'').trim())return;
+    if(voidPayment(ui.studentId,month,paymentId,reason)){renderProfile();show('تم إلغاء الدفعة المقدمة','success');}
+    else show('تعذر إلغاء الدفعة المقدمة','error');
+  }
   function saveFromForm(){
     const moneyFields=['finRate','finDiscount','finAddition'];const v=moneyFields.map(key=>toCents($(key)?.value));
     const n=Number($('finPlanned')?.value),opening=signedCents($('finOpening')?.value);
@@ -336,6 +408,6 @@
     }
   }
   g.ImamApp=g.ImamApp||{};
-  g.ImamApp.StudentFinance={cleanFinance,monthSessions,financeFor,calculate,eightCycle,updateMonth,addPayment,voidPayment,closeMonth,toCents,money,renderProfile,statement,plainStatement,ensureShortcut};
+  g.ImamApp.StudentFinance={cleanFinance,monthSessions,financeFor,calculate,eightCycle,updateMonth,addPayment,voidPayment,closeMonth,toCents,money,renderProfile,statement,plainStatement,ensureShortcut,addPrepayment,prepayments,prepaidCents,monthHistory,nextMonths};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installHooks,{once:true});else installHooks();
 })(globalThis);
