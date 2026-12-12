@@ -34,6 +34,8 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
 <link rel="stylesheet" href="css/platform/rc14-tahfeez-flow.css?v=beta29-rc17">
 <link rel="stylesheet" href="guardian-home-recitation-rc16.css?v=rc17">
 <link rel="stylesheet" href="css/platform/portal-clarity-2026-12.css?v=portal-clarity-rc1">
+<link rel="stylesheet" href="css/platform/portal-motion.css?v=gp-refresh1">
+<link rel="stylesheet" href="guardian-dashboard.css?v=gp-dashboard1">
 </head>
 <body class="imam-portal-refresh">
 <main class="portal-shell">
@@ -41,7 +43,7 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
     <div class="portal-brand"><img src="icon-192.png" alt=""><div><b id="portalAcademy">أكاديمية الإمام لتحفيظ القرآن الكريم</b><span>بوابة ولي الأمر / الطالب</span></div></div>
     <details class="rc3-portal-tools"><summary>خيارات البوابة والمظهر</summary><div class="portal-actions">
       <div class="portal-theme-actions" aria-label="مظهر البوابة"><button type="button" data-portal-theme-btn="light" onclick="guardianSetTheme('light')" title="الوضع النهاري">☀️</button><button type="button" data-portal-theme-btn="dark" onclick="guardianSetTheme('dark')" title="الوضع الليلي">🌙</button><button type="button" data-portal-theme-btn="kids" onclick="guardianSetTheme('kids')" title="وضع الطفل">⭐</button></div>
-      <button type="button" data-guardian-install onclick="guardianInstallPortal()">📱 تثبيت</button><button type="button" id="portalRefreshBtn" onclick="portalRefresh()" hidden>🔄 تحديث</button><button type="button" id="portalShareBtn" onclick="portalShare()">📤 مشاركة</button><button type="button" onclick="portalPrint()">🖨️ طباعة / PDF</button><button type="button" id="portalLogoutBtn" onclick="portalLogout()" hidden>🚪 خروج</button>
+      <button type="button" data-guardian-install onclick="guardianInstallPortal()"><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M11 18.5h2"/></svg> تثبيت</button><button type="button" id="portalRefreshBtn" onclick="portalRefresh()" hidden><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/></svg> تحديث</button><button type="button" id="portalShareBtn" onclick="portalShare()"><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg> مشاركة</button><button type="button" onclick="portalPrint()"><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3.5" width="10" height="5"/><rect x="4" y="8.5" width="16" height="8" rx="2"/><path d="M7 16.5h10v4H7z"/></svg> طباعة / PDF</button><button type="button" id="portalLogoutBtn" onclick="portalLogout()" hidden><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3.5H6.5A1.5 1.5 0 0 0 5 5v14a1.5 1.5 0 0 0 1.5 1.5H14"/><path d="M17 8l4 4-4 4"/><path d="M21 12H10"/></svg> خروج</button>
     </div></details>
   </header>
 
@@ -50,8 +52,9 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
   </section>
 
   <div id="portalContent" hidden>
+    <section id="portalDashboard" class="portal-dashboard" hidden aria-label="لوحة ولي الأمر"></section>
     <section id="portalStudentSwitcher" class="portal-switcher" hidden><div class="portal-switcher-head"><b>الطالب</b><small>هذا الرقم مرتبط بأكثر من طالب؛ اختر من تريد متابعته.</small></div><div id="portalStudentChoices" class="portal-student-choices" role="list" aria-label="اختيار الطالب"></div></section>
-    <section class="portal-note"><span>🔐</span><div><b id="portalNoteTitle">نسخة قراءة فقط</b><p id="portalNoteText">هذه لقطة ثابتة من بيانات الطالب وقت إنشاء الرابط. لا يمكن تعديل بيانات الأكاديمية من هذه الصفحة، وأي شخص يملك الرابط يستطيع الاطلاع على اللقطة.</p><div id="portalLiveState" class="portal-live-state" hidden></div></div></section>
+    <section class="portal-note"><span><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2.6"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg></span><div><b id="portalNoteTitle">نسخة قراءة فقط</b><p id="portalNoteText">هذه لقطة ثابتة من بيانات الطالب وقت إنشاء الرابط. لا يمكن تعديل بيانات الأكاديمية من هذه الصفحة، وأي شخص يملك الرابط يستطيع الاطلاع على اللقطة.</p><div id="portalLiveState" class="portal-live-state" hidden></div></div></section>
 
     <section class="portal-hero">
       <div><span class="portal-kicker" id="portalPeriod">آخر 30 يومًا</span><h1 id="portalStudent">—</h1><p id="portalMeta">—</p></div>
@@ -61,19 +64,19 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
     <section class="ia28-portal-start" aria-label="اختيار طريقة عرض البوابة">
       <div class="ia28-mode-switch" role="group" aria-label="طريقة عرض البوابة"><button type="button" data-ia28-view="parent" aria-pressed="true">متابعة ولي الأمر</button><button type="button" data-ia28-view="student" aria-pressed="false">مساحة الطالب</button></div>
       <div class="ia28-start-copy"><b>خطوتك اليوم: التكليف ثم التدريب</b><small>اختيار العرض للتيسير فقط، لا يغير صلاحيات الحساب ولا يفصلها.</small></div>
-      <div class="ia28-start-actions"><button type="button" onclick="guardianGoTo('portalAssignmentCard')">عرض التكليف الحالي</button><button type="button" onclick="openGuardianTahfeez()">▶ ابدأ التدريب</button></div>
+      <div class="ia28-start-actions"><button type="button" onclick="guardianGoTo('portalAssignmentCard')">عرض التكليف الحالي</button><button type="button" onclick="openGuardianTahfeez()"><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5 18 12 8 18.5z"/></svg> ابدأ التدريب</button></div>
     </section>
     <nav class="rc3-portal-tabs" aria-label="أقسام البوابة" hidden><button type="button" data-rc3-tab="overview" aria-pressed="true">الرئيسية</button><button type="button" data-rc3-tab="learning" aria-pressed="false">التكليف والتدريب</button><button type="button" data-rc3-tab="progress" aria-pressed="false">التقدم والحصص</button><button type="button" data-rc3-tab="family" aria-pressed="false">متابعة الأسرة</button><button type="button" data-rc3-tab="all" aria-pressed="false">كل الأقسام</button></nav>
     <p class="rc3-portal-empty" role="status" hidden>لا توجد بيانات متاحة في هذا القسم حاليًا لحسابك.</p>
     <nav class="portal-quick-nav" aria-label="اختصارات البوابة">
-      <button type="button" onclick="openGuardianTahfeez()"><span>▶</span><b>ابدأ التحفيظ</b></button>
-      <button type="button" id="portalRecitationNav" onclick="guardianGoTo('portalHomeRecitationCard')" hidden><span>🎙️</span><b>أرسل التسميع</b></button>
-      <button type="button" onclick="guardianGoTo('portalAssignmentCard')"><span>📝</span><b>التكليف</b></button>
-      <button type="button" onclick="guardianGoTo('portalCorrectionFocus')"><span>✦</span><b>التصحيح</b></button>
-      <button type="button" onclick="guardianGoTo('portalQuranCard')"><span>📈</span><b>التقدم</b></button>
-      <button type="button" onclick="guardianGoTo('portalRecentCard')"><span>📅</span><b>الحصص</b></button>
-      <button type="button" id="portalFinanceNav" onclick="guardianGoTo('portalFinanceCard')" hidden><span>💰</span><b>الحسابات</b></button>
-      <button type="button" id="portalMessageNav" onclick="guardianGoTo('portalMessageCard')" hidden><span>💬</span><b>الرسائل</b></button>
+      <button type="button" onclick="openGuardianTahfeez()"><span><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5 18 12 8 18.5z"/></svg></span><b>ابدأ التحفيظ</b></button>
+      <button type="button" id="portalRecitationNav" onclick="guardianGoTo('portalHomeRecitationCard')" hidden><span><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3M9 21h6"/></svg></span><b>أرسل التسميع</b></button>
+      <button type="button" onclick="guardianGoTo('portalAssignmentCard')"><span><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.5 3.5 20.5 7.5 8.5 19.5 4 20l.5-4.5z"/><path d="M14.5 5.5 18.5 9.5"/></svg></span><b>التكليف</b></button>
+      <button type="button" onclick="guardianGoTo('portalCorrectionFocus')"><span><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z"/></svg></span><b>التصحيح</b></button>
+      <button type="button" onclick="guardianGoTo('portalQuranCard')"><span><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19V6"/><path d="M4 19h16"/><path d="M7 15l4-4 3 2.5 5-6"/></svg></span><b>التقدم</b></button>
+      <button type="button" onclick="guardianGoTo('portalRecentCard')"><span><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><b>الحصص</b></button>
+      <button type="button" id="portalFinanceNav" onclick="guardianGoTo('portalFinanceCard')" hidden><span><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6.5" width="18" height="12" rx="3"/><path d="M3 10.5h18"/><circle cx="16.5" cy="14.5" r="1.2"/></svg></span><b>الحسابات</b></button>
+      <button type="button" id="portalMessageNav" onclick="guardianGoTo('portalMessageCard')" hidden><span><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 3v-4.6A7.5 7.5 0 0 1 12.5 5 7.5 7.5 0 0 1 20 12.5z"/><path d="M9 12h6"/></svg></span><b>الرسائل</b></button>
     </nav>
 
     <section class="portal-kpis" data-rc3-section="progress" aria-label="مؤشرات التقدم">
@@ -86,22 +89,22 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
 
     <section class="portal-learning-entry" data-rc3-section="learning" aria-label="مركز التحفيظ">
       <button type="button" class="portal-tahfeez-entry" onclick="openGuardianTahfeez()">
-        <span class="portal-tahfeez-mark" aria-hidden="true">◈</span>
+        <span class="portal-tahfeez-mark" aria-hidden="true"><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 20.5 12 12 20.5 3.5 12z"/><path d="M12 8.5 15.5 12 12 15.5 8.5 12z"/></svg></span>
         <span class="portal-tahfeez-copy"><b>التحفيظ</b><small>استماع · تكرار · تلقين · تحكم كامل بالآيات</small></span>
         <span class="portal-tahfeez-start">ابدأ الآن <span aria-hidden="true">←</span></span>
       </button>
     </section>
 
     <section class="portal-card" id="portalQuranCard" hidden data-rc3-section="progress">
-      <div class="portal-card-head"><div><b>📖 التقدم في القرآن</b><small>الإنجاز الموثق داخل التطبيق</small></div><strong id="portalQuranProgress">—</strong></div>
+      <div class="portal-card-head"><div><b><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15"/><path d="M9 7.5h6"/></svg> التقدم في القرآن</b><small>الإنجاز الموثق داخل التطبيق</small></div><strong id="portalQuranProgress">—</strong></div>
       <div class="portal-progress"><i id="portalQuranBar"></i></div>
     </section>
 
     <section class="portal-card portal-goal-card" id="portalGoalCard" hidden data-rc3-section="progress">
-      <div class="portal-goal-head"><div><b>🎯 خطة الحفظ</b><small id="portalGoalTarget">الهدف طويل المدى</small></div><span id="portalGoalStatus" class="portal-goal-status">على الخطة</span></div>
+      <div class="portal-goal-head"><div><b><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg> خطة الحفظ</b><small id="portalGoalTarget">الهدف طويل المدى</small></div><span id="portalGoalStatus" class="portal-goal-status">على الخطة</span></div>
       <div class="portal-goal-progress"><div><strong id="portalGoalProgress">0%</strong><span id="portalGoalExpected">المتوقع الآن 0%</span></div><div class="portal-goal-track"><i id="portalGoalBar"></i><em id="portalGoalExpectedMark"></em></div></div>
       <div class="portal-goal-kpis"><div><b id="portalGoalDone">0</b><span>تم تسميعها بنجاح</span></div><div><b id="portalGoalRemaining">0</b><span>متبقية</span></div><div><b id="portalGoalPace">0</b><span>آية/حصة مقترحة</span></div></div>
-      <div class="portal-goal-dates"><span>📅 موعد الإتمام المتوقع</span><strong id="portalGoalFinish">—</strong></div>
+      <div class="portal-goal-dates"><span><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> موعد الإتمام المتوقع</span><strong id="portalGoalFinish">—</strong></div>
       <div id="portalGoalDelay" class="portal-goal-delay" role="status" hidden></div>
       <div id="portalGoalMilestones" class="portal-goal-achievements" aria-label="مراحل إنجاز خطة الحفظ"></div>
       <div id="portalGoalAchievement" class="portal-goal-achievement" hidden></div>
@@ -109,12 +112,11 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
     </section>
 
     <section class="portal-card portal-finance-card" id="portalFinanceCard" hidden data-rc3-section="family">
-      <div class="portal-card-head"><div><b>💰 الحسابات المالية</b><small>عرض فقط — متاح بعد الدخول برقم الهاتف وPIN</small></div></div>
       <div id="portalFinanceBody"></div>
     </section>
 
     <section class="portal-card portal-message-card" id="portalMessageCard" hidden data-rc3-section="family">
-      <div class="portal-card-head"><div><b>💬 التواصل مع المحفظ</b><small>رسائلك خاصة وتظهر للمحفظ فقط · تتطلب اتصالًا بالإنترنت ودخول PIN</small></div></div>
+      <div class="portal-card-head"><div><b><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 3v-4.6A7.5 7.5 0 0 1 12.5 5 7.5 7.5 0 0 1 20 12.5z"/><path d="M9 12h6"/></svg> التواصل مع المحفظ</b><small>رسائلك خاصة وتظهر للمحفظ فقط · تتطلب اتصالًا بالإنترنت ودخول PIN</small></div></div>
       <div class="msg-guardian-form">
         <label for="portalMessageCategory">نوع الرسالة</label>
         <select id="portalMessageCategory"><option value="educational">تعليمية</option><option value="absence">اعتذار عن حصة</option><option value="finance">مالية</option><option value="schedule">تعديل موعد</option><option value="general">عامة</option></select>
@@ -137,11 +139,11 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
     </section>
 
     <section class="portal-card hrr-card" id="portalHomeRecitationCard" hidden data-rc3-section="learning">
-      <div class="portal-card-head"><div><b>🎙️ أرسل تسميعك للمحفظ</b><small>يمكن للطالب أو ولي الأمر تسجيل قراءة التكليف وإرسالها للمحفظ للمراجعة</small></div><span class="hrr-private-tag">خاص</span></div>
+      <div class="portal-card-head"><div><b><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3M9 21h6"/></svg> أرسل تسميعك للمحفظ</b><small>يمكن للطالب أو ولي الأمر تسجيل قراءة التكليف وإرسالها للمحفظ للمراجعة</small></div><span class="hrr-private-tag">خاص</span></div>
       <p id="portalHomeRecitationAssignment" class="hrr-assignment">لا يوجد تكليف حفظ جديد منشور حاليًا.</p>
       <p id="portalHomeRecitationPrivacy" class="hrr-privacy">التسجيل خاص بالطالب وولي الأمر والمحفظ المرتبط به. يعمل التسجيل دون إنترنت، ويُحفظ محليًا ثم يُرفع تلقائيًا إلى سجل المحفظ عند عودة الاتصال.</p>
       <div class="hrr-recorder-controls">
-        <button type="button" id="portalHomeRecitationStart">🎙️ بدء التسجيل</button>
+        <button type="button" id="portalHomeRecitationStart"><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3M9 21h6"/></svg> بدء التسجيل</button>
         <button type="button" id="portalHomeRecitationStop" disabled>إيقاف التسجيل</button>
         <strong id="portalHomeRecitationClock">00:00</strong>
       </div>
@@ -153,7 +155,7 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
     </section>
 
     <section class="portal-card" id="portalAssignmentCard" data-rc3-section="learning">
-      <div class="portal-card-head"><div><b>📝 التكليف الحالي</b><small id="portalAssignmentDate">آخر حصة حضور</small></div></div>
+      <div class="portal-card-head"><div><b><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.5 3.5 20.5 7.5 8.5 19.5 4 20l.5-4.5z"/><path d="M14.5 5.5 18.5 9.5"/></svg> التكليف الحالي</b><small id="portalAssignmentDate">آخر حصة حضور</small></div></div>
       <div id="portalAssignment" class="portal-assignment"></div><button type="button" class="ia28-practice-assignment" onclick="openGuardianAssignmentPractice()">🎧 التدرب على تكليف الحفظ الجديد</button>
 <div id="portalAudioAssist" class="portal-audio-assist" hidden>
         <div><b>🎧 مساعدة صوتية للتكليف</b><small>ملف MP3 بسرعة التلاوة الأصلية — مناسب للإرسال على WhatsApp</small></div>
@@ -175,12 +177,12 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
     </section>
 
     <section class="portal-card" data-rc3-section="learning">
-      <div class="portal-card-head"><div><b>🎯 مواضع تحتاج تثبيت</b><small>أحدث إشارات المتابعة المسجلة</small></div></div>
+      <div class="portal-card-head"><div><b><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg> مواضع تحتاج تثبيت</b><small>أحدث إشارات المتابعة المسجلة</small></div></div>
       <div id="portalAttention" class="portal-attention"></div>
     </section>
 
     <section class="portal-card" id="portalRecentCard" data-rc3-section="progress">
-      <div class="portal-card-head"><div><b>📅 آخر الحصص</b><small>عرض مختصر للمتابعة</small></div></div>
+      <div class="portal-card-head"><div><b><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> آخر الحصص</b><small>عرض مختصر للمتابعة</small></div></div>
       <div id="portalRecent" class="portal-recent"></div>
     </section>
 
@@ -195,7 +197,7 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
         <button type="button" class="tahfeez-icon-btn" onclick="closeGuardianTahfeez()" aria-label="رجوع">←</button>
         <div><span>مركز التحفيظ</span><b id="tahfeezStudentName">الطالب</b></div>
       </div>
-      <div class="tahfeez-top-actions"><span id="tahfeezNetState" class="tahfeez-net">متصل</span><button type="button" id="tahfeezSettingsToggle" class="tahfeez-icon-btn" onclick="tahfeezToggleSettings()" aria-label="إعدادات" aria-controls="tahfeezSettings" aria-expanded="true">⚙</button></div>
+      <div class="tahfeez-top-actions"><span id="tahfeezNetState" class="tahfeez-net">متصل</span><button type="button" id="tahfeezSettingsToggle" class="tahfeez-icon-btn" onclick="tahfeezToggleSettings()" aria-label="إعدادات" aria-controls="tahfeezSettings" aria-expanded="true"><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg></button></div>
     </header>
 
     <div class="tahfeez-layout">
@@ -249,7 +251,7 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
       </aside>
 
       <main class="tahfeez-reader">
-        <button type="button" class="rc3-player-settings" onclick="tahfeezToggleSettings()">⚙ السورة · القارئ · التكرار</button>
+        <button type="button" class="rc3-player-settings" onclick="tahfeezToggleSettings()"><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg> السورة · القارئ · التكرار</button>
         <div class="tahfeez-reader-head"><div><span id="tahfeezSurahLabel">سورة الفاتحة</span><small id="tahfeezRangeLabel">الآيات 1–7</small></div><div class="tahfeez-reader-actions"><button id="tahfeezRevealBtn" type="button" onclick="tahfeezToggleReveal()">إخفاء النص</button><button type="button" onclick="tahfeezLoadText(true)">↻ تحديث النص</button></div></div>
         <section class="tahfeez-focus-card" aria-live="polite">
           <div class="tahfeez-focus-head"><span id="tahfeezModeLabel">وضع الاستماع</span><span id="tahfeezFocusMeta">الآية 1</span></div>
@@ -269,8 +271,8 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
       <div class="tahfeez-main-controls">
         <button type="button" class="tahfeez-control small" onclick="tahfeezSeekBy(-10)" aria-label="رجوع 10 ثوان">−10</button>
         <button type="button" class="tahfeez-control" onclick="tahfeezPreviousAyah()" aria-label="الآية السابقة">|◀</button>
-        <button id="tahfeezPlayBtn" type="button" class="tahfeez-control play" onclick="tahfeezPlayPause()" aria-label="تشغيل">▶</button>
-        <button type="button" class="tahfeez-control" onclick="tahfeezNextAyah()" aria-label="الآية التالية">▶|</button>
+        <button id="tahfeezPlayBtn" type="button" class="tahfeez-control play" onclick="tahfeezPlayPause()" aria-label="تشغيل"><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5 18 12 8 18.5z"/></svg></button>
+        <button type="button" class="tahfeez-control" onclick="tahfeezNextAyah()" aria-label="الآية التالية"><svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5 18 12 8 18.5z"/></svg>|</button>
         <button type="button" class="tahfeez-control small" onclick="tahfeezSeekBy(10)" aria-label="تقديم 10 ثوان">+10</button>
         <button type="button" class="tahfeez-control stop" onclick="tahfeezStop()" aria-label="إيقاف">■</button>
       </div>
@@ -297,6 +299,9 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
 <script src="js/features/guardian-tahfeez.js?v=beta29-rc17"></script>
 <script src="js/features/guardian-messages.js?v=11.6.0-s1"></script>
 <script src="js/features/guardian-home-recitation-rc16.js?v=rc17"></script>
+<script src="js/features/guardian-finance-panel.js?v=gp-refresh1"></script>
+<script src="js/features/portal-motion.js?v=gp-refresh1"></script>
+<script src="js/features/guardian-dashboard.js?v=gp-dashboard1"></script>
 <script src="js/features/guardian-portal-view.js?v=rc17"></script>
 <script src="js/features/beta28-portal-ux.js?v=beta28-rc13" defer></script>
 <script src="js/features/rc3-experience.js?v=beta28-rc13" defer></script>
