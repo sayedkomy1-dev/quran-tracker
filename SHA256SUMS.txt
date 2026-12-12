@@ -419,7 +419,7 @@ e45010cb3b6252d270dd55680fc00b9cadb008667d5e499563914874166eb983  ./css/platform
 4dac64d8d5e14ac57c25d80f9aeedc1c7993a8a1b358c39b3967a2c3024bdc4e  ./css/platform/assignment-audio-rc17.css
 abdfc9e4277df9348ffed8d75fc927ce1f06d1ac52e4c351db6d9a016b0b498c  ./css/platform/components.css
 d23604ccf75c983695515c78f96135ea67daea5eb7a92ccb3085171ee80393b0  ./css/platform/design-bridge.css
-7bb6c7f77fa075a24695e1384f259ed659643040d4fe71c800ece207d3c364fb  ./css/platform/guardian-entry.css
+ba60215f55de997ad51f6e97a36fe9236245c890454b40ae555ac127a1c18d0e  ./css/platform/guardian-entry.css
 64b6255e554a1ebe320c738cb89af4683c77be86ee5877e3e58b9c16c88e0ac6  ./css/platform/legacy-features.css
 8e9223ac5b686059552910eb2e91033a01168c16382f8470bddfc686aafa81b9  ./css/platform/mushaf-entry-unifier.css
 a0acd9c5b24a1a51bde60b45d76f189eb2501214f8b6ee9fe74120307fecf0cf  ./css/platform/portal-clarity-2026-12.css
