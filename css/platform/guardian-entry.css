@@ -37,13 +37,13 @@ html[data-gp-entry] body{min-height:100vh;margin:0;color:var(--gp-ink);backgroun
 .gp-verse-orn{line-height:0;color:#c6a45e;opacity:.6}
 .gp-verse-watermark{position:absolute;inset:0;z-index:0;display:grid;place-items:center;color:#b18a3b;opacity:.075;pointer-events:none}
 .gp-verse-body{position:relative;z-index:1;text-align:center}
-.gp-verse-text{margin:2px 0 0;font-family:"UthmanicHafsRemote","Amiri Quran","Amiri","Noto Naskh Arabic",serif;font-size:clamp(28px,9.4vw,42px);line-height:1.9;color:#16261d;letter-spacing:0}
+.gp-verse-text{margin:2px 0 0;padding:0 0 .22em;font-family:"UthmanicHafsRemote","Amiri Quran","Amiri","Noto Naskh Arabic",serif;font-size:clamp(28px,9.4vw,42px);line-height:1.9;color:#16261d;letter-spacing:0}
 .gp-verse-card[data-len="m"] .gp-verse-text{font-size:clamp(23px,7.2vw,36px);line-height:1.8}
 .gp-verse-card[data-len="l"] .gp-verse-text{font-size:clamp(20px,6.2vw,32px);line-height:1.75}
 .gp-verse-ref{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 0;color:var(--gp-gold);font:900 13.5px Tahoma,Arial,sans-serif}
 .gp-verse-ref::before,.gp-verse-ref::after{content:"";height:1px;width:38px;background:linear-gradient(90deg,rgba(217,193,134,0),var(--gp-gold-line))}
 .gp-verse-ref::after{background:linear-gradient(90deg,var(--gp-gold-line),rgba(217,193,134,0))}
-.gp-verse-hadith{margin:12px 0 0;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:15.5px;line-height:2.05;color:#33402f}
+.gp-verse-hadith{margin:14px 0 0;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:15.5px;line-height:2.35;color:#33402f}
 .gp-verse-source{margin:6px 0 0;color:#1c6b45;font:900 13px Tahoma,Arial,sans-serif}
 .gp-verse-timer{margin:8px 0 0;color:#8d897c;font:600 11.5px Tahoma,Arial,sans-serif}
 
@@ -104,7 +104,7 @@ html[data-portal-theme="kids"] .gp-verse-chip{color:#a27a24}
   .gp-verse-frame{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 18px}
   .gp-verse-head{position:absolute;inset:16px 16px auto auto;left:16px;right:16px}
   .gp-verse-text{font-size:clamp(32px,3.7vw,44px);margin-top:26px}
-  .gp-verse-hadith{font-size:16.5px;line-height:2.1;margin-top:14px}
+  .gp-verse-hadith{font-size:16.5px;line-height:2.4;margin-top:18px}
   .gp-login-card{order:2;padding:26px 26px 20px;justify-content:flex-start}
   .gp-login-card h1{font-size:28px;margin-top:14px}
   .gp-login-card input{height:52px}
@@ -112,6 +112,6 @@ html[data-portal-theme="kids"] .gp-verse-chip{color:#a27a24}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-.gp-verse-card[data-len="m"] .gp-verse-hadith{font-size:14.5px;margin-top:9px;line-height:1.95}
-.gp-verse-card[data-len="l"] .gp-verse-hadith{font-size:13.5px;margin-top:8px;line-height:1.9}
+.gp-verse-card[data-len="m"] .gp-verse-hadith{font-size:14.5px;margin-top:11px;line-height:2.25}
+.gp-verse-card[data-len="l"] .gp-verse-hadith{font-size:13.5px;margin-top:10px;line-height:2.2}
 .gp-verse-card[data-len="m"] .gp-verse-timer,.gp-verse-card[data-len="l"] .gp-verse-timer{margin-top:6px}
