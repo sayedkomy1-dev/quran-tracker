@@ -85,3 +85,17 @@ html[data-theme="dark"] .student-finance-card .fin-warning{background:#44371a;co
  @page{size:A4;margin:12mm}
 }
 @media(prefers-color-scheme:dark){html[data-theme="dark"] .fin-shortcut{background:#173729;color:#f4fff6;border-color:#49795c}html[data-theme="dark"] .fin-shortcut-copy small{color:#bddec7}}
+
+/* gp-refresh1 — الدفع المقدم في حساب الطالب (الشيخ) */
+.student-finance-card .fin-prepay{border:1px solid #e7d9ae;background:linear-gradient(140deg,#fdf8e8,#fbf4dd);border-radius:15px;padding:13px;margin:14px 0;display:grid;gap:9px}
+.student-finance-card .fin-prepay-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.student-finance-card .fin-prepay-head b{display:block;font-size:12.5px;color:#5f4a10}
+.student-finance-card .fin-prepay-head small{display:block;font-size:10.5px;line-height:1.6;color:#8a7433;margin-top:2px}
+.student-finance-card .fin-prepay-head strong{font-size:16px;color:#7a5c0d;white-space:nowrap}
+.student-finance-card .fin-prepay-list{display:grid;gap:6px}
+.student-finance-card .fin-prepay-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #efe4c4;border-radius:11px;padding:8px 10px}
+.student-finance-card .fin-prepay-row.voided{opacity:.6}
+.student-finance-card .fin-prepay-row b{display:block;font-size:12px;color:#5f4a10}
+.student-finance-card .fin-prepay-row small{display:block;font-size:10px;color:#8a7433;margin-top:1px}
+.student-finance-card .fin-prepay-row em{font-size:10px;font-style:normal;color:#a33b33;font-weight:800}
+.student-finance-card .fin-prepay .fin-primary{background:linear-gradient(140deg,#c99f31,#a8841f);color:#fff;border:0;border-radius:12px;padding:11px;font-weight:900;cursor:pointer}
