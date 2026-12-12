@@ -419,7 +419,7 @@ e45010cb3b6252d270dd55680fc00b9cadb008667d5e499563914874166eb983  ./css/platform
 4dac64d8d5e14ac57c25d80f9aeedc1c7993a8a1b358c39b3967a2c3024bdc4e  ./css/platform/assignment-audio-rc17.css
 abdfc9e4277df9348ffed8d75fc927ce1f06d1ac52e4c351db6d9a016b0b498c  ./css/platform/components.css
 d23604ccf75c983695515c78f96135ea67daea5eb7a92ccb3085171ee80393b0  ./css/platform/design-bridge.css
-a8f57a6da6429c3e33b0f26a6e3d70b15670e2c2ad0672622c98d69dac090002  ./css/platform/guardian-entry.css
+7bb6c7f77fa075a24695e1384f259ed659643040d4fe71c800ece207d3c364fb  ./css/platform/guardian-entry.css
 64b6255e554a1ebe320c738cb89af4683c77be86ee5877e3e58b9c16c88e0ac6  ./css/platform/legacy-features.css
 8e9223ac5b686059552910eb2e91033a01168c16382f8470bddfc686aafa81b9  ./css/platform/mushaf-entry-unifier.css
 a0acd9c5b24a1a51bde60b45d76f189eb2501214f8b6ee9fe74120307fecf0cf  ./css/platform/portal-clarity-2026-12.css
@@ -520,7 +520,7 @@ cdb9eb59d315533b01af1142c7989017633f6827ce69810b0bce2b19736479ad  ./js/features/
 f1a39cb0556b45d6350e1e0da0b78aa28d4e1fc6509d231d27bc48eee28e6e1a  ./js/features/guardian-communication.js
 03a0c6bdb6555cbaa64e56378b3f9cc7ebde7bb139f637b92b44c84e5d0dee0b  ./js/features/guardian-dashboard.js
 eb57d1d6b485f8a2e4d696582ed52fb1be4bcac40954a1a0d38b1ebb0a616417  ./js/features/guardian-engagement.js
-550720503f92f4c107e6347aba3ce216c7f0729cd9a41d01062f9467d56455cd  ./js/features/guardian-entry-verse.js
+63a2733c71578c9f167116a6e373a24bd2712b95be1b1d5d9cb9afeac2ca289f  ./js/features/guardian-entry-verse.js
 ddc4aad3065881637ffa826a1d36ba1717879707160154f072a39102fdc2923e  ./js/features/guardian-finance-panel.js
 88ee6b95e40114cb324eb4a0775b4eb6b5412018f070c1e5c9cda41aa97c26ad  ./js/features/guardian-home-recitation-rc16.js
 a9a1d3569a3232abc4cfb6ac31a715df9ac1e8558f811cd85833ead7d12f92d5  ./js/features/guardian-message-presets.js
