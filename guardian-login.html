@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-gp-entry="1">
 <head>
 <!-- Stage 4 compatibility: guardian-manifest.json?v=11.2.0-s4 -->
+<!-- gp-entry1: شاشة واحدة لدخول ولي الأمر — آية الساعة، ثم الدخول، ثم التحفيظ الحر -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -12,55 +13,79 @@
 <link rel="manifest" href="guardian-manifest.json?v=11.2.0-s4.1">
 <link rel="stylesheet" href="guardian-login.css?v=11.2.0-s4">
 <style id="wlqCriticalOfflineStyle">
-html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:#15291d}body{margin:0;min-height:100vh}.page{max-width:1100px;margin:auto}.offline-bar,.update-banner{box-sizing:border-box}button,input,select,textarea{font:inherit;max-width:100%;box-sizing:border-box}img{max-width:100%;height:auto}.modal{max-width:100vw}.hidden,[hidden]{display:none!important}
+html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:#15291d}body{margin:0;min-height:100vh}.page{max-width:1100px;margin:auto}.offline-bar,.update-banner{box-sizing:border-box}button,input,select,textarea{font:inherit;max-width:100%;box-sizing:border-box}img{max-width:100%;height:auto}.modal{max-width:100vw}.hidden,[hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="css/platform/public-experience.css?v=11.12.1-beta.27">
 <link rel="stylesheet" href="css/platform/portal-design-bridge.css?v=11.12.1-beta.27-design-bridge1">
 <link rel="stylesheet" href="css/platform/reference-palette.css?v=beta28-candidate2">
 <link rel="stylesheet" href="css/platform/rc3-experience.css?v=beta29-rc17">
+<link rel="stylesheet" href="css/platform/guardian-entry.css?v=gp-entry1">
 </head>
 <body class="imam-portal-refresh">
-<main class="guardian-login-shell"><aside class="rc3-login-story"><span>بالقرآن نحيا</span><h2>رحلة حفظ، خطوة بخطوة.</h2><p>تابع التكليفات والحصص ومستوى الإتقان من مكان واحد، أو ابدأ التحفيظ الحر دون حساب.</p><a href="maqraa.html">استكشف التحفيظ الحر ←</a><div aria-hidden="true" class="rc3-login-motif">۞</div></aside>
-  <section class="guardian-login-card" aria-labelledby="guardianLoginTitle">
-    <div class="guardian-login-brand">
+<main class="gp-entry-wrap">
+
+  <header class="gp-entry-top">
+    <div class="gp-entry-brand">
       <img src="icon-192.png" alt="">
-      <div><b>أكاديمية الإمام لتحفيظ القرآن الكريم</b><span>بوابة ولي الأمر / الطالب</span></div>
+      <div><b>أكاديمية الإمام</b><span>بالقرآن نحيا · لتحفيظ القرآن الكريم</span></div>
     </div>
-
-    <div class="guardian-login-tools"><div class="guardian-login-themes"><button type="button" data-portal-theme-btn="light" onclick="guardianSetTheme('light')">☀️ نهاري</button><button type="button" data-portal-theme-btn="dark" onclick="guardianSetTheme('dark')">🌙 ليلي</button><button type="button" data-portal-theme-btn="kids" onclick="guardianSetTheme('kids')">⭐ طفل</button></div><button type="button" data-guardian-install onclick="guardianInstallPortal()">📱 تثبيت البوابة</button></div>
-    <div class="guardian-login-icon">👨‍👩‍👧</div>
-    <h1 id="guardianLoginTitle">دخول ولي الأمر</h1>
-    <p class="guardian-login-lead">اكتب رقم الهاتف المسجل لدى المحفظ ورمز الدخول المكوّن من 6 أرقام.</p>
-
-    <form id="guardianLoginForm" novalidate>
-      <label for="guardianPhone">رقم الهاتف</label>
-      <input id="guardianPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" maxlength="18" required>
-      <small>استخدم نفس رقم واتساب المسجل في ملف الطالب.</small>
-
-      <label for="guardianPin">رمز الدخول PIN</label>
-      <input id="guardianPin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" dir="ltr" placeholder="••••••" maxlength="6" pattern="[0-9]{6}" required>
-      <small>الرمز يصدره المحفظ ويظل صالحًا حتى يغيّره أو يعطّله. لا تشاركه مع أي شخص غير مخوّل بمتابعة الطالب.</small>
-
-      <button id="guardianLoginSubmit" type="submit">دخول إلى صفحة الطالب</button>
-      <div id="guardianLoginState" class="guardian-login-state" role="status" aria-live="polite"></div>
-    </form>
-
-    <a href="maqraa.html" class="guardian-guest-entry">📿 التحفيظ الحر للضيف — بدون رقم هاتف أو PIN</a>
-
-    <div class="guardian-login-security">
-      <b>🔒 دخول قراءة فقط</b>
-      <p>يمكنك الاطلاع على التقدم والتكليف والحضور فقط. لا يمكن تعديل بيانات الطالب من هذه البوابة.</p>
+    <div class="gp-entry-tools" role="group" aria-label="مظهر البوابة">
+      <button type="button" data-portal-theme-btn="light" onclick="guardianSetTheme('light')">نهاري</button>
+      <button type="button" data-portal-theme-btn="dark" onclick="guardianSetTheme('dark')">ليلي</button>
+      <button type="button" data-portal-theme-btn="kids" onclick="guardianSetTheme('kids')">طفل</button>
+      <button type="button" data-guardian-install onclick="guardianInstallPortal()">تثبيت البوابة</button>
     </div>
+  </header>
 
-    <div class="guardian-login-help">
-      <button id="guardianForgotBtn" type="button">نسيت رمز الدخول؟</button>
-      <small>أرسل طلبًا للمحفظ ليُنشئ لك رمزًا جديدًا. لن يظهر لك الرمز القديم لأنه غير محفوظ كنص.</small>
+  <div class="gp-entry-grid">
+
+    <section class="gp-verse-card" aria-labelledby="gpVerseLabel">
+      <div class="gp-verse-frame">
+        <div class="gp-verse-head">
+          <span class="gp-verse-chip" id="gpVerseLabel">آية الساعة</span>
+          <span class="gp-verse-orn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" focusable="false"><path d="M12 3.5 14 10l6.5 2-6.5 2-2 6.5-2-6.5L3.5 12 10 10z"/><circle cx="12" cy="12" r="1.6"/></svg></span>
+        </div>
+        <div class="gp-verse-watermark" aria-hidden="true"><svg viewBox="0 0 200 200" width="230" height="230" fill="none" stroke="currentColor" stroke-width="1.6" focusable="false"><path d="M100 8 122 62l56-24-24 56 54 22-54 22 24 56-56-24-22 54-22-54-56 24 24-56L2 118l54-22-24-56 56 24z"/><circle cx="100" cy="100" r="26"/><circle cx="100" cy="100" r="46"/></svg></div>
+        <div class="gp-verse-body">
+          <p class="gp-verse-text" id="gpVerseText">﴿كَلَّآ إِنَّهَا تَذْكِرَةٌۭ﴾</p>
+          <p class="gp-verse-ref" id="gpVerseRef">سورة عبس · ١١</p>
+          <p class="gp-verse-hadith" id="gpVerseHadith">«إِنَّ اللَّهَ يَرْفَعُ بِهَذَا الْكِتَابِ أَقْوَامًا وَيَضَعُ بِهِ آخَرِينَ»</p>
+          <p class="gp-verse-source" id="gpVerseSource">صحيح مسلم · ٨١٧</p>
+          <p class="gp-verse-timer" id="gpVerseTimer">تتجدد بعد ٣٠ دقيقة</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gp-login-card guardian-login-card" aria-labelledby="guardianLoginTitle">
+      <h1 id="guardianLoginTitle">دخول ولي الأمر</h1>
+      <p class="gp-login-lead">برقم الهاتف المسجل لدينا ورمز الدخول من المحفظ</p>
+
+      <form id="guardianLoginForm" novalidate>
+        <label for="guardianPhone">رقم الهاتف</label>
+        <input id="guardianPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" maxlength="18" required>
+
+        <label for="guardianPin">رمز الدخول PIN</label>
+        <input id="guardianPin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" dir="ltr" placeholder="••••••" maxlength="6" pattern="[0-9]{6}" required>
+
+        <button class="gp-login-submit" id="guardianLoginSubmit" type="submit">دخول إلى صفحة الطالب</button>
+        <div id="guardianLoginState" class="guardian-login-state" role="status" aria-live="polite"></div>
+      </form>
+
+      <a class="gp-gold-cta" href="maqraa.html">لا تحرم نفسك من أجر القرآن</a>
+      <a class="gp-free-line" href="maqraa.html">التحفيظ الحر — بدون حساب ولا رقم هاتف</a>
+
+      <div class="gp-login-foot">
+        <button id="guardianForgotBtn" type="button">نسيت رمز الدخول؟</button>
+        <a href="index.html">دخول المحفظ والإدارة</a>
+      </div>
       <div id="guardianForgotState" class="guardian-forgot-state" role="status" aria-live="polite"></div>
-    </div>
-  </section>
-  <footer>بالقرآن نحيا 🌿</footer>
+    </section>
+
+  </div>
 </main>
 <script src="js/features/guardian-portal-experience.js?v=11.2.0-s4"></script>
+<script src="data/guardian-entry-verses.js?v=gp-entry1"></script>
+<script src="js/features/guardian-entry-verse.js?v=gp-entry1"></script>
 <script src="guardian-login.js?v=11.0.0"></script>
 </body>
 </html>
