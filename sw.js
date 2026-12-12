@@ -14,7 +14,7 @@ const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
 // New reader-only shell must not overwrite an already-installed offline release.
-const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1';
+const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
 const APP_VERSION = '11.12.1-beta.50';
@@ -287,6 +287,16 @@ const APP_SHELL = [
   './goal-planning.css?v=11.4.2-s2',
   './student-finance.css?v=11.5.1-s2',
   './guardian-finance.css?v=11.5.1-s2',
+  './css/platform/guardian-entry.css?v=gp-entry1',
+  './css/platform/portal-motion.css?v=gp-refresh1',
+  './guardian-dashboard.css?v=gp-dashboard1',
+  './js/features/guardian-dashboard.js?v=gp-dashboard1',
+  './js/features/quran-letters.js?v=gp-dashboard1',
+  './data/quran-letters.js?v=gp-dashboard1',
+  './data/guardian-entry-verses.js?v=gp-entry1',
+  './js/features/guardian-entry-verse.js?v=gp-entry1',
+  './js/features/guardian-finance-panel.js?v=gp-refresh1',
+  './js/features/portal-motion.js?v=gp-refresh1',
   './guardian-messages.css?v=11.6.0-s1',
   './teacher-rating.css?v=11.12.1-beta.27',
   './js/features/supervisor-dashboard.js?v=rc30-3-ui-polish',
