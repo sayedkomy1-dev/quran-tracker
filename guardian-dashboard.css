@@ -1,0 +1,132 @@
+/* أكاديمية الإمام — لوحة ولي الأمر بعد الدخول (gp-dashboard1)
+   ترتيب الشاشة: ترحيب ← بنك الحسنات ← بلاطات الأبناء ← تكليف اليوم ← تقرير الابن. */
+
+.portal-dashboard{display:grid;gap:12px;margin:0 0 12px}
+.portal-dashboard[hidden]{display:none}
+
+.gpd-hello{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-radius:18px;padding:14px 16px;color:#fff;
+  background:linear-gradient(145deg,#17614a,#0f3d2a);
+  box-shadow:0 12px 26px rgba(15,61,42,.20);
+}
+.gpd-hello b{display:block;font-size:15px}
+.gpd-hello p{margin:3px 0 0;font-size:11.5px;line-height:1.7;color:rgba(255,255,255,.85)}
+.gpd-hello p strong{color:#f0dca6}
+.gpd-hello-mark{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.12);color:#f0dca6}
+
+.gpd-bank{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  border:1px solid #e7d9ae;border-radius:18px;padding:12px;
+  background:linear-gradient(140deg,#fdf8e8,#fbf3da);
+}
+.gpd-bank-cell{min-width:0}
+.gpd-bank-cell small{display:block;font-size:10.5px;font-weight:800;color:#8a7433}
+.gpd-bank-cell strong{display:block;font-size:24px;line-height:1.2;color:#6d5310;letter-spacing:-.3px;margin:2px 0}
+.gpd-bank-cell span{display:block;font-size:10px;color:#8a7433;line-height:1.5}
+.gpd-bank-today strong{color:#0f5132}
+.gpd-bank-note{grid-column:1/-1;margin:6px 0 0;font-size:10px;line-height:1.7;color:#8a7433;border-top:1px dashed rgba(138,116,51,.3);padding-top:7px}
+.gpd-bank-empty small{font-size:11px;font-weight:900;color:#8a7433}
+.gpd-bank-empty p{margin:4px 0 0;font-size:11px;line-height:1.7;color:#7a6420}
+
+.gpd-tiles{display:grid;gap:8px}
+.gpd-tile{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:right;
+  border:1px solid #e2ece6;border-radius:16px;padding:10px 12px;background:#fff;cursor:pointer;
+  font:inherit;transition:border-color .18s ease,box-shadow .18s ease,transform .12s ease;
+}
+.gpd-tile:hover{border-color:#bfdccb;box-shadow:0 8px 18px rgba(15,61,42,.08)}
+.gpd-tile:active{transform:scale(.995)}
+.gpd-tile.active{border-color:#17614a;background:#f2faf5}
+.gpd-tile-avatar{
+  flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#17614a,#0f3d2a);color:#f0dca6;font-weight:900;font-size:16px;
+}
+.gpd-tile-copy{min-width:0;flex:1}
+.gpd-tile-copy b{display:block;font-size:13.5px;color:#12331f}
+.gpd-tile-copy small{display:block;font-size:10.5px;color:#7b8a80;margin-top:1px}
+.gpd-tile-go{flex:0 0 auto;font-size:10px;font-weight:900;color:#17614a;background:#eaf6ee;border-radius:99px;padding:4px 9px}
+
+.gpd-card{border:1px solid #e6efe9;border-radius:18px;padding:13px;background:#fff;display:grid;gap:10px}
+.gpd-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.gpd-card-head b{display:block;font-size:14px;color:#12331f}
+.gpd-card-head small{display:block;font-size:10.5px;color:#7b8a80;margin-top:2px;line-height:1.6}
+.gpd-empty{margin:0;font-size:11.5px;line-height:1.7;color:#8b988f}
+
+.gpd-amount{border:1px solid #e9f0eb;border-radius:15px;padding:11px;background:#f9fbfa;display:grid;gap:8px}
+.gpd-amount-new{background:#f4fbf6;border-color:#d8ecdf}
+.gpd-amount-head{display:flex;align-items:flex-start;gap:9px}
+.gpd-amount-icon{flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#e8f4ec;color:#17614a}
+.gpd-amount-head b{display:block;font-size:12.5px;color:#12331f}
+.gpd-amount-head small{display:block;font-size:11px;color:#5b6b61;margin-top:2px;line-height:1.6}
+.gpd-amount-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:10px;font-weight:800;color:#8a7433}
+.gpd-amount-meta span{background:#fdf6e3;border-radius:99px;padding:3px 8px}
+.gpd-amount-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.gpd-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:11px;
+  padding:9px 10px;font:800 12px/1.2 Tahoma,Arial,sans-serif;cursor:pointer;border:1px solid transparent;
+  transition:transform .12s ease,background .18s ease;
+}
+.gpd-btn:active{transform:scale(.98)}
+.gpd-btn-listen{background:#eef6f1;color:#14573c;border-color:#cfe4d8}
+.gpd-btn-memorize{background:linear-gradient(140deg,#17614a,#0f3d2a);color:#fff}
+.gpd-amount-none{margin:0;font-size:10.5px;color:#8b988f}
+
+.gpd-lesson{border:1px dashed #dfe9e3;border-radius:14px;padding:10px}
+.gpd-lesson-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.gpd-lesson-head b{font-size:12px;color:#12331f}
+.gpd-lesson-head small{font-size:10px;color:#7b8a80}
+.gpd-lesson-items{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.gpd-lesson-items li{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#5b6b61;background:#f7faf8;border-radius:9px;padding:6px 8px}
+.gpd-lesson-items li b{color:#12331f;font-weight:800}
+.gpd-lesson-att{margin:7px 0 0;font-size:10.5px;color:#7b8a80}
+
+.gpd-notes{background:#fff9e9;border:1px solid #efe2bd;border-radius:14px;padding:10px 11px}
+.gpd-notes b{font-size:12px;color:#6d5310}
+.gpd-notes p{margin:4px 0 0;font-size:11.5px;line-height:1.8;color:#5f4a10}
+
+.gpd-mastery{border:1px solid #e6efe9;border-radius:14px;padding:10px 11px}
+.gpd-mastery>b{font-size:12px;color:#12331f}
+.gpd-mastery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
+.gpd-mastery-grid small{display:block;font-size:9.5px;color:#7b8a80;font-weight:800}
+.gpd-mastery-grid strong{display:block;font-size:16px;color:#12331f;margin-top:1px}
+.gpd-mastery-grid span{display:block;font-size:9.5px;color:#8b988f}
+.gpd-mastery-track{height:8px;border-radius:99px;background:#eef1ee;overflow:hidden}
+.gpd-mastery-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#17614a,#2a8d63);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+
+.gpd-mistakes>b{font-size:12px;color:#12331f}
+.gpd-mistakes ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+.gpd-mistakes li{display:flex;align-items:center;gap:8px;font-size:11px;background:#fdf3f1;border:1px solid #f3ddd8;border-radius:10px;padding:6px 8px;color:#8c322a}
+.gpd-mistakes li.done{background:#f2f9f4;border-color:#d7ecdd;color:#17614a}
+.gpd-mistakes li span{flex:1;min-width:0}
+.gpd-mistakes li b{font-weight:800}
+.gpd-mistakes li em{font-style:normal;font-size:9.5px;font-weight:800;opacity:.85;white-space:nowrap}
+
+.gpd-charts{display:grid;gap:10px}
+.gpd-chart b{font-size:12px;color:#12331f}
+.gpd-chart small{display:block;font-size:9.5px;color:#8b988f;margin-top:2px}
+.gpd-spark{display:block;color:#17614a;margin:4px 0 0}
+.gpd-bars{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+.gpd-bars li{display:grid;grid-template-columns:minmax(0,1fr) 1.2fr auto;gap:7px;align-items:center;font-size:10.5px;color:#5b6b61}
+.gpd-bar-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gpd-bar-track{height:7px;border-radius:99px;background:#eef1ee;overflow:hidden}
+.gpd-bar-track i{display:block;height:100%;background:linear-gradient(90deg,#c9a227,#d8b24a);border-radius:99px}
+.gpd-bars b{font-size:10.5px;color:#12331f}
+
+/* لوحة تحكم المحفظ: ما يظهر لولي الأمر */
+.v1010-vis-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
+.v1010-vis-grid label{display:flex;align-items:center;gap:8px;border:1px solid var(--bdr,#e2e7e4);border-radius:11px;padding:9px 10px;font-size:12px;font-weight:700;background:var(--card,#fff);cursor:pointer}
+.v1010-vis-grid input{width:18px;height:18px;accent-color:#145a3a}
+.v1010-vis-note{display:block;font-size:10.5px;color:var(--mut,#6e7d73);line-height:1.6}
+
+@media (max-width:420px){
+  .gpd-bank-cell strong{font-size:21px}
+  .gpd-mastery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .v1010-vis-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .gpd-tile,.gpd-btn,.gpd-mastery-track i{transition:none!important}
+}
+@media print{
+  .gpd-amount-actions,.gpd-tiles{display:none!important}
+}
