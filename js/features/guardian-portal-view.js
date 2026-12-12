@@ -6,12 +6,19 @@
   const SUPABASE_URL='https://svtcntalwfmexthcnvqe.supabase.co';
   const PUBLISHABLE_KEY='sb_publishable_qYw8VdT1IXQ5WsdB2rhtEA_F6dSAN-j';
   const SESSION_KEY='wlq_guardian_portal_session_v1';
+  const GP_ICON_CHECK='<svg class="gp-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg>';
+  const GP_ICON_PENDING='<svg class="gp-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/></svg>';
+  const GP_ICON_MEDAL='<svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9.5" r="5"/><path d="M8.5 14 7 21l5-2.6L17 21l-1.5-7"/></svg>';
+  const GP_ICON_TROPHY='<svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 5H5v1.5A3.5 3.5 0 0 0 8.5 10M16 5h3v1.5A3.5 3.5 0 0 1 15.5 10"/><path d="M12 12v4M9 20h6M10 20l.6-4h2.8l.6 4"/></svg>';
+  const GP_ICON_PARTY='<svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20l4.2-11.2L15.2 16z"/><path d="M14 4.5v2M18.5 6.5l-1.4 1.4M19.5 11h2M16 2.5l1.4 1.4"/></svg>';
+  const GP_ICON_STAR='<svg class="gp-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z"/></svg>';
   const $=id=>document.getElementById(id);
   let liveToken='';
   let sessionToken='';
   let portalMode='snapshot';
   let sessionRows=[];
   let financeRequestId=0;
+  let currentVisibility={finance:true,mistakes:true,notes:true,charts:true};
 
   function esc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
   function hashParams(){return new URLSearchParams((location.hash||'').replace(/^#/,''));}
@@ -85,7 +92,7 @@
     const n=Number(level);if(![25,50,75,100].includes(n))return;
     $('portalGoalMilestoneDialog')?.remove();
     const overlay=document.createElement('div');overlay.id='portalGoalMilestoneDialog';overlay.className='goal-milestone-overlay';
-    overlay.innerHTML=`<section class="goal-milestone-dialog" role="dialog" aria-modal="true" aria-labelledby="portalGoalCongratsTitle" dir="rtl"><div class="goal-milestone-sparkles" aria-hidden="true">✦ ✧ ✦</div><div class="goal-milestone-medal" aria-hidden="true">${n===100?'🏆':'🏅'}</div><h2 id="portalGoalCongratsTitle">ما شاء الله، تقدم مبارك!</h2><p>أتمّ ${esc(name)} نسبة ${n}% من خطة الحفظ بتسميع ناجح.</p><strong>${n}%</strong><small>بارك الله في الحفظ والمراجعة والثبات.</small><button type="button" data-goal-close>أكمل المتابعة</button></section>`;
+    overlay.innerHTML=`<section class="goal-milestone-dialog" role="dialog" aria-modal="true" aria-labelledby="portalGoalCongratsTitle" dir="rtl"><div class="goal-milestone-sparkles" aria-hidden="true">${GP_ICON_STAR} ${GP_ICON_STAR} ${GP_ICON_STAR}</div><div class="goal-milestone-medal" aria-hidden="true">${n===100?GP_ICON_TROPHY:GP_ICON_MEDAL}</div><h2 id="portalGoalCongratsTitle">ما شاء الله، تقدم مبارك!</h2><p>أتمّ ${esc(name)} نسبة ${n}% من خطة الحفظ بتسميع ناجح.</p><strong>${n}%</strong><small>بارك الله في الحفظ والمراجعة والثبات.</small><button type="button" data-goal-close>أكمل المتابعة</button></section>`;
     const close=()=>{document.removeEventListener('keydown',onKey);overlay.remove();};
     const onKey=e=>{if(e.key==='Escape')close();};
     overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('[data-goal-close]'))close();});
@@ -109,11 +116,11 @@
     }
     const total=Math.max(0,Number(plan.total)||0),completed=Math.max(0,Number(plan.completed)||0);
     const levels=[25,50,75,100].map(n=>({pct:n,done:total>0?completed*100>=total*n:progress>=n}));
-    const milestones=$('portalGoalMilestones');if(milestones)milestones.innerHTML=levels.map(m=>`<span class="${m.done?'done':''}" title="${m.done?'تم':'قادم'} ${m.pct}%">${m.done?'✓':'○'} ${m.pct}%</span>`).join('');
+    const milestones=$('portalGoalMilestones');if(milestones)milestones.innerHTML=levels.map(m=>`<span class="${m.done?'done':''}" title="${m.done?'تم':'لم يُصل بعد'} ${m.pct}%"><span class="gp-milestone-mark">${m.done?GP_ICON_CHECK:GP_ICON_PENDING}</span><b>${m.pct}%</b><small>${m.done?'تم':'قادم'}</small></span>`).join('');
     const latest=levels.filter(m=>m.done).map(m=>m.pct).pop()||0;
     const achievement=$('portalGoalAchievement');if(achievement){
       achievement.hidden=!latest;
-      if(latest){achievement.innerHTML=`<span><b>🏅 ${latest===100?'أُنجز الهدف كاملًا!':`وصل إلى ${latest}% من الهدف`}</b><small>إنجاز مبني على التسميع الناجح الموثّق.</small></span><button type="button" id="portalGoalCelebrate">🎉 تهنئة</button>`;
+      if(latest){achievement.innerHTML=`<span><b>${GP_ICON_MEDAL} ${latest===100?'أُنجز الهدف كاملًا!':`وصل إلى ${latest}% من الهدف`}</b><small>إنجاز مبني على التسميع الناجح الموثّق.</small></span><button type="button" id="portalGoalCelebrate">${GP_ICON_PARTY} تهنئة</button>`;
         $('portalGoalCelebrate')?.addEventListener('click',()=>portalGoalCelebrate(data?.student?.name||'الطالب',latest));
       }else achievement.innerHTML='';
     }
@@ -156,6 +163,14 @@
     try{g.ImamGuardianTahfeez?.setContext?.(meta.studentRef?{...data,portalStudentRef:meta.studentRef}:data);}catch(err){console.warn('[guardian tahfeez context]',err);}
     try{g.ImamGuardianAudio?.setContext?.(data);}catch(err){console.warn('[guardian audio context]',err);}
     try{g.ImamGuardianHomeRecitation?.setContext?.(meta.session?{sessionToken,studentRef:meta.studentRef,studentName:data.student?.name||'',assignment:data.learning?.newAssignment||null}:null);}catch(err){console.warn('[guardian home recitation context]',err);}
+    currentVisibility=Object.assign({finance:true,mistakes:true,notes:true,charts:true},(data&&data.visibility&&typeof data.visibility==='object')?data.visibility:{});
+    if(currentVisibility.finance===false)hideFinance();
+    try{
+      const host=$('portalDashboard');
+      const students=portalMode==='session'?sessionRows:[];
+      const activeIndex=students.length?Math.max(0,students.findIndex(r=>meta&&meta.studentRef?r.student_ref===meta.studentRef:false)):0;
+      g.ImamGuardianDashboard?.render?.(host,{data,students,activeIndex,onSelect:i=>selectSessionStudent(i)});
+    }catch(err){console.warn('[guardian dashboard]',err);}
     $('portalContent').hidden=false;$('portalError').hidden=true;
   }
   async function publicRpc(name,args){
@@ -196,25 +211,24 @@
     if(!x||x.v!==1||!/^20\d{2}-(0[1-9]|1[0-2])$/.test(String(x.month||'')))return false;
     return ['rateCents','openingCents','dueCents','paidCents','balanceCents','discountCents','additionCents'].every(k=>Number.isSafeInteger(x[k])&&Math.abs(x[k])<=1e10);
   }
+  // gp-refresh1: الحساب المالي يُعرض من لوحة الحسابات الموحّدة (js/features/guardian-finance-panel.js)
+  // مع رجوع آمن لعرض مختصر إذا لم تُحمّل اللوحة، حتى لا تختفي أرقام ولي الأمر أبدًا.
   function showFinance(x,updated){
+    if(currentVisibility.finance===false)return;
     if(!validFinanceStatement(x))return;
     const box=$('portalFinanceCard'),body=$('portalFinanceBody'),nav=$('portalFinanceNav');
     if(!box||!body||!nav)return;
+    const panel=g.ImamGuardianFinance;
+    if(typeof panel?.render==='function'&&panel.render(x,formatDateTime(updated),body)){
+      box.hidden=false;nav.hidden=false;
+      try{g.ImamPortalMotion?.financeNotice?.(x);}catch(err){console.warn('[guardian finance notice]',err);}
+      return;
+    }
     const due=x.balanceCents<0?`رصيد دائن لصالح الطالب: ${formatFinanceMoney(-x.balanceCents)}`:`المتبقي: ${formatFinanceMoney(x.balanceCents)}`;
     const month=new Date(`${x.month}-01T12:00:00Z`).toLocaleDateString('ar-EG',{month:'long',year:'numeric',timeZone:'UTC'});
-    const rows=(Array.isArray(x.payments)?x.payments:[]).slice(-20).reverse().filter(q=>
-      q&&/^\d{4}-\d{2}-\d{2}$/.test(String(q.date||''))&&Number.isSafeInteger(q.amountCents)&&q.amountCents>0);
-    const payments=rows.map(q=>`<div class="portal-finance-payment"><span>${esc(q.date)} · ${esc(String(q.method||'أخرى').slice(0,50))}${q.voided?' · ملغاة':''}</span><b>${esc(formatFinanceMoney(q.amountCents))}</b></div>`).join('');
-    body.innerHTML=`<div class="portal-finance-period">شهر ${esc(month)} · ${x.closed?'مغلق':'كشف مبدئي'}</div>
-      <div class="portal-finance-grid"><div><small>الحصص المحتسبة</small><b>${Math.max(0,Number(x.billedSessions)||0)}</b></div>
-      <div><small>سعر الحصة</small><b>${esc(formatFinanceMoney(x.rateCents))}</b></div>
-      <div><small>المستحق</small><b>${esc(formatFinanceMoney(x.dueCents))}</b></div>
-      <div><small>المدفوع</small><b>${esc(formatFinanceMoney(x.paidCents))}</b></div></div>
-      ${x.billingMode==='eight'?`<div class="fin-cycle-note"><b>دورة ٨ حصص — ${x.earned===true?'اكتمل استحقاق الأجر':'قيد الاستكمال'}</b><progress max="8" value="${Math.max(0,Math.min(8,Number(x.billedSessions)||0))}"></progress><small>تعويضية ${Math.max(0,Number(x.makeupCount)||0)} · غير محتسبة ${Math.max(0,Number(x.extraCount)||0)}</small></div>`:''}
-      <div class="portal-finance-balance">${esc(due)}</div>
-      <div class="portal-finance-breakdown">حضور ${Math.max(0,Number(x.attendance)||0)} · غياب ${Math.max(0,Number(x.absence)||0)} · خصم ${esc(formatFinanceMoney(x.discountCents))} · إضافة ${esc(formatFinanceMoney(x.additionCents))}</div>
-      ${payments?`<h3 class="portal-finance-pay-head">سجل الدفعات</h3><div class="portal-finance-payments">${payments}</div>`:'<p class="portal-finance-empty">لا توجد دفعات منشورة لهذا الشهر.</p>'}
-      <small class="portal-finance-updated">آخر نشر بواسطة المحفظ: ${esc(formatDateTime(updated))} — لا يمكن تعديل الحساب من هذه البوابة</small>`;
+    body.innerHTML=`<div class="gpf-head"><div><b>الحساب المالي</b><small>شهر ${esc(month)} · ${x.closed?'مغلق':'كشف جارٍ'}</small></div></div>
+      <div class="gpf-hero ${x.balanceCents>0?'is-due':'is-ok'}"><small>المتبقي</small><strong>${esc(formatFinanceMoney(Math.abs(Number(x.balanceCents)||0)))}</strong><span>${esc(due)}</span></div>
+      <p class="gpf-foot">آخر تحديث من المحفظ: ${esc(formatDateTime(updated))}</p>`;
     box.hidden=false;nav.hidden=false;
   }
   async function loadFinance(session,studentRef){
@@ -230,7 +244,7 @@
     const i=Math.max(0,Math.min(sessionRows.length-1,Number(value)||0)),row=sessionRows[i];if(!row||!validSnapshot(row.snapshot))return;
     try{g.ImamGuardianEngagement?.setContext?.({sessionToken,studentRef:row.student_ref,studentName:row.snapshot?.student?.name||''});}catch(err){console.warn('[guardian engagement context]',err);}
     render(row.snapshot,{session:true,updatedAt:row.updated_at,studentRef:row.student_ref});setStudentSwitcher(sessionRows,i);setLiveState('online','🔒 جلسة ولي الأمر موثّقة — قراءة فقط');
-    loadFinance(sessionToken,row.student_ref);
+    if(currentVisibility.finance!==false)loadFinance(sessionToken,row.student_ref);else hideFinance();
     g.ImamGuardianMessages?.setContext?.({sessionToken,studentRef:row.student_ref});
     g.ImamGuardianRatings?.setContext?.({sessionToken,studentRef:row.student_ref});
     try{g.ImamGuardianEngagement?.logPortalOpen?.();}catch(_){}
@@ -252,6 +266,7 @@
   }
   function showError(title='الرابط غير صالح أو غير مكتمل',message='اطلب من المحفظ إنشاء رابط جديد من ملف الطالب داخل التطبيق.',loginAgain=false){
     const e=$('portalError');if(e){e.hidden=false;$('portalErrorTitle').textContent=title;$('portalErrorText').textContent=message;const back=$('portalLoginAgain');if(back)back.hidden=!loginAgain;}
+    try{g.ImamGuardianDashboard?.clear?.($('portalDashboard'));}catch(_){}
     g.ImamGuardianMessages?.clear?.();g.ImamGuardianRatings?.clear?.();g.ImamGuardianTahfeez?.close?.(true);g.ImamGuardianTahfeez?.setContext?.(null);g.ImamGuardianAudio?.setContext?.(null);g.ImamGuardianHomeRecitation?.clear?.();hideFinance();const c=$('portalContent');if(c)c.hidden=true;setLiveState('','');setStudentSwitcher([]);
   }
   function toast(msg){const t=document.createElement('div');t.className='portal-toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1800);}
