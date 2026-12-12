@@ -1,0 +1,164 @@
+/* أكاديمية الإمام — المقرأة الحرة: اختيار بثلاث خطوات كبيرة (gp-chooser1)
+   الفكرة: بطاقة واحدة لكل اختيار (الشيخ / السورة / الآية) تُظهر الاختيار الحالي على وجهها،
+   ثم زرّان كبيران: استمع واحفظ. كل ما هو «إعداد» يعيش داخل «خيارات» لا يُفتح إلا عند الحاجة. */
+:root{--gc-green:#145a3a;--gc-green-d:#0f4529;--gc-gold:#b18a3b;--gc-ink:#17251d;--gc-mut:#6f7d73;--gc-line:#e2e7df;--gc-card:#fff}
+html[data-maqraa] body{background:radial-gradient(120% 60% at 50% -10%,#e7f1e6 0,rgba(231,241,230,0) 55%),linear-gradient(180deg,#fbfaf3,#f1f4ec);color:var(--gc-ink)}
+html[data-portal-theme="dark"][data-maqraa] body{background:radial-gradient(120% 60% at 50% -10%,#143627 0,rgba(20,54,39,0) 55%),linear-gradient(180deg,#0d2019,#0a1a13);color:#e7f0e8}
+.gc-shell [hidden],.gc-sheet [hidden]{display:none!important}
+.gc-shell{width:100%;max-width:760px;margin:0 auto;padding:12px 14px 26px;display:flex;flex-direction:column;gap:12px}
+/* الشريط العلوي */
+.gc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gc-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.gc-brand img{width:40px;height:40px;border-radius:12px;background:#0f3d28;padding:3px;flex:none}
+.gc-brand div{display:flex;flex-direction:column;min-width:0}
+.gc-brand b{font-size:15px;font-weight:900;color:var(--gc-green);line-height:1.25;white-space:nowrap}
+.gc-brand span{font-size:10px;color:var(--gc-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-portal-theme="dark"] .gc-brand b{color:#cfe9d9}
+.gc-top-actions{display:flex;gap:6px;flex:none}
+.gc-top-actions button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--gc-line);background:var(--gc-card);color:var(--gc-green);border-radius:999px;padding:8px 12px;font:800 12px Tahoma,Arial,sans-serif;cursor:pointer}
+html[data-portal-theme="dark"] .gc-top-actions button{background:#12301f;border-color:#25452f;color:#cfe9d9}
+.gc-top-actions button:focus-visible{outline:3px solid rgba(20,90,58,.3);outline-offset:2px}
+/* كمّل من حيث وقفت */
+.gc-continue{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;border:1px solid #d9c48d;border-radius:18px;padding:12px 14px;background:linear-gradient(180deg,#fdf6e4,#f9eed2)}
+.gc-continue>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gc-continue b{font-size:13px;color:#7a5a12}
+.gc-continue span{font-size:15px;font-weight:900;color:#3c2f0d}
+.gc-continue button{border:0;border-radius:12px;background:var(--gc-green);color:#fff;padding:12px 20px;font:900 15px Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 18px rgba(20,90,58,.2)}
+html[data-portal-theme="dark"] .gc-continue{background:linear-gradient(180deg,#2a2413,#221d10);border-color:#4a3f1f}
+html[data-portal-theme="dark"] .gc-continue b{color:#e0c886}
+html[data-portal-theme="dark"] .gc-continue span{color:#f4e6bd}
+/* عنوان */
+.gc-title{margin:2px 0 -2px;font-size:14px;font-weight:900;color:var(--gc-mut)}
+/* البطاقات الثلاث */
+.gc-choices{display:flex;flex-direction:column;gap:9px}
+.gc-choice{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;width:100%;text-align:right;border:1px solid var(--gc-line);border-radius:18px;background:var(--gc-card);padding:14px 16px;cursor:pointer;box-shadow:0 6px 16px rgba(24,67,45,.06)}
+.gc-choice:hover{border-color:#bcd3c3}
+.gc-choice:focus-visible{outline:3px solid rgba(20,90,58,.28);outline-offset:2px}
+.gc-choice .gc-choice-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.gc-choice small{font-size:11px;font-weight:800;color:var(--gc-mut);letter-spacing:.02em}
+.gc-choice b{font-size:20px;font-weight:900;color:var(--gc-green);line-height:1.35;overflow-wrap:anywhere}
+.gc-choice em{font-style:normal;font-size:11.5px;color:var(--gc-mut)}
+.gc-choice .gc-choice-go{display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:#eef4ee;color:var(--gc-green);padding:8px 12px;font:800 12px Tahoma,Arial,sans-serif;flex:none}
+html[data-portal-theme="dark"] .gc-choice{background:#102b1d;border-color:#22452f;box-shadow:none}
+html[data-portal-theme="dark"] .gc-choice b{color:#cfe9d9}
+html[data-portal-theme="dark"] .gc-choice .gc-choice-go{background:#173a28;color:#bcdccb}
+/* الزرّان الكبيران */
+.gc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+.gc-big{display:flex;align-items:center;justify-content:center;gap:8px;min-height:74px;border:0;border-radius:20px;font:900 21px Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 12px 26px rgba(20,90,58,.18)}
+.gc-listen{background:linear-gradient(180deg,#1a6444,#12513a);color:#fff}
+.gc-memorize{background:linear-gradient(180deg,#f3d693,#e6bb66);color:#4a3410;border:1px solid #d9ae5e;box-shadow:0 12px 26px rgba(196,154,68,.24)}
+.gc-big:focus-visible{outline:3px solid rgba(20,90,58,.3);outline-offset:3px}
+/* أدوات صغيرة */
+.gc-utils{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+.gc-utils button{border:1px solid var(--gc-line);background:var(--gc-card);color:var(--gc-ink);border-radius:999px;padding:10px 16px;font:800 13px Tahoma,Arial,sans-serif;cursor:pointer}
+html[data-portal-theme="dark"] .gc-utils button{background:#12301f;border-color:#25452f;color:#d8e7dc}
+/* رسالة انقطاع الاتصال */
+.gc-offline{border:1px solid #e0b48a;background:#fff4e8;color:#7a4a12;border-radius:14px;padding:11px 13px;font:700 13px Tahoma,Arial,sans-serif;line-height:1.7}
+html[data-portal-theme="dark"] .gc-offline{background:#2a2114;border-color:#5a4526;color:#f0d6ae}
+/* الأوراق السفلية (المُنتقيات) */
+.gc-sheet{position:fixed;inset:0;z-index:9000;display:none;align-items:flex-end;justify-content:center}
+.gc-sheet.open{display:flex}
+.gc-sheet-back{position:absolute;inset:0;background:rgba(8,22,15,.5)}
+.gc-sheet-card{position:relative;z-index:1;width:min(720px,100%);max-height:88vh;overflow:hidden;display:flex;flex-direction:column;background:var(--gc-card);border-radius:22px 22px 0 0;box-shadow:0 -18px 50px rgba(0,0,0,.25);animation:gcUp .18s ease-out}
+@keyframes gcUp{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+html[data-portal-theme="dark"] .gc-sheet-card{background:#0f271b;color:#e7f0e8}
+.gc-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--gc-line)}
+.gc-sheet-head b{font-size:16px}
+.gc-sheet-head button{border:0;background:#eef4ee;color:var(--gc-green);border-radius:999px;padding:9px 14px;font:800 13px Tahoma,Arial,sans-serif;cursor:pointer}
+html[data-portal-theme="dark"] .gc-sheet-head button{background:#173a28;color:#cfe9d9}
+.gc-sheet-body{flex:1 1 auto;min-height:0;overflow:auto;padding:12px 14px 18px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+/* قائمة الشيوخ */
+.gc-sheikh{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--gc-line);border-radius:16px;padding:10px 12px;background:var(--gc-card)}
+.gc-sheikh.picked{border-color:var(--gc-green);box-shadow:0 0 0 2px rgba(20,90,58,.1)}
+.gc-sheikh .gc-sheikh-name{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:right;border:0;background:none;padding:0;cursor:pointer;flex:1}
+.gc-sheikh b{font-size:14.5px;color:var(--gc-ink)}
+html[data-portal-theme="dark"] .gc-sheikh b{color:#e7f0e8}
+.gc-sheikh small{font-size:11px;color:var(--gc-mut)}
+.gc-sheikh .gc-preview{border:1px solid #bcd3c3;background:#eef6f0;color:var(--gc-green);border-radius:999px;padding:9px 14px;font:800 12.5px Tahoma,Arial,sans-serif;cursor:pointer;flex:none}
+.gc-preview.playing{background:var(--gc-green);color:#fff;border-color:var(--gc-green)}
+html[data-portal-theme="dark"] .gc-sheikh{background:#0d2117;border-color:#22452f}
+html[data-portal-theme="dark"] .gc-sheikh .gc-preview{background:#173a28;border-color:#2c5a3d;color:#cfe9d9}
+/* بحث السور */
+.gc-search{position:sticky;top:0;z-index:2;background:var(--gc-card);padding-bottom:8px}
+html[data-portal-theme="dark"] .gc-search{background:#0f271b}
+.gc-search input{width:100%;height:50px;border:1px solid var(--gc-line);border-radius:14px;padding:0 14px;font-size:16px;background:var(--gc-card);color:var(--gc-ink)}
+html[data-portal-theme="dark"] .gc-search input{background:#0b2117;border-color:#284a34;color:#eaf3ec}
+.gc-surahs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:7px}
+.gc-surah{display:flex;align-items:center;gap:8px;border:1px solid var(--gc-line);border-radius:12px;background:var(--gc-card);padding:10px 11px;cursor:pointer;text-align:right;font:800 13.5px Tahoma,Arial,sans-serif;color:var(--gc-ink);min-height:48px}
+.gc-surah i{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:#eef4ee;color:var(--gc-green);font:800 11.5px Tahoma,Arial,sans-serif;font-style:normal;flex:none}
+.gc-surah.picked{border-color:var(--gc-green);background:#eaf4ee}
+.gc-surah.picked i{background:var(--gc-green);color:#fff}
+html[data-portal-theme="dark"] .gc-surah{background:#0d2117;border-color:#22452f;color:#e7f0e8}
+html[data-portal-theme="dark"] .gc-surah i{background:#173a28;color:#cfe9d9}
+html[data-portal-theme="dark"] .gc-surah.picked{background:#143525;border-color:#2c7f59}
+/* شبكة الآيات */
+.gc-ayah-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:800 13px Tahoma,Arial,sans-serif;color:var(--gc-mut)}
+.gc-ayah-head b{color:var(--gc-green);font-size:14px}
+html[data-portal-theme="dark"] .gc-ayah-head b{color:#cfe9d9}
+.gc-ayah-head .gc-whole{margin-inline-start:auto;border:1px solid #d9c48d;background:#fdf6e4;color:#7a5a12;border-radius:999px;padding:9px 14px;font:800 12.5px Tahoma,Arial,sans-serif;cursor:pointer}
+.gc-ayahs{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:7px}
+.gc-ayah{position:relative;min-height:52px;border:1px solid var(--gc-line);border-radius:14px;background:var(--gc-card);color:var(--gc-ink);font:900 17px Tahoma,Arial,sans-serif;cursor:pointer}
+.gc-ayah.inrange{background:#eaf4ee;border-color:#9cc6ac;color:var(--gc-green)}
+.gc-ayah.edge{background:var(--gc-green);border-color:var(--gc-green);color:#fff}
+.gc-ayah.stopped::after{content:"";position:absolute;top:5px;left:5px;width:9px;height:9px;border-radius:50%;background:#c8a24a;box-shadow:0 0 0 2px rgba(200,162,74,.25)}
+html[data-portal-theme="dark"] .gc-ayah{background:#0d2117;border-color:#22452f;color:#e7f0e8}
+html[data-portal-theme="dark"] .gc-ayah.inrange{background:#143525;border-color:#2c7f59;color:#cfe9d9}
+html[data-portal-theme="dark"] .gc-ayah.edge{background:#2c7f59;border-color:#2c7f59;color:#fff}
+/* خيارات */
+.gc-opt-row{display:flex;flex-direction:column;gap:6px}
+.gc-opt-row>span{font:800 12.5px Tahoma,Arial,sans-serif;color:var(--gc-mut)}
+.gc-seg{display:flex;gap:6px;flex-wrap:wrap}
+.gc-seg button{flex:1;min-width:110px;border:1px solid var(--gc-line);background:var(--gc-card);border-radius:12px;padding:12px 8px;font:800 13px Tahoma,Arial,sans-serif;color:var(--gc-ink);cursor:pointer}
+.gc-seg button.on{background:var(--gc-green);border-color:var(--gc-green);color:#fff}
+html[data-portal-theme="dark"] .gc-seg button{background:#0d2117;border-color:#22452f;color:#e7f0e8}
+html[data-portal-theme="dark"] .gc-seg button.on{background:#2c7f59;border-color:#2c7f59;color:#fff}
+.gc-note{font:600 12px Tahoma,Arial,sans-serif;color:var(--gc-mut);line-height:1.7}
+/* حجم خط المصحف داخل القارئ */
+html[data-gc-font="s"] .tahfeez-text,html[data-gc-font="s"] .tahfeez-focus-text{font-size:23px!important}
+html[data-gc-font="l"] .tahfeez-text,html[data-gc-font="l"] .tahfeez-focus-text{font-size:35px!important}
+html[data-gc-font="xl"] .tahfeez-text,html[data-gc-font="xl"] .tahfeez-focus-text{font-size:42px!important}
+/* الآية التي تُتلى الآن: تظليل واضح يُتابَع بالعين */
+.tahfeez-ayah.playing{background:#dff2e7;outline:2px solid #2b7b56;box-shadow:0 0 0 4px rgba(43,123,86,.1)}
+html[data-portal-theme="dark"] .tahfeez-ayah.playing{background:#1d4632;outline-color:#5fbd8e}
+@media (min-width:900px){
+  .gc-shell{max-width:880px;padding:18px 22px 34px;gap:14px}
+  .gc-choices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .gc-choice{grid-template-columns:1fr;align-items:flex-start;min-height:132px;padding:16px}
+  .gc-choice .gc-choice-go{justify-self:start;margin-top:6px}
+  .gc-choice b{font-size:22px}
+  .gc-actions{gap:14px}
+  .gc-big{min-height:86px;font-size:24px}
+  .gc-sheet-card{border-radius:22px;margin:auto;max-height:82vh}
+  .gc-sheet{align-items:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.gc-opt-row select,.gc-opt-row input{height:48px;border:1px solid var(--gc-line);border-radius:12px;padding:0 12px;font:700 15px Tahoma,Arial,sans-serif;background:var(--gc-card);color:var(--gc-ink)}
+html[data-portal-theme="dark"] .gc-opt-row select,html[data-portal-theme="dark"] .gc-opt-row input{background:#0b2117;border-color:#284a34;color:#eaf3ec}
+.gc-pills{display:flex;gap:6px}
+.gc-pills button{flex:1;min-width:64px;border:1px solid var(--gc-line);background:var(--gc-card);border-radius:12px;padding:11px 6px;font:800 13px Tahoma,Arial,sans-serif;color:var(--gc-ink);cursor:pointer}
+.gc-pills button.on{background:var(--gc-green);border-color:var(--gc-green);color:#fff}
+html[data-portal-theme="dark"] .gc-pills button{background:#0d2117;border-color:#22452f;color:#e7f0e8}
+html[data-portal-theme="dark"] .gc-pills button.on{background:#2c7f59;border-color:#2c7f59;color:#fff}
+.gc-switch{position:relative;width:56px;height:32px;border-radius:999px;border:1px solid var(--gc-line);background:var(--gc-card);cursor:pointer;flex:0 0 auto}
+.gc-switch span{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:right .18s}
+.gc-switch[aria-checked="true"]{background:var(--gc-green);border-color:var(--gc-green)}
+.gc-switch[aria-checked="true"] span{right:calc(100% - 27px)}
+html[data-portal-theme="dark"] .gc-switch{background:#0d2117;border-color:#22452f}
+html[data-portal-theme="dark"] .gc-switch[aria-checked="true"]{background:#2c7f59;border-color:#2c7f59}
+@media (min-width:900px){
+  .gc-shell{display:flex;flex-direction:column;min-height:100dvh;box-sizing:border-box}
+  .gc-title{margin-top:auto}
+  .gc-utils{margin-bottom:auto}
+}
+/* صف واحد لكل قارئ، والأساليب داخله */
+.gc-sheikh-main{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.gc-styles{display:flex;gap:6px;flex-wrap:wrap}
+.gc-style{border:1px solid var(--gc-line);background:var(--gc-card);color:var(--gc-mut);border-radius:999px;padding:5px 11px;font:800 11.5px Tahoma,Arial,sans-serif;cursor:pointer}
+.gc-style.on{background:var(--gc-green);border-color:var(--gc-green);color:#fff}
+html[data-portal-theme="dark"] .gc-style{background:#0d2117;border-color:#22452f;color:#b9d2c3}
+html[data-portal-theme="dark"] .gc-style.on{background:#2c7f59;border-color:#2c7f59;color:#fff}
+/* «السورة كلها» تبقى ظاهرة أثناء تمرير شبكة الآيات */
+#gcSheetAyah .gc-sheet-body{padding-top:0}
+.gc-sheet-body>.gc-ayah-head{position:sticky;top:0;z-index:3;background:var(--gc-card);padding:12px 0 8px;margin:0;border-bottom:1px solid var(--gc-line)}
+html[data-portal-theme="dark"] .gc-sheet-body>.gc-ayah-head{background:#0b2117;border-bottom-color:#22452f}
