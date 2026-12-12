@@ -8,6 +8,7 @@
 <script src="js/core/offline-bootstrap.js?v=11.12.1-beta.50"></script>
 <link rel="canonical" href="maqraa.html"><link rel="icon" href="favicon.png"><link rel="stylesheet" href="guardian-tahfeez.css?v=11.2.0-s4.1">
 <link rel="stylesheet" href="guest-practice.css?v=11.7.4.1">
+<link rel="stylesheet" href="css/platform/guest-chooser.css?v=gp-chooser1">
 <link rel="stylesheet" href="css/platform/public-experience.css?v=11.12.1-beta.27">
 <link rel="stylesheet" href="css/platform/portal-design-bridge.css?v=11.12.1-beta.27-design-bridge1">
 
@@ -17,27 +18,121 @@
 <link rel="stylesheet" href="css/platform/rc3-experience.css?v=beta29-rc17">
 <link rel="stylesheet" href="css/platform/rc14-tahfeez-flow.css?v=beta29-rc17">
 <link rel="stylesheet" href="css/platform/portal-clarity-2026-12.css?v=portal-clarity-rc1">
-</head><body class="imam-portal-refresh">
-<main class="guest-shell">
-<header class="guest-top"><a href="guardian-login.html" aria-label="العودة">→ رجوع</a><span>أكاديمية الإمام — مقرأة الإمام</span><img src="icon-96.png" alt="شعار الأكاديمية"><button type="button" id="guestThemeToggle" class="guest-theme-toggle" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="true">☀ نهاري</button></header>
-<section class="guest-hero"><span class="guest-mark">📿</span><div><small>مساحة تعلّم مفتوحة للجميع</small><h1>مقرأة الإمام</h1><p>مساحتك المستقلة للتلاوة والحفظ والمراجعة. اختر القارئ والسورة والآيات، واستمع وكرّر وتدرّب بالتلقين دون الحاجة إلى حساب.</p></div></section>
-<section class="rc14-learning-steps" aria-label="خطوات التدريب">
-  <div><span>١</span><b>حدد المقدار</b><small>السورة والآيات والقارئ</small></div>
-  <div><span>٢</span><b>اختر طريقة التعلم</b><small>استماع أو تلقين أو تثبيت</small></div>
-  <div><span>٣</span><b>اضغط أي آية</b><small>يقرأ منها ويكمل تلقائيًا</small></div>
-</section>
-<section class="guest-card"><div class="guest-head"><h2>مساحتي الخاصة</h2><span class="guest-local" id="guestSaveMode">محفوظ على هذا الجهاز</span></div>
+<body class="imam-portal-refresh">
+<main class="gc-shell">
 
+  <header class="gc-top">
+    <div class="gc-brand"><img src="icon-96.png" alt=""><div><b>مقرأة الإمام</b><span>تلاوة وحفظ بلا حساب</span></div></div>
+    <div class="gc-top-actions">
+      <button type="button" id="guestThemeToggle" aria-pressed="true">☾ ليلي</button>
+      <button type="button" id="gcFont" aria-label="تكبير خط المصحف">أ++</button>
+    </div>
+  </header>
 
-<div id="guestLast" class="guest-last" aria-live="polite">لم تبدأ أي جلسة بعد.</div>
-<div class="guest-buttons"><button id="guestStart" class="guest-primary" type="button">▶ ابدأ التحفيظ</button><button id="guestContinue" type="button">↩ أكمل من آخر موضع</button></div>
-<div class="ia28-guest-modes" aria-label="طرق بدء التدريب"><button type="button" data-ia28-practice="listen">استماع</button><button type="button" data-ia28-practice="tutor">تلقين</button><button type="button" data-ia28-practice="stabilize">تثبيت</button><button type="button" data-ia28-practice="test">اختبار ذاتي</button></div><label class="guest-field">اسم اختياري للتعرّف على سجلك <input id="guestNickname" maxlength="50" placeholder="مثال: أحمد" autocomplete="nickname"></label><h3>🔖 علاماتي المحفوظة</h3><div id="guestBookmarks" class="guest-bookmarks"><p>مفيش علامات لسه.</p></div>
-</section>
+  <section id="gcContinue" class="gc-continue" hidden>
+    <div><b>كمّل من حيث وقفت</b><span id="gcContinueText">—</span><em id="gcContinueSub"></em></div>
+    <button type="button" id="gcContinueBtn">كمّل الآن</button>
+  </section>
 
-<section class="guest-card guest-google"><h2>اختياري: اربط سجلّك بجوجل</h2><p>من غير حساب، سجلك يفضل محفوظ على الجهاز ده فقط. ربط جوجل يسمح باستعادته على جهاز تاني بعد نجاح المزامنة السحابية. عند ربط جوجل، إدارة المنصة قد ترى بريدك وآخر نشاط تدريب، لكن لا تحصل على بيانات طلاب الأكاديمية.</p>
-<div class="guest-buttons"><button id="guestGoogle" type="button">المتابعة بحساب Google</button><button id="guestGoogleOut" type="button" hidden>فصل حساب Google</button></div><p id="guestCloudStatus" role="status" aria-live="polite">الدخول كضيف لا يحتاج موافقة المحفظ.</p></section>
-<footer class="guest-footer">تحفيظ القرآن الكريم · بالقرآن نحيا</footer>
+  <div id="gcOffline" class="gc-offline" hidden></div>
+
+  <h2 class="gc-title">اختر بسهولة</h2>
+  <div class="gc-choices">
+    <button type="button" class="gc-choice" id="gcPickSheikh">
+      <span class="gc-choice-main"><small>الشيخ</small><b id="gcSheikhName">—</b><em id="gcSheikhStyle"></em></span>
+      <span class="gc-choice-go">تغيير</span>
+    </button>
+    <button type="button" class="gc-choice" id="gcPickSurah">
+      <span class="gc-choice-main"><small>السورة</small><b id="gcSurahName">—</b><em id="gcSurahMeta"></em></span>
+      <span class="gc-choice-go">تغيير</span>
+    </button>
+    <button type="button" class="gc-choice" id="gcPickAyah">
+      <span class="gc-choice-main"><small>الآية</small><b id="gcAyahRange">—</b><em id="gcAyahMeta"></em></span>
+      <span class="gc-choice-go">تغيير</span>
+    </button>
+  </div>
+
+  <div class="gc-actions">
+    <button type="button" class="gc-big gc-listen" id="gcListen">▶ استمع</button>
+    <button type="button" class="gc-big gc-memorize" id="gcMemorize"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/><path d="M9 8.5h6"/></svg> احفظ</button>
+  </div>
+
+  <div class="gc-utils">
+    <button type="button" id="gcOptions"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg> خيارات</button>
+    <button type="button" id="gcShare"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/></svg> سمّعها لحد</button>
+  </div>
+
 </main>
+
+<div hidden aria-hidden="true">
+  <span id="guestSaveMode"></span><div id="guestLast"></div><div id="guestBookmarks"></div><p id="guestCloudStatus"></p>
+  <input id="guestNickname"><button type="button" id="guestStart"></button><button type="button" id="guestContinue"></button><button type="button" id="guestGoogle"></button><button type="button" id="guestGoogleOut"></button>
+</div>
+
+<div class="gc-sheet" id="gcSheetSheikh" role="dialog" aria-modal="true" aria-label="اختيار الشيخ">
+  <div class="gc-sheet-back"></div>
+  <div class="gc-sheet-card">
+    <div class="gc-sheet-head"><b>اختر الشيخ</b><button type="button" data-gc-close>تم</button></div>
+    <div class="gc-sheet-body">
+      <p class="gc-note">اضغط «اسمع» لتسمع ثلاث ثوانٍ قبل أن تختار.</p>
+      <div id="gcSheikhList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="gc-sheet" id="gcSheetSurah" role="dialog" aria-modal="true" aria-label="اختيار السورة">
+  <div class="gc-sheet-back"></div>
+  <div class="gc-sheet-card">
+    <div class="gc-sheet-head"><b>اختر السورة</b><button type="button" data-gc-close>تم</button></div>
+    <div class="gc-sheet-body">
+      <div class="gc-search"><input id="gcSurahSearch" type="search" autocomplete="off" placeholder="اكتب اسم السورة… مثال: الكهف"></div>
+      <div class="gc-surahs" id="gcSurahs"></div>
+    </div>
+  </div>
+</div>
+
+<div class="gc-sheet" id="gcSheetAyah" role="dialog" aria-modal="true" aria-label="اختيار الآيات">
+  <div class="gc-sheet-back"></div>
+  <div class="gc-sheet-card">
+    <div class="gc-sheet-head"><b>اختر الآيات</b><button type="button" id="gcAyahDone">تم</button></div>
+    <div class="gc-sheet-body">
+      <div class="gc-ayah-head">
+        <b>من <span id="gcAyahFrom">١</span> إلى <span id="gcAyahTo">٧</span></b>
+        <span>من أصل <span id="gcAyahTotal">٧</span> آية</span>
+        <button type="button" class="gc-whole" id="gcWholeSurah">السورة كلها</button>
+      </div>
+      <p class="gc-note">اضغط أول آية تريدها، ثم آخر آية. النقطة الذهبية تعني أنك توقفت عندها سابقًا.</p>
+      <div class="gc-ayahs" id="gcAyahs"></div>
+    </div>
+  </div>
+</div>
+
+<div class="gc-sheet" id="gcSheetOptions" role="dialog" aria-modal="true" aria-label="خيارات">
+  <div class="gc-sheet-back"></div>
+  <div class="gc-sheet-card">
+    <div class="gc-sheet-head"><b>خيارات</b><button type="button" data-gc-close>تم</button></div>
+    <div class="gc-sheet-body">
+      <div class="gc-opt-row"><span>طريقة التعلم</span>
+        <div class="gc-seg">
+          <button type="button" data-gc-mode="listen">استماع</button>
+          <button type="button" data-gc-mode="tutor">تلقين</button>
+          <button type="button" data-gc-mode="stabilize">تثبيت</button>
+          <button type="button" data-gc-mode="test">اختبار ذاتي</button>
+        </div>
+      </div>
+      <div class="gc-opt-row"><span>السرعة</span>
+        <select id="gcSpeed"><option value="0.75">بطيء ٠٫٧٥×</option><option value="0.85">٠٫٨٥×</option><option value="1" selected>عادي ١×</option><option value="1.15">١٫١٥×</option><option value="1.25">سريع ١٫٢٥×</option></select>
+      </div>
+      <div class="gc-opt-row"><span>حجم الخط</span><div class="gc-pills gc-pills-3" id="gcOptFont"><button type="button" data-gc-font="sm">صغير</button><button type="button" data-gc-font="md" class="on">متوسط</button><button type="button" data-gc-font="lg">كبير</button></div></div>
+      <div class="gc-opt-row"><span>الوضع الليلي</span><button type="button" class="gc-switch" id="gcOptNight" role="switch" aria-checked="false"><span></span></button></div>
+      <div class="gc-opt-row"><span>مرات التكرار</span>
+        <input id="gcRepeat" type="number" inputmode="numeric" min="1" max="30" value="1">
+      </div>
+      <p class="gc-note">هذه إعدادات فقط. الزرّان «استمع» و«احفظ» يعملان بدون فتحها.</p>
+    </div>
+  </div>
+</div>
+
 <section id="guardianTahfeez" class="tahfeez-shell" hidden aria-hidden="true">
   <div class="tahfeez-app">
     <header class="tahfeez-topbar">
@@ -145,4 +240,5 @@
 <script src="js/features/beta28-portal-ux.js?v=beta28-rc13" defer></script>
 <script src="js/features/rc3-experience.js?v=beta28-rc13" defer></script>
 <script src="js/features/portal-clarity.js?v=portal-clarity-rc1" defer></script>
+<script src="js/features/guest-chooser.js?v=gp-chooser1"></script>
 </body></html>
