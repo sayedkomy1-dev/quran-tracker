@@ -60,33 +60,27 @@
     }finally{applying=false;}
     return true;
   }
-  function wrap(name,after){
-    const fn=g[name];
-    if(typeof fn!=='function')return false;
-    if(fn.__wlqPersist)return false;           // ملفوفة بالفعل، لا نلفّها مرتين
-    const wrapped=function(){const out=fn.apply(this,arguments);try{if(after)after();}catch(_){}save();return out;};
-    wrapped.__wlqPersist=true;
-    g[name]=wrapped;
-    return true;
-  }
+  function modalOpen(){const m=$('broadcastModal');return !!(m&&m.classList.contains('open'));}
+  /* لا نلفّ دوال التطبيق: فيه نسختان من نافذة التواصل، ونسخته الحيّة تُسند دوالها
+     عند جهوز الصفحة فقد تُسند بعدنا. نراقب النافذة نفسها: عند فتحها نستعيد،
+     وأثناء فتحها نحفظ كل ثانية، وعند إغلاقها نمسح. هذا يعمل مع أي نسخة. */
+  let installed=false,pendingRestore=false;
   function install(){
-    wrap('toggleBroadcastRecipient');
-    wrap('setBroadcastRecipients');
-    wrap('startBroadcastQueue');
-    wrap('sendNextBroadcast');
-    wrap('openBroadcastComposer',restore);
-    const close=g.closeBroadcastComposer;
-    if(typeof close==='function'&&!close.__wlqPersist){
-      const wrappedClose=function(){const out=close.apply(this,arguments);clear();return out;};
-      wrappedClose.__wlqPersist=true;
-      g.closeBroadcastComposer=wrappedClose;
+    if(installed)return;installed=true;
+    const m=$('broadcastModal');
+    try{g.setInterval(()=>{if(modalOpen()&&!pendingRestore)save();},1200);}catch(_){}
+    if(m&&g.MutationObserver){
+      new g.MutationObserver(()=>{
+        if(modalOpen()){pendingRestore=true;const ok=restore();pendingRestore=false;if(ok)save();}
+        else{clear();}
+      }).observe(m,{attributes:true,attributeFilter:['class']});
     }
   }
-  // نسخة التواصل الحيّة تُسند دوالها عند جهوز الصفحة، فقد تُسند بعدنا.
-  // لذلك نلفّها عند DOMContentLoaded وعند load وبعد لحظة، وكل لفّة تتخطى الملفوفة.
-  function installAll(){install();}
-  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',installAll,{once:true});else installAll();
-  try{g.addEventListener('load',installAll,{once:true});}catch(_){}
-  try{g.setTimeout(installAll,1500);}catch(_){}
+  function installWhenReady(){
+    if($('broadcastModal')){install();return true;}
+    return false;
+  }
+  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',()=>{if(!installWhenReady())g.setTimeout(installWhenReady,800);},{once:true});
+  else if(!installWhenReady())g.setTimeout(installWhenReady,800);
   g.WLQBroadcastPersist={read,save,clear,restore,pending,install,key:KEY};
 })(globalThis);
