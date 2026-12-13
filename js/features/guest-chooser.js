@@ -143,12 +143,13 @@
     list.forEach(s=>{
       const b=g.document.createElement('button');
       b.type='button';b.className='gc-surah'+(s.n===state.surah?' picked':'');
-      b.innerHTML='<i></i><span></span>';
+      b.innerHTML='<i></i><span></span>';b.dataset.surah=String(s.n);
       b.querySelector('i').textContent=ar(s.n);
       b.querySelector('span').textContent='سورة '+s.name;
       b.addEventListener('click',()=>{state.surah=s.n;state.from=1;state.to=ayahCount(s.n);store();paintCards();paintSurahs($('gcSurahSearch')?.value||'');paintAyahs();closeSheet();});
       box.append(b);
     });
+    try{g.ImamOfflineAudio&&g.ImamOfflineAudio.paintSurahRows&&g.ImamOfflineAudio.paintSurahRows();}catch(_){}
   }
 
   /* ── الآيات ── */
@@ -301,4 +302,5 @@
     ready();
   }
   if(g.document.readyState==='loading')g.document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+  g.ImamGuestChooser={get state(){return state;},sheet,closeSheet,paintSurahs,reciters,surahName,ayahCount};
 })(globalThis);
