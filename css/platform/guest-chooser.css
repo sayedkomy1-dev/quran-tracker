@@ -162,3 +162,21 @@ html[data-portal-theme="dark"] .gc-style.on{background:#2c7f59;border-color:#2c7
 #gcSheetAyah .gc-sheet-body{padding-top:0}
 .gc-sheet-body>.gc-ayah-head{position:sticky;top:0;z-index:3;background:var(--gc-card);padding:12px 0 8px;margin:0;border-bottom:1px solid var(--gc-line)}
 html[data-portal-theme="dark"] .gc-sheet-body>.gc-ayah-head{background:#0b2117;border-bottom-color:#22452f}
+/* تنزيل التلاوات */
+.gc-offline-who{font:800 14px Tahoma,Arial,sans-serif;color:var(--gc-ink);margin:0 0 6px}
+.gc-offline-all{width:100%;border:0;border-radius:14px;background:var(--gc-green);color:#fff;font:800 15px Tahoma,Arial,sans-serif;padding:14px;cursor:pointer;margin:6px 0 10px}
+.gc-offline-all[disabled]{opacity:.6;cursor:default}
+.gc-offline-prog{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
+.gc-offline-bar{height:12px;border-radius:999px;background:#e3e9df;overflow:hidden}
+.gc-offline-bar i{display:block;height:100%;background:var(--gc-green);transition:width .25s}
+.gc-offline-pct{font:800 12.5px Tahoma,Arial,sans-serif;color:var(--gc-mut)}
+.gc-offline-err{font:800 12.5px/1.7 Tahoma,Arial,sans-serif;color:#a2371f;background:#fdeee9;border:1px solid #f3c8bb;border-radius:12px;padding:9px 11px;margin:0 0 8px}
+html[data-portal-theme="dark"] .gc-offline-err{background:#3a1b14;border-color:#6b3123;color:#ffc9b8}
+html[data-portal-theme="dark"] .gc-offline-bar{background:#12301f}
+.gc-surah{position:relative;padding-left:86px!important}
+.gc-dl{position:absolute;left:8px;top:50%;transform:translateY(-50%);border:1px solid var(--gc-line);background:var(--gc-card);color:var(--gc-mut);border-radius:999px;padding:6px 10px;font:800 11px Tahoma,Arial,sans-serif;cursor:pointer}
+.gc-surah.saved .gc-dl{background:#e7f4ec;border-color:#b9dcc7;color:#14603c}
+html[data-portal-theme="dark"] .gc-dl{background:#0d2117;border-color:#22452f;color:#b9d2c3}
+html[data-portal-theme="dark"] .gc-surah.saved .gc-dl{background:#173a28;border-color:#2c5a3d;color:#9fe0bd}
+.gc-reader-saved{margin-inline-start:auto;background:#e7f4ec;border:1px solid #b9dcc7;color:#14603c;border-radius:999px;padding:5px 10px;font:800 11px Tahoma,Arial,sans-serif}
+.gc-pill{border:1px solid var(--gc-line);background:var(--gc-card);color:var(--gc-green);border-radius:999px;padding:9px 16px;font:800 13px Tahoma,Arial,sans-serif;cursor:pointer}
