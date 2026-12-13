@@ -12,7 +12,7 @@ ok(/PARTS=30/.test(src),'المصحف ثلاثون جزءًا');
 ok(/localStorage/.test(src),'محفوظة على الجهاز');
 ok(/\.gc-khatma-chip\.on/.test(css),'الجزء المتمّ يُعلَّم بصريًا');
 ok(sw.includes("'./js/features/maqraa-group-khatma.js?v=khatma2'")&&sw.includes("'./css/platform/maqraa-khatma.css?v=khatma1'"),'داخل قشرة العامل');
-ok(sw.includes("'-share2' + '-khatma1' + '-khatma2';"),'جيل الكاش تغيّر');
+ok(sw.includes("'-share2' + '-khatma1' + '-khatma2' + '-rem1';"),'جيل الكاش تغيّر');
 
 const els={};
 const el=id=>els[id]||(els[id]={id,value:'',innerHTML:'',hidden:false,dataset:{},style:{},setAttribute(){},addEventListener(ev,fn){(this._l=this._l||{})[ev]=fn;},classList:{add(){},remove(){},contains(){return false;}},querySelectorAll:()=>[]});
