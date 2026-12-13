@@ -14,7 +14,7 @@ const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
 // New reader-only shell must not overwrite an already-installed offline release.
-const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-apk4' + '-hifz1' + '-hifz2' + '-bcast1' + '-bcast2' + '-bcast3' + '-bcast4' + '-presets1';
+const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-apk4' + '-hifz1' + '-hifz2' + '-bcast1' + '-bcast2' + '-bcast3' + '-bcast4' + '-presets1' + '-presets2' + '-wird1';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
 const APP_VERSION = '11.12.1-beta.50';
@@ -52,7 +52,9 @@ const CRITICAL_FRESH_SHELL = [
   './sync-core.js?v=beta28-rc7-data-safety',
   './app.js?v=beta48-banner',
   './js/features/broadcast-queue-persist.js?v=bcast4',
-  './js/features/preset-token-guard.js?v=presets1',
+  './js/features/preset-token-guard.js?v=presets2',
+  './css/platform/maqraa-wird.css?v=wird1',
+  './js/features/maqraa-wird.js?v=wird1',
   './v8.js?v=rc32-key-guard',
   './css/platform/rc8-premium-workspace.css?v=beta28-rc8',
   './css/platform/rc9-lesson-flow.css?v=beta28-rc9',
@@ -160,7 +162,9 @@ const CRITICAL_FRESH_SHELL = [
   './error-followup.css?v=11.12.1-beta.27-error-followup-candidate',
   './app.js?v=beta48-banner',
   './js/features/broadcast-queue-persist.js?v=bcast4',
-  './js/features/preset-token-guard.js?v=presets1',
+  './js/features/preset-token-guard.js?v=presets2',
+  './css/platform/maqraa-wird.css?v=wird1',
+  './js/features/maqraa-wird.js?v=wird1',
   './js/core/runtime.js?v=11.12.1-beta.50',
   './js/core/boot-health.js?v=11.12.1-beta.50',
   './js/core/offline-bootstrap.js?v=11.12.1-beta.50',
@@ -284,7 +288,9 @@ const APP_SHELL = [
 
   './app.js?v=beta48-banner',
   './js/features/broadcast-queue-persist.js?v=bcast4',
-  './js/features/preset-token-guard.js?v=presets1',
+  './js/features/preset-token-guard.js?v=presets2',
+  './css/platform/maqraa-wird.css?v=wird1',
+  './js/features/maqraa-wird.js?v=wird1',
   './v8.js?v=11.12.1-beta.27-error-followup-candidate',
   './js/features/error-followup-engine.js?v=11.12.1-beta.27-error-followup-candidate',
   './error-followup.css?v=11.12.1-beta.27-error-followup-candidate',
@@ -505,7 +511,9 @@ const CORE_SHELL = [
   './js/features/teacher-correction-document.js?v=11.7.4.5',
   './app.js?v=beta48-banner',
   './js/features/broadcast-queue-persist.js?v=bcast4',
-  './js/features/preset-token-guard.js?v=presets1',
+  './js/features/preset-token-guard.js?v=presets2',
+  './css/platform/maqraa-wird.css?v=wird1',
+  './js/features/maqraa-wird.js?v=wird1',
   './revision-quran-text.css?v=11.8.1',
   './js/features/revision-quran-text.js?v=11.8.1',
   './auth.js?v=beta28-rc13',
