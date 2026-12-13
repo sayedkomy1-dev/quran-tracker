@@ -83,7 +83,7 @@
         const p=portion(w),t=today(w),s=streak(w);
         const name=surahName(w.chapter)||('سورة '+ar(w.chapter));
         const line=$('gcWirdText');
-        if(line)line.textContent=`ورد اليوم: سورة ${name} — الآيات ${ar(p.from)}–${ar(p.to)}`;
+        if(line)line.textContent=`سورة ${name} — الآيات ${ar(p.from)}–${ar(p.to)}`;
         const sub=$('gcWirdSub');
         if(sub)sub.textContent=t.complete?`تم ورد اليوم ✓ · ${ar(s)} ${s===1?'يوم':'أيام'} متتالية`:`${ar(t.done)} من ${ar(t.target)}${missedYesterday(w)?' · فاتك ورد أمس':''}`;
         strip.classList.toggle('done',t.complete);
