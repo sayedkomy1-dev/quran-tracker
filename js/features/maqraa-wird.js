@@ -42,10 +42,12 @@
     return n;
   }
   function missedYesterday(w){
+    const today=dayKey();
+    const earlier=Object.keys(w.days||{}).filter(k=>k<today);
+    if(!earlier.length)return false;          // أول يوم له: لا شيء فاته بعد
     const d=new Date();d.setDate(d.getDate()-1);
     const y=w.days[dayKey(d)];
-    const any=Object.keys(w.days).length>0;
-    return any&&!(y&&y.complete);
+    return !(y&&y.complete);
   }
   function tick(n=1){
     const w=read();if(!w)return null;
