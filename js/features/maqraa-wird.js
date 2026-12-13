@@ -92,7 +92,7 @@
       }
     }
     const sheet=$('gcSheetWird');
-    if(sheet&&!sheet.classList.contains('gc-open')){
+    if(sheet&&!sheet.classList.contains('open')){
       const cur=read();
       if($('gcWirdSurah')&&cur)$('gcWirdSurah').value=String(cur.chapter);
       if($('gcWirdFrom')&&cur)$('gcWirdFrom').value=String(cur.from);
@@ -110,9 +110,9 @@
     const s=$('gcSheetWird');if(!s)return;
     fillSurahs();const w=read();
     if(w){$('gcWirdSurah').value=String(w.chapter);$('gcWirdFrom').value=String(w.from);$('gcWirdPerDay').value=String(w.perDay);}
-    s.classList.add('gc-open');s.setAttribute('aria-hidden','false');paint();
+    s.classList.add('open');s.setAttribute('aria-hidden','false');paint();
   }
-  function closeSheet(){const s=$('gcSheetWird');if(s){s.classList.remove('gc-open');s.setAttribute('aria-hidden','true');}}
+  function closeSheet(){const s=$('gcSheetWird');if(s){s.classList.remove('open');s.setAttribute('aria-hidden','true');}}
   function openWirdInReader(){
     const w=read();if(!w)return;
     const p=portion(w),name=surahName(w.chapter);
