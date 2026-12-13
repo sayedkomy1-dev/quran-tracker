@@ -471,7 +471,7 @@ c176d6bbc183ab6b9a06a615f87beca7c641f8e2b521854cdd3d792be73c5394  ./docs/OP-BETA
 2014e7b1da836c28d3b4650347ff40b9e3bf770562a4f1c8ea9ebeaabee47750  ./docs/review-sources/تقرير-الفحص-الشامل-2026-11-21.md
 8caf0ebc788c0d3578ed4b40f48c2fa69e35214f267fda8ef16a64c4fcd962d9  ./docs/review-sources/رؤية-التطوير-2026-11-21.md
 cc5c9a2d63f90301502c34c6da60d2020e9804e4fb7787d62a0e5596e9e4943e  ./download/7-index.html
-d5e44f14eeb1acea2ca85d5d9cd4eaf524746675ba62dca7f1c52f0321297b12  ./download/index.html
+b423794b6bdde821824c1c18a5d98a25a83a0049b097bb13bc0c06b1fc929e71  ./download/index.html
 7e66751b38c53d6db1715d027f0682afb45696ceaa79fadccd97a2b3a37a720b  ./error-followup.css
 3bce66e25ffd74c365cbbbfd68ce2a133edde8f61936f9894445054cad24b5a9  ./favicon.png
 7c3a0a4d6225725f3c1adc13bbbb10a9a25ba6d42941bb6272dc5ae3fdf7e7d4  ./goal-planning.css
@@ -548,6 +548,7 @@ c5c64ad9896298a3816d20e73ba561ed226bf6dbedc46ba631edca5a5c64166f  ./js/features/
 51893da927d974f978077f96ea3719478860a5bc1198b3e58235e81cd7af53ac  ./js/features/integrated-teacher-brief.js
 51358c5faf5568584788ecdea09d1f934b85f0a375385ebccef7f08a3cf14568  ./js/features/learning-growth-rc16.js
 42d745807bdfc739adcfa43e3f0c14c5ac3e91a23bfa2ef31b93495226926afc  ./js/features/maqraa-hifz.js
+7566bed98d579aa5c4b4fac0b6d7916d48d6cbd5044639c2d44be12247d02602  ./js/features/maqraa-wird.js
 bf7dcc4e4f720daa304a9b69a3cdbdf458cd804b9c03b9cb4006c49588da9b74  ./js/features/memorised-log.js
 8557b29bad11dc14c5b7c5659977c215ab75407e79f417a4a848d2a5e7508c26  ./js/features/mushaf-entry-unifier.js
 816fc93eac009616bd8d467977c693efac9b1d42f35ed87accc4b54a289c69de  ./js/features/mushaf-offline.js
