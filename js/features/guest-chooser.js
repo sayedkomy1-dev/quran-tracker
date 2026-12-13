@@ -187,6 +187,7 @@
     const name=surahName(state.surah);
     if(!name)return;
     state.mode=mode;store();
+    if(mode!=='hifz'){try{g.MaqraaHifz?.exit();}catch(_){}}
     const tutor=$('tahfeezTutor');
     if(tutor){const want=mode==='tutor';if(tutor.checked!==want){tutor.checked=want;tutor.dispatchEvent(new Event('change',{bubbles:true}));}}
     const api=g.ImamGuardianTahfeez;
@@ -197,6 +198,7 @@
         const a=g.document.getElementById('tahfeezAudio');
         if(a&&a.paused){try{g.tahfeezPlayPause?.();}catch(_){}}
       },300);
+      if(mode==='hifz')g.setTimeout(()=>{try{g.MaqraaHifz?.enter();}catch(_){}},420);
       return;
     }
     if(api?.open)api.open();
@@ -286,7 +288,7 @@
     $('gcWholeSurah')?.addEventListener('click',()=>{state.from=1;state.to=ayahCount(state.surah);store();paintCards();paintAyahs();});
     $('gcAyahDone')?.addEventListener('click',closeSheet);
     $('gcListen')?.addEventListener('click',()=>openRange('listen'));
-    $('gcMemorize')?.addEventListener('click',()=>openRange('tutor'));
+    $('gcMemorize')?.addEventListener('click',()=>openRange('hifz'));
     $('gcOptions')?.addEventListener('click',()=>{paintOptions();sheet('gcSheetOptions');});
     $('gcShare')?.addEventListener('click',share);
     $('gcFont')?.addEventListener('click',cycleFont);
