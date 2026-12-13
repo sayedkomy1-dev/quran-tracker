@@ -35,6 +35,7 @@ function boot(){
 // ── 1) الإعداد الأول: الحالة تُحفظ عند بدء القائمة ──
 let s=boot();
 ok(typeof s.WLQBroadcastPersist==='object','الملف يُحمّل ويُنصّب نفسه');
+ok(s.openBroadcastComposer.__wlqPersist===true&&s.closeBroadcastComposer.__wlqPersist===true,'الدوال ملفوفة ولا تُلفّ مرتين');
 s.openBroadcastComposer();
 s.startBroadcastQueue();
 let saved=JSON.parse(store['wlq:broadcast:v1']||'{}');
