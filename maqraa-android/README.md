@@ -14,14 +14,34 @@
 
 ```bash
 npm install
-npx cap add android            # ينشئ شجرة android/ من قوالب Capacitor
-# ثم أعِد ملفات المشروع المخصّصة من هذا المستودع فوق الشجرة المولّدة:
+mv android /tmp/custom-android   # الشجرة المتتبَّعة تحمل الملفات المخصّصة فقط
+npx cap add android              # ينشئ شجرة android/ من قوالب Capacitor
+# ثم أعِد ملفات المشروع المخصّصة من /tmp/custom-android فوق الشجرة المولّدة:
 #   android/app/src/main/AndroidManifest.xml
+#   android/app/build.gradle            (versionCode وversionName والتوقيع)
+#   android/variables.gradle            (targetSdk 34 كما تُوزَّع)
 #   android/app/src/main/java/online/welivequran/maqraa/MainActivity.java
+#   android/app/src/main/java/online/welivequran/maqraa/MaqraaNativePlugin.java
+#   android/app/src/main/java/online/welivequran/maqraa/MaqraaAudioService.java
+#   android/app/src/main/java/online/welivequran/maqraa/MediaCommandReceiver.java
+#   android/app/src/main/java/online/welivequran/maqraa/WirdAlarm.java
+#   android/app/src/main/java/online/welivequran/maqraa/ShareStore.java
 #   android/app/src/main/res/values/{strings,styles,colors}.xml
 #   android/app/src/main/res/mipmap-anydpi-v26/{ic_launcher,ic_launcher_round}.xml
-#   android/app/build.gradle  و  android/variables.gradle
-python3 scripts/make-icons.py  # يولّد كل أيقونات التطبيق وصور شاشة البداية من icon-512.png
+python3 scripts/make-icons.py
+```
+
+`scripts/make-icons.py` يولّد كل أيقونات التطبيق وصور شاشة البداية من `../icon-512.png`،
+ويكتب `android/app/src/main/res/xml/file_paths.xml` الذي تحتاجه ورقة المشاركة،
+ويحذف `res/values/ic_launcher_background.xml` المولَّد لأن `colors.xml` يعرّف اللون نفسه
+فيَفشل دمج الموارد بتكراره.
+
+بعد البناء تحقّق من المفتاح:
+
+```bash
+$ANDROID_HOME/build-tools/36.1.0/apksigner verify --print-certs \
+  android/app/build/outputs/apk/release/app-release.apk
+# يجب أن تكون بصمة SHA-256 للموقِّع 8a254543464acd8a2f8e38d20a3a5639974e9a9b1770252958effe880e4c22bf
 ```
 
 ## التوقيع
@@ -52,27 +72,31 @@ cd android && ./gradlew assembleRelease
 
 ## قبل كل تحديث
 
-ارفع `versionCode` و`versionName` في `android/app/build.gradle`، ثم ارفع الـAPK
-الجديد إلى `download/` في المستودع باسم `maqraa-alhurra-<version>.apk` وحدّث
-`download/index.html` (الإصدار، الحجم، البصمة).
+1. ارفع `versionCode` (عدد صحيح يزيد واحدًا على الأقل) و`versionName` في `android/app/build.gradle`.
+   نسخة أعلى لا تُثبَّت فوق نسخة لها `versionCode` مساوٍ أو أعلى، وإن حُذف التطبيق ضاع محفوظ المستخدم.
+2. ابنِ ووقّع بالمفتاح نفسه.
+3. أنشئ إصدارًا في GitHub Releases باسم `maqraa-android-<versionName>` وارفع الـAPK إليه؛
+   هذا هو مكان التنزيل الفعلي الذي يشير إليه `download/index.html`.
+4. حدّث `download/index.html`: الإصدار، الحجم بالبايت، بصمة SHA-256، والرابط،
+   وأبقِ السطر الذي يطمئن المستخدم أن التحديث يُثبَّت فوق نسخته دون حذف.
+5. تحقّق من الخارج: نزّل الملف المنشور، احسب بصمته، وقارنها بالملف الذي بنيته.
 
-## ما لا يفعله هذا الغلاف بعد (المرحلة الثانية)
+## ما صار في 1.1.0
 
-الصوت في الخلفية مع أزرار شاشة القفل، تنزيل يكمل بعد إغلاق التطبيق،
-إشعارات الدفع، والمشاركة إلى واتساب مباشرة. البوابة تعمل كما في المتصفح،
-لكن هذه الخمسة تحتاج كودًا أصليًا إضافيًا.
+- الصوت يستمر والشاشة مقفلة، وأزرار السابق والتشغيل والتالي على شاشة القفل،
+  عبر خدمة أمامية (foreground service) مع MediaSession. الأزرار تعود إلى مشغّل
+  الصفحة نفسه لا إلى مشغّل ثانٍ.
+- تنزيل التلاوات يكمل والشاشة مقفلة أو التطبيق في الخلفية، لأن الخدمة تُبقي الصفحة حيّة.
+  مسح التطبيق من قائمة التشغيل يُوقفه، والمكتبة تحفظ الآيات في IndexedDB داخل الصفحة
+  لا كملفات، فلا محل لـDownloadManager هنا.
+- تذكير الورد اليومي: منبّه محلي (AlarmManager) بالوقت الذي يختاره في الصفحة،
+  يعيد تسليح نفسه بعد كل تشغيل وبعد إعادة تشغيل الجهاز، ويفتح `maqraa.html#wird`.
+- ورقة مشاركة أندرويد للصورة والنص، فتصل الصورة إلى واتساب بضغطة.
+- طلب إذن الإشعارات على أندرويد 13 وما بعده.
 
-## التذكير اليومي بالورد — غير مبنيّ بعد
+## ما لم يُبنَ بعد
 
-الورد اليومي في البوابة يعدّ مع المستخدم ويحفظ السلسلة، ولا يستطيع أن يذكّره والتطبيق مغلق:
-صفحة الويب لا تُنبّه أحدًا وهي مغلقة. لذلك نصف التذكير غير موجود، والورد اليومي **لا يُعدّ مكتملًا**
-حتى يصل التذكير في نسخة التطبيق.
-
-ما يجب أن يفعله التطبيق حين يُبنى:
-
-- تنبيه محلي (local notification) من التطبيق نفسه، بلا سيرفر ولا إشعارات بعيدة ولا حساب.
-- وقت يختاره المستخدم بنفسه (ساعة يومية)، لا وقت نفرضه عليه.
-- الضغط على التنبيه يفتح **ورد اليوم مباشرة** في المقرأة، لا الشاشة الأولى ولا قائمة الخيارات.
-  تنبيه يجعل المستخدم يبحث عن ورده بنفسه لا فائدة منه.
-- إذا لم يكن هناك ورد محدَّد، يفتح التنبيه على الورد ليحدّده، ولا يظهر تنبيه فارغ.
-- لا صوت آليّ ولا تلاوة مُصنَّعة في التنبيه أو في أي نص قرآني.
+- إشعارات الدفع (push) من خادم: درس جديد أو رسالة من شيخ. تحتاج مزوّد إشعارات
+  وحسابًا مجانيًا، ولم يُطلب بعد.
+- التحقق السلوكي على جهاز حقيقي: الصوت مع قفل الشاشة، وتنزيل في الخلفية،
+  ووصول التذكير. لا يوجد جهاز ولا محاكي في بيئة البناء، فالحكم للمستخدم على جهازه.
