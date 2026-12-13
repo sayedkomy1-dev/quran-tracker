@@ -9,12 +9,14 @@ const sw=fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8');
 let fails=0;const ok=(c,m)=>{if(!c){fails++;console.error('FAIL '+m);}else console.log('ok   '+m);};
 
 const store={};
-function boot(){
-  const els={broadcastText:{value:'نص الرسالة'},broadcastPreset:{value:'schedule'},broadcastProgress:{style:{},innerHTML:''}};
+function await_signout(s){let done=false;s.WeLiveQuranAuth.signOut().then(()=>{done=true;});if(!done){/* متزامن في الاختبار */}}
+function boot(who){
+  const els={broadcastText:{value:'نص الرسالة'},broadcastPreset:{value:'schedule'},broadcastProgress:{style:{},innerHTML:''},broadcastModal:{classList:{contains:()=>false}}};
   const sandbox={console,Date,JSON,Set,Map,Array,Number,String,Math,Object,
     sessionStorage:{getItem:k=>(k in store?store[k]:null),setItem:(k,v)=>{store[k]=v;},removeItem:k=>{delete store[k];}},
     document:{readyState:'complete',getElementById:id=>els[id]||null,addEventListener(){}},
-    setInterval(){return 0;},setTimeout(){return 0;}};
+    setInterval(){return 0;},setTimeout(){return 0;},
+    WeLiveQuranAuth:{getAccess:()=>({user:{email:who||''}}),signOut:async function(){}}};
   sandbox.globalThis=sandbox;
   vm.createContext(sandbox);
   vm.runInContext(`
@@ -55,6 +57,18 @@ ok(s.WLQBroadcastPersist.restore()===false,'لا استعادة بلا قائم�
 s.broadcastQueue=[{id:'a'}];s.broadcastQueueIndex=1;s.WLQBroadcastPersist.save();
 ok(s.WLQBroadcastPersist.restore()===false,'لا استعادة لقائمة اكتملت');
 
+// ── 3ب) جهاز يتناقل بين المحفظين ──
+s=boot('a@academy');
+s.broadcastQueue=[{id:'a'},{id:'b'}];s.broadcastQueueIndex=1;s.WLQBroadcastPersist.save();
+ok(JSON.parse(store['wlq:broadcast:v1']).owner==='a@academy','الحالة تُحفظ باسم صاحبها');
+s=boot('b@academy');
+ok(s.WLQBroadcastPersist.restore()===false,'لا تُستأنف قائمة محفظ آخر');
+ok(!('wlq:broadcast:v1' in store),'حالة المحفظ السابق تُمحى عند الدخول بحساب آخر');
+s=boot('a@academy');
+s.broadcastQueue=[{id:'a'},{id:'b'}];s.broadcastQueueIndex=1;s.WLQBroadcastPersist.save();
+await_signout(s);
+ok(!('wlq:broadcast:v1' in store),'تسجيل الخروج يمسح القائمة');
+
 // ── 4) المسح ──
 s=boot();
 s.WLQBroadcastPersist.clear();
@@ -66,10 +80,10 @@ ok(/setInterval\(\(\)=>\{if\(modalOpen\(\)&&!pendingRestore\)save\(\);\},1200\)/
 ok(!/g\[name\]=wrapped/.test(src),'لم يعد يلفّ دوال التطبيق');
 
 // ── 6) الصفحة والعامل ──
-ok(/<script src="js\/features\/broadcast-queue-persist\.js\?v=bcast3" defer><\/script>/.test(html),'الصفحة تحمّله');
+ok(/<script src="js\/features\/broadcast-queue-persist\.js\?v=bcast4" defer><\/script>/.test(html),'الصفحة تحمّله');
 ok(html.indexOf('guardian-communication.js')<html.indexOf('broadcast-queue-persist.js'),'يُحمّل بعد نسخة التواصل الحيّة');
-ok(sw.includes("'./js/features/broadcast-queue-persist.js?v=bcast3'"),'داخل قشرة العامل');
-ok(sw.includes("-hifz1' + '-hifz2' + '-bcast1' + '-bcast2' + '-bcast3'"),'جيل الكاش تغيّر');
+ok(sw.includes("'./js/features/broadcast-queue-persist.js?v=bcast4'"),'داخل قشرة العامل');
+ok(sw.includes("-hifz1' + '-hifz2' + '-bcast1' + '-bcast2' + '-bcast3' + '-bcast4' + '-presets1'"),'جيل الكاش تغيّر');
 
 // ── 7) القوالب الخمسة المعتمدة ما زالت في القائمة ──
 ['slow-retention','high-energy','reading-foundation','letter-swap','hesitant-child'].forEach(id=>
