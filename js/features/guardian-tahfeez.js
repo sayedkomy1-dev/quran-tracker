@@ -259,7 +259,11 @@
     if(!state.sequence.length||!state.playing||!token||token!==state.activeAudioToken||token!==state.playRequest||token===state.lastEndedToken)return;
     state.lastEndedToken=token;state.activeAudioToken=0;
     try{const r=currentRange(),a=state.sequence[state.sequenceIndex]||state.selectedAyah;g.ImamGuardianEngagement?.log?.('repeat_complete',1,{chapter:r.chapter,ayah:a,cycle:state.cycle,itemLoop:state.itemLoop,mode:state.practiceMode});}catch(_){}
-    const tutor=!!$('tahfeezTutor').checked,itemMax=tutor?clamp($('tahfeezTutorRepeat').value,1,20,3):1,pause=tutor?clamp($('tahfeezTutorPause').value,0,30,2)*1000:150;
+    // تكرار الآية: العدد والوقفة بين التكرارات حتى يردد بصوته بينهما
+    const ayahRepeat=clamp($('tahfeezAyahRepeat')?.value,1,20,1);
+    const tutor=!!$('tahfeezTutor').checked;
+    const itemMax=tutor?clamp($('tahfeezTutorRepeat').value,1,20,3):ayahRepeat;
+    const pause=tutor?clamp($('tahfeezTutorPause').value,0,30,2)*1000:(ayahRepeat>1?clamp($('tahfeezAyahPause')?.value,1,30,4)*1000:150);
     if(state.itemLoop<itemMax){state.itemLoop++;updateSessionProgress();$('tahfeezPlaybackState').textContent=`ردد الآية ${state.sequence[state.sequenceIndex]} · ${state.itemLoop}/${itemMax}`;scheduleNext(()=>playCurrentItem(),pause);return;}
     state.itemLoop=1;
     if(state.sequenceIndex<state.sequence.length-1){state.sequenceIndex++;updateSessionProgress();scheduleNext(()=>playCurrentItem(),pause);return;}
