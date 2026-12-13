@@ -14,7 +14,7 @@ const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
 // New reader-only shell must not overwrite an already-installed offline release.
-const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-offline-audio2';
+const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-apk1';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
 const APP_VERSION = '11.12.1-beta.50';
@@ -43,6 +43,7 @@ const CRITICAL_FRESH_SHELL = [
   './css/platform/install-app.css?v=install-app1',
   './js/features/install-app.js?v=install-app1',
   './js/features/offline-recitation.js?v=offline-audio1',
+  './js/features/sw-update-boot.js?v=apk1',
   './js/features/tahfeez-flow-rc14.js?v=beta28-rc14',
   './css/platform/rc14-tahfeez-flow.css?v=beta28-rc14',
   './sync-core.js?v=beta28-rc7-data-safety',
@@ -257,6 +258,7 @@ const APP_SHELL = [
   './css/platform/install-app.css?v=install-app1',
   './js/features/install-app.js?v=install-app1',
   './js/features/offline-recitation.js?v=offline-audio1',
+  './js/features/sw-update-boot.js?v=apk1',
   './css/platform/rc13-portal-learning.css?v=rc30-3-ui-polish',
   './js/features/beta28-portal-ux.js?v=beta28-rc13',
   './guest-practice.css?v=11.7.4.2',
@@ -433,6 +435,7 @@ const CORE_SHELL = [
   './css/platform/install-app.css?v=install-app1',
   './js/features/install-app.js?v=install-app1',
   './js/features/offline-recitation.js?v=offline-audio1',
+  './js/features/sw-update-boot.js?v=apk1',
   './css/platform/rc13-portal-learning.css?v=rc30-3-ui-polish',
   './js/features/beta28-portal-ux.js?v=beta28-rc13',
   './guest-practice.css?v=11.7.4.2',
@@ -673,7 +676,9 @@ self.addEventListener('install', event => {
       if(!hit)throw new Error(`[SW] refusing incomplete offline shell: ${url}`);
     }
     if(!results.some(Boolean))throw new Error('[SW] no app shell assets available');
-    // Keep the installed update WAITING until the person taps Update now.
+    // The new version is applied at the next launch by the page (sw-update-boot.js):
+    // a phone left open on the portal would otherwise never see a new release,
+    // while a silent swap in the middle of a session is not acceptable either.
   })());
 });
 
@@ -788,6 +793,18 @@ self.addEventListener('fetch', event => {
   }
 
   if(url.origin!==self.location.origin)return;
+
+  // صفحة تنزيل التطبيق وملف APK يأتيان من الشبكة دائمًا: لا ذاكرة تطبيق ولا
+  // صفحة بديلة، لأن صفحة HTML باسم .apk لا تُثبَّت ويظنّ المستخدم أن التطبيق معطوب.
+  if(/^\/download(\/|$)/.test(url.pathname)){
+    event.respondWith((async()=>{
+      try{return await fetch(req,{cache:'no-store'});}
+      catch(_){
+        return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><body style="font-family:Tahoma,Arial;padding:28px;line-height:2">لا يوجد اتصال بالإنترنت الآن. أعد فتح هذه الصفحة عندما يعود الاتصال لتنزيل التطبيق.</body></html>',{status:503,headers:{'content-type':'text/html; charset=utf-8'}});
+      }
+    })());
+    return;
+  }
 
   if(req.mode==='navigate'){
     event.respondWith((async()=>{
