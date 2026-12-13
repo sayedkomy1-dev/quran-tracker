@@ -192,6 +192,11 @@
     const api=g.ImamGuardianTahfeez;
     if(api?.openCorrectionRange){
       api.openCorrectionRange({surah:name,from:state.from,to:state.to,startAyah:state.from,practiceMode:mode});
+      // «استمع» يعني أن يسمع الآن: نبدأ التشغيل فورًا بدل أن يبحث عن زر التشغيل داخل القارئ.
+      if(mode==='listen')g.setTimeout(()=>{
+        const a=g.document.getElementById('tahfeezAudio');
+        if(a&&a.paused){try{g.tahfeezPlayPause?.();}catch(_){}}
+      },300);
       return;
     }
     if(api?.open)api.open();
