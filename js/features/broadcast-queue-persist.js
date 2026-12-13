@@ -63,7 +63,10 @@
   function wrap(name,after){
     const fn=g[name];
     if(typeof fn!=='function')return false;
-    g[name]=function(){const out=fn.apply(this,arguments);try{if(after)after();}catch(_){}save();return out;};
+    if(fn.__wlqPersist)return false;           // ملفوفة بالفعل، لا نلفّها مرتين
+    const wrapped=function(){const out=fn.apply(this,arguments);try{if(after)after();}catch(_){}save();return out;};
+    wrapped.__wlqPersist=true;
+    g[name]=wrapped;
     return true;
   }
   function install(){
@@ -73,8 +76,17 @@
     wrap('sendNextBroadcast');
     wrap('openBroadcastComposer',restore);
     const close=g.closeBroadcastComposer;
-    if(typeof close==='function')g.closeBroadcastComposer=function(){const out=close.apply(this,arguments);clear();return out;};
+    if(typeof close==='function'&&!close.__wlqPersist){
+      const wrappedClose=function(){const out=close.apply(this,arguments);clear();return out;};
+      wrappedClose.__wlqPersist=true;
+      g.closeBroadcastComposer=wrappedClose;
+    }
   }
-  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',install,{once:true});else install();
+  // نسخة التواصل الحيّة تُسند دوالها عند جهوز الصفحة، فقد تُسند بعدنا.
+  // لذلك نلفّها عند DOMContentLoaded وعند load وبعد لحظة، وكل لفّة تتخطى الملفوفة.
+  function installAll(){install();}
+  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',installAll,{once:true});else installAll();
+  try{g.addEventListener('load',installAll,{once:true});}catch(_){}
+  try{g.setTimeout(installAll,1500);}catch(_){}
   g.WLQBroadcastPersist={read,save,clear,restore,pending,install,key:KEY};
 })(globalThis);
