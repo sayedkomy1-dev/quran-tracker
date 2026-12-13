@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/platform/maqraa-search.css?v=search2">
 <link rel="stylesheet" href="css/platform/maqraa-tafsir.css?v=tafsir1">
 <link rel="stylesheet" href="css/platform/maqraa-memorised.css?v=mem1">
+<link rel="stylesheet" href="css/platform/maqraa-kids.css?v=kids1">
 <link rel="stylesheet" href="css/platform/install-app.css?v=install-app1">
 <link rel="stylesheet" href="css/platform/public-experience.css?v=11.12.1-beta.27">
 <link rel="stylesheet" href="css/platform/portal-design-bridge.css?v=11.12.1-beta.27-design-bridge1">
@@ -155,21 +156,22 @@
           <button type="button" data-gc-mode="hifz">حفظ</button>
         </div>
       </div>
-      <div class="gc-opt-row"><span>السرعة</span>
+      <div class="gc-opt-row" data-adv="1"><span>السرعة</span>
         <select id="gcSpeed"><option value="0.75">بطيء ٠٫٧٥×</option><option value="0.85">٠٫٨٥×</option><option value="1" selected>عادي ١×</option><option value="1.15">١٫١٥×</option><option value="1.25">سريع ١٫٢٥×</option></select>
       </div>
       <div class="gc-opt-row"><span>ورد يومي</span><button type="button" class="gc-pill" id="gcWirdSetup">إعداد</button></div>
-      <div class="gc-opt-row"><span>البحث في المصحف</span><button type="button" class="gc-pill" id="gcSearchOpen">ابحث</button></div>
+      <div class="gc-opt-row" data-adv="1"><span>البحث في المصحف</span><button type="button" class="gc-pill" id="gcSearchOpen">ابحث</button></div>
       <div class="gc-opt-row"><span>التلاوات على الجهاز</span><button type="button" class="gc-pill" id="gcOffline">تحميل</button></div>
-      <div class="gc-opt-row"><span>جودة الصوت</span><div class="gc-pills" id="gcAudioQuality"><button type="button" data-aq="full" class="on" aria-pressed="true">كاملة</button><button type="button" data-aq="light" aria-pressed="false">أخف</button></div></div>
+      <div class="gc-opt-row" data-adv="1"><span>جودة الصوت</span><div class="gc-pills" id="gcAudioQuality"><button type="button" data-aq="full" class="on" aria-pressed="true">كاملة</button><button type="button" data-aq="light" aria-pressed="false">أخف</button></div></div>
       <p class="gc-note" id="gcAudioQualityNote" hidden></p>
       <div class="gc-opt-row"><span>حجم الخط</span><div class="gc-pills gc-pills-3" id="gcOptFont"><button type="button" data-gc-font="sm">صغير</button><button type="button" data-gc-font="md" class="on">متوسط</button><button type="button" data-gc-font="lg">كبير</button></div></div>
       <div class="gc-opt-row"><span>الوضع الليلي</span><button type="button" class="gc-switch" id="gcOptNight" role="switch" aria-checked="false"><span></span></button></div>
-      <div class="gc-opt-row"><span>التفسير تحت الآية</span><button type="button" class="gc-switch" id="gcTafsirToggle" role="switch" aria-checked="false"><span></span></button></div>
-      <div class="gc-opt-row"><span>سجل المحفوظ<span id="gcMemBadge" hidden></span></span><button type="button" class="gc-pill" id="gcMemOpen">اعرض</button></div>
-      <div class="gc-opt-row"><span>تكرار الآية</span><div class="gc-pills gc-pills-4" id="gcAyahRepeat"><button type="button" data-rep="1" class="on">مرة</button><button type="button" data-rep="3">٣</button><button type="button" data-rep="5">٥</button><button type="button" data-rep="10">١٠</button></div></div>
-      <div class="gc-opt-row"><span>وقفة بين التكرارات</span><div class="gc-pills gc-pills-3" id="gcAyahPause"><button type="button" data-pause="2">ثانيتان</button><button type="button" data-pause="4" class="on">٤ ثوانٍ</button><button type="button" data-pause="6">٦ ثوانٍ</button></div></div>
-      <div class="gc-opt-row"><span>مرات التكرار</span>
+      <div class="gc-opt-row"><span>وضع الأطفال</span><button type="button" class="gc-switch" id="gcKidsToggle" role="switch" aria-checked="false"><span></span></button></div>
+      <div class="gc-opt-row" data-adv="1"><span>التفسير تحت الآية</span><button type="button" class="gc-switch" id="gcTafsirToggle" role="switch" aria-checked="false"><span></span></button></div>
+      <div class="gc-opt-row" data-adv="1"><span>سجل المحفوظ<span id="gcMemBadge" hidden></span></span><button type="button" class="gc-pill" id="gcMemOpen">اعرض</button></div>
+      <div class="gc-opt-row" data-adv="1"><span>تكرار الآية</span><div class="gc-pills gc-pills-4" id="gcAyahRepeat"><button type="button" data-rep="1" class="on">مرة</button><button type="button" data-rep="3">٣</button><button type="button" data-rep="5">٥</button><button type="button" data-rep="10">١٠</button></div></div>
+      <div class="gc-opt-row" data-adv="1"><span>وقفة بين التكرارات</span><div class="gc-pills gc-pills-3" id="gcAyahPause"><button type="button" data-pause="2">ثانيتان</button><button type="button" data-pause="4" class="on">٤ ثوانٍ</button><button type="button" data-pause="6">٦ ثوانٍ</button></div></div>
+      <div class="gc-opt-row" data-adv="1"><span>مرات التكرار</span>
         <input id="gcRepeat" type="number" inputmode="numeric" min="1" max="30" value="1">
       </div>
       <p class="gc-note">هذه إعدادات فقط. الزرّان «استمع» و«احفظ» يعملان بدون فتحها.</p>
@@ -344,6 +346,7 @@
 <script src="js/features/maqraa-tafsir.js?v=tafsir1"></script>
 <script src="js/features/maqraa-memorised-screen.js?v=mem1"></script>
 <script src="js/features/maqraa-audio-quality.js?v=aq1"></script>
+<script src="js/features/maqraa-kids-mode.js?v=kids1"></script>
 <script src="js/features/install-app.js?v=install-app1"></script>
 <script src="js/features/offline-recitation.js?v=offline-audio1"></script>
 <script src="js/features/sw-update-boot.js?v=apk1"></script>
