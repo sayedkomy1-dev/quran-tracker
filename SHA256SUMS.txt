@@ -471,7 +471,7 @@ c176d6bbc183ab6b9a06a615f87beca7c641f8e2b521854cdd3d792be73c5394  ./docs/OP-BETA
 2014e7b1da836c28d3b4650347ff40b9e3bf770562a4f1c8ea9ebeaabee47750  ./docs/review-sources/تقرير-الفحص-الشامل-2026-11-21.md
 8caf0ebc788c0d3578ed4b40f48c2fa69e35214f267fda8ef16a64c4fcd962d9  ./docs/review-sources/رؤية-التطوير-2026-11-21.md
 cc5c9a2d63f90301502c34c6da60d2020e9804e4fb7787d62a0e5596e9e4943e  ./download/7-index.html
-b423794b6bdde821824c1c18a5d98a25a83a0049b097bb13bc0c06b1fc929e71  ./download/index.html
+45750af7338a10e98df540f4fedcdc4033a4c9c94e32263ab4dbdf8ecb842769  ./download/index.html
 7e66751b38c53d6db1715d027f0682afb45696ceaa79fadccd97a2b3a37a720b  ./error-followup.css
 3bce66e25ffd74c365cbbbfd68ce2a133edde8f61936f9894445054cad24b5a9  ./favicon.png
 7c3a0a4d6225725f3c1adc13bbbb10a9a25ba6d42941bb6272dc5ae3fdf7e7d4  ./goal-planning.css
@@ -534,7 +534,7 @@ e5e7fe9ad9861ebb41e8ad49fbed320498b8b124a5961036db4a66c98cfc5d7d  ./js/features/
 ddf56adf18ceb605a063da4d13acbb09f5709bcb150e0fb0295610635636d8ff  ./js/features/guardian-portal-share.js
 f6bf2504bdc713d54d6265c866950e170d9ceb95dfb0c029aecad0f1c59e1d7d  ./js/features/guardian-portal-view.js
 4631cbb1ca1a4040397d14b42cfdeac653508e58e67b44e5b3e2ebe50a51f757  ./js/features/guardian-ratings.js
-dbafeb8a1f544176b1ee3a5359d177ec610119719405c2d98a53df2eed58d5a5  ./js/features/guardian-tahfeez.js
+b9bb0e37d905d626bc297bdcd6fbcc4f4e7277aed835e547412784371bbd9b91  ./js/features/guardian-tahfeez.js
 6d8db9d24a8f01209bdecb518b1ed0988e1cc02e90aa113eb7453a4c5c5a0f9a  ./js/features/guest-chooser.js
 0a2d64078e5861dd5447594673e982e2d30254691f87c302addd2b4f32194fe6  ./js/features/guest-palette.js
 7a52edf14ebed6d59997bc58ba7b3e0b3e88cb7b421091758d193a5cb3ede19f  ./js/features/guest-practice.js
@@ -602,7 +602,7 @@ ca76b47aca5c2b391895e4396b5f7a24aad0c6d4cc208b8476cbc52882792ca4  ./js/features/
 2d1c7d9c94f602238a5c40d5dfa06ca17eedf78da980934925e3b1a0b4b139ae  ./maqraa-android/.gitignore
 a5c5030c5872cbdf393f8c5a0a845adf733ca4970dad3a8d57fa88bae9b0a206  ./maqraa-android/README.md
 194cba65f638f97e436dadcc124827aeabdab56248c59f91cc63d32cd3a767b8  ./maqraa-android/android/app/src/main/AndroidManifest.xml
-b2bf724be597b859cc0695e90100db58c3d3bbbfab453ee47df2d3d1baf2b7d5  ./maqraa-android/android/app/src/main/java/online/welivequran/maqraa/MainActivity.java
+01a3340ab6350c0db2090a35a246d1d51a4155439805471812c1d36c1a998551  ./maqraa-android/android/app/src/main/java/online/welivequran/maqraa/MainActivity.java
 d03d20b2e161527e98cc63433fceead6b4f748e3c4952c2af9bcfcf555fbf7c3  ./maqraa-android/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
 d03d20b2e161527e98cc63433fceead6b4f748e3c4952c2af9bcfcf555fbf7c3  ./maqraa-android/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 77074ef210e607d0aec4d6d925593a433ff9d82066f58ed340a8d2b2efd292fc  ./maqraa-android/android/app/src/main/res/values/colors.xml
