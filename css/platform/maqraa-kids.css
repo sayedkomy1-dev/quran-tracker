@@ -1,0 +1,8 @@
+/* وضع الأطفال: نص أكبر، زرّان كبيران، وخيارات مختصرة. نفس ثيم kids الموجود. */
+html[data-kids="1"] .tahfeez-ayah{font-size:1.32em;line-height:2.1}
+html[data-kids="1"] .gc-actions button,html[data-kids="1"] .gc-big{min-height:64px;font-size:18px;border-radius:18px}
+html[data-kids="1"] .gc-opt-row[data-adv]{display:none!important}
+html[data-kids="1"] .gc-brand b{font-size:19px}
+html[data-kids="1"] .gc-wird{background:linear-gradient(135deg,#eafaf0,#fffaf0);border-color:#bfe6cd}
+html[data-kids="1"] .gc-wird-actions button{min-height:52px;font-size:14px}
+html[data-kids="1"] .tafsir-box,html[data-kids="1"] #gcSearchStatus{display:none}
