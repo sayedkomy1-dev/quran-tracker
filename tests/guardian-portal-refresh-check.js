@@ -107,7 +107,7 @@ sandbox.ImamGuardianFinance.render(hostile,'x',node3);
 assert(!node3.innerHTML.includes('<img src=x'),'statement fields must be escaped before rendering');
 
 // 9) الكاش: إصدار جديد يضمن وصول الملفات الجديدة
-assert(sw.includes("'-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-offline-audio1'"),'service-worker cache generation must be bumped');
+assert(sw.includes("'-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-offline-audio2'"),'service-worker cache generation must be bumped');
 ['./css/platform/guardian-entry.css?v=gp-entry1','./data/guardian-entry-verses.js?v=gp-entry1','./js/features/guardian-entry-verse.js?v=gp-entry1','./css/platform/portal-motion.css?v=gp-refresh1','./js/features/guardian-finance-panel.js?v=gp-refresh1','./js/features/portal-motion.js?v=gp-refresh1'].forEach(asset=>{
   assert(sw.includes(`'${asset}'`),`missing from offline shell: ${asset}`);
 });
@@ -189,7 +189,7 @@ assert(!hiddenHost.innerHTML.includes('gpd-charts'),'charts must disappear when 
 
 // 13) القشرة: الأصول الجديدة
 ['./js/features/guardian-dashboard.js?v=gp-dashboard1','./guardian-dashboard.css?v=gp-dashboard1','./js/features/quran-letters.js?v=gp-dashboard1','./data/quran-letters.js?v=gp-dashboard1'].forEach(a=>assert(sw.includes(`'${a}'`),`missing from offline shell: ${a}`));
-assert(sw.includes("'-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-offline-audio1'"),'cache generation must be bumped for the dashboard');
+assert(sw.includes("'-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-offline-audio2'"),'cache generation must be bumped for the dashboard');
 assert(dashCss.includes('.gpd-bank')&&dashCss.includes('.gpd-amount'),'dashboard styles incomplete');
 
 console.log('PASS gp-entry1: single screen — verse of the hour, guardian login, gold free-practice button, foot links, Hafs font');
