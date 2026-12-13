@@ -14,7 +14,7 @@ const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
 // New reader-only shell must not overwrite an already-installed offline release.
-const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-offline-audio1';
+const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-offline-audio2';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
 const APP_VERSION = '11.12.1-beta.50';
@@ -38,7 +38,7 @@ const CRITICAL_FRESH_SHELL = [
   './css/platform/rc13-portal-learning.css?v=rc30-3-ui-polish',
   './css/platform/temporary-media.css?v=beta28-rc13',
   './maqraa.html',
-  './css/platform/guest-chooser.css?v=gp-chooser1',
+  './css/platform/guest-chooser.css?v=gp-chooser2',
   './js/features/guest-chooser.js?v=gp-chooser1',
   './css/platform/install-app.css?v=install-app1',
   './js/features/install-app.js?v=install-app1',
@@ -252,7 +252,7 @@ const APP_SHELL = [
   './imam-board-display.js?v=11.12.1-beta.27',
   './guest-practice.html',
   './maqraa.html',
-  './css/platform/guest-chooser.css?v=gp-chooser1',
+  './css/platform/guest-chooser.css?v=gp-chooser2',
   './js/features/guest-chooser.js?v=gp-chooser1',
   './css/platform/install-app.css?v=install-app1',
   './js/features/install-app.js?v=install-app1',
@@ -428,7 +428,7 @@ const CORE_SHELL = [
   './js/features/guardian-tahfeez.js?v=beta29-rc17',
   './guest-practice.html',
   './maqraa.html',
-  './css/platform/guest-chooser.css?v=gp-chooser1',
+  './css/platform/guest-chooser.css?v=gp-chooser2',
   './js/features/guest-chooser.js?v=gp-chooser1',
   './css/platform/install-app.css?v=install-app1',
   './js/features/install-app.js?v=install-app1',
