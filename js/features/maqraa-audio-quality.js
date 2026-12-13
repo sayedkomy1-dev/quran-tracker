@@ -12,8 +12,16 @@
   });
   let mode='full';
 
+  /* داخل التطبيق الافتراضي أخف: المصحف كاملًا يجب أن يتّسع للهاتف، ومن ثبّت
+     التطبيق هو من اشتكى من الحجم. تبقى الجودة الكاملة على بُعد ضغطة. */
+  function inShell(){
+    try{return !!(g.Capacitor&&typeof g.Capacitor.isNativePlatform==='function'&&g.Capacitor.isNativePlatform());}catch(_){return false;}
+  }
   function read(){
-    try{const d=JSON.parse(g.localStorage.getItem(KEY)||'null');return d&&d.mode==='light'?'light':'full';}catch(_){return 'full';}
+    try{const d=JSON.parse(g.localStorage.getItem(KEY)||'null');
+      if(d&&(d.mode==='light'||d.mode==='full'))return d.mode;
+    }catch(_){}
+    return inShell()?'light':'full';
   }
   function write(m){
     mode=m==='light'?'light':'full';
