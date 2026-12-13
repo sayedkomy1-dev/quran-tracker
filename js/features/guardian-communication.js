@@ -6,68 +6,6 @@
   'use strict';
 
   const GC={mode:'session',scope:'none',group:'',previewId:'',invalid:[],valid:[]};
-  /* ── استمرار قائمة البث بعد الريفريش ─────────────────────────────────────
-     لو الصفحة اتعملها ريفريش وانت في نص قائمة، القائمة كانت بترجع من الأول،
-     فولي الأمر بياخد نفس الرسالة مرتين. بنحفظ هنا: ترتيب القائمة، الموضع،
-     المختارين، واللي خلصوا. التخزين محلي على الجهاز وبس، ومفيش أي كتابة على
-     بيانات الطلاب أو الحصص. */
-  const STORE_KEY='wlq-broadcast-v1';
-  const STORE_TTL=48*60*60*1000;
-  let doneIds=new Set();
-  let batchStartedAt='';
-  const arNum=n=>{try{return Number(n).toLocaleString('ar-EG');}catch(_){return String(n);}};
-  function storeLoad(){
-    try{
-      const raw=localStorage.getItem(STORE_KEY);if(!raw)return null;
-      const st=JSON.parse(raw);
-      if(!st||!Array.isArray(st.ids)||!st.ids.length)return null;
-      if(!st.savedAt||Date.now()-st.savedAt>STORE_TTL){localStorage.removeItem(STORE_KEY);return null;}
-      return st;
-    }catch(_){return null;}
-  }
-  function storeSave(){
-    try{
-      if(!Array.isArray(broadcastQueue)||!broadcastQueue.length){localStorage.removeItem(STORE_KEY);return;}
-      localStorage.setItem(STORE_KEY,JSON.stringify({
-        ids:broadcastQueue.map(s=>String(s&&s.id||'')).filter(Boolean),
-        index:broadcastQueueIndex,
-        done:[...doneIds],
-        mode:GC.mode,
-        text:$('broadcastText')?.value||'',
-        startedAt:batchStartedAt||new Date().toISOString(),
-        savedAt:Date.now()
-      }));
-    }catch(_){}
-  }
-  function storeClear(){try{localStorage.removeItem(STORE_KEY);}catch(_){}doneIds=new Set();}
-  function renderQueueProgress(){
-    const p=$('broadcastProgress');if(!p)return;
-    const total=broadcastQueue.length;
-    if(!total){p.style.display='none';p.innerHTML='';return;}
-    const done=Math.min(doneIds.size,total);
-    const next=broadcastQueue[broadcastQueueIndex];
-    p.style.display='block';
-    if(!next){
-      p.innerHTML=`<div class="guardian-done">✅ اكتملت القائمة: ${arNum(total)} رسالة تم تجهيزها وفتحها. الإرسال النهائي تم/يتم من داخل WhatsApp.</div><button class="btn btn-out btn-sm" onclick="cancelBroadcastQueue()">قفل القائمة</button>`;
-      return;
-    }
-    const left=total-done;
-    const started=batchStartedAt?new Date(batchStartedAt):null;
-    const dayLabel=started?started.toLocaleDateString('ar-EG',{day:'numeric',month:'long'}):'';
-    const isToday=started?(started.toDateString()===new Date().toDateString()):true;
-    p.innerHTML=`<div class="guardian-queue-head"><strong>تم ${arNum(done)} من ${arNum(total)}</strong><span>${dayLabel?('قائمة '+dayLabel):''} · التالي: ${safe(next.name)}</span></div>`
-      +`<div class="guardian-progress-track"><i style="width:${Math.round(done/total*100)}%"></i></div>`
-      +`<p>${left?'بعد إرسال الرسالة في واتساب ارجع واضغط «التالي».':'وصلت لآخر واحد في القائمة.'}</p>`
-      +`${isToday?'':`<p style="color:#fbbf24;font-weight:600">⚠️ القائمة دي من ${dayLabel}، لو مش هي المقصودة الغيها وابدأ من جديد.</p>`}`
-      +`<button class="btn btn-wa btn-sm" onclick="sendNextBroadcast()">فتح الرسالة التالية ←</button>`
-      +` <button class="btn btn-out btn-sm" onclick="cancelBroadcastQueue()">إلغاء القائمة</button>`;
-  }
-  function cancelBroadcastQueue(){
-    storeClear();broadcastQueue=[];broadcastQueueIndex=0;batchStartedAt='';
-    const p=$('broadcastProgress');if(p){p.style.display='none';p.innerHTML='';}
-    if(typeof toast==='function')toast('اتلغت القائمة','info');
-  }
-
   const $=id=>document.getElementById(id);
   const safe=s=>typeof esc==='function'?esc(String(s??'')):String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   const today=()=>typeof localDateKey==='function'?localDateKey():new Date().toISOString().slice(0,10);
@@ -129,6 +67,15 @@
     }
     const raw=$('broadcastText')?.value||'';
     return personalizeBroadcast(raw,st);
+  }
+
+  /* نسخ آمن: كان في app.js، نُقل هنا لتبقى نافذة التواصل تنفيذًا واحدًا. */
+  async function copyTextSafe(text){
+    try{await navigator.clipboard.writeText(text);return true;}catch(_){}
+    const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();let ok=false;
+    try{ok=document.execCommand('copy');}catch(_){}
+    ta.remove();return ok;
   }
 
   function selectedStudents(){return activeStudentsGC().filter(st=>broadcastSelected.has(st.id));}
@@ -249,64 +196,130 @@
     const ok=await copyTextSafe(guardianMessage(st));toast(ok?'تم نسخ المعاينة':'تعذر النسخ',ok?'success':'error');
   }
 
+  /* ── قائمة البث: تنفيذ واحد فقط هنا ──────────────────────────────
+     لا نسخة ثانية في app.js ولا ملف استمرار منفصل. الحالة: تاريخ القائمة،
+     ومن أُرسل له فعلًا (done) لا موضع مؤشر فقط، والنص المحفوظ مع القائمة. */
+  const BATCH_KEY='wlq:broadcast-batch:v1';
+  const BQ={date:'',queue:[],done:[],text:'',preset:'general',edited:false,owner:''};
+  const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const AR='٠١٢٣٤٥٦٧٨٩';
+  const arNum=n=>String(n).replace(/\d/g,d=>AR[Number(d)]);
+  function batchDateLabel(){
+    if(!BQ.date)return '';
+    const [y,m,d]=BQ.date.split('-').map(Number);
+    if(!y||!m||!d)return '';
+    return `${arNum(d)} ${MONTHS[m-1]}`;
+  }
+  /* الهاتف يتناقل بين المحفظين: قائمة محفظ لا تُستأنف لمحفظ آخر. */
+  function teacherIdentity(){
+    try{const a=globalThis.WeLiveQuranAuth&&globalThis.WeLiveQuranAuth.getAccess?globalThis.WeLiveQuranAuth.getAccess():null;const u=a&&a.user;if(u)return String(u.email||u.id||'');}catch(_){}
+    try{if(typeof settings!=='undefined'&&settings&&settings.name)return 'teacher:'+String(settings.name)+'|'+String(settings.circle||'');}catch(_){}
+    return '';
+  }
+  function saveBatch(){
+    if(!BQ.queue.length){clearBatch();return;}
+    try{
+      sessionStorage.setItem(BATCH_KEY,JSON.stringify({v:1,date:BQ.date,queue:BQ.queue.map(st=>st.id),done:BQ.done.slice(),text:BQ.text,preset:BQ.preset,edited:!!BQ.edited,owner:BQ.owner||teacherIdentity(),at:Date.now()}));
+    }catch(_){}
+  }
+  function clearBatch(){
+    BQ.date='';BQ.queue=[];BQ.done=[];BQ.edited=false;
+    try{sessionStorage.removeItem(BATCH_KEY);}catch(_){}
+  }
+  function readBatch(){
+    try{const raw=JSON.parse(sessionStorage.getItem(BATCH_KEY)||'null');return raw&&Array.isArray(raw.queue)&&raw.queue.length?raw:null;}catch(_){return null;}
+  }
+  function remaining(){return BQ.queue.filter(st=>!BQ.done.includes(String(st.id)));}
+  function nextStudent(){return remaining()[0]||null;}
+
+  /* صندوق تقدّم واحد فقط، يحمل العدد والتاريخ والاسم التالي. */
+  function renderProgress(){
+    const p=$('broadcastProgress');if(!p)return;
+    if(!BQ.queue.length){p.style.display='none';p.innerHTML='';return;}
+    const total=BQ.queue.length,done=BQ.done.length,next=nextStudent();
+    const pct=total?Math.round(done/total*100):0;
+    const label=`تم ${arNum(done)} من ${arNum(total)}${BQ.date?` · قائمة ${batchDateLabel()}`:''}`;
+    p.style.display='block';
+    p.innerHTML=
+      `<div class="guardian-queue-head"><strong>${label}</strong>${next?`<span>التالي: ${safe(next.name)}</span>`:'<span>اكتملت القائمة</span>'}</div>`+
+      `<div class="guardian-progress-track"><i style="width:${pct}%"></i></div>`+
+      (BQ.edited&&next?`<p class="guardian-queue-note">النص تغيّر: الرسائل المتبقية (${arNum(remaining().length)}) ستُرسل بالنص المعدّل، والذي أُرسل قبل التعديل يبقى كما كان.</p>`:'')+
+      `<p>${next?'بعد إرسال الرسالة في WhatsApp ارجع واضغط «التالي».':'وصلت لنهاية القائمة.'}</p>`+
+      `<div class="guardian-queue-actions">${next?'<button class="btn btn-wa btn-sm" onclick="sendNextBroadcast()">فتح الرسالة التالية ←</button>':''}<button class="btn btn-sm guardian-queue-cancel" onclick="cancelBroadcastQueue()">إنهاء القائمة</button></div>`;
+  }
+
+  function restoreBatch(){
+    const saved=readBatch();
+    if(!saved)return false;
+    const me=teacherIdentity();
+    if(saved.owner&&me&&saved.owner!==me){clearBatch();return false;}   // محفظ آخر على نفس الهاتف
+    const ids=new Set(saved.queue.map(String));
+    const list=students.filter(st=>ids.has(String(st.id)));
+    if(!list.length){clearBatch();return false;}
+    BQ.date=saved.date||'';BQ.queue=list;BQ.done=(saved.done||[]).map(String);BQ.text=typeof saved.text==='string'?saved.text:'';BQ.preset=saved.preset||'general';BQ.edited=!!saved.edited;ownerSet(saved.owner||me);
+    broadcastSelected=new Set(list.map(st=>st.id));
+    broadcastQueue=list;broadcastQueueIndex=BQ.done.length;
+    if($('broadcastText')&&BQ.text)$('broadcastText').value=BQ.text;
+    if($('broadcastPreset')&&BQ.preset)$('broadcastPreset').value=BQ.preset;
+    try{renderBroadcastRecipients();}catch(_){}
+    try{updateBroadcastPreview();}catch(_){}
+    renderProgress();
+    return true;
+  }
+  function ownerSet(v){BQ.owner=v||teacherIdentity();}
+
   function openBroadcastComposer(options={}){
-    const saved=storeLoad();
-    GC.mode=options.mode||(saved&&saved.mode)||'session';GC.scope='none';GC.previewId='';
+    GC.mode=options.mode||'session';GC.scope='none';GC.previewId='';broadcastSelected=new Set();broadcastQueue=[];broadcastQueueIndex=0;
     populateGroups();
     if($('broadcastPreset'))$('broadcastPreset').value='general';
-    if($('broadcastSearch'))$('broadcastSearch').value='';
-    if(saved){
-      /* فيه قائمة شغالة من قبل الريفريش: نستعيدها زي ما هي بدل ما نبدأ من الأول */
-      const rows=(saved.ids||[]).map(id=>(typeof students!=='undefined'?students:[]).find(s=>String(s.id)===String(id))).filter(Boolean);
-      if(rows.length){
-        broadcastQueue=rows;
-        broadcastQueueIndex=Math.max(0,Math.min(Number(saved.index)||0,rows.length));
-        doneIds=new Set(saved.done||[]);
-        batchStartedAt=saved.startedAt||new Date(Number(saved.savedAt)||Date.now()).toISOString();
-        broadcastSelected=new Set(rows.map(s=>s.id));
-        if($('broadcastText')&&typeof saved.text==='string'&&saved.text)$('broadcastText').value=saved.text;
-        setGuardianMode(GC.mode);
-        renderBroadcastRecipients();updateBroadcastPreview();
-        renderQueueProgress();
-        if(typeof toast==='function')toast(`فيه قائمة شغالة: تم ${arNum(doneIds.size)} من ${arNum(rows.length)}`,'info');
-        $('broadcastModal')?.classList.add('open');
-        return;
-      }
-      storeClear();
-    }
-    broadcastSelected=new Set();broadcastQueue=[];broadcastQueueIndex=0;doneIds=new Set();
     if($('broadcastText'))$('broadcastText').value=broadcastPresetText('general');
+    if($('broadcastSearch'))$('broadcastSearch').value='';
     if($('broadcastProgress')){$('broadcastProgress').style.display='none';$('broadcastProgress').innerHTML='';}
     setGuardianMode(GC.mode);
-    setBroadcastRecipients(options.scope||'none');
+    const resumed=restoreBatch();
+    if(!resumed)setBroadcastRecipients(options.scope||'none');
     $('broadcastModal')?.classList.add('open');
   }
 
-  /* القائمة بتفضل محفوظة بعد قفل النافذة، عشان يفتحها تاني ويكمّل من مكانه. */
-  function closeBroadcastComposer(){$('broadcastModal')?.classList.remove('open');}
+  function closeBroadcastComposer(){
+    $('broadcastModal')?.classList.remove('open');
+    saveBatch();
+    if(!BQ.queue.length){broadcastQueue=[];broadcastQueueIndex=0;}
+  }
 
   function startBroadcastQueue(){
     refreshValidation();
     if(!GC.valid.length){toast(GC.invalid.length?'راجع أرقام واتساب المحددة أولاً':'حدد ولي أمر واحدًا على الأقل','error');return;}
-    storeClear();
-    broadcastQueue=[...GC.valid];broadcastQueueIndex=0;doneIds=new Set();batchStartedAt=new Date().toISOString();
-    storeSave();
+    if(BQ.queue.length&&remaining().length&&!confirm('هناك قائمة جارية. أتبدأ قائمة جديدة وتُلغي المتبقي منها؟'))return;
+    BQ.date=today();BQ.queue=[...GC.valid];BQ.done=[];BQ.edited=false;ownerSet(teacherIdentity());
+    BQ.text=$('broadcastText')?.value||'';BQ.preset=$('broadcastPreset')?.value||'general';
+    broadcastQueue=BQ.queue;broadcastQueueIndex=0;
     if(GC.invalid.length)toast(`سيتم تجاهل ${GC.invalid.length} رقم غير صالح`,'error');
     sendNextBroadcast();
   }
 
   function sendNextBroadcast(){
-    if(broadcastQueueIndex>=broadcastQueue.length){
-      renderQueueProgress();storeClear();
-      if(typeof toast==='function')toast('اكتملت قائمة التواصل','success');
-      return;
-    }
-    const st=broadcastQueue[broadcastQueueIndex],text=guardianMessage(st);
+    const st=nextStudent();
+    if(!st){broadcastQueueIndex=BQ.done.length;renderProgress();toast('اكتملت قائمة التواصل','success');saveBatch();return;}
+    const text=guardianMessage(st);
     openWhatsApp(st,text);
-    if(st&&st.id)doneIds.add(String(st.id));
-    broadcastQueueIndex++;
-    storeSave();
-    renderQueueProgress();
+    BQ.done.push(String(st.id));
+    broadcastQueueIndex=BQ.done.length;
+    BQ.text=$('broadcastText')?.value||BQ.text;
+    saveBatch();renderProgress();
+  }
+
+  function cancelBroadcastQueue(){
+    if(!BQ.queue.length){toast('لا توجد قائمة جارية','info');return;}
+    clearBatch();broadcastQueue=[];broadcastQueueIndex=0;renderProgress();toast('أُنهيت القائمة','success');
+  }
+
+  /* تعديل النص بعد بدء القائمة: يصل للمتبقّين، ويُقال بوضوح، ولا يُعاد كتابة ما أُرسل. */
+  function onBroadcastTextEdited(){
+    if(!BQ.queue.length||!remaining().length)return;
+    const v=$('broadcastText')?.value||'';
+    if(v===BQ.text)return;
+    BQ.text=v;BQ.edited=true;saveBatch();renderProgress();
   }
 
   function guardianOpenInvalidStudents(){
@@ -317,5 +330,11 @@
   function guardianSelectPreview(){GC.previewId=$('guardianPreviewStudent')?.value||'';updateBroadcastPreview();}
   function guardianGroupChanged(){if($('guardianGroup')?.value)setBroadcastRecipients('group');}
 
-  Object.assign(globalThis,{openBroadcastComposer,closeBroadcastComposer,setGuardianMode,setBroadcastRecipients,renderBroadcastRecipients,toggleBroadcastRecipient,updateBroadcastCount,updateBroadcastPreview,broadcastPresetText,applyBroadcastPreset,insertBroadcastVar,copyBroadcastMessage,startBroadcastQueue,sendNextBroadcast,cancelBroadcastQueue,guardianOpenInvalidStudents,guardianSelectPreview,guardianGroupChanged});
+  function initQueue(){
+    const ta=$('broadcastText');
+    if(ta&&!ta.__wlqBatchHook){ta.__wlqBatchHook=1;ta.addEventListener('input',onBroadcastTextEdited);}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initQueue,{once:true});else initQueue();
+
+  Object.assign(globalThis,{openBroadcastComposer,closeBroadcastComposer,cancelBroadcastQueue,guardianRenderQueue:renderProgress,setGuardianMode,setBroadcastRecipients,renderBroadcastRecipients,toggleBroadcastRecipient,updateBroadcastCount,updateBroadcastPreview,broadcastPresetText,applyBroadcastPreset,insertBroadcastVar,copyBroadcastMessage,startBroadcastQueue,sendNextBroadcast,guardianOpenInvalidStudents,guardianSelectPreview,guardianGroupChanged});
 })();
