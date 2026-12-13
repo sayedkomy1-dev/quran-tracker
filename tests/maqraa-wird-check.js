@@ -56,7 +56,7 @@ ok(/sessionStorage|localStorage/.test(src)&&!/indexedDB/.test(src),'التخزي
 // 6) الصفحة: الشريط والنافذة والزر
 ['gcWird','gcWirdText','gcWirdSub','gcWirdTick','gcWirdOpen','gcWirdSetup','gcSheetWird','gcWirdSurah','gcWirdFrom','gcWirdPerDay','gcWirdSave','gcWirdClear'].forEach(id=>ok(html.includes('id="'+id+'"'),'عنصر '+id));
 ok(/<section id="gcWird" class="gc-wird" hidden>/.test(html),'الشريط مخفي حتى يحدد وردًا');
-ok(/maqraa-wird\.css\?v=wird1/.test(html)&&/maqraa-wird\.js\?v=wird1/.test(html),'الملفان مربوطان بالصفحة');
+ok(/maqraa-wird\.css\?v=wird2/.test(html)&&/maqraa-wird\.js\?v=wird2/.test(html),'الملفان مربوطان بالصفحة');
 ok(/\.gc-wird\{[^}]*\}/.test(css),'للشريط تنسيق');
 
 // 7) الشاشة الأولى لم تزد صعوبة
@@ -68,8 +68,8 @@ ok(/id="gcPickSheikh"/.test(html)&&/id="gcPickSurah"/.test(html)&&/id="gcPickAya
 ok(html.indexOf('التذكير عندما يكون التطبيق مغلقًا يحتاج نسخة التطبيق القادمة')!==-1,'الصفحة تقول إن التذكير مؤجّل');
 
 // 9) العامل
-ok(sw.includes("'./js/features/maqraa-wird.js?v=wird1'")&&sw.includes("'./css/platform/maqraa-wird.css?v=wird1'"),'داخل قشرة العامل');
-ok(sw.includes("-presets1' + '-presets2' + '-wird1'"),'جيل الكاش تغيّر');
+ok(sw.includes("'./js/features/maqraa-wird.js?v=wird2'")&&sw.includes("'./css/platform/maqraa-wird.css?v=wird2'"),'داخل قشرة العامل');
+ok(sw.includes("-presets1' + '-presets2' + '-wird1' + '-wird2'"),'جيل الكاش تغيّر');
 
 if(fails){console.error('maqraa-wird: '+fails+' فشل');process.exit(1);}
 console.log('PASS maqraa-wird: ورد يومي بعدّاد وسلسلة، بلا حساب');
