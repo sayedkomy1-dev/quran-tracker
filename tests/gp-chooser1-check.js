@@ -46,7 +46,7 @@ ok(/wa\.me\/\?text=/.test(js),'«سمّعها لحد» عبر واتساب');
 ok(/offline/.test(js)&&/gcOffline/.test(html),'رسالة عربية عند انقطاع الاتصال');
 
 // 7) الأصول داخل ذاكرة التطبيق
-ok(sw.includes("'./css/platform/guest-chooser.css?v=gp-chooser2'")&&sw.includes("'./js/features/guest-chooser.js?v=gp-chooser1'"),'الملفان داخل قائمة sw.js');
+ok(sw.includes("'./css/platform/guest-chooser.css?v=gp-chooser3'")&&sw.includes("'./js/features/guest-chooser.js?v=gp-chooser4-hifz1'"),'الملفان داخل قائمة sw.js');
 ok(sw.includes('-guest-chooser1'),'جيل الكاش تغيّر');
 
 // 8) الملف نفسه يحمل الوسم الذي يفحصه عامل الخدمة
