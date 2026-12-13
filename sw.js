@@ -14,7 +14,7 @@ const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
 // New reader-only shell must not overwrite an already-installed offline release.
-const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1';
+const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-offline-audio1';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
 const APP_VERSION = '11.12.1-beta.50';
@@ -42,6 +42,7 @@ const CRITICAL_FRESH_SHELL = [
   './js/features/guest-chooser.js?v=gp-chooser1',
   './css/platform/install-app.css?v=install-app1',
   './js/features/install-app.js?v=install-app1',
+  './js/features/offline-recitation.js?v=offline-audio1',
   './js/features/tahfeez-flow-rc14.js?v=beta28-rc14',
   './css/platform/rc14-tahfeez-flow.css?v=beta28-rc14',
   './sync-core.js?v=beta28-rc7-data-safety',
@@ -255,6 +256,7 @@ const APP_SHELL = [
   './js/features/guest-chooser.js?v=gp-chooser1',
   './css/platform/install-app.css?v=install-app1',
   './js/features/install-app.js?v=install-app1',
+  './js/features/offline-recitation.js?v=offline-audio1',
   './css/platform/rc13-portal-learning.css?v=rc30-3-ui-polish',
   './js/features/beta28-portal-ux.js?v=beta28-rc13',
   './guest-practice.css?v=11.7.4.2',
@@ -430,6 +432,7 @@ const CORE_SHELL = [
   './js/features/guest-chooser.js?v=gp-chooser1',
   './css/platform/install-app.css?v=install-app1',
   './js/features/install-app.js?v=install-app1',
+  './js/features/offline-recitation.js?v=offline-audio1',
   './css/platform/rc13-portal-learning.css?v=rc30-3-ui-polish',
   './js/features/beta28-portal-ux.js?v=beta28-rc13',
   './guest-practice.css?v=11.7.4.2',
@@ -686,6 +689,7 @@ self.addEventListener('activate', event => {
     try{await trimRuntimeCache(active,80);}catch(err){console.warn('[SW] runtime cache trim skipped',err);}
     if(self.registration.navigationPreload)await self.registration.navigationPreload.enable().catch(()=>{});
     await self.clients.claim();
+    try{audioResumeAll();}catch(_){}
   })());
 });
 
@@ -843,6 +847,7 @@ self.addEventListener('notificationclick', event => {
 });
 
 self.addEventListener('message', event => {
+  if(event.data&&event.data.type&&String(event.data.type).indexOf('AUDIO_')===0){handleAudioMessage(event);return;}
   if(event.data==='SKIP_WAITING')self.skipWaiting();
   if(event.data==='GET_VERSION'&&event.ports?.[0])event.ports[0].postMessage({version:APP_VERSION,cache:ACTIVE_CACHE_NAME,offlineStage:'5.9-guardian-home-recitation-rc17-offline-outbox',uiStage:'11.12.1-beta.50-rc17-integrated-offline-teaching'});
   if(event.data?.type==='IMAM_STORAGE_SAFE_CLEAN'&&event.ports?.[0]){
@@ -861,4 +866,156 @@ self.addEventListener('message', event => {
       return {ok:true,deletedOldCaches,trimmedRuntimeEntries:Math.max(0,before-after),preservedCacheNames:(await caches.keys()).filter(name=>!name.startsWith('quran-pwa-'))};
     })().then(result=>port.postMessage(result)).catch(error=>port.postMessage({ok:false,error:error?.message||'STORAGE_CLEAN_FAILED'})));
   }
+});
+
+/* ── تنزيل التلاوات للاستماع دون إنترنت ─────────────────────────────────────
+   ملفات everyayah لكل آية على حدة، بمقاسات حقيقية من Content-Length.
+   الطابور يعمل داخل عامل الخدمة لا في الصفحة، فيكمل بعد إغلاق التبويب أو قفل
+   الهاتف، ويُستأنف من آخر ملف بدل أن يبدأ من جديد. */
+const AUDIO_CACHE='wlq-audio-v1';
+const AUDIO_DB='wlq-audio-jobs';
+const AUDIO_HOST='everyayah.com';
+let audioLoopBusy=false;
+
+function audioUrl(folder,surah,ayah){
+  return `https://${AUDIO_HOST}/data/${encodeURIComponent(folder)}/${String(surah).padStart(3,'0')}${String(ayah).padStart(3,'0')}.mp3`;
+}
+function audioOpenDb(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open(AUDIO_DB,1);
+    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('jobs'))db.createObjectStore('jobs',{keyPath:'reciter'});};
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function audioGetJob(reciter){
+  const db=await audioOpenDb();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('jobs','readonly').objectStore('jobs').get(reciter);
+    tx.onsuccess=()=>resolve(tx.result||null);tx.onerror=()=>reject(tx.error);
+  });
+}
+async function audioPutJob(job){
+  const db=await audioOpenDb();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('jobs','readwrite').objectStore('jobs').put(job);
+    tx.onsuccess=()=>resolve(true);tx.onerror=()=>reject(tx.error);
+  });
+}
+async function audioAllJobs(){
+  const db=await audioOpenDb();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('jobs','readonly').objectStore('jobs').getAll();
+    tx.onsuccess=()=>resolve(tx.result||[]);tx.onerror=()=>reject(tx.error);
+  });
+}
+async function audioBroadcast(msg){
+  const list=await self.clients.matchAll({includeUncontrolled:true,type:'window'});
+  list.forEach(c=>{try{c.postMessage(msg);}catch(_){}});
+}
+async function audioDownload(job){
+  if(audioLoopBusy)return job;
+  audioLoopBusy=true;
+  try{
+    const cache=await caches.open(AUDIO_CACHE);
+    while(job.queue.length){
+      const surah=job.queue[0];
+      job.currentSurah=surah;
+      const count=job.ayahCounts[surah]||0;
+      let bytes=job.surahBytes[surah]||0;
+      for(let ayah=1;ayah<=count;ayah++){
+        const url=audioUrl(job.folder,surah,ayah);
+        const hit=await cache.match(url);
+        if(!hit){
+          const res=await fetch(url,{mode:'cors',credentials:'omit'});
+          if(!res.ok)throw new Error('HTTP '+res.status);
+          const len=Number(res.headers.get('content-length'))||0;
+          await cache.put(url,res.clone());
+          bytes+=len;job.done+=1;job.bytes+=len;
+          if(job.done%10===0){await audioPutJob(job);audioBroadcast({type:'AUDIO_PROGRESS',reciter:job.reciter,done:job.done,total:job.total,bytes:job.bytes,surah,status:'running'});}
+        }else{
+          job.done+=1;
+        }
+      }
+      job.surahBytes[surah]=bytes;
+      job.doneSurahs[surah]=true;
+      job.queue.shift();
+      await audioPutJob(job);
+      audioBroadcast({type:'AUDIO_PROGRESS',reciter:job.reciter,done:job.done,total:job.total,bytes:job.bytes,surah,status:'running',surahDone:surah,doneSurahs:job.doneSurahs});
+    }
+    job.status='done';job.currentSurah=null;await audioPutJob(job);
+    audioBroadcast({type:'AUDIO_PROGRESS',reciter:job.reciter,done:job.done,total:job.total,bytes:job.bytes,status:'done',doneSurahs:job.doneSurahs,surahBytes:job.surahBytes});
+  }catch(error){
+    job.status='paused';job.error=String(error&&error.message||error);await audioPutJob(job);
+    audioBroadcast({type:'AUDIO_PROGRESS',reciter:job.reciter,done:job.done,total:job.total,bytes:job.bytes,status:'paused',error:job.error});
+  }finally{audioLoopBusy=false;}
+  return job;
+}
+async function audioResumeAll(){
+  try{
+    const jobs=await audioAllJobs();
+    for(const job of jobs){if(job.status==='running'&&job.queue&&job.queue.length)audioDownload(job);}
+  }catch(_){}
+}
+function handleAudioMessage(event){
+  const data=event.data;if(!data||typeof data!=='object')return false;
+  const port=event.ports&&event.ports[0];
+  const reply=msg=>{if(port)port.postMessage(msg);};
+  if(data.type==='AUDIO_STATUS'){
+    event.waitUntil((async()=>{
+      const job=await audioGetJob(data.reciter);
+      reply(job||{reciter:data.reciter,status:'idle',done:0,total:0,bytes:0,queue:[],doneSurahs:{},surahBytes:{}});
+    })());
+  }
+  if(data.type==='AUDIO_START'){
+    event.waitUntil((async()=>{
+      const existing=await audioGetJob(data.reciter);
+      const job=existing||{reciter:data.reciter,folder:data.folder,status:'running',done:0,total:0,bytes:0,queue:[],doneSurahs:{},surahBytes:{},ayahCounts:{},ayahCountsDone:{}};
+      job.folder=data.folder;
+      job.ayahCounts=Object.assign({},job.ayahCounts||{},data.ayahCounts||{});
+      const fresh=(data.surahs||[]).filter(n=>!job.queue.includes(n)&&!job.doneSurahs[n]);
+      job.queue=job.queue.concat(fresh);
+      job.total=(job.total||0)+fresh.reduce((sum,n)=>sum+(job.ayahCounts[n]||0),0);
+      job.status='running';job.error=null;
+      await audioPutJob(job);reply({ok:true,job});
+      audioDownload(job);
+    })());
+  }
+  if(data.type==='AUDIO_DELETE'){
+    event.waitUntil((async()=>{
+      const cache=await caches.open(AUDIO_CACHE);
+      const job=await audioGetJob(data.reciter);
+      if(job&&job.ayahCounts&&job.ayahCounts[data.surah]){
+        for(let ayah=1;ayah<=job.ayahCounts[data.surah];ayah++)await cache.delete(audioUrl(job.folder,data.surah,ayah));
+        const goneBytes=job.surahBytes[data.surah]||0;
+        delete job.doneSurahs[data.surah];delete job.surahBytes[data.surah];
+        job.done=Math.max(0,job.done-(job.ayahCounts[data.surah]||0));
+        job.bytes=Math.max(0,job.bytes-goneBytes);
+        await audioPutJob(job);
+      }
+      reply({ok:true});
+      audioBroadcast({type:'AUDIO_PROGRESS',reciter:data.reciter,deletedSurah:data.surah,status:job?job.status:'idle',done:job?job.done:0,total:job?job.total:0,bytes:job?job.bytes:0});
+    })());
+  }
+  return true;
+}
+self.addEventListener('fetch',event=>{
+  const req=event.request;
+  if(req.method!=='GET')return;
+  let url;try{url=new URL(req.url);}catch(_){return;}
+  if(url.hostname!==AUDIO_HOST)return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(AUDIO_CACHE);
+    const hit=await cache.match(req.url);
+    if(!hit)return fetch(req);
+    const range=req.headers.get('range');
+    if(!range)return hit;
+    const buf=await hit.arrayBuffer();
+    const m=/bytes=(\d*)-(\d*)/.exec(range);
+    const start=m&&m[1]?Number(m[1]):0;
+    const end=m&&m[2]?Math.min(Number(m[2]),buf.byteLength-1):buf.byteLength-1;
+    if(start>=buf.byteLength)return new Response('',{status:416,headers:{'content-range':`bytes */${buf.byteLength}`}});
+    const slice=buf.slice(start,end+1);
+    return new Response(slice,{status:206,statusText:'Partial Content',headers:{'content-type':'audio/mpeg','content-length':String(slice.byteLength),'content-range':`bytes ${start}-${end}/${buf.byteLength}`,'accept-ranges':'bytes'}});
+  })());
 });
