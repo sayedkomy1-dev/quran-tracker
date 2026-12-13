@@ -1,0 +1,9 @@
+/* التفسير الميسر تحت الآية — هادئ، خفيف، ولا يزاحم النص العثماني. */
+.tafsir-box{display:block;margin:6px 0 14px;padding:9px 11px;border-right:3px solid #bcd8c6;background:#f6fbf7;border-radius:10px;text-align:right}
+.tafsir-box b{display:block;font-size:11px;font-weight:800;color:#1d6c49;margin-bottom:3px}
+.tafsir-box span{display:block;font-size:13px;line-height:1.95;color:#33473c}
+.tafsir-fail{margin:10px 0;padding:9px 11px;border-radius:10px;background:#fdf3f3;border:1px solid #f0cfcf;color:#8d3a3a;font-size:12px;font-weight:800;text-align:right}
+html[data-portal-theme="dark"] .tafsir-box{background:#16241c;border-right-color:#2f6a49}
+html[data-portal-theme="dark"] .tafsir-box b{color:#9fd8b8}
+html[data-portal-theme="dark"] .tafsir-box span{color:#d7e5dc}
+html[data-portal-theme="dark"] .tafsir-fail{background:#2a1c1c;border-color:#5a3030;color:#f0b7b7}
