@@ -1,5 +1,6 @@
 package online.welivequran.maqraa;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -12,6 +13,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        // Registered before the bridge starts so the page always finds it.
+        registerPlugin(MaqraaNativePlugin.class);
         super.onCreate(savedInstanceState);
 
         // Viewport: Android's WebView defaults to a WIDE viewport, which ignores the
@@ -42,5 +45,30 @@ public class MainActivity extends BridgeActivity {
                 }
             }
         });
+    }
+
+    /** The wird reminder opens the app straight onto today's portion. */
+    private void handleDeeplink(Intent intent) {
+        try {
+            if (intent == null) return;
+            String url = intent.getStringExtra("maqraa_deeplink");
+            if (url == null || url.length() == 0) return;
+            intent.removeExtra("maqraa_deeplink");
+            WebView wv = getBridge() != null ? getBridge().getWebView() : null;
+            if (wv != null) wv.loadUrl(url);
+        } catch (Throwable ignored) { }
+    }
+
+    @Override
+    public void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleDeeplink(intent);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        handleDeeplink(getIntent());
     }
 }
