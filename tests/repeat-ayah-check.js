@@ -12,6 +12,6 @@ ok(/ayahRepeat>1\?clamp\(\$\('tahfeezAyahPause'\)\?\.value,1,30,4\)\*1000:150/.t
 ok(/wlq:guest:repeat:v1/.test(chooser),'الاختيار محفوظ على الجهاز');
 ok(/id="gcStopBar"/.test(html)&&/tahfeezStop/.test(chooser),'إيقاف بضغطة واحدة');
 ok(/\.gc-stopbar\{position:fixed/.test(css),'شريط الإيقاف ظاهر فوق كل شيء');
-ok(sw.includes('beta29-rc18')&&sw.includes('-apk3'),'جيل الكاش وإصدار القارئ تغيّرا');
+ok(sw.includes('beta29-rc18')&&sw.includes('-apk4'),'جيل الكاش وإصدار القارئ تغيّرا');
 if(fails){console.error('repeat-ayah: '+fails+' فشل');process.exit(1);}
 console.log('PASS repeat-ayah: ٣/٥/١٠ مع وقفة، وإيقاف بضغطة');
