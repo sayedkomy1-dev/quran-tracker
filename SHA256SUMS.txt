@@ -498,7 +498,7 @@ a5621b720d653801b0475f1b58786b1f9ab7ccdd0e46a8f0ee845e2dc253fcdf  ./imam-board-d
 03345b61e6cbe1fe97225df1518d1f515110c970558a477468195db71f4340fb  ./imam-makeup-agenda.css
 ab43bcc77b04737e386edfcaef421a461c34b86864e6727d3c12222fb1612ed3  ./imam-smart-board.css
 4846b74dfd4aebb06a1844a43fa591c0e388642c5caf2a1f829512a46e4328cc  ./imam-teaching-insights.css
-be5fa3236a235ca2ad9bfc6b344d9ecb451bd21fcb1c960a1b272b079add0a02  ./index.html
+41363cdda4ab3005d53c18bda5609abbeecf47e1b3728a6b13a37157a1e5f36d  ./index.html
 47ce4d055146c84c6c71ef1029f8e029112dba8ea016ce13f096a1754bea7608  ./integrated-teacher-brief.css
 1d9d25c946c65c747d64a983daabe810df50f62b06011075074864e7a540de40  ./js/core/boot-health.js
 c75ba2bd9578a52755e58ea22687299960ff68da1ccd08760fbd1facdcaa279b  ./js/core/mobile-navigation.js
@@ -757,7 +757,7 @@ a6abfb0083829f77ed72a7c84a77b304871e30edbaf247cd778d3dcc9f8854cc  ./tests/beta28
 0488a8f3029545783260b6a0bf22bdbb7f7c4b6916260bd81d492c000def51fe  ./tests/beta48-send-outcome-message-check.js
 caceb9f43a4ba731a24214ada8b2df2c980f03391912d8503be29e9f7f74c995  ./tests/beta48-toast-readability-check.js
 6a0667e9d1f3db486ecc2f411e3a6c12a924b24a2ee2fcb643638d0856144852  ./tests/board-visual-fixture.html
-63f345ecdf99d7ff3cd7adaa27975aa8cf081819faa265317f1f1c5508d50c53  ./tests/broadcast-queue-persist-check.js
+d124119cfd5fc0a897d2d1f245136dae6be7e0f63aeecdeafdc7b789d3471bbd  ./tests/broadcast-queue-persist-check.js
 469a45fa05b13fd9c84c6ffb9db2a0f909118e403ec5956023a2bfc5fc083e29  ./tests/certificates-inspector-stage1-check.js
 c329012b7d47d798a2d6b06950e16104284fdbd6c06beabf5c55aa3f1696889d  ./tests/circle-analytics-check.js
 fff98daf85283f49a91f1176a365ad784540d4dc6777d6f4f2907c3b1562ea17  ./tests/circle-backup-1110-check.js
