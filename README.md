@@ -396,3 +396,32 @@ The app now derives a persistent Quran error notebook from saved recitation anno
 
 ## v11.4 Stage 1
 Goals & Memorization Planning adds per-student long-term Quran targets, automatic pace calculation, milestones, next-session suggestions and a guardian-friendly progress card. No SQL migration is required.
+
+## Known debt — guardian broadcast (2026-12-13)
+
+The guardian broadcast composer has exactly one implementation now: `js/features/guardian-communication.js`
+(the queue, the single progress box with the batch date, the done-set, the cancel, the teacher-identity check,
+the saved text and the edit-after-start notice). Everything below is leftover, not active code.
+
+1. **app.js still carries dead copies of the queue.** `function openBroadcastComposer` (~line 3265),
+   `closeBroadcastComposer` (3268), `applyBroadcastPreset` (3269), `renderBroadcastRecipients` (3270),
+   `toggleBroadcastRecipient` (3274), `setBroadcastRecipients` (3275), `updateBroadcastCount` (3278),
+   `insertBroadcastVar` (3280), `updateBroadcastPreview` (3281), `copyTextSafe` (3282),
+   `copyBroadcastMessage` (3283), `startBroadcastQueue` (3284) and `sendNextBroadcast` (3287) — plus a
+   `broadcastPresetText` at 3254 and a second one at 3710, and a `personalizeBroadcast` at 3279 and another
+   at 3726. The later definition of each name wins at parse time, which is why edits to the earlier copy do
+   nothing. Nothing in app.js calls these; the live buttons resolve to the feature file, which is loaded
+   after app.js and assigns the same names on `globalThis`.
+   They are harmless at runtime and they must not be edited by hand: app.js is 275 KB and the web editor
+   refuses anything over 256 KB, the upload page renames a replacement to `1-app.js`, and there is no push
+   credential. Removing them needs a real git push, or splitting app.js first. Note that app.js is three
+   overlapping copies of large regions — 39 function names are defined two or three times — so a clean
+   deduplication is a refactor of its own, not a hotfix.
+2. **`js/features/broadcast-queue-persist.js` is unreferenced.** It was the separate persistence wrapper
+   that wrote a second progress box and restored a second way. It is no longer loaded by `index.html` or by
+   the service worker shell. It can be deleted with one click in the GitHub file menu; nothing depends on it.
+3. **Cache generations.** Any change to a shell file must bump both the asset's `?v=` and the
+   `ACTIVE_CACHE_NAME` suffix in `sw.js`, and the tests that pin the generation
+   (`tests/beta27-student-modal-layout-hotfix-check.js`, `tests/owner-upgrade-consistency-check.js`).
+   An installed app keeps running the previous shell until it is fully closed and reopened — a tab switch
+   is not enough.
