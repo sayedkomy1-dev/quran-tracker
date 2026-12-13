@@ -5,7 +5,8 @@ const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 let fails=0;const ok=(c,m)=>{if(!c){fails++;console.error('FAIL '+m);}else console.log('ok   '+m);};
 const html=read('maqraa.html'),src=read('js/features/maqraa-share-image.js'),sw=read('sw.js');
 
-ok(/maqraa-share-image\.js\?v=share1/.test(html),'الوحدة مربوطة بالصفحة');
+ok(/maqraa-share-image\.js\?v=share2/.test(html),'الوحدة مربوطة بالصفحة');
+ok(/zIndex='10050'/.test(src),'الورقة تعلو شاشة القارئ');
 ok(/id="tahfeezShareImage"/.test(html),'زرّ المشاركة في رأس القارئ');
 ok(/id="gcShareImg"/.test(html)&&/id="gcShareDo"/.test(html)&&/id="gcShareSave"/.test(html),'معاينة قبل المشاركة وزرّان');
 ok(/navigator\.share|canShare/.test(src),'يشارك عبر مشاركة النظام حين تتاح');
@@ -14,8 +15,8 @@ ok(!/fetch\(|XMLHttpRequest/.test(src),'لا يرفع الصورة إلى أي �
 ok(/getComputedStyle\(n\)\.fontFamily/.test(src),'يستخدم خط المصحف نفسه');
 ok(/﴿/.test(src),'رقم الآية داخل ﴿﴾ كما في المصحف');
 ok(/تعذّر تجهيز الصورة/.test(src),'عند التعذّر يقولها بجملة');
-ok(sw.includes("'./js/features/maqraa-share-image.js?v=share1'"),'داخل قشرة العامل');
-ok(sw.includes("'-kids2' + '-share1';"),'جيل الكاش تغيّر');
+ok(sw.includes("'./js/features/maqraa-share-image.js?v=share2'"),'داخل قشرة العامل');
+ok(sw.includes("'-kids2' + '-share1' + '-share2';"),'جيل الكاش تغيّر');
 
 // behaviour: canvas 1080x1350 and a real blob
 const els={};
