@@ -50,15 +50,21 @@ ok(filled.indexOf('{{')===-1&&filled.indexOf('سورة لقمان')!==-1,'الر
 const missing=s.personalizeBroadcast('ابنكم حفظ اليوم في {{الحفظ_الجديد_نص}}.\nخطأ: {{موضع_الخطأ}}\nشكرًا',{id:'s2',name:'سارة'});
 ok(missing.indexOf('{{')===-1&&missing.indexOf('سورة لقمان')===-1&&missing.indexOf('شكرًا')!==-1,'طالب بلا بيانات: تُحذف الجملة ويُرسل الباقي');
 
+// 3ب) الصندوق يعرض بلا أقواس ويعود الرمز قبل الإرسال
+const disp=G.toDisplay('ولي أمر الطالب {{اسم_الطالب}}،');
+ok(disp.indexOf('{{')===-1&&disp.indexOf('اسم الطالب')!==-1,'الصندوق يعرض «اسم الطالب» بلا أقواس');
+ok(G.toTokens(disp)==='ولي أمر الطالب {{اسم_الطالب}}،','الرمز يعود قبل الإرسال');
+ok(html.indexOf('الاسم بيتحط لوحده لكل ولي أمر قبل الإرسال')!==-1,'سطر الطمأنة تحت الصندوق');
+
 // 4) النسخ اليدوي لا يحمل رموزًا
 ok(!!s.copyBroadcastMessage.__wlqTokenGuard,'النسخ ملفوف أيضًا');
 
 // 5) القوالب الخمسة موجودة، والحارس مربوط بالصفحة والعامل
 ['slow-retention','high-energy','reading-foundation','letter-swap','hesitant-child'].forEach(id=>
   ok(presets.includes("id: '"+id+"'"),'القالب '+id+' معرّف'));
-ok(/<script src="js\/features\/preset-token-guard\.js\?v=presets1" defer><\/script>/.test(html),'الصفحة تحمّل الحارس');
+ok(/<script src="js\/features\/preset-token-guard\.js\?v=presets2" defer><\/script>/.test(html),'الصفحة تحمّل الحارس');
 ok(html.indexOf('guardian-communication.js')<html.indexOf('preset-token-guard.js'),'يُحمّل بعد نسخة التواصل الحيّة');
-ok(sw.includes("'./js/features/preset-token-guard.js?v=presets1'"),'داخل قشرة العامل');
+ok(sw.includes("'./js/features/preset-token-guard.js?v=presets2'"),'داخل قشرة العامل');
 
 if(fails){console.error('preset-guard: '+fails+' فشل');process.exit(1);}
 console.log('PASS preset-guard: لا {{ }} إلى ولي أمر');
