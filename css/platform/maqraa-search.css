@@ -1,0 +1,13 @@
+/* البحث في المصحف كله — ورقة بحث هادئة، نتيجة واحدة لكل آية. */
+#gcSearchStatus{font-size:12px;font-weight:800;color:#52665a;margin:2px 0 8px}
+#gcSearchStatus[data-kind="warn"]{color:#8a6a1f}
+#gcSearchStatus[data-kind="fail"]{color:#a33b3b}
+#gcSearchStatus[data-kind="busy"]{color:#1d6c49}
+.gc-search-item{display:flex;flex-direction:column;gap:4px;width:100%;text-align:right;padding:11px 12px;margin-bottom:8px;border:1px solid #dbe7df;border-radius:14px;background:#fff;font-family:inherit;cursor:pointer}
+.gc-search-item:active{background:#f4faf6}
+.gc-search-ref{font-size:12px;font-weight:800;color:#1d6c49}
+.gc-search-text{font-size:15px;line-height:1.9;color:#1c3326}
+html[data-portal-theme="dark"] .gc-search-item{background:#16241c;border-color:#2b4a38}
+html[data-portal-theme="dark"] .gc-search-text{color:#e7f1ea}
+html[data-portal-theme="dark"] .gc-search-ref{color:#9fd8b8}
+html[data-portal-theme="dark"] #gcSearchStatus{color:#9fb3a6}
