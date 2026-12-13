@@ -17,7 +17,7 @@ ok(/gc-actions button/.test(css),'الزرّان يبقيان كبيرين');
 ok((html.match(/class="gc-choice"/g)||[]).length===3,'البطاقات الثلاث لم تُمسّ');
 ok((html.match(/id="gcPickSheikh"|id="gcPickSurah"|id="gcPickAyah"/g)||[]).length===3,'اختيارات الشيخ والسورة والآية كما هي');
 ok(sw.includes("'./js/features/maqraa-kids-mode.js?v=kids2'")&&sw.includes("'./css/platform/maqraa-kids.css?v=kids2'"),'داخل قشرة العامل');
-ok(sw.includes("'-aq1' + '-kids1' + '-kids2' + '-share1' + '-share2' + '-khatma1' + '-khatma2';"),'جيل الكاش تغيّر');
+ok(sw.includes("'-aq1' + '-kids1' + '-kids2' + '-share1' + '-share2' + '-khatma1' + '-khatma2' + '-rem1';"),'جيل الكاش تغيّر');
 
 // behaviour
 const els={};
