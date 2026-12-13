@@ -161,6 +161,8 @@
       <div class="gc-opt-row"><span>ورد يومي</span><button type="button" class="gc-pill" id="gcWirdSetup">إعداد</button></div>
       <div class="gc-opt-row"><span>البحث في المصحف</span><button type="button" class="gc-pill" id="gcSearchOpen">ابحث</button></div>
       <div class="gc-opt-row"><span>التلاوات على الجهاز</span><button type="button" class="gc-pill" id="gcOffline">تحميل</button></div>
+      <div class="gc-opt-row"><span>جودة الصوت</span><div class="gc-pills" id="gcAudioQuality"><button type="button" data-aq="full" class="on" aria-pressed="true">كاملة</button><button type="button" data-aq="light" aria-pressed="false">أخف</button></div></div>
+      <p class="gc-note" id="gcAudioQualityNote" hidden></p>
       <div class="gc-opt-row"><span>حجم الخط</span><div class="gc-pills gc-pills-3" id="gcOptFont"><button type="button" data-gc-font="sm">صغير</button><button type="button" data-gc-font="md" class="on">متوسط</button><button type="button" data-gc-font="lg">كبير</button></div></div>
       <div class="gc-opt-row"><span>الوضع الليلي</span><button type="button" class="gc-switch" id="gcOptNight" role="switch" aria-checked="false"><span></span></button></div>
       <div class="gc-opt-row"><span>التفسير تحت الآية</span><button type="button" class="gc-switch" id="gcTafsirToggle" role="switch" aria-checked="false"><span></span></button></div>
@@ -326,10 +328,10 @@
 
 <script src="js/features/storage-governor.js?v=rc30-17-install-retry"></script>
 <script src="js/features/quran-reciter-registry.js?v=beta29-rc17"></script>
-<script src="js/features/offline-audio-library.js?v=beta29-rc17"></script>
+<script src="js/features/offline-audio-library.js?v=beta29-rc17-aq1"></script>
 <script src="js/features/temporary-media-share.js?v=beta28-rc13"></script>
 <script src="js/features/tahfeez-flow-rc14.js?v=beta29-rc17"></script>
-<script src="js/features/guardian-tahfeez.js?v=beta29-rc18-hifz1-read1"></script>
+<script src="js/features/guardian-tahfeez.js?v=beta29-rc18-hifz1-read2"></script>
 <script src="js/features/guest-practice.js?v=beta28-rc13"></script>
 <script src="js/features/beta28-portal-ux.js?v=beta28-rc13" defer></script>
 <script src="js/features/rc3-experience.js?v=beta28-rc13" defer></script>
@@ -341,6 +343,7 @@
 <script src="js/features/maqraa-search.js?v=search2"></script>
 <script src="js/features/maqraa-tafsir.js?v=tafsir1"></script>
 <script src="js/features/maqraa-memorised-screen.js?v=mem1"></script>
+<script src="js/features/maqraa-audio-quality.js?v=aq1"></script>
 <script src="js/features/install-app.js?v=install-app1"></script>
 <script src="js/features/offline-recitation.js?v=offline-audio1"></script>
 <script src="js/features/sw-update-boot.js?v=apk1"></script>
