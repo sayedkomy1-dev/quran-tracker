@@ -290,8 +290,37 @@
     $('gcOptions')?.addEventListener('click',()=>{paintOptions();sheet('gcSheetOptions');});
     $('gcShare')?.addEventListener('click',share);
     $('gcFont')?.addEventListener('click',cycleFont);
+  /* تكرار الآية والوقفة بين التكرارات — يُضبطان داخل «خيارات» ويعملان داخل القارئ */
+  function paintRepeat(){
+    let rep='1',pause='4';
+    try{rep=JSON.parse(g.localStorage.getItem('wlq:guest:repeat:v1')||'{}').rep||'1';pause=JSON.parse(g.localStorage.getItem('wlq:guest:repeat:v1')||'{}').pause||'4';}catch(_){}
+    g.document.querySelectorAll('#gcAyahRepeat [data-rep]').forEach(b=>b.classList.toggle('on',b.dataset.rep===rep));
+    g.document.querySelectorAll('#gcAyahPause [data-pause]').forEach(b=>b.classList.toggle('on',b.dataset.pause===pause));
+    const r=$('tahfeezAyahRepeat'),p=$('tahfeezAyahPause');
+    if(r)r.value=rep;if(p)p.value=pause;
+    try{g.localStorage.setItem('wlq:guest:repeat:v1',JSON.stringify({rep,pause}));}catch(_){}
+  }
+  g.document.querySelectorAll('#gcAyahRepeat [data-rep]').forEach(b=>b.addEventListener('click',()=>{
+    const cur=JSON.parse(g.localStorage.getItem('wlq:guest:repeat:v1')||'{}');
+    g.localStorage.setItem('wlq:guest:repeat:v1',JSON.stringify({rep:b.dataset.rep,pause:cur.pause||'4'}));paintRepeat();
+  }));
+  g.document.querySelectorAll('#gcAyahPause [data-pause]').forEach(b=>b.addEventListener('click',()=>{
+    const cur=JSON.parse(g.localStorage.getItem('wlq:guest:repeat:v1')||'{}');
+    g.localStorage.setItem('wlq:guest:repeat:v1',JSON.stringify({rep:cur.rep||'1',pause:b.dataset.pause}));paintRepeat();
+  }));
+  paintRepeat();
     $('gcContinueBtn')?.addEventListener('click',resume);
     g.addEventListener('online',paintNet);g.addEventListener('offline',paintNet);
+  /* شريط إيقاف واحد أثناء التشغيل داخل القارئ */
+  const stopBar=$('gcStopBar');
+  if(stopBar)stopBar.addEventListener('click',()=>{try{g.tahfeezStop?.();}catch(_){}stopBar.classList.remove('on');});
+  g.setInterval(()=>{
+    if(!stopBar)return;
+    const reader=$('guardianTahfeez');
+    const a=$('tahfeezAudio');
+    const on=reader&&!reader.hasAttribute('hidden')&&a&&a.src&&!a.paused;
+    stopBar.classList.toggle('on',!!on);
+  },700);
     g.addEventListener('wlq:guest-position',()=>{paintContinue();paintAyahs();});
     paintCards();paintFont();paintNet();paintContinue();
   }
