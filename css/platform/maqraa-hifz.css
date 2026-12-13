@@ -1,0 +1,26 @@
+/* وضع الحفظ — طبقة عرض فوق قارئ المقرأة الحرّة. لا تلمس منطق التشغيل. */
+.hifz-bar{max-width:920px;margin:0 auto 12px;padding:12px 14px;border:1px solid #cfe2d4;border-radius:16px;background:linear-gradient(135deg,#f2fbf5,#fffdf7);box-shadow:0 8px 24px rgba(37,89,60,.06)}
+.hifz-bar[hidden]{display:none!important}
+.hifz-bar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.hifz-bar-top b{font-size:13px;color:#1d6c49}
+.hifz-bar-top span{font-size:11px;font-weight:800;color:#6f7d74}
+.hifz-bar-top button{border:0;background:transparent;color:#8a6a2a;font-size:11px;font-weight:800;cursor:pointer;text-decoration:underline;padding:6px}
+.hifz-bar-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hifz-bar-btns button{min-height:44px;border:1px solid #cfe2d4;background:#fff;color:#245039;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
+.hifz-bar-btns button:disabled{opacity:.4;cursor:default}
+.hifz-bar-btns #hifzMark{background:#1d6c49;border-color:#1d6c49;color:#fff}
+.hifz-bar-btns #hifzMark.on{background:#fff3d4;border-color:#e0c37a;color:#7a5c17}
+@media(max-width:430px){.hifz-bar{padding:10px 11px}.hifz-bar-btns{grid-template-columns:repeat(2,1fr)}.hifz-bar-btns button{font-size:11px}}
+/* الكلمات تُخفى بإبقاء مكانها حتى لا يقفز السطر عند الكشف */
+.tahfeez-shell.hifz-mode .tahfeez-focus-card{display:none!important}
+.tahfeez-shell.hifz-mode .tahfeez-tap-hint{display:none}
+.hifz-w{font-weight:inherit;font-style:inherit;display:inline}
+.tahfeez-shell.hifz-mode .hifz-w{visibility:hidden}
+.tahfeez-shell.hifz-mode .hifz-w.on{visibility:visible}
+.tahfeez-shell.hifz-mode .tahfeez-ayah.hifz-done>i{background:#1d6c49!important;border-color:#1d6c49!important;color:#fff!important}
+html[data-portal-theme="dark"] .hifz-bar{background:linear-gradient(135deg,#16241c,#1a1f1b);border-color:#2b4a38;box-shadow:none}
+html[data-portal-theme="dark"] .hifz-bar-top b{color:#9fd8b8}
+html[data-portal-theme="dark"] .hifz-bar-top span{color:#a8b6ad}
+html[data-portal-theme="dark"] .hifz-bar-btns button{background:#1b2c22;border-color:#2f4a3a;color:#e7f1ea}
+html[data-portal-theme="dark"] .hifz-bar-btns #hifzMark{background:#2a7a53;border-color:#2a7a53;color:#fff}
+html[data-portal-theme="dark"] .hifz-bar-btns #hifzMark.on{background:#3a3320;border-color:#8a6a2a;color:#f0d79a}
