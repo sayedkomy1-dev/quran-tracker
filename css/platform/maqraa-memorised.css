@@ -1,0 +1,24 @@
+/* سجل المحفوظ وعدّاد الختمة. */
+.gc-mem-counter{padding:12px 13px;border:1px solid #d9e7de;border-radius:14px;background:#f7fbf8;margin-bottom:12px}
+.gc-mem-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.gc-mem-top b{font-size:13px;color:#1d6c49}
+.gc-mem-top span{font-size:12px;font-weight:800;color:#3c5a48}
+.gc-mem-bar{height:8px;border-radius:99px;background:#e3efe7;margin:8px 0 6px;overflow:hidden}
+.gc-mem-bar i{display:block;height:100%;background:linear-gradient(90deg,#2a7a53,#7cc79c);border-radius:99px;min-width:2px}
+.gc-mem-sub{font-size:11px;font-weight:800;color:#6f7d74}
+.gc-mem-group{border:1px solid #e2ece6;border-radius:12px;padding:9px 11px;margin-bottom:8px;background:#fff}
+.gc-mem-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.gc-mem-head b{font-size:13px;color:#22452f}
+.gc-mem-head span{font-size:11px;font-weight:800;color:#6f7d74}
+.gc-mem-ayahs{display:flex;flex-wrap:wrap;gap:6px}
+.gc-mem-ayah{display:inline-flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 7px;border-radius:9px;background:#eef7f1;font-size:12px;font-weight:800;color:#20583a}
+.gc-mem-ayah i{font-size:9px;font-style:normal;font-weight:700;color:#7b8d82;margin-top:1px}
+.gc-mem-empty{font-size:12px;line-height:1.9;color:#52665a;text-align:right;margin:6px 2px 0}
+#gcMemBadge{display:inline-block;min-width:18px;margin-inline-start:6px;padding:1px 6px;border-radius:99px;background:#1d6c49;color:#fff;font-size:10px;font-weight:800;text-align:center}
+#gcMemBadge[hidden]{display:none}
+html[data-portal-theme="dark"] .gc-mem-counter{background:#16241c;border-color:#2b4a38}
+html[data-portal-theme="dark"] .gc-mem-top b,html[data-portal-theme="dark"] .gc-mem-head b{color:#9fd8b8}
+html[data-portal-theme="dark"] .gc-mem-top span,html[data-portal-theme="dark"] .gc-mem-sub{color:#a9c2b3}
+html[data-portal-theme="dark"] .gc-mem-group{background:#14211a;border-color:#284436}
+html[data-portal-theme="dark"] .gc-mem-ayah{background:#1e3529;color:#cfe9d9}
+html[data-portal-theme="dark"] .gc-mem-empty{color:#a9c2b3}
