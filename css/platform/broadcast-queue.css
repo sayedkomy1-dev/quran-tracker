@@ -1,0 +1,5 @@
+/* قائمة البث: صندوق واحد يحمل العدد والتاريخ والاسم التالي */
+.guardian-queue-note{margin:6px 0;padding:7px 9px;border-radius:9px;background:rgba(196,142,32,.12);border:1px solid rgba(196,142,32,.35);font-size:12px;font-weight:700;line-height:1.8}
+.guardian-queue-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.guardian-queue-cancel{background:transparent;border:1px solid rgba(0,0,0,.18);color:inherit}
+[data-theme="dark"] .guardian-queue-cancel{border-color:rgba(255,255,255,.22)}
