@@ -6,6 +6,8 @@
   const doc=g.document;
   const $=id=>doc.getElementById(id);
   const MARK=/^[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF]+$/;
+  /* نص المصحف يختم الآية برقمها؛ الرقم ليس كلمة تُكشف. */
+  const NUM=/^[0-9\u0660-\u0669\u06F0-\u06F9]+$/;
   const DIGITS='٠١٢٣٤٥٦٧٨٩';
   const ar=n=>String(n).replace(/\d/g,d=>DIGITS[Number(d)]);
   let active=false,timer=null,observer=null;
@@ -29,6 +31,7 @@
   function tokens(text){
     const out=[];
     String(text||'').split(/\s+/).filter(Boolean).forEach(t=>{
+      if(NUM.test(t))return;
       if(out.length&&MARK.test(t)){out[out.length-1]+=' '+t;return;}
       out.push(t);
     });
