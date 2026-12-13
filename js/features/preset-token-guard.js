@@ -5,6 +5,11 @@
    الحارس على personalizeBroadcast لأنها القناة الوحيدة لكل رسالة تُبنى للولي. */
 (function presetTokenGuard(g){
   const TOKEN=/\{\{[^}]*\}\}/;
+  /* في صندوق الكتابة لا نُظهر أقواسًا: «اسم الطالب» بدل {{اسم_الطالب}}،
+     ويُعاد إلى رمزه قبل الإرسال فلا يتغيّر شيء في الرسالة التي تصل لولي الأمر. */
+  const NAME_TOKEN='{{اسم_الطالب}}',NAME_DISPLAY='اسم الطالب';
+  const toDisplay=t=>String(t==null?'':t).split(NAME_TOKEN).join(NAME_DISPLAY);
+  const toTokens=t=>String(t==null?'':t).split(NAME_DISPLAY).join(NAME_TOKEN);
   const TOKEN_ALL=/\{\{[^}]*\}\}/g;
   const doc=g.document;
   const $=id=>doc.getElementById(id);
@@ -20,9 +25,17 @@
   }
   /* أي نص يخرج لولي أمر يمرّ من هنا: يُملأ ثم يُنظَّف، وإن لم يبقَ شيء يُستبدل برسالة سليمة. */
   function guard(text,st){
-    const filled=typeof g.__wlqPersonalizeOriginal==='function'?g.__wlqPersonalizeOriginal(text,st):text;
+    const src=toTokens(text);
+    const filled=typeof g.__wlqPersonalizeOriginal==='function'?g.__wlqPersonalizeOriginal(src,st):src;
     const clean=strip(filled);
     return clean||fallbackFor(st);
+  }
+  /* الصندوق يعرض بلا أقواس: عند اختيار قالب، وعند فتح النافذة، وعند استعادة قائمة. */
+  function showDisplay(){
+    const ta=$('broadcastText');
+    if(!ta)return;
+    const shown=toDisplay(ta.value);
+    if(shown!==ta.value)ta.value=shown;
   }
   function install(){
     const original=g.personalizeBroadcast;
@@ -39,7 +52,7 @@
         const st=(typeof g.students!=='undefined'&&Array.isArray(g.students))
           ? (g.students.find(x=>x.id===($('guardianPreviewStudent')||{}).value)||g.students.find(x=>x.id===g.GC?.previewId)||g.students[0])
           : null;
-        const text=st?guard(raw,st):strip(raw);
+        const text=st?guard(raw,st):strip(toTokens(raw));
         if(typeof g.copyTextSafe==='function'){
           const ok=await g.copyTextSafe(text);
           if(typeof g.toast==='function')g.toast(ok?'تم نسخ الرسالة':'تعذر النسخ',ok?'success':'error');
@@ -51,8 +64,16 @@
       g.copyBroadcastMessage=wrappedCopy;
     }
   }
-  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',install,{once:true});else install();
+  function bindDisplay(){
+    doc.addEventListener('change',e=>{if(e.target&&e.target.id==='broadcastPreset')g.setTimeout(showDisplay,0);},true);
+    const m=$('broadcastModal');
+    if(m&&g.MutationObserver){
+      new g.MutationObserver(()=>{if(m.classList.contains('open'))g.setTimeout(showDisplay,30);}).observe(m,{attributes:true,attributeFilter:['class']});
+    }
+  }
+  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',()=>{install();bindDisplay();},{once:true});
+  else{install();bindDisplay();}
   try{g.addEventListener('load',install,{once:true});}catch(_){}
   try{g.setTimeout(install,1200);}catch(_){}
-  g.WLQPresetGuard={strip,guard,fallbackFor,install};
+  g.WLQPresetGuard={strip,guard,fallbackFor,install,toDisplay,toTokens,showDisplay};
 })(globalThis);
