@@ -221,6 +221,20 @@
   </div>
 </div>
 
+<div class="gc-sheet" id="gcSheetShare" role="dialog" aria-modal="true" aria-label="مشاركة صورة الصفحة" aria-hidden="true">
+  <div class="gc-sheet-back" data-gc-share-close></div>
+  <div class="gc-sheet-card">
+    <div class="gc-sheet-head"><b>مشاركة صورة</b><button type="button" data-gc-share-close>تم</button></div>
+    <div class="gc-sheet-body">
+      <p class="gc-note" id="gcShareNote">جارٍ تجهيز الصورة…</p>
+      <img id="gcShareImg" alt="صورة الآيات" style="width:100%;border-radius:14px;border:1px solid #dbe7df">
+      <div class="gc-wird-btns">
+        <button type="button" id="gcShareDo">شارك الصورة</button>
+        <button type="button" id="gcShareSave">احفظها</button>
+      </div>
+    </div>
+  </div>
+</div>
 <section id="guardianTahfeez" class="tahfeez-shell" hidden aria-hidden="true">
   <div class="tahfeez-app">
     <header class="tahfeez-topbar">
@@ -285,7 +299,7 @@
 
       <main class="tahfeez-reader">
         <button type="button" class="rc3-player-settings" onclick="tahfeezToggleSettings()">⚙ السورة · القارئ · التكرار</button>
-        <div class="tahfeez-reader-head"><div><span id="tahfeezSurahLabel">سورة الفاتحة</span><small id="tahfeezRangeLabel">الآيات 1–7</small></div><div class="tahfeez-reader-actions"><button type="button" onclick="GuestTahfeez.addBookmark()">🔖 ضع علامة</button><button id="tahfeezRevealBtn" type="button" onclick="tahfeezToggleReveal()">إخفاء النص</button><button type="button" onclick="tahfeezLoadText(true)">↻ تحديث النص</button></div></div>
+        <div class="tahfeez-reader-head"><div><span id="tahfeezSurahLabel">سورة الفاتحة</span><small id="tahfeezRangeLabel">الآيات 1–7</small></div><div class="tahfeez-reader-actions"><button type="button" onclick="GuestTahfeez.addBookmark()">🔖 ضع علامة</button><button type="button" id="tahfeezShareImage">🖼 مشاركة صورة</button><button id="tahfeezRevealBtn" type="button" onclick="tahfeezToggleReveal()">إخفاء النص</button><button type="button" onclick="tahfeezLoadText(true)">↻ تحديث النص</button></div></div>
         <div class="hifz-bar" id="hifzBar" hidden>
           <div class="hifz-bar-top"><b>وضع الحفظ</b><span id="hifzCount">اضغط على آية لتبدأ</span><button type="button" id="hifzExit">إنهاء وضع الحفظ</button></div>
           <div class="hifz-bar-btns">
@@ -347,6 +361,7 @@
 <script src="js/features/maqraa-memorised-screen.js?v=mem1"></script>
 <script src="js/features/maqraa-audio-quality.js?v=aq1"></script>
 <script src="js/features/maqraa-kids-mode.js?v=kids2"></script>
+<script src="js/features/maqraa-share-image.js?v=share1"></script>
 <script src="js/features/install-app.js?v=install-app1"></script>
 <script src="js/features/offline-recitation.js?v=offline-audio1"></script>
 <script src="js/features/sw-update-boot.js?v=apk1"></script>
