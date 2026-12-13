@@ -93,3 +93,11 @@ emblem = circle_emblem(int(size * 0.6))
 icon.paste(emblem, ((size - emblem.size[0]) // 2, (size - emblem.size[1]) // 2), emblem)
 icon.save(os.path.join(RES, 'drawable', 'splash_icon.png'))
 print('icons and splash regenerated in', RES)
+
+# The share sheet needs a FileProvider paths resource. It is generated here so a
+# fresh clone always has it and no build step depends on a hand-made xml file.
+xml_dir = os.path.join(RES, 'xml')
+os.makedirs(xml_dir, exist_ok=True)
+with open(os.path.join(xml_dir, 'file_paths.xml'), 'w', encoding='utf-8') as f:
+    f.write('<?xml version="1.0" encoding="utf-8"?>\n<paths>\n    <cache-path name="share" path="share/" />\n</paths>\n')
+print('file provider paths written to', xml_dir)
