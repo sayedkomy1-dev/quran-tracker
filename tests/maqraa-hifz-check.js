@@ -9,7 +9,7 @@ const html=read('maqraa.html'),hifz=read('js/features/maqraa-hifz.js'),log=read(
 // 1) الشريط داخل القارئ بأربعة أزرار واضحة
 ok(/id="hifzBar"/.test(html)&&/id="hifzNext"/.test(html)&&/id="hifzAll"/.test(html)&&/id="hifzHide"/.test(html)&&/id="hifzMark"/.test(html),'شريط وضع الحفظ: كلمة، الآية، إخفاء، حفظتها');
 ok(/id="hifzExit"/.test(html),'الخروج من وضع الحفظ بضغطة');
-ok(/<link rel="stylesheet" href="css\/platform\/maqraa-hifz\.css\?v=hifz1">/.test(html),'ورقة الأنماط مربوطة بالصفحة');
+ok(/<link rel="stylesheet" href="css\/platform\/maqraa-hifz\.css\?v=hifz2">/.test(html),'ورقة الأنماط مربوطة بالصفحة');
 
 // 2) الشاشة الأولى لم تتغير: ثلاث بطاقات وزرّان
 const bigs=(html.match(/class="gc-big[^"]*"/g)||[]);
@@ -29,6 +29,7 @@ ok(/hifz-w\{font-weight:inherit/.test(css),'الكلمات لا تظهر عري�
 
 // 5) التقسيم يتعامل مع علامات الوقف
 ok(/MARK=/.test(hifz)&&/out\[out\.length-1\]\+=' '\+t/.test(hifz),'علامات الوقف تُلحق بالكلمة لا تُعدّ كلمة');
+ok(/const NUM=/.test(hifz)&&/if\(NUM\.test\(t\)\)return;/.test(hifz),'رقم الآية داخل النص لا يُعدّ كلمة');
 
 // 6) السجل على الجهاز فقط
 ok(/wlq:guest:memorised:v1/.test(log),'مفتاح سجل المحفوظ على الجهاز');
@@ -41,8 +42,8 @@ ok(/setTextRevealed:v=>\{state\.textRevealed=!!v;applyTextVisibility\(\);\}/.tes
 ok(/getState:\(\)=>state/.test(reader),'حالة القارئ متاحة للقراءة');
 
 // 8) التخزين المؤقت
-['maqraa-hifz.css?v=hifz1','memorised-log.js?v=hifz1','maqraa-hifz.js?v=hifz1'].forEach(f=>ok(sw.includes(f),'داخل sw.js: '+f));
-ok(sw.includes("-install-app1' + '-apk4' + '-hifz1'"),'جيل الكاش تغيّر إلى hifz1');
+['maqraa-hifz.css?v=hifz2','memorised-log.js?v=hifz2','maqraa-hifz.js?v=hifz2'].forEach(f=>ok(sw.includes(f),'داخل sw.js: '+f));
+ok(sw.includes("-install-app1' + '-apk4' + '-hifz1' + '-hifz2'"),'جيل الكاش تغيّر إلى hifz2');
 
 if(fails){console.error('maqraa-hifz: '+fails+' فشل');process.exit(1);}
 console.log('PASS maqraa-hifz: وضع الحفظ يعمل بلا حساب ولا شبكة');
