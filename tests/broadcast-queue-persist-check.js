@@ -59,10 +59,10 @@ s.closeBroadcastComposer();
 ok(!('wlq:broadcast:v1' in store),'الإغلاق المتعمد يمسح الحالة');
 
 // ── 4) الصفحة تحمّل الملف، والعامل يخزّنه ──
-ok(/<script src="js\/features\/broadcast-queue-persist\.js\?v=bcast1" defer><\/script>/.test(html),'الصفحة تحمّل الملف بعد app.js');
+ok(/<script src="js\/features\/broadcast-queue-persist\.js\?v=bcast2" defer><\/script>/.test(html),'الصفحة تحمّل الملف بعد app.js');
 ok(html.indexOf('guardian-communication.js')<html.indexOf('broadcast-queue-persist.js'),'يُحمّل بعد نسخة التواصل الحيّة فلا يلغيها');
-ok(sw.includes("'./js/features/broadcast-queue-persist.js?v=bcast1'"),'داخل قشرة العامل');
-ok(sw.includes("-hifz1' + '-hifz2' + '-bcast1'"),'جيل الكاش تغيّر');
+ok(sw.includes("'./js/features/broadcast-queue-persist.js?v=bcast2'"),'داخل قشرة العامل');
+ok(sw.includes("-hifz1' + '-hifz2' + '-bcast1' + '-bcast2'"),'جيل الكاش تغيّر');
 
 // ── 5) القوالب الخمسة المعتمدة ما زالت في القائمة ──
 ['slow-retention','high-energy','reading-foundation','letter-swap','hesitant-child'].forEach(id=>
