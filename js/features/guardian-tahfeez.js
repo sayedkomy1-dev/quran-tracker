@@ -59,7 +59,7 @@
     const ch=currentChapter(),max=surahAyahs(ch);let from=Math.trunc(clamp($('tahfeezFrom')?.value,1,max,1)),to=Math.trunc(clamp($('tahfeezTo')?.value,1,max,max));
     if(to<from)[from,to]=[to,from];return{chapter:ch,surah:surahName(ch),from,to,max};
   }
-  function remoteAudio(rec,ch,ayah){return `https://everyayah.com/data/${encodeURIComponent(rec)}/${String(ch).padStart(3,'0')}${String(ayah).padStart(3,'0')}.mp3`;}
+  function remoteAudio(rec,ch,ayah){const folder=g.ImamAudioQuality?.folderFor?g.ImamAudioQuality.folderFor(rec):rec;return `https://everyayah.com/data/${encodeURIComponent(folder)}/${String(ch).padStart(3,'0')}${String(ayah).padStart(3,'0')}.mp3`;}
   function revokeObject(){if(state.objectUrl){try{URL.revokeObjectURL(state.objectUrl);}catch(_){}state.objectUrl='';}}
   function setAyahNumberInput(id,min,max,value){
     const el=$(id);if(!el)return;el.min=String(min);el.max=String(max);el.step='1';el.value=String(clamp(value,min,max,min));
