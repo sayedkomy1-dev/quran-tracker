@@ -101,3 +101,11 @@ os.makedirs(xml_dir, exist_ok=True)
 with open(os.path.join(xml_dir, 'file_paths.xml'), 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="utf-8"?>\n<paths>\n    <cache-path name="share" path="share/" />\n</paths>\n')
 print('file provider paths written to', xml_dir)
+
+# The Capacitor template generates res/values/ic_launcher_background.xml, and the
+# portal's colors.xml already defines that colour. Two definitions of the same
+# resource fail mergeReleaseResources, so drop the generated one.
+generated_color = os.path.join(RES, 'values', 'ic_launcher_background.xml')
+if os.path.exists(generated_color):
+    os.remove(generated_color)
+    print('removed generated', generated_color)
