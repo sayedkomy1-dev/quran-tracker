@@ -547,7 +547,7 @@ c5c64ad9896298a3816d20e73ba561ed226bf6dbedc46ba631edca5a5c64166f  ./js/features/
 8557b29bad11dc14c5b7c5659977c215ab75407e79f417a4a848d2a5e7508c26  ./js/features/mushaf-entry-unifier.js
 816fc93eac009616bd8d467977c693efac9b1d42f35ed87accc4b54a289c69de  ./js/features/mushaf-offline.js
 eddc9c60bde98464cf10eabf59e57a7e1c34c23de99dc6a93454cfb4ddea4ae9  ./js/features/offline-audio-library.js
-b80123dbbe88f7abd52174255ad749d688a5dbee4ae3b876a8c9ab620d4a89a9  ./js/features/offline-recitation.js
+10b15515e66f1430cc42541be82370e460fd3014abb4a9b58c9d1e6c90acde18  ./js/features/offline-recitation.js
 d5f9447027677ea3c230c991f9968ca75f74fb6226f6ddcfe4886e8818a38758  ./js/features/placement-center-1191.js
 79254d6f8583638540b106150a3afc4cb5163f1fe241cf75f83660d35fceca4c  ./js/features/platform-ux.js
 1f557e4231a5c0be8807c49451056258e52245bceb962e196cc700f68e131346  ./js/features/platform-workflow.js
