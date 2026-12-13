@@ -74,7 +74,7 @@
       const b=el('button','gc-offline-all','تحميل المصحف كامل');
       b.type='button';b.addEventListener('click',()=>startAll(b));
       box.append(b);
-      box.append(el('p','gc-note','أو نزّل سورة سورة من قائمة السور: زر التنزيل بجانب كل سورة.'));
+      box.append(el('p','gc-note','أو نزّل سورة سورة من القائمة أدناه.'));
       return;
     }
     const pct=job.total?Math.min(100,Math.round(job.done/job.total*100)):0;
@@ -141,21 +141,33 @@
   async function refresh(){
     const sh=current();if(!sh)return;
     try{job=await ask('AUDIO_STATUS',{reciter:sh.id});}catch(_){job=null;}
-    paint();paintSurahRows();
+    paint();paintSurahRows();paintSheetList();
   }
   function paintSurahRows(){
-    const box=$('gcSurahs');if(!box||!job)return;
+    const box=$('gcSurahs');if(!box)return;
     box.querySelectorAll('.gc-surah').forEach(row=>{
       const n=Number(row.dataset.surah||0);
-      const done=job.doneSurahs&&job.doneSurahs[n];
-      row.classList.toggle('saved',!!done);
-      let b=row.querySelector('.gc-dl');
-      if(!b){b=el('button','gc-dl','');b.type='button';row.append(b);}
-      const sb=job.surahBytes&&job.surahBytes[n];
-      b.textContent=done?('محفوظة ✓'+(sb?' · '+mb(sb)+' م.ب':'')):'تنزيل';
-      b.setAttribute('aria-label',done?`حذف تنزيل ${surahName(n)}`:`تنزيل ${surahName(n)}`);
-      b.onclick=e=>{e.stopPropagation();toggleSurah(n);};
+      const done=!!(job&&job.doneSurahs&&job.doneSurahs[n]);
+      row.classList.toggle('saved',done);
+      row.setAttribute('aria-label',(row.getAttribute('aria-label')||'')+(done?' — محفوظة على الجهاز':''));
     });
+  }
+  /* قائمة التنزيل سورة سورة داخل اللوحة، فلا يزدحم اسم السورة بزر في الشبكة */
+  function paintSheetList(){
+    const box=$('gcOfflineList');if(!box)return;
+    box.innerHTML='';
+    for(let n=1;n<=114;n++){
+      const row=el('div','gc-dlrow');
+      const done=!!(job&&job.doneSurahs&&job.doneSurahs[n]);
+      const size=job&&job.surahBytes&&job.surahBytes[n];
+      row.append(el('b','',surahName(n)));
+      const b=el('button','gc-dl'+(done?' on':''),done?'محفوظة ✓'+(size?' · '+mb(size)+' م.ب':''):'تنزيل');
+      b.type='button';
+      b.setAttribute('aria-label',done?`حذف تنزيل ${surahName(n)}`:`تنزيل ${surahName(n)}`);
+      b.addEventListener('click',()=>toggleSurah(n));
+      row.append(b);
+      box.append(row);
+    }
   }
   function badge(){
     const reader=$('guardianTahfeez');if(!reader)return;
@@ -176,7 +188,7 @@
     const d=e.data;if(!d||d.type!=='AUDIO_PROGRESS')return;
     if(job&&d.reciter&&job.reciter&&d.reciter!==job.reciter)return;
     job=Object.assign({},job||{},d);
-    paint();paintSurahRows();badge();
+    paint();paintSurahRows();paintSheetList();badge();
     if(d.status==='done'||d.surahDone||d.deletedSurah)refresh();
   });
 
@@ -187,5 +199,5 @@
     g.setInterval(()=>{if(D.visibilityState==='visible')badge();},1200);
   }
   if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
-  g.ImamOfflineAudio={refresh,startAll,toggleSurah,measure,paintSurahRows,get job(){return job;}};
+  g.ImamOfflineAudio={refresh,startAll,toggleSurah,measure,paintSurahRows,paintSheetList,get job(){return job;}};
 })(globalThis);
