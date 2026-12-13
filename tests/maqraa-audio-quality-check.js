@@ -15,7 +15,7 @@ ok(/ImamAudioQuality/.test(lib)&&/folderFor/.test(lib),'التحميل يستخ�
 ok(/لا توجد نسخة أخف لهذا القارئ/.test(src),'يقولها بصراحة بدل التعطيل');
 ok(/localStorage/.test(src),'الاختيار يبقى بين الزيارات');
 ok(sw.includes("'./js/features/maqraa-audio-quality.js?v=aq1'"),'داخل قشرة العامل');
-ok(sw.includes("'-bq1' + '-aq1' + '-kids1' + '-kids2' + '-share1' + '-share2';"),'جيل الكاش تغيّر');
+ok(sw.includes("'-bq1' + '-aq1' + '-kids1' + '-kids2' + '-share1' + '-share2' + '-khatma1';"),'جيل الكاش تغيّر');
 
 // سلوك
 const els={};
