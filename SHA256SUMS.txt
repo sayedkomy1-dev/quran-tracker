@@ -420,7 +420,7 @@ e45010cb3b6252d270dd55680fc00b9cadb008667d5e499563914874166eb983  ./css/platform
 abdfc9e4277df9348ffed8d75fc927ce1f06d1ac52e4c351db6d9a016b0b498c  ./css/platform/components.css
 d23604ccf75c983695515c78f96135ea67daea5eb7a92ccb3085171ee80393b0  ./css/platform/design-bridge.css
 ba60215f55de997ad51f6e97a36fe9236245c890454b40ae555ac127a1c18d0e  ./css/platform/guardian-entry.css
-e313450aa0e4f45c17f5fd762c29029147f8833eb4f3bd5fc466c897cfd37746  ./css/platform/guest-chooser.css
+ff2823d963bbdfd9147419057dfdd2318630c54cc3143639dc0406020940c1d1  ./css/platform/guest-chooser.css
 d7f2684e5a088b26bab163f8cb469e728c3284dcd53bb73bd9d6eff9e5e49530  ./css/platform/install-app.css
 64b6255e554a1ebe320c738cb89af4683c77be86ee5877e3e58b9c16c88e0ac6  ./css/platform/legacy-features.css
 8e9223ac5b686059552910eb2e91033a01168c16382f8470bddfc686aafa81b9  ./css/platform/mushaf-entry-unifier.css
