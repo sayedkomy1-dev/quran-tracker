@@ -408,7 +408,7 @@
     state.lastState=x;try{localStorage.setItem(lastKey(),JSON.stringify(x));}catch(_){}updateResumeButton();
   }
   g.openGuardianAssignmentPractice=()=>{open({deferText:true});const shell=$('guardianTahfeez');if(shell)shell.dataset.assignmentOpened='1';if(!state.assignment){loadText();refreshOfflineStatus();toast('لا يوجد تكليف حفظ جديد من المحفظ حاليًا');return;}loadAssignment();};
-  g.ImamGuardianTahfeez={setContext:configureAssignment,open,close,loadAssignment,loadText,downloadAllText,resumeLast,setPracticeMode,openCorrectionRange,restoreGuestLast,ayahCount:surahAyahs};
+  g.ImamGuardianTahfeez={setContext:configureAssignment,open,close,loadAssignment,loadText,downloadAllText,resumeLast,setPracticeMode,openCorrectionRange,restoreGuestLast,ayahCount:surahAyahs,getState:()=>state,setTextRevealed:v=>{state.textRevealed=!!v;applyTextVisibility();}};
   g.openGuardianTahfeez=open;g.openGuardianCorrectionRange=openCorrectionRange;g.closeGuardianTahfeez=close;g.tahfeezToggleSettings=toggleSettings;g.tahfeezLoadAssignment=loadAssignment;g.tahfeezResumeLast=resumeLast;g.tahfeezToggleReveal=toggleReveal;g.tahfeezLoadText=loadText;g.tahfeezDownloadAllText=downloadAllText;g.tahfeezPlayPause=playPause;g.tahfeezReplayCurrentAyah=replayCurrentAyah;g.tahfeezRestartRange=restartRange;g.tahfeezStop=()=>stop();g.tahfeezPreviousAyah=()=>jumpAyah(-1);g.tahfeezNextAyah=()=>jumpAyah(1);g.tahfeezSeekBy=seekBy;g.tahfeezToggleMute=toggleMute;g.tahfeezDownloadRange=downloadRange;g.tahfeezDownloadSurah=downloadSurah;g.tahfeezClearDownloads=clearDownloads;g.tahfeezCancelDownload=cancelDownload;
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })(globalThis);
