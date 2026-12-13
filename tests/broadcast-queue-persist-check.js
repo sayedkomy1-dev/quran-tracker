@@ -1,6 +1,7 @@
 'use strict';
 /* قائمة البث تبقى بعد إعادة تحميل الصفحة: واتساب يعيد تحميلها عند الرجوع،
-   فكانت القائمة والموضع والتحديد يضيعون ويبدأ الإرسال من أول ولي أمر. */
+   فكانت القائمة والموضع والتحديد يضيعون ويبدأ الإرسال من أول ولي أمر.
+   الحفظ في sessionStorage فقط، والمراقبة على نافذة التواصل نفسها لا على دوال التطبيق. */
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const src=fs.readFileSync(path.join(__dirname,'..','js/features/broadcast-queue-persist.js'),'utf8');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
@@ -12,7 +13,8 @@ function boot(){
   const els={broadcastText:{value:'نص الرسالة'},broadcastPreset:{value:'schedule'},broadcastProgress:{style:{},innerHTML:''}};
   const sandbox={console,Date,JSON,Set,Map,Array,Number,String,Math,Object,
     sessionStorage:{getItem:k=>(k in store?store[k]:null),setItem:(k,v)=>{store[k]=v;},removeItem:k=>{delete store[k];}},
-    document:{readyState:'complete',getElementById:id=>els[id]||null,addEventListener(){}}};
+    document:{readyState:'complete',getElementById:id=>els[id]||null,addEventListener(){}},
+    setInterval(){return 0;},setTimeout(){return 0;}};
   sandbox.globalThis=sandbox;
   vm.createContext(sandbox);
   vm.runInContext(`
@@ -22,49 +24,54 @@ function boot(){
     var __rendered=0;
     function renderBroadcastRecipients(){__rendered++;}
     function updateBroadcastPreview(){}
-    function toggleBroadcastRecipient(id,checked){if(checked)broadcastSelected.add(id);else broadcastSelected.delete(id);}
-    function setBroadcastRecipients(m){}
-    function sendNextBroadcast(){if(broadcastQueueIndex>=broadcastQueue.length)return;broadcastQueueIndex++;}
-    function startBroadcastQueue(){broadcastQueue=students.filter(st=>broadcastSelected.has(st.id));broadcastQueueIndex=0;sendNextBroadcast();}
-    function openBroadcastComposer(){broadcastSelected=new Set(students.map(st=>st.id));broadcastQueue=[];broadcastQueueIndex=0;}
-    function closeBroadcastComposer(){broadcastQueue=[];broadcastQueueIndex=0;}
   `,sandbox);
   vm.runInContext(src,sandbox);
   return sandbox;
 }
-// ── 1) الإعداد الأول: الحالة تُحفظ عند بدء القائمة ──
+// ── 1) الحفظ والقراءة ──
 let s=boot();
 ok(typeof s.WLQBroadcastPersist==='object','الملف يُحمّل ويُنصّب نفسه');
-ok(s.openBroadcastComposer.__wlqPersist===true&&s.closeBroadcastComposer.__wlqPersist===true,'الدوال ملفوفة ولا تُلفّ مرتين');
-s.openBroadcastComposer();
-s.startBroadcastQueue();
+s.broadcastQueue=[{id:'a'},{id:'b'},{id:'c'}];s.broadcastQueueIndex=1;s.WLQBroadcastPersist.save();
 let saved=JSON.parse(store['wlq:broadcast:v1']||'{}');
 ok(saved.queue&&saved.queue.join(',')==='a,b,c','القائمة محفوظة بمعرّفات الطلاب');
-ok(saved.index===1,'الموضع محفوظ بعد أول رسالة');
+ok(saved.index===1,'الموضع محفوظ');
 ok(saved.text==='نص الرسالة'&&saved.preset==='schedule','نص الرسالة وقالبها محفوظان حتى لا تُفتح رسالة فارغة');
 ok(saved.selected&&saved.selected.length===3,'التحديد محفوظ');
 
-// ── 2) إعادة تحميل الصفحة: نفس التخزين، صفحة جديدة ──
+// ── 2) الاستعادة في صفحة جديدة بعد إعادة التحميل ──
 s=boot();
-s.openBroadcastComposer();
-ok(s.broadcastQueue.length===3,'القائمة عادت كاملة بعد إعادة التحميل');
+s.broadcastQueue=[];s.broadcastQueueIndex=0;s.broadcastSelected=new Set();
+const okRestore=s.WLQBroadcastPersist.restore();
+ok(okRestore===true,'الاستعادة تعمل');
+ok(s.broadcastQueue.length===3,'القائمة عادت كاملة');
 ok(s.broadcastQueueIndex===1,'عاد إلى الموضع الذي توقف عنده لا إلى الأول');
 ok(s.broadcastSelected.size===3,'التحديد عاد');
 ok(String(s.document.getElementById('broadcastProgress').innerHTML).indexOf('استكمال القائمة')!==-1,'يقول له إنه يكمل');
-s.sendNextBroadcast();
-ok(JSON.parse(store['wlq:broadcast:v1']).index===2,'«التالي» بعد الاستعادة يحفظ الموضع الجديد');
 
-// ── 3) الإغلاق المتعمد يمسح الحالة ──
-s.closeBroadcastComposer();
-ok(!('wlq:broadcast:v1' in store),'الإغلاق المتعمد يمسح الحالة');
+// ── 3) لا استعادة لقائمة منتهية أو فارغة ──
+s=boot();
+s.WLQBroadcastPersist.save();               // قائمة فارغة
+ok(s.WLQBroadcastPersist.restore()===false,'لا استعادة بلا قائمة');
+s.broadcastQueue=[{id:'a'}];s.broadcastQueueIndex=1;s.WLQBroadcastPersist.save();
+ok(s.WLQBroadcastPersist.restore()===false,'لا استعادة لقائمة اكتملت');
 
-// ── 4) الصفحة تحمّل الملف، والعامل يخزّنه ──
-ok(/<script src="js\/features\/broadcast-queue-persist\.js\?v=bcast2" defer><\/script>/.test(html),'الصفحة تحمّل الملف بعد app.js');
-ok(html.indexOf('guardian-communication.js')<html.indexOf('broadcast-queue-persist.js'),'يُحمّل بعد نسخة التواصل الحيّة فلا يلغيها');
-ok(sw.includes("'./js/features/broadcast-queue-persist.js?v=bcast2'"),'داخل قشرة العامل');
-ok(sw.includes("-hifz1' + '-hifz2' + '-bcast1' + '-bcast2'"),'جيل الكاش تغيّر');
+// ── 4) المسح ──
+s=boot();
+s.WLQBroadcastPersist.clear();
+ok(!('wlq:broadcast:v1' in store),'المسح يزيل الحالة');
 
-// ── 5) القوالب الخمسة المعتمدة ما زالت في القائمة ──
+// ── 5) المراقبة على النافذة لا على الدوال ──
+ok(/MutationObserver/.test(src)&&/broadcastModal/.test(src),'يراقب نافذة التواصل');
+ok(/setInterval\(\(\)=>\{if\(modalOpen\(\)&&!pendingRestore\)save\(\);\},1200\)/.test(src),'يحفظ كل ثانية أثناء فتحها');
+ok(!/g\[name\]=wrapped/.test(src),'لم يعد يلفّ دوال التطبيق');
+
+// ── 6) الصفحة والعامل ──
+ok(/<script src="js\/features\/broadcast-queue-persist\.js\?v=bcast3" defer><\/script>/.test(html),'الصفحة تحمّله');
+ok(html.indexOf('guardian-communication.js')<html.indexOf('broadcast-queue-persist.js'),'يُحمّل بعد نسخة التواصل الحيّة');
+ok(sw.includes("'./js/features/broadcast-queue-persist.js?v=bcast3'"),'داخل قشرة العامل');
+ok(sw.includes("-hifz1' + '-hifz2' + '-bcast1' + '-bcast2' + '-bcast3'"),'جيل الكاش تغيّر');
+
+// ── 7) القوالب الخمسة المعتمدة ما زالت في القائمة ──
 ['slow-retention','high-energy','reading-foundation','letter-swap','hesitant-child'].forEach(id=>
   ok(html.includes('value="preset:'+id+'"'),'القالب '+id+' في القائمة'));
 
