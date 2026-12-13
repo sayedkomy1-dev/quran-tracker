@@ -420,7 +420,7 @@ e45010cb3b6252d270dd55680fc00b9cadb008667d5e499563914874166eb983  ./css/platform
 abdfc9e4277df9348ffed8d75fc927ce1f06d1ac52e4c351db6d9a016b0b498c  ./css/platform/components.css
 d23604ccf75c983695515c78f96135ea67daea5eb7a92ccb3085171ee80393b0  ./css/platform/design-bridge.css
 ba60215f55de997ad51f6e97a36fe9236245c890454b40ae555ac127a1c18d0e  ./css/platform/guardian-entry.css
-a77af12c8d03cafad8bae93306ac84ea9274345b9713e5ab6d30cb472caac611  ./css/platform/guest-chooser.css
+e313450aa0e4f45c17f5fd762c29029147f8833eb4f3bd5fc466c897cfd37746  ./css/platform/guest-chooser.css
 d7f2684e5a088b26bab163f8cb469e728c3284dcd53bb73bd9d6eff9e5e49530  ./css/platform/install-app.css
 64b6255e554a1ebe320c738cb89af4683c77be86ee5877e3e58b9c16c88e0ac6  ./css/platform/legacy-features.css
 8e9223ac5b686059552910eb2e91033a01168c16382f8470bddfc686aafa81b9  ./css/platform/mushaf-entry-unifier.css
@@ -532,7 +532,7 @@ ddf56adf18ceb605a063da4d13acbb09f5709bcb150e0fb0295610635636d8ff  ./js/features/
 f6bf2504bdc713d54d6265c866950e170d9ceb95dfb0c029aecad0f1c59e1d7d  ./js/features/guardian-portal-view.js
 4631cbb1ca1a4040397d14b42cfdeac653508e58e67b44e5b3e2ebe50a51f757  ./js/features/guardian-ratings.js
 075c76e0030db0d465d06eee786632fc935a3786221f6ac5674fc4de37547e88  ./js/features/guardian-tahfeez.js
-f41554b4c0a5234da8d772b2e69ac3c8a2457e759cc08d1ee02edd4893ec4a1c  ./js/features/guest-chooser.js
+cef12414c37643509919aca3ebc16179128db4a09aae31ec9abff70b04a0cb40  ./js/features/guest-chooser.js
 0a2d64078e5861dd5447594673e982e2d30254691f87c302addd2b4f32194fe6  ./js/features/guest-palette.js
 7a52edf14ebed6d59997bc58ba7b3e0b3e88cb7b421091758d193a5cb3ede19f  ./js/features/guest-practice.js
 a8fc6252d882f5b2926ddc3a72e6e9f3070eab356c988c00a641f3cfe15e6aa1  ./js/features/imam-absence-makeup.js
@@ -547,6 +547,7 @@ c5c64ad9896298a3816d20e73ba561ed226bf6dbedc46ba631edca5a5c64166f  ./js/features/
 8557b29bad11dc14c5b7c5659977c215ab75407e79f417a4a848d2a5e7508c26  ./js/features/mushaf-entry-unifier.js
 816fc93eac009616bd8d467977c693efac9b1d42f35ed87accc4b54a289c69de  ./js/features/mushaf-offline.js
 eddc9c60bde98464cf10eabf59e57a7e1c34c23de99dc6a93454cfb4ddea4ae9  ./js/features/offline-audio-library.js
+4329b6c32d20df87519d77c38d786a5c4b8bdc1cf288a60b6742372c151b1ac0  ./js/features/offline-recitation.js
 d5f9447027677ea3c230c991f9968ca75f74fb6226f6ddcfe4886e8818a38758  ./js/features/placement-center-1191.js
 79254d6f8583638540b106150a3afc4cb5163f1fe241cf75f83660d35fceca4c  ./js/features/platform-ux.js
 1f557e4231a5c0be8807c49451056258e52245bceb962e196cc700f68e131346  ./js/features/platform-workflow.js
@@ -591,9 +592,9 @@ a29eff5aee0d11a9e536f63bbd79bebfbf23de8154cc1be4b95304dabc8626db  ./js/features/
 ca76b47aca5c2b391895e4396b5f7a24aad0c6d4cc208b8476cbc52882792ca4  ./js/features/v11-ui.js
 56cefa34d2438aad348e6a22e1909b94654e40ea31ab3f173fa848ed891b9bac  ./learning-growth-rc16.css
 8a7f58cb41378856c44ce362b14d6d9b0b80e2b99066bcec3ee17ba201837a32  ./manifest.json
-9881c7404a60e1e081b75199bff70fad0a644a737af8cc14d40cebb2127d0b52  ./maqraa.html
+b67c967f0c8e8839d21a045b9b517bc0008fd0384fa67cd69704ca1c38373535  ./maqraa.html
 c42287c90742813c63bcb99043537358f028c2c3313f57eb1f836d9e92b5979d  ./maqraa.webmanifest
-b551c880ed015905c20a70c778a4a65cd8258bb64d8b9e9690f629b120d48345  ./package.json
+22ab7cde53f2396fadbd6cf9c48aa19b8a1180edf6906c28bb205c15844be934  ./package.json
 006233681e5b9057b512f30a2d188752516a20b1d0c3728d5f463922d2c2e255  ./placement-center-1191.css
 714c0006dae19e65c61e5a4e353adc0e89317871d33ddbf4425dc48cdde72a80  ./privacy.html
 c328381c6471d948a58ff4542ada95bc77bebe7c3ac2842cc0faab347fd591cc  ./progress-bridge-1111.css
@@ -672,7 +673,7 @@ ce5ebe40e60843b65f8dbc03d05e432691b13602a0570b3db582b197adc36c26  ./sql/supervis
 2b51c2968f5f1ebd9115b2a32143d8c27522a7f0492e84cfbaa05d752dbe35a0  ./sql/teacher-ratings-supervision.sql
 120f6961ec0260d238c1b1f96a93ae48e322e9f3bb97d85b3bf6fdddf44180c1  ./sql/teacher-whatsapp-verification.sql
 a441e76faad32eeed15bcb6a6d228ff9b144485b0e2afa6c6e43c7aa1592f019  ./student-finance.css
-80bf11dce080a210bedc904ff8979c24b5bde603bc11dbc9d1be5cb7b64527f7  ./sw.js
+f5ef3f289a091920f44a9d7454a8ac71c436fee260f125a99e26878f969a7076  ./sw.js
 f89314ba9af25b2eb08b9d437fc0f8614a4062099691daccf799807cc665536d  ./sync-core.js
 355e88e036ccdc352de29856d5e00d12b12851b733b1e0329e794b9bf67f127b  ./teacher-error-marking.css
 6ded9e2d16eee83e18d2516cc85902444d938536f27f14d32a168552ef73e4fd  ./teacher-home-recitation-rc16.css
@@ -708,7 +709,7 @@ b8168756fe073ee2009fdbb6326726898a4ef63eec31e463270bb8bb4c8c6f37  ./tests/beta27
 dc6a9f35cac6a5693cf5ebffa797b304254d6d8e1bff63146eba562e84e7c915  ./tests/beta27-quran-picker-hotfix2-check.js
 a8521329b262c95c524ab30e8af90ffa5eed7afb609ab0bb15a10cf7035dd60b  ./tests/beta27-quran-text-board-check.js
 4bbbafcac7aacf2f9b83d7824a7717bd3120e2bc36077f9fbe5f2c002ad1573e  ./tests/beta27-student-management-check.js
-7c540a593047b5e8dae600e6ae6f0f9c478f474d7283c8ef3950e9314c4a6511  ./tests/beta27-student-modal-layout-hotfix-check.js
+e0c6a44b45d0b44c0a38e1e4b024bf104d4d198bca9b0378e3ca892eea44c39d  ./tests/beta27-student-modal-layout-hotfix-check.js
 2747c567a296256a32f330497ec4b5082c7b5eff8971c583314a2cd3afaf5b81  ./tests/beta28-candidate-regression-check.js
 1f9bfb8bf25882b79f119fc432cccd3d89409ee23354c4e978167b3fe0550bac  ./tests/beta28-rc10-fast-path-check.js
 73555f848ee79b2275451bbb1399329a1899c2fc515086ca0a27c161d1c871dd  ./tests/beta28-rc11-teacher-flow-check.js
@@ -760,7 +761,7 @@ e82b265c8ad4ca0ff5edad781e681ede992d167c2ca300d242675c03cb330955  ./tests/guardi
 dbe2ab1eb2aa36ff172fdc823e0c6268f0b91f34622d627dbf3a6ce1fcfa6bcb  ./tests/guardian-phone-login-check.js
 625e7a0c2f6b83ddc9901c0daae99e0e6902714f026ffd9c47bf004f1282d347  ./tests/guardian-portal-check.js
 b1eada91066d3a70d9ed63c7e071d488cf784ebc0f7312d0b334094b96faed6b  ./tests/guardian-portal-live-check.js
-d40b9a5ff12a5135cf1ff660a4a1b57ee798a776a24675e8b072a41f58e6931e  ./tests/guardian-portal-refresh-check.js
+e70196503b90f9347d2036588d5955867c8e6688a8076069bb90f1fcfbe2dc37  ./tests/guardian-portal-refresh-check.js
 4c3e6771dd9e86ab7cb5e1cc228ab917e84f156ff50b32b73035e55ea93dba77  ./tests/guardian-report-polish-check.js
 9e65cc29b6982183aede823ba1e123fe5ed9bcbb1b02488da6a291511c174ed7  ./tests/guardian-reset-flow-check.js
 3ba8fb32e64e6f7270d256a0d64b8b1c150eb86aeca04c878ee125ab5015859b  ./tests/guardian-score-check.js
@@ -799,13 +800,14 @@ a0398b8b1cd49fa7412db42d26cc2340882bd672df97800a04d653546cec9b1c  ./tests/mobile
 8dc0165811591ee8b7ebf95a2d3cb4f3abfd9cd9306f9d439e8d7740e48a0ed2  ./tests/mobile-refresh-safety-check.js
 d58886534c3455343e8cf5576ae45df30a201b83e039bdb81bc74ae251e90348  ./tests/mushaf-all-entries-review9-hotfix2-check.js
 0ee18d0977ef069d0409e2a8e8ba4276c1ad6eb652a77ad4836938db93b69b15  ./tests/mushaf-unified-entry-review9-hotfix1-check.js
+a57cc14ec4568a0fd3beae33b3c3129f08fed23c20fa3a8be0ccbdfc5b0d969e  ./tests/offline-audio-check.js
 4563a118ba22991d0a75194c5217b71423766ad8b418790d253c25cc5f65ed8b  ./tests/offline-auth-runtime-check.js
 ade3ee95a451a457225b51067ece10fe89b105d8e7b13268e0621ce4a8bfabb9  ./tests/offline-instant-shell-check.js
 5036bccd46315c5c8df9ee36a3e4366b6be55db68604e6620e8833fa55666dbb  ./tests/offline-reliability-check.js
 44253e22f9a502b620016431d3f59d2585253750eb4638034256292c46e9701d  ./tests/offline-safety-snapshot-check.js
 e5e0e8cd7a548b418414487ab5febabade0bd866b11c9d64889a5c83a6b8a90d  ./tests/offline-style-fallback-check.js
 87132f6120cfb2ffd6777a5a27fe4aa3c7d6d57a316ab2c8a225e5fcd50eb677  ./tests/offline-whatsapp-check.js
-d040a2924f52aa16f3bb1d4711ee0846ed0c1b8ca73f50dd1b1dbe4d37f3133c  ./tests/owner-upgrade-consistency-check.js
+43d790593949615ac475648b80c44cadeb9f7d473eac389d1815fad166842233  ./tests/owner-upgrade-consistency-check.js
 c9855fb584e2db2544a03fecfef43e0030f23720faa05d38cba4ab25c39d495e  ./tests/parent-audio-stage4-check.js
 a82d3906e1de69c4e6398df520c07ad0bd57db7f125f8df770b6fafe1f0e10e1  ./tests/placement-center-1191-check.js
 3a1473699a71feeb33ab9b19ef02d211e938e235c6bba5bf7b8f6b7986db031f  ./tests/platform-design-system-check.js
