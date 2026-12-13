@@ -139,7 +139,9 @@
     await refresh();
   }
   async function refresh(){
-    const sh=current();if(!sh)return;
+    const sh=current();
+    paint();paintSheetList();
+    if(!sh)return;
     try{job=await ask('AUDIO_STATUS',{reciter:sh.id});}catch(_){job=null;}
     paint();paintSurahRows();paintSheetList();
   }
