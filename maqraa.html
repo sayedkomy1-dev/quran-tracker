@@ -51,6 +51,7 @@
       <b>ورد اليوم</b>
       <span id="gcWirdText">—</span>
       <em id="gcWirdSub"></em>
+      <em id="gcWirdReminder" hidden></em>
     </div>
     <div class="gc-wird-actions">
       <button type="button" id="gcWirdOpen">افتح الورد</button>
@@ -161,6 +162,7 @@
         <select id="gcSpeed"><option value="0.75">بطيء ٠٫٧٥×</option><option value="0.85">٠٫٨٥×</option><option value="1" selected>عادي ١×</option><option value="1.15">١٫١٥×</option><option value="1.25">سريع ١٫٢٥×</option></select>
       </div>
       <div class="gc-opt-row"><span>ورد يومي</span><button type="button" class="gc-pill" id="gcWirdSetup">إعداد</button></div>
+      <div class="gc-opt-row"><span>وقت التذكير</span><button type="button" class="gc-pill" id="gcReminderOpen"><span id="gcReminderLabel">غير مضبوط</span></button></div>
       <div class="gc-opt-row" data-adv="1"><span>البحث في المصحف</span><button type="button" class="gc-pill" id="gcSearchOpen">ابحث</button></div>
       <div class="gc-opt-row"><span>التلاوات على الجهاز</span><button type="button" class="gc-pill" id="gcOffline">تحميل</button></div>
       <div class="gc-opt-row" data-adv="1"><span>جودة الصوت</span><div class="gc-pills" id="gcAudioQuality"><button type="button" data-aq="full" class="on" aria-pressed="true">كاملة</button><button type="button" data-aq="light" aria-pressed="false">أخف</button></div></div>
@@ -245,6 +247,21 @@
       <div class="gc-khatma-add"><input id="gcKhatmaName" type="text" placeholder="اسم المشارك" autocomplete="off"><button type="button" id="gcKhatmaAdd">أضف</button></div>
       <div id="gcKhatmaBody"></div>
       <p class="gc-note">الختمة محفوظة على هذا الجهاز فقط، بلا حساب ولا شبكة.</p>
+    </div>
+  </div>
+</div>
+<div class="gc-sheet" id="gcSheetReminder" role="dialog" aria-modal="true" aria-label="وقت التذكير" aria-hidden="true">
+  <div class="gc-sheet-back" data-gc-reminder-close></div>
+  <div class="gc-sheet-card">
+    <div class="gc-sheet-head"><b>وقت التذكير بالورد</b><button type="button" data-gc-reminder-close>تم</button></div>
+    <div class="gc-sheet-body">
+      <p class="gc-note">اختر الوقت الذي تحب أن يذكّرك فيه وردك. مقترح جاهز، وتقدر تغيّره في أي وقت.</p>
+      <div class="gc-wird-field"><label for="gcReminderTime">الوقت</label><input id="gcReminderTime" type="time" value="20:00"></div>
+      <div class="gc-wird-btns">
+        <button type="button" id="gcReminderSave">ذكّرني</button>
+        <button type="button" id="gcReminderLater">بعدين</button>
+      </div>
+      <p class="gc-note">التنبيه نفسه يطلقه التطبيق؛ الصفحة لا تنبّه وهي مغلقة.</p>
     </div>
   </div>
 </div>
@@ -376,6 +393,7 @@
 <script src="js/features/maqraa-kids-mode.js?v=kids2"></script>
 <script src="js/features/maqraa-share-image.js?v=share2"></script>
 <script src="js/features/maqraa-group-khatma.js?v=khatma2"></script>
+<script src="js/features/maqraa-reminder-time.js?v=rem1"></script>
 <script src="js/features/install-app.js?v=install-app1"></script>
 <script src="js/features/offline-recitation.js?v=offline-audio1"></script>
 <script src="js/features/sw-update-boot.js?v=apk1"></script>
