@@ -14,7 +14,7 @@ const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
 // New reader-only shell must not overwrite an already-installed offline release.
-const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-apk4' + '-hifz1';
+const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-apk4' + '-hifz1' + '-hifz2';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
 const APP_VERSION = '11.12.1-beta.50';
@@ -40,9 +40,9 @@ const CRITICAL_FRESH_SHELL = [
   './maqraa.html',
   './css/platform/guest-chooser.css?v=gp-chooser3',
   './js/features/guest-chooser.js?v=gp-chooser4-hifz1',
-  './css/platform/maqraa-hifz.css?v=hifz1',
-  './js/features/memorised-log.js?v=hifz1',
-  './js/features/maqraa-hifz.js?v=hifz1',
+  './css/platform/maqraa-hifz.css?v=hifz2',
+  './js/features/memorised-log.js?v=hifz2',
+  './js/features/maqraa-hifz.js?v=hifz2',
   './css/platform/install-app.css?v=install-app1',
   './js/features/install-app.js?v=install-app1',
   './js/features/offline-recitation.js?v=offline-audio1',
@@ -258,9 +258,9 @@ const APP_SHELL = [
   './maqraa.html',
   './css/platform/guest-chooser.css?v=gp-chooser3',
   './js/features/guest-chooser.js?v=gp-chooser4-hifz1',
-  './css/platform/maqraa-hifz.css?v=hifz1',
-  './js/features/memorised-log.js?v=hifz1',
-  './js/features/maqraa-hifz.js?v=hifz1',
+  './css/platform/maqraa-hifz.css?v=hifz2',
+  './js/features/memorised-log.js?v=hifz2',
+  './js/features/maqraa-hifz.js?v=hifz2',
   './css/platform/install-app.css?v=install-app1',
   './js/features/install-app.js?v=install-app1',
   './js/features/offline-recitation.js?v=offline-audio1',
@@ -438,9 +438,9 @@ const CORE_SHELL = [
   './maqraa.html',
   './css/platform/guest-chooser.css?v=gp-chooser3',
   './js/features/guest-chooser.js?v=gp-chooser4-hifz1',
-  './css/platform/maqraa-hifz.css?v=hifz1',
-  './js/features/memorised-log.js?v=hifz1',
-  './js/features/maqraa-hifz.js?v=hifz1',
+  './css/platform/maqraa-hifz.css?v=hifz2',
+  './js/features/memorised-log.js?v=hifz2',
+  './js/features/maqraa-hifz.js?v=hifz2',
   './css/platform/install-app.css?v=install-app1',
   './js/features/install-app.js?v=install-app1',
   './js/features/offline-recitation.js?v=offline-audio1',
