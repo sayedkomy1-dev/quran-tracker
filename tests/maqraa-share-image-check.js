@@ -16,7 +16,7 @@ ok(/getComputedStyle\(n\)\.fontFamily/.test(src),'يستخدم خط المصحف
 ok(/﴿/.test(src),'رقم الآية داخل ﴿﴾ كما في المصحف');
 ok(/تعذّر تجهيز الصورة/.test(src),'عند التعذّر يقولها بجملة');
 ok(sw.includes("'./js/features/maqraa-share-image.js?v=share2'"),'داخل قشرة العامل');
-ok(sw.includes("'-kids2' + '-share1' + '-share2' + '-khatma1' + '-khatma2';"),'جيل الكاش تغيّر');
+ok(sw.includes("'-kids2' + '-share1' + '-share2' + '-khatma1' + '-khatma2' + '-rem1';"),'جيل الكاش تغيّر');
 
 // behaviour: canvas 1080x1350 and a real blob
 const els={};
