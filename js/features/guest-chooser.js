@@ -318,7 +318,9 @@
     if(!stopBar)return;
     const reader=$('guardianTahfeez');
     const a=$('tahfeezAudio');
-    const on=reader&&!reader.hasAttribute('hidden')&&a&&a.src&&!a.paused;
+    const st=($('tahfeezPlaybackState')||{}).textContent||'';
+    const idle=st==='جاهز'||st==='اكتمل التشغيل'||st==='';
+    const on=reader&&!reader.hasAttribute('hidden')&&a&&a.src&&!idle;
     stopBar.classList.toggle('on',!!on);
   },700);
     g.addEventListener('wlq:guest-position',()=>{paintContinue();paintAyahs();});
