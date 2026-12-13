@@ -1,0 +1,13 @@
+/* شريط تثبيت التطبيق — يظهر لزوّار الهاتف فقط، ويختفي لمن ثبّت */
+.gc-install{display:none}
+.gc-install.on{display:flex;align-items:center;gap:10px;border:1px solid #cfdcc9;background:#fbfaf3;border-radius:14px;padding:9px 11px;margin:2px 0 10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.gc-install-go{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;background:var(--gc-green,#145a3a);color:#fff;font:800 14px Tahoma,Arial,sans-serif;padding:11px 14px;cursor:pointer;flex:1;justify-content:center}
+.gc-install-note{display:flex;align-items:flex-start;gap:8px;flex:1;font:700 12.5px/1.75 Tahoma,Arial,sans-serif;color:#3c4a3f}
+.gc-install-note b{color:var(--gc-green,#145a3a);font-weight:800}
+.gc-install-note svg{flex:none;margin-top:3px;color:var(--gc-green,#145a3a)}
+.gc-install-x{flex:none;width:30px;height:30px;display:grid;place-items:center;border:1px solid #d8e0d4;background:#fff;color:#7a8a7d;border-radius:999px;cursor:pointer}
+html[data-portal-theme="dark"] .gc-install.on{background:#0d2117;border-color:#25462f;box-shadow:none}
+html[data-portal-theme="dark"] .gc-install-note{color:#cfe0d4}
+html[data-portal-theme="dark"] .gc-install-note b,html[data-portal-theme="dark"] .gc-install-note svg{color:#8fd6ae}
+html[data-portal-theme="dark"] .gc-install-x{background:#12301f;border-color:#2a5137;color:#9db8a7}
+@media (display-mode: standalone),(display-mode: minimal-ui),(display-mode: fullscreen){.gc-install{display:none!important}}
