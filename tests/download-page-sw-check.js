@@ -14,6 +14,6 @@ const boot=fs.readFileSync(path.join(__dirname,'..','js/features/sw-update-boot.
 ok(/SKIP_WAITING/.test(boot)&&/controllerchange/.test(boot)&&/location\.reload/.test(boot),'التحديث يُطبَّق عند التشغيل التالي من الصفحة');
 ok(!/await self\.skipWaiting\(\)/.test(sw),'ولا تفعيل صامت داخل عامل الخدمة أثناء الجلسة');
 ok(/sw-update-boot\.js\?v=apk1/.test(fs.readFileSync(path.join(__dirname,'..','maqraa.html'),'utf8')),'الملف مربوط بالصفحة');
-ok(sw.includes("-apk1"),'جيل الكاش تغيّر');
+ok(sw.includes("-apk4"),'جيل الكاش تغيّر');
 if(fails){console.error('download-page-sw: '+fails+' فشل');process.exit(1);}
 console.log('PASS download-page-sw: /download/ من الشبكة دائمًا، والتحديث يُطبَّق عند التشغيل التالي');
