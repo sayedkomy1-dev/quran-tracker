@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="guest-practice.css?v=11.7.4.1">
 <link rel="stylesheet" href="css/platform/guest-chooser.css?v=gp-chooser3">
 <link rel="stylesheet" href="css/platform/maqraa-hifz.css?v=hifz2">
+<link rel="stylesheet" href="css/platform/maqraa-wird.css?v=wird1">
 <link rel="stylesheet" href="css/platform/install-app.css?v=install-app1">
 <link rel="stylesheet" href="css/platform/public-experience.css?v=11.12.1-beta.27">
 <link rel="stylesheet" href="css/platform/portal-design-bridge.css?v=11.12.1-beta.27-design-bridge1">
@@ -38,6 +39,18 @@
   <section id="gcContinue" class="gc-continue" hidden>
     <div><b>كمّل من حيث وقفت</b><span id="gcContinueText">—</span><em id="gcContinueSub"></em></div>
     <button type="button" id="gcContinueBtn">كمّل الآن</button>
+  </section>
+
+  <section id="gcWird" class="gc-wird" hidden>
+    <div class="gc-wird-main">
+      <b>ورد اليوم</b>
+      <span id="gcWirdText">—</span>
+      <em id="gcWirdSub"></em>
+    </div>
+    <div class="gc-wird-actions">
+      <button type="button" id="gcWirdOpen">افتح الورد</button>
+      <button type="button" id="gcWirdTick">سمعت آية ✓</button>
+    </div>
   </section>
 
   <div id="gcOffline" class="gc-offline" hidden></div>
@@ -142,6 +155,7 @@
       <div class="gc-opt-row"><span>السرعة</span>
         <select id="gcSpeed"><option value="0.75">بطيء ٠٫٧٥×</option><option value="0.85">٠٫٨٥×</option><option value="1" selected>عادي ١×</option><option value="1.15">١٫١٥×</option><option value="1.25">سريع ١٫٢٥×</option></select>
       </div>
+      <div class="gc-opt-row"><span>ورد يومي</span><button type="button" class="gc-pill" id="gcWirdSetup">إعداد</button></div>
       <div class="gc-opt-row"><span>التلاوات على الجهاز</span><button type="button" class="gc-pill" id="gcOffline">تحميل</button></div>
       <div class="gc-opt-row"><span>حجم الخط</span><div class="gc-pills gc-pills-3" id="gcOptFont"><button type="button" data-gc-font="sm">صغير</button><button type="button" data-gc-font="md" class="on">متوسط</button><button type="button" data-gc-font="lg">كبير</button></div></div>
       <div class="gc-opt-row"><span>الوضع الليلي</span><button type="button" class="gc-switch" id="gcOptNight" role="switch" aria-checked="false"><span></span></button></div>
@@ -151,6 +165,27 @@
         <input id="gcRepeat" type="number" inputmode="numeric" min="1" max="30" value="1">
       </div>
       <p class="gc-note">هذه إعدادات فقط. الزرّان «استمع» و«احفظ» يعملان بدون فتحها.</p>
+    </div>
+  </div>
+</div>
+
+
+<div class="gc-sheet" id="gcSheetWird" role="dialog" aria-modal="true" aria-label="الورد اليومي" aria-hidden="true">
+  <div class="gc-sheet-back" data-gc-wird-close></div>
+  <div class="gc-sheet-card">
+    <div class="gc-sheet-head"><b>وردك اليومي</b><button type="button" data-gc-wird-close>تم</button></div>
+    <div class="gc-sheet-body">
+      <div class="gc-wird-field"><label for="gcWirdSurah">السورة</label><select id="gcWirdSurah"></select></div>
+      <div class="gc-wird-field"><label for="gcWirdFrom">أبدأ من الآية</label><input id="gcWirdFrom" type="number" inputmode="numeric" min="1" value="1"></div>
+      <div class="gc-wird-field"><label for="gcWirdPerDay">مقدار كل يوم</label>
+        <select id="gcWirdPerDay"><option value="1">آية واحدة</option><option value="3" selected>٣ آيات</option><option value="5">٥ آيات</option><option value="10">١٠ آيات</option></select>
+      </div>
+      <p class="gc-wird-streak" id="gcWirdStreak">لم تحدد وردًا بعد</p>
+      <div class="gc-wird-btns">
+        <button type="button" id="gcWirdSave">احفظ الورد</button>
+        <button type="button" id="gcWirdClear">مسح الورد</button>
+      </div>
+      <p class="gc-note">الورد محفوظ على هذا الجهاز فقط، بلا حساب. التذكير عندما يكون التطبيق مغلقًا يحتاج نسخة التطبيق القادمة.</p>
     </div>
   </div>
 </div>
@@ -275,6 +310,7 @@
 <script src="js/features/guest-chooser.js?v=gp-chooser4-hifz1"></script>
 <script src="js/features/memorised-log.js?v=hifz2"></script>
 <script src="js/features/maqraa-hifz.js?v=hifz2"></script>
+<script src="js/features/maqraa-wird.js?v=wird1"></script>
 <script src="js/features/install-app.js?v=install-app1"></script>
 <script src="js/features/offline-recitation.js?v=offline-audio1"></script>
 <script src="js/features/sw-update-boot.js?v=apk1"></script>
