@@ -45,18 +45,29 @@
     }).join('');
     setStatus(`${ar(results.length)} نتيجة${results.length>=20?' (أول ٢٠)':''}`,'ok');
   }
+
+  async function searchRemote(q){
+    const enc=encodeURIComponent(q);
+    try{
+      const res=await fetch(`${API}?q=${enc}&size=20&page=1`,{headers:{Accept:'application/json'},cache:'no-store'});
+      if(!res.ok)throw Error('HTTP '+res.status);
+      const data=await res.json();
+      const rows=(data?.search?.results||[]).map(r=>({key:r.verse_key,text:r.text}));
+      if(rows.length)return rows;
+    }catch(_){}
+    const res2=await fetch(`https://api.alquran.cloud/v1/search/${enc}/all/quran-uthmani`);
+    if(!res2.ok)throw Error('HTTP '+res2.status);
+    const d2=await res2.json();
+    return (d2?.data?.matches||[]).slice(0,20).map(m=>({key:`${m.surah?.number}:${m.numberInSurah}`,text:m.text}));
+  }
   async function run(){
     const input=$('gcSearchInput'),q=String(input?.value||'').trim();
     if(clean(q).length<2){setStatus('اكتب كلمتين على الأقل للبحث في المصحف كله','warn');$('gcSearchList').innerHTML='';return;}
     const my=++request;lastQuery=q;
     setStatus('جارٍ البحث…','busy');$('gcSearchList').innerHTML='';
     try{
-      const url=`${API}?q=${encodeURIComponent(q)}&size=20&page=1&language=ar`;
-      const res=await fetch(url,{headers:{Accept:'application/json'}});
-      if(!res.ok)throw Error('HTTP '+res.status);
-      const data=await res.json();
+      const rows=await searchRemote(q);
       if(my!==request)return;
-      const rows=(data?.search?.results||[]).map(r=>({key:r.verse_key,text:r.text}));
       lastResults=rows;
       render(rows,q);
     }catch(_){
