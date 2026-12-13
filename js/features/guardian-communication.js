@@ -14,6 +14,7 @@
   const STORE_KEY='wlq-broadcast-v1';
   const STORE_TTL=48*60*60*1000;
   let doneIds=new Set();
+  let batchStartedAt='';
   const arNum=n=>{try{return Number(n).toLocaleString('ar-EG');}catch(_){return String(n);}};
   function storeLoad(){
     try{
@@ -33,6 +34,7 @@
         done:[...doneIds],
         mode:GC.mode,
         text:$('broadcastText')?.value||'',
+        startedAt:batchStartedAt||new Date().toISOString(),
         savedAt:Date.now()
       }));
     }catch(_){}
@@ -50,14 +52,18 @@
       return;
     }
     const left=total-done;
-    p.innerHTML=`<div class="guardian-queue-head"><strong>تم ${arNum(done)} من ${arNum(total)}</strong><span>التالي: ${safe(next.name)}</span></div>`
+    const started=batchStartedAt?new Date(batchStartedAt):null;
+    const dayLabel=started?started.toLocaleDateString('ar-EG',{day:'numeric',month:'long'}):'';
+    const isToday=started?(started.toDateString()===new Date().toDateString()):true;
+    p.innerHTML=`<div class="guardian-queue-head"><strong>تم ${arNum(done)} من ${arNum(total)}</strong><span>${dayLabel?('قائمة '+dayLabel):''} · التالي: ${safe(next.name)}</span></div>`
       +`<div class="guardian-progress-track"><i style="width:${Math.round(done/total*100)}%"></i></div>`
       +`<p>${left?'بعد إرسال الرسالة في واتساب ارجع واضغط «التالي».':'وصلت لآخر واحد في القائمة.'}</p>`
+      +`${isToday?'':`<p style="color:#fbbf24;font-weight:600">⚠️ القائمة دي من ${dayLabel}، لو مش هي المقصودة الغيها وابدأ من جديد.</p>`}`
       +`<button class="btn btn-wa btn-sm" onclick="sendNextBroadcast()">فتح الرسالة التالية ←</button>`
       +` <button class="btn btn-out btn-sm" onclick="cancelBroadcastQueue()">إلغاء القائمة</button>`;
   }
   function cancelBroadcastQueue(){
-    storeClear();broadcastQueue=[];broadcastQueueIndex=0;
+    storeClear();broadcastQueue=[];broadcastQueueIndex=0;batchStartedAt='';
     const p=$('broadcastProgress');if(p){p.style.display='none';p.innerHTML='';}
     if(typeof toast==='function')toast('اتلغت القائمة','info');
   }
@@ -256,6 +262,7 @@
         broadcastQueue=rows;
         broadcastQueueIndex=Math.max(0,Math.min(Number(saved.index)||0,rows.length));
         doneIds=new Set(saved.done||[]);
+        batchStartedAt=saved.startedAt||new Date(Number(saved.savedAt)||Date.now()).toISOString();
         broadcastSelected=new Set(rows.map(s=>s.id));
         if($('broadcastText')&&typeof saved.text==='string'&&saved.text)$('broadcastText').value=saved.text;
         setGuardianMode(GC.mode);
@@ -282,7 +289,7 @@
     refreshValidation();
     if(!GC.valid.length){toast(GC.invalid.length?'راجع أرقام واتساب المحددة أولاً':'حدد ولي أمر واحدًا على الأقل','error');return;}
     storeClear();
-    broadcastQueue=[...GC.valid];broadcastQueueIndex=0;doneIds=new Set();
+    broadcastQueue=[...GC.valid];broadcastQueueIndex=0;doneIds=new Set();batchStartedAt=new Date().toISOString();
     storeSave();
     if(GC.invalid.length)toast(`سيتم تجاهل ${GC.invalid.length} رقم غير صالح`,'error');
     sendNextBroadcast();
