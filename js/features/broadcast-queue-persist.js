@@ -9,6 +9,12 @@
   const $=id=>doc.getElementById(id);
   let applying=false;
 
+  /* الهواتف تتناقل بين المحفظين: القائمة محفوظة باسم صاحبها، ولا تُستأنف لحساب آخر. */
+  function identity(){
+    try{const a=g.WeLiveQuranAuth&&g.WeLiveQuranAuth.getAccess?g.WeLiveQuranAuth.getAccess():null;const u=a&&a.user;if(u)return String(u.email||u.id||'');}catch(_){}
+    try{if(typeof settings!=='undefined'&&settings&&settings.name)return 'teacher:'+String(settings.name)+'|'+String(settings.circle||'');}catch(_){}
+    return '';
+  }
   function read(){
     try{const raw=JSON.parse(g.sessionStorage.getItem(KEY)||'null');return raw&&typeof raw==='object'?raw:null;}catch(_){return null;}
   }
@@ -21,7 +27,7 @@
         index:Number(g.broadcastQueueIndex)||0,
         text:($('broadcastText')||{}).value||'',
         preset:($('broadcastPreset')||{}).value||'general',
-        at:Date.now()
+        owner:identity(),at:Date.now()
       }));
     }catch(_){}
   }
@@ -38,6 +44,8 @@
   function restore(){
     const s=read();
     if(!pending(s))return false;
+    const me=identity();
+    if(s.owner&&me&&s.owner!==me){clear();return false;}   // حساب آخر على نفس الجهاز
     const list=studentList();
     const ids=new Set((s.selected||[]).map(String));
     applying=true;
@@ -67,6 +75,7 @@
   let installed=false,pendingRestore=false;
   function install(){
     if(installed)return;installed=true;
+    hookSignOut();
     const m=$('broadcastModal');
     try{g.setInterval(()=>{if(modalOpen()&&!pendingRestore)save();},1200);}catch(_){}
     if(m&&g.MutationObserver){
@@ -75,6 +84,14 @@
         else{clear();}
       }).observe(m,{attributes:true,attributeFilter:['class']});
     }
+  }
+  function hookSignOut(){
+    const A=g.WeLiveQuranAuth;
+    if(!A||typeof A.signOut!=='function'||A.signOut.__wlqClear)return;
+    const original=A.signOut;
+    const wrapped=function(){clear();return original.apply(this,arguments);};
+    wrapped.__wlqClear=true;
+    try{A.signOut=wrapped;}catch(_){}
   }
   function installWhenReady(){
     if($('broadcastModal')){install();return true;}
