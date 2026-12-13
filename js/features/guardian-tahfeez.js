@@ -152,12 +152,14 @@
     if(!force){const cached=await textFromCache(ch);if(cached)return cached;}
     if(state.fetchController)state.fetchController.abort();state.fetchController=new AbortController();
     const sig=state.fetchController.signal;
-    const endpoints=[`https://api.quran.com/api/v4/quran/verses/qpc_hafs?chapter_number=${ch}`,`https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=${ch}`];
+    const endpoints=[`https://api.quran.com/api/v4/quran/verses/qpc_hafs?chapter_number=${ch}`,`https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=${ch}`,`https://api.alquran.cloud/v1/surah/${ch}/quran-uthmani`];
     let last;
     for(const url of endpoints){
       try{
         const res=await fetch(url,{signal:sig,headers:{Accept:'application/json'},cache:'no-store'});if(!res.ok)throw new Error(`HTTP ${res.status}`);
-        const d=await res.json(),rows=Array.isArray(d.verses)?d.verses:[];
+        const d=await res.json();
+        if(Array.isArray(d?.data?.ayahs)){const arr=d.data.ayahs.map((v,i)=>({ayah:Number(v.numberInSurah||i+1),text:v.text||''})).filter(v=>v.ayah&&v.text);if(arr.length){await saveTextCache(ch,arr);return arr;}throw new Error('EMPTY_SURAH');}
+        const rows=Array.isArray(d.verses)?d.verses:[];
         const arr=rows.map((v,i)=>({ayah:Number(v.verse_key?.split(':')[1]||v.verse_number||i+1),text:v.text_qpc_hafs||v.text_uthmani||v.text||''})).filter(v=>v.ayah&&v.text);
         if(arr.length){await saveTextCache(ch,arr);return arr;}
       }catch(e){last=e;if(e?.name==='AbortError')throw e;}
@@ -167,14 +169,14 @@
   async function fetchTextPackChapter(ch){
     const cached=await textFromCache(ch);if(cached)return cached;
     const controller=state.textPackController||new AbortController(),sig=controller.signal;
-    const endpoints=[`https://api.quran.com/api/v4/quran/verses/qpc_hafs?chapter_number=${ch}`,`https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=${ch}`];let last;
-    for(const url of endpoints){try{const res=await fetch(url,{signal:sig,headers:{Accept:'application/json'},cache:'no-store'});if(!res.ok)throw new Error(`HTTP ${res.status}`);const data=await res.json(),rows=Array.isArray(data.verses)?data.verses:[],arr=rows.map((v,i)=>({ayah:Number(v.verse_key?.split(':')[1]||v.verse_number||i+1),text:v.text_qpc_hafs||v.text_uthmani||v.text||''})).filter(v=>v.ayah&&v.text);if(arr.length){await saveTextCache(ch,arr);return arr;}}catch(e){last=e;if(e?.name==='AbortError')throw e;}}
+    const endpoints=[`https://api.quran.com/api/v4/quran/verses/qpc_hafs?chapter_number=${ch}`,`https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=${ch}`,`https://api.alquran.cloud/v1/surah/${ch}/quran-uthmani`];let last;
+    for(const url of endpoints){try{const res=await fetch(url,{signal:sig,headers:{Accept:'application/json'},cache:'no-store'});if(!res.ok)throw new Error(`HTTP ${res.status}`);const data=await res.json();if(Array.isArray(data?.data?.ayahs)){const a2=data.data.ayahs.map((v,i)=>({ayah:Number(v.numberInSurah||i+1),text:v.text||''})).filter(v=>v.ayah&&v.text);if(a2.length){await saveTextCache(ch,a2);return a2;}}const rows=Array.isArray(data.verses)?data.verses:[],arr=rows.map((v,i)=>({ayah:Number(v.verse_key?.split(':')[1]||v.verse_number||i+1),text:v.text_qpc_hafs||v.text_uthmani||v.text||''})).filter(v=>v.ayah&&v.text);if(arr.length){await saveTextCache(ch,arr);return arr;}}catch(e){last=e;if(e?.name==='AbortError')throw e;}}
     throw last||new Error('Quran text unavailable');
   }
   async function loadText(force=false){
     const r=currentRange(),request=++state.textRequest;state.fetchController?.abort();if(!force&&state.textChapter===r.chapter&&state.verses.length){state.selectedAyah=clamp(state.selectedAyah,r.from,r.to,r.from);updateLabels();renderText();return;}if(state.textChapter!==r.chapter){state.verses=[];state.textChapter=0;updateFocus();}updateLabels();const el=$('tahfeezText');el.innerHTML='<div class="tahfeez-loading"><i></i><span>جارٍ تحميل النص العثماني…</span></div>';
     try{const verses=await fetchText(r.chapter,force);if(request!==state.textRequest||currentChapter()!==r.chapter)return;state.verses=verses;state.textChapter=r.chapter;renderKey='';if(state.selectedAyah<r.from||state.selectedAyah>r.to)state.selectedAyah=r.from;renderText();}
-    catch(e){if(e?.name==='AbortError'||request!==state.textRequest||currentChapter()!==r.chapter)return;const cached=await textFromCache(r.chapter);if(cached){state.verses=cached;state.textChapter=r.chapter;renderKey='';renderText();return;}state.verses=[];state.textChapter=0;updateFocus();el.innerHTML='<div class="tahfeez-empty"><b>تعذر تحميل النص الآن</b><span>يمكن تشغيل الصوت إذا كان محفوظًا على الجهاز، أو المحاولة عند توفر الإنترنت.</span></div>';}
+    catch(e){if(e?.name==='AbortError'||request!==state.textRequest||currentChapter()!==r.chapter)return;const cached=await textFromCache(r.chapter);if(cached){state.verses=cached;state.textChapter=r.chapter;renderKey='';renderText();return;}state.verses=[];state.textChapter=0;updateFocus();el.innerHTML='<div class="tahfeez-empty"><b>تعذر تحميل نص الآيات الآن</b><span>اضغط «↻ تحديث النص» مرة أخرى، وإن تكرر فافتح «الاستماع دون إنترنت» في الإعدادات ونزّل نص المصحف كاملًا ليعمل دون شبكة.</span></div>';}
   }
   function renderText(){
     const r=currentRange(),bounds=repeatBounds(),rows=state.verses.filter(v=>v.ayah>=r.from&&v.ayah<=r.to),el=$('tahfeezText');if(!el)return;
