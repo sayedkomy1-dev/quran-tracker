@@ -120,6 +120,9 @@
   }
   function bind(){
     if(doc.documentElement.dataset.maqraa!=='1')return;
+    /* القارئ شاشة كاملة بطبقة ١٠٠٠٠، فالورقة تحتاج أن تعلوها وإلا فُتحت خلفه. */
+    const sheet=$('gcSheetShare');
+    if(sheet)sheet.style.zIndex='10050';
     $('tahfeezShareImage')?.addEventListener('click',showPreview);
     $('gcShareDo')?.addEventListener('click',share);
     $('gcShareSave')?.addEventListener('click',save);
