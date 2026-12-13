@@ -49,7 +49,7 @@
         const on=m.done.includes(p);
         return `<button type="button" class="gc-khatma-chip${on?' on':''}" data-m="${i}" data-p="${p}" aria-pressed="${on}">${ar(p)}</button>`;
       }).join('');
-      return `<div class="gc-mem-group"><div class="gc-mem-head"><b>${m.name}</b><span>الجزء ${ar(s.from)}${s.to>s.from?'–'+ar(s.to):''}</span></div><div class="gc-khatma-chips">${chips}</div></div>`;
+      return `<div class="gc-mem-group"><div class="gc-mem-head"><b>${m.name}</b><span>${s.to>s.from?`الأجزاء ${ar(s.from)} إلى ${ar(s.to)}`:`الجزء ${ar(s.from)}`}</span></div><div class="gc-khatma-chips">${chips}</div></div>`;
     }).join('');
     body.innerHTML=head+rows;
   }
