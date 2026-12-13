@@ -420,7 +420,7 @@ e45010cb3b6252d270dd55680fc00b9cadb008667d5e499563914874166eb983  ./css/platform
 abdfc9e4277df9348ffed8d75fc927ce1f06d1ac52e4c351db6d9a016b0b498c  ./css/platform/components.css
 d23604ccf75c983695515c78f96135ea67daea5eb7a92ccb3085171ee80393b0  ./css/platform/design-bridge.css
 ba60215f55de997ad51f6e97a36fe9236245c890454b40ae555ac127a1c18d0e  ./css/platform/guardian-entry.css
-ff2823d963bbdfd9147419057dfdd2318630c54cc3143639dc0406020940c1d1  ./css/platform/guest-chooser.css
+e3ee55f1eb8ebfba24b3e95974f684e420f7e9e752f8feaaf110ec594af2cc1c  ./css/platform/guest-chooser.css
 d7f2684e5a088b26bab163f8cb469e728c3284dcd53bb73bd9d6eff9e5e49530  ./css/platform/install-app.css
 64b6255e554a1ebe320c738cb89af4683c77be86ee5877e3e58b9c16c88e0ac6  ./css/platform/legacy-features.css
 8e9223ac5b686059552910eb2e91033a01168c16382f8470bddfc686aafa81b9  ./css/platform/mushaf-entry-unifier.css
@@ -547,7 +547,7 @@ c5c64ad9896298a3816d20e73ba561ed226bf6dbedc46ba631edca5a5c64166f  ./js/features/
 8557b29bad11dc14c5b7c5659977c215ab75407e79f417a4a848d2a5e7508c26  ./js/features/mushaf-entry-unifier.js
 816fc93eac009616bd8d467977c693efac9b1d42f35ed87accc4b54a289c69de  ./js/features/mushaf-offline.js
 eddc9c60bde98464cf10eabf59e57a7e1c34c23de99dc6a93454cfb4ddea4ae9  ./js/features/offline-audio-library.js
-4329b6c32d20df87519d77c38d786a5c4b8bdc1cf288a60b6742372c151b1ac0  ./js/features/offline-recitation.js
+b80123dbbe88f7abd52174255ad749d688a5dbee4ae3b876a8c9ab620d4a89a9  ./js/features/offline-recitation.js
 d5f9447027677ea3c230c991f9968ca75f74fb6226f6ddcfe4886e8818a38758  ./js/features/placement-center-1191.js
 79254d6f8583638540b106150a3afc4cb5163f1fe241cf75f83660d35fceca4c  ./js/features/platform-ux.js
 1f557e4231a5c0be8807c49451056258e52245bceb962e196cc700f68e131346  ./js/features/platform-workflow.js
@@ -592,7 +592,7 @@ a29eff5aee0d11a9e536f63bbd79bebfbf23de8154cc1be4b95304dabc8626db  ./js/features/
 ca76b47aca5c2b391895e4396b5f7a24aad0c6d4cc208b8476cbc52882792ca4  ./js/features/v11-ui.js
 56cefa34d2438aad348e6a22e1909b94654e40ea31ab3f173fa848ed891b9bac  ./learning-growth-rc16.css
 8a7f58cb41378856c44ce362b14d6d9b0b80e2b99066bcec3ee17ba201837a32  ./manifest.json
-156c0c99c56f7ae5a6e8706cabf522e9d6415324a91847fad37e36307da36588  ./maqraa.html
+3e23f460ce7373f12a486f0de34e02e61f09ed16a58edb54edfea740b67f5b26  ./maqraa.html
 c42287c90742813c63bcb99043537358f028c2c3313f57eb1f836d9e92b5979d  ./maqraa.webmanifest
 22ab7cde53f2396fadbd6cf9c48aa19b8a1180edf6906c28bb205c15844be934  ./package.json
 006233681e5b9057b512f30a2d188752516a20b1d0c3728d5f463922d2c2e255  ./placement-center-1191.css
