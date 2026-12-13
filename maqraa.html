@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/platform/maqraa-tafsir.css?v=tafsir1">
 <link rel="stylesheet" href="css/platform/maqraa-memorised.css?v=mem1">
 <link rel="stylesheet" href="css/platform/maqraa-kids.css?v=kids2">
+<link rel="stylesheet" href="css/platform/maqraa-khatma.css?v=khatma1">
 <link rel="stylesheet" href="css/platform/install-app.css?v=install-app1">
 <link rel="stylesheet" href="css/platform/public-experience.css?v=11.12.1-beta.27">
 <link rel="stylesheet" href="css/platform/portal-design-bridge.css?v=11.12.1-beta.27-design-bridge1">
@@ -169,6 +170,7 @@
       <div class="gc-opt-row"><span>وضع الأطفال</span><button type="button" class="gc-switch" id="gcKidsToggle" role="switch" aria-checked="false"><span></span></button></div>
       <div class="gc-opt-row" data-adv="1"><span>التفسير تحت الآية</span><button type="button" class="gc-switch" id="gcTafsirToggle" role="switch" aria-checked="false"><span></span></button></div>
       <div class="gc-opt-row" data-adv="1"><span>سجل المحفوظ<span id="gcMemBadge" hidden></span></span><button type="button" class="gc-pill" id="gcMemOpen">اعرض</button></div>
+      <div class="gc-opt-row" data-adv="1"><span>ختمة جماعية</span><button type="button" class="gc-pill" id="gcKhatmaOpen">افتح</button></div>
       <div class="gc-opt-row" data-adv="1"><span>تكرار الآية</span><div class="gc-pills gc-pills-4" id="gcAyahRepeat"><button type="button" data-rep="1" class="on">مرة</button><button type="button" data-rep="3">٣</button><button type="button" data-rep="5">٥</button><button type="button" data-rep="10">١٠</button></div></div>
       <div class="gc-opt-row" data-adv="1"><span>وقفة بين التكرارات</span><div class="gc-pills gc-pills-3" id="gcAyahPause"><button type="button" data-pause="2">ثانيتان</button><button type="button" data-pause="4" class="on">٤ ثوانٍ</button><button type="button" data-pause="6">٦ ثوانٍ</button></div></div>
       <div class="gc-opt-row" data-adv="1"><span>مرات التكرار</span>
@@ -232,6 +234,17 @@
         <button type="button" id="gcShareDo">شارك الصورة</button>
         <button type="button" id="gcShareSave">احفظها</button>
       </div>
+    </div>
+  </div>
+</div>
+<div class="gc-sheet" id="gcSheetKhatma" role="dialog" aria-modal="true" aria-label="ختمة جماعية" aria-hidden="true">
+  <div class="gc-sheet-back" data-gc-khatma-close></div>
+  <div class="gc-sheet-card">
+    <div class="gc-sheet-head"><b>ختمة جماعية</b><button type="button" data-gc-khatma-close>تم</button></div>
+    <div class="gc-sheet-body">
+      <div class="gc-khatma-add"><input id="gcKhatmaName" type="text" placeholder="اسم المشارك" autocomplete="off"><button type="button" id="gcKhatmaAdd">أضف</button></div>
+      <div id="gcKhatmaBody"></div>
+      <p class="gc-note">الختمة محفوظة على هذا الجهاز فقط، بلا حساب ولا شبكة.</p>
     </div>
   </div>
 </div>
@@ -362,6 +375,7 @@
 <script src="js/features/maqraa-audio-quality.js?v=aq1"></script>
 <script src="js/features/maqraa-kids-mode.js?v=kids2"></script>
 <script src="js/features/maqraa-share-image.js?v=share2"></script>
+<script src="js/features/maqraa-group-khatma.js?v=khatma1"></script>
 <script src="js/features/install-app.js?v=install-app1"></script>
 <script src="js/features/offline-recitation.js?v=offline-audio1"></script>
 <script src="js/features/sw-update-boot.js?v=apk1"></script>
