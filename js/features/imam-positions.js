@@ -206,7 +206,7 @@ html[data-portal-theme="dark"][data-maqraa] .ip-ayah{color:#eef4ea}
       <div class="ip-addbar"><button type="button" class="ip-btn" data-ip-add>＋ أضف موضعًا</button></div>
       <div data-ip-form></div>
       ${mine}
-      <p class="ip-note">${total?esc(ar(total)+' '+count(total,'pos'))+' من قائمته، تُقرأ من ملف واحد. ':''}التشغيل آية آية من مشغّل المقرأة بلا قفز على أوقات، والصوت من everyayah. آخر موضع وإضافاتك على جهازك وحده.</p>
+      <p class="ip-note">${total?esc(ar(total)+' '+count(total,'pos'))+' من قائمته، تُقرأ من ملف واحد. ':''}التشغيل آية آية من مشغّل المقرأة بلا قفز على أوقات، والصوت من everyayah. إضافاتك في هذا المتصفح وحده، وليست على حساب: مسح بيانات المتصفح أو فتح المقرأة على جهاز آخر يُفقدها.</p>
     </div>`;
     const c=root.querySelector('[data-ip-continue]');
     if(c)c.addEventListener('click',()=>openPos(last));
@@ -424,5 +424,5 @@ html[data-portal-theme="dark"][data-maqraa] .ip-ayah{color:#eef4ea}
     });
     if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
   }
-  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,validateRange,version:'ip13'};
+  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,validateRange,version:'ip14'};
 })(globalThis);
