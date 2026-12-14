@@ -95,8 +95,8 @@
 .ip-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
 .ip-head h2{margin:0;font-size:1.05rem;color:#0b3128}
 .ip-back{border:1px solid #dbe6dd;background:#fff;border-radius:11px;padding:7px 11px;font:inherit;font-size:12px;font-weight:800;color:#145a3a;cursor:pointer}
-.ip-chip{display:flex;align-items:center;gap:8px;background:#eafaf0;border:1px solid #bfe6cd;color:#0f3a29;border-radius:14px;padding:10px 13px;font-size:12.5px;font-weight:800;margin:0 0 12px;cursor:pointer}
-.ip-chip span{font-weight:600;color:#3d5c4c;font-size:11.5px}
+.ip-chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#eafaf0;border:1px solid #bfe6cd;color:#0f3a29;border-radius:14px;padding:10px 13px;font-size:12.5px;font-weight:800;margin:0 0 12px;cursor:pointer;line-height:1.6}
+.ip-chip span{font-weight:600;color:#3d5c4c;font-size:11.5px;display:block}
 .ip-search{margin:0 0 12px}
 .ip-search input{width:100%;border:1px solid #dbe6dd;border-radius:12px;padding:11px 12px;font:inherit;font-size:13px;background:#fff}
 .ip-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -142,7 +142,7 @@
 
   function renderHome(root){
     const last=STORE.last;
-    const chip=last?`<div class="ip-chip" data-ip-continue>▶ تابع من حيث توقفت<span>${esc(last.title)} · ${esc(surahName(last.surah))}</span></div>`:'';
+    const chip=last?`<div class="ip-chip" data-ip-continue>▶ تابع من حيث توقفت<span>${titleHtml(last.title)} · ${esc(surahName(last.surah))}</span></div>`:'';
     const themes=STORE.themes.map(t=>`<button type="button" class="ip-theme" data-ip-theme="${esc(t.name)}">
         <b>${esc(t.name)}</b><small>${countText(t.count,'pos')}</small><i>${esc(themeHint(t.name))}</i></button>`).join('');
     const mine=STORE.mine.length?`<h3 style="font-size:13px;margin:18px 0 8px;color:#0b3128">إضافاتي (${ar(STORE.mine.length)})</h3>
@@ -327,5 +327,5 @@
     });
     if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
   }
-  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,version:'ip4'};
+  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,version:'ip5'};
 })(globalThis);
