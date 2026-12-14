@@ -24,6 +24,8 @@
   const LAST_KEY='wlq.imamPos.last';
   const MINE_KEY='wlq.imamPos.mine';
   /* بدايات الأجزاء من تقسيم المصحف (api.alquran.cloud/v1/meta) — تُستخدم للتصفية فقط، لا تجميعًا */
+  /* أطوال السور بالآيات (حفص) — من نفس جدول الريبو المستخدم في مكتبة الصوت */
+  const AYAH_COUNTS=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
   const JUZ_STARTS=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
   const STORE={url:DEFAULT_URL,rows:[],themes:[],surahNames:{},meta:{},mine:[],last:null,view:'home',theme:null,pos:null,juzFilter:0};
 
@@ -125,6 +127,7 @@
 .ip-btn.primary{background:#145a3a;color:#fff;border-color:#145a3a}
 .ip-range{font-size:11.5px;color:#617468;margin-top:10px;border-top:1px dashed #dbe6dd;padding-top:8px}
 .ip-note{font-size:11px;color:#617468;margin:8px 0 0;line-height:1.8}
+.ip-addbar{margin:14px 0 0}
 .ip-form{display:flex;flex-direction:column;gap:9px;margin-top:12px;border:1px solid #dbe6dd;border-radius:14px;padding:12px;background:#fbfdfb}
 .ip-form label{font-size:11.5px;color:#617468;display:flex;gap:7px;align-items:center;justify-content:space-between}
 .ip-form input,.ip-form select{border:1px solid #cfd8d2;border-radius:10px;padding:8px 9px;font:inherit;font-size:12.5px;background:#fff;width:110px}
@@ -159,6 +162,8 @@
       <div class="ip-themes">${themes||'<div class="ip-empty">لم تُستورد القائمة بعد.</div>'}</div>
       <div class="ip-filter">تصفية بالجزء <select data-ip-juz><option value="0">كل الأجزاء</option>${JUZ_STARTS.map((_,i)=>`<option value="${i+1}">الجزء ${ar(i+1)}</option>`).join('')}</select><span>مشتقة من تقسيم المصحف، لا من بياناته</span></div>
       <div data-ip-juzres></div>
+      <div class="ip-addbar"><button type="button" class="ip-btn" data-ip-add>＋ أضف موضعًا</button></div>
+      <div data-ip-form></div>
       ${mine}
       <p class="ip-note">${total?esc(ar(total)+' '+count(total,'pos'))+' من قائمته، تُقرأ من ملف واحد. ':''}التشغيل آية آية من مشغّل المقرأة بلا قفز على أوقات، والصوت من everyayah. آخر موضع وإضافاتك على جهازك وحده.</p>
     </div>`;
@@ -169,6 +174,8 @@
     }));
     const inp=root.querySelector('[data-ip-search]');
     if(inp)inp.addEventListener('input',()=>search(inp.value,root.querySelector('[data-ip-results]')));
+    const addBtn=root.querySelector('[data-ip-add]');
+    if(addBtn)addBtn.addEventListener('click',()=>renderAddForm(root.querySelector('[data-ip-form]')));
     const sel=root.querySelector('[data-ip-juz]');
     if(sel)sel.addEventListener('change',()=>juzFilter(Number(sel.value),root.querySelector('[data-ip-juzres]')));
     root.querySelectorAll('[data-ip-open-mine]').forEach(el=>el.addEventListener('click',()=>{
@@ -311,6 +318,46 @@
     if(player.on)playRef(a);else showAyah(a);
   }
 
+  function renderAddForm(host){
+    if(!host)return;
+    if(host.innerHTML){host.innerHTML='';return;}
+    const opts=Object.keys(STORE.surahNames).map(Number).sort((a,b)=>a-b)
+      .map(n=>`<option value="${n}">${ar(n)}. ${esc(STORE.surahNames[String(n)])}</option>`).join('');
+    host.innerHTML=`<div class="ip-form">
+      <label>السورة <select data-add-surah>${opts}</select></label>
+      <label>من الآية <input type="number" min="1" inputmode="numeric" data-add-from></label>
+      <label>إلى الآية <input type="number" min="1" inputmode="numeric" data-add-to></label>
+      <div class="ip-ctl"><button type="button" class="ip-btn primary" data-add-save>أضف إلى مواضعي</button>
+      <button type="button" class="ip-btn" data-add-cancel>إلغاء</button></div>
+      <p class="ip-note" data-add-msg>يُحفظ على جهازك وحده، ويُوسم «من إضافاتي».</p>
+    </div>`;
+    const sel=host.querySelector('[data-add-surah]');
+    const f=host.querySelector('[data-add-from]');
+    const t=host.querySelector('[data-add-to]');
+    const msg=host.querySelector('[data-add-msg]');
+    host.querySelector('[data-add-cancel]').addEventListener('click',()=>{host.innerHTML='';});
+    host.querySelector('[data-add-save]').addEventListener('click',()=>{
+      const surah=Number(sel.value);
+      const from=Number(f.value);
+      const to=Number(t.value);
+      const err=validateRange(surah,from,to);
+      if(err){msg.textContent=err;msg.style.color='#a33a2a';return;}
+      const p={id:'mine-'+Date.now(),title:surahName(surah)+' ('+from+'-'+to+')',surah,from,to,
+               ayat:to-from+1,theme:'',surahName:surahName(surah),mine:true};
+      STORE.mine.unshift(p);saveMine();
+      render();
+    });
+  }
+  function validateRange(surah,from,to){
+    if(!(surah>=1&&surah<=114))return 'اختر السورة أولًا.';
+    if(!(from>=1))return 'اكتب رقم آية البداية.';
+    if(!(to>=1))return 'اكتب رقم آية النهاية.';
+    const max=AYAH_COUNTS[surah-1]||0;
+    if(from>max||to>max)return 'سورة '+surahName(surah)+' فيها '+ar(max)+' آية، فلا يصح رقم أكبر من ذلك.';
+    if(to<from)return 'آخر الآية قبل أولها. اقلب الرقمين أو صحّحهما.';
+    return '';
+  }
+
   async function load(url){
     const res=await fetch(url||STORE.url,{cache:'no-cache'});
     if(!res.ok)throw new Error('HTTP '+res.status);
@@ -330,5 +377,5 @@
     });
     if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
   }
-  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,version:'ip6'};
+  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,validateRange,version:'ip7'};
 })(globalThis);
