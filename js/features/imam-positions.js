@@ -61,7 +61,10 @@
       if(surah>st[0]||(surah===st[0]&&ayah>=st[1]))j=i+1;}
     return j;
   }
-  function rangeText(p){return 'من الآية '+ar(p.from)+' إلى '+ar(p.to)+' · '+countText(p.ayat,'ayah');}
+  function rangeText(p){
+    if(p.from===p.to)return 'الآية '+ar(p.from)+' · آية واحدة';
+    return 'من الآية '+ar(p.from)+' إلى '+ar(p.to)+' · '+countText(p.ayat,'ayah');
+  }
 
   function readStore(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v??def;}catch(_){return def;}}
   function writeStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}
@@ -232,7 +235,7 @@
     root.innerHTML=`<div class="ip-wrap">
       ${headHtml(p.theme||'موضع',true)}
       <div class="ip-player">
-        <div class="ip-meta"><span>${esc(p.title)}</span><span>${esc(p.surahName||surahName(p.surah))}</span></div>
+        <div class="ip-meta"><span>${titleHtml(p.title)}</span><span>${esc(p.surahName||surahName(p.surah))}</span></div>
         <div class="ip-ayah" data-ip-text>…</div>
         <div class="ip-meta"><span data-ip-now>${esc(surahName(p.surah))} ${ar(current||p.from)}</span><span data-ip-state></span></div>
         <div class="ip-ctl">
@@ -327,5 +330,5 @@
     });
     if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
   }
-  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,version:'ip5'};
+  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,version:'ip6'};
 })(globalThis);
