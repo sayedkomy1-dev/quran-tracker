@@ -18,7 +18,7 @@
   /* العنوان حرفيًا كما خزّنه، مع عزل المدى الرقمي حتى لا يقلبه اتجاه النص */
   function titleHtml(t){
     const s=esc(t);
-    return s.replace(/(\((?:\d|[٠-٩])\s*[-–—]\s*(?:\d|[٠-٩])\))/g,'<span dir="ltr" style="unicode-bidi:isolate">$1</span>');
+    return s.replace(/(\([\d٠-٩]+\s*[-–—]\s*[\d٠-٩]+\))/g,'<span dir="ltr" style="unicode-bidi:isolate">$1</span>');
   }
   const DEFAULT_URL='data/imam-positions.json';
   const LAST_KEY='wlq.imamPos.last';
@@ -327,5 +327,5 @@
     });
     if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
   }
-  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,version:'ip3'};
+  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,version:'ip4'};
 })(globalThis);
