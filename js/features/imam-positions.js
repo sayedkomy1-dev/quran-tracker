@@ -27,7 +27,7 @@
   /* أطوال السور بالآيات (حفص) — من نفس جدول الريبو المستخدم في مكتبة الصوت */
   const AYAH_COUNTS=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
   const JUZ_STARTS=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
-  const STORE={url:DEFAULT_URL,rows:[],themes:[],surahNames:{},meta:{},mine:[],last:null,view:'home',theme:null,pos:null,juzFilter:0};
+  const STORE={url:DEFAULT_URL,rows:[],themes:[],surahNames:{},meta:{},mine:[],last:null,view:'home',theme:null,pos:null,juzFilter:0,onPlay:null};
 
   function toRef(v){
     if(v==null)return null;
@@ -140,6 +140,38 @@
 .ip-form{display:flex;flex-direction:column;gap:9px;margin-top:12px;border:1px solid #dbe6dd;border-radius:14px;padding:12px;background:#fbfdfb}
 .ip-form label{font-size:11.5px;color:#617468;display:flex;gap:7px;align-items:center;justify-content:space-between}
 .ip-form input,.ip-form select{border:1px solid #cfd8d2;border-radius:10px;padding:8px 9px;font:inherit;font-size:12.5px;background:#fff;width:110px}
+.ip-h3{font-size:13px;margin:16px 0 8px;color:#0b3128}
+.ip-note.ip-err{color:#a33a2a;font-weight:800}
+html[data-portal-theme="dark"][data-maqraa] .ip-note.ip-err{color:#ffb4a2}
+.gc-ip{margin:8px 0 0;border-top:1px solid #dbe6dd;padding-top:14px}
+/* المقرأة داكنة افتراضيًا: القسم يتبع لون الصفحة ولا يبقى بطاقة بيضاء */
+html[data-portal-theme="dark"][data-maqraa] .ip-wrap{color:#e7f0e8}
+html[data-portal-theme="dark"][data-maqraa] .gc-ip{border-top-color:#22452f}
+html[data-portal-theme="dark"][data-maqraa] .ip-head h2,html[data-portal-theme="dark"][data-maqraa] .ip-h3{color:#cfe9d9}
+html[data-portal-theme="dark"][data-maqraa] .ip-back{background:#12301f;border-color:#25452f;color:#cfe9d9}
+html[data-portal-theme="dark"][data-maqraa] .ip-chip{background:linear-gradient(180deg,#2a2413,#221d10);border-color:#4a3f1f;color:#f4e6bd}
+html[data-portal-theme="dark"][data-maqraa] .ip-chip span{color:#e0c886}
+html[data-portal-theme="dark"][data-maqraa] .ip-search input{background:#0b2117;border-color:#284a34;color:#eaf3ec}
+html[data-portal-theme="dark"][data-maqraa] .ip-theme{background:linear-gradient(160deg,#13291d,#0f2318);border-color:#25452f}
+html[data-portal-theme="dark"][data-maqraa] .ip-theme b{color:#cfe9d9}
+html[data-portal-theme="dark"][data-maqraa] .ip-theme small,html[data-portal-theme="dark"][data-maqraa] .ip-theme i{color:#9fb2a4}
+html[data-portal-theme="dark"][data-maqraa] .ip-row{background:#102b1d;border-color:#22452f}
+html[data-portal-theme="dark"][data-maqraa] .ip-row b{color:#cfe9d9}
+html[data-portal-theme="dark"][data-maqraa] .ip-row small{color:#9fb2a4}
+html[data-portal-theme="dark"][data-maqraa] .ip-s2{color:#b9d2c3}
+html[data-portal-theme="dark"][data-maqraa] .ip-badge{background:#2a2413;border-color:#4a3f1f;color:#e0c886}
+html[data-portal-theme="dark"][data-maqraa] .ip-play{background:#2c7f59}
+html[data-portal-theme="dark"][data-maqraa] .ip-empty{background:#0d2117;border-color:#22452f;color:#9fb2a4}
+html[data-portal-theme="dark"][data-maqraa] .ip-filter select{background:#0d2117;border-color:#22452f;color:#cfe9d9}
+html[data-portal-theme="dark"][data-maqraa] .ip-btn{background:#12301f;border-color:#25452f;color:#cfe9d9}
+html[data-portal-theme="dark"][data-maqraa] .ip-btn.primary{background:#2c7f59;border-color:#2c7f59;color:#fff}
+html[data-portal-theme="dark"][data-maqraa] .ip-form{background:#0d2117;border-color:#22452f}
+html[data-portal-theme="dark"][data-maqraa] .ip-form label{color:#9fb2a4}
+html[data-portal-theme="dark"][data-maqraa] .ip-form input,html[data-portal-theme="dark"][data-maqraa] .ip-form select{background:#0b2117;border-color:#284a34;color:#eaf3ec}
+html[data-portal-theme="dark"][data-maqraa] .ip-note,html[data-portal-theme="dark"][data-maqraa] .ip-range,html[data-portal-theme="dark"][data-maqraa] .ip-meta{color:#8ea697}
+html[data-portal-theme="dark"][data-maqraa] .ip-range{border-top-color:#22452f}
+html[data-portal-theme="dark"][data-maqraa] .ip-player{background:#102b1d;border-color:#22452f}
+html[data-portal-theme="dark"][data-maqraa] .ip-ayah{color:#eef4ea}
 @media(max-width:400px){.ip-ayah{font-size:20px}.ip-theme b{font-size:14px}}
 `;
     (doc.head||doc.documentElement).appendChild(s);
@@ -160,7 +192,7 @@
     const chip=last?`<div class="ip-chip" data-ip-continue>▶ تابع من حيث توقفت<span>${titleHtml(last.title)} · ${esc(surahName(last.surah))}</span></div>`:'';
     const themes=STORE.themes.map(t=>`<button type="button" class="ip-theme" data-ip-theme="${esc(t.name)}">
         <b>${esc(t.name)}</b><small>${countText(t.count,'pos')}</small><i>${esc(themeHint(t.name))}</i></button>`).join('');
-    const mine=STORE.mine.length?`<h3 style="font-size:13px;margin:18px 0 8px;color:#0b3128">إضافاتي (${ar(STORE.mine.length)})</h3>
+    const mine=STORE.mine.length?`<h3 class="ip-h3">إضافاتي (${ar(STORE.mine.length)})</h3>
       <div class="ip-rows">${STORE.mine.map((p,i)=>rowHtml(p,'mine'+i,true)).join('')}</div>`:'';
     const total=STORE.rows.length;
     root.innerHTML=`<div class="ip-wrap">
@@ -219,7 +251,7 @@
     if(!host)return;
     if(!n){host.innerHTML='';return;}
     const rows=STORE.rows.filter(p=>juzOf(p.surah,p.from)===n);
-    host.innerHTML=`<h3 style="font-size:13px;margin:16px 0 8px;color:#0b3128">الجزء ${ar(n)} (${ar(rows.length)})</h3>
+    host.innerHTML=`<h3 class="ip-h3">الجزء ${ar(n)} (${ar(rows.length)})</h3>
       <div class="ip-rows">${rows.map(p=>rowHtml(p)).join('')||'<div class="ip-empty">لا مواضع تبدأ في هذا الجزء.</div>'}</div>`;
     host.querySelectorAll('[data-ip-open]').forEach(el=>el.addEventListener('click',()=>{
       const p=STORE.rows.find(x=>x.id===el.dataset.ipOpen);if(p)openPos(p);
@@ -234,7 +266,7 @@
       if(ref){const S=Number(ref[1]),A=Number(ref[2]);return p.surah===S&&A>=p.from&&A<=p.to;}
       return p.title.indexOf(s)>=0||(p.surahName||'').indexOf(s)>=0||p.theme.indexOf(s)>=0;
     });
-    host.innerHTML=`<h3 style="font-size:13px;margin:14px 0 8px;color:#0b3128">نتائج البحث (${ar(hits.length)})</h3>
+    host.innerHTML=`<h3 class="ip-h3">نتائج البحث (${ar(hits.length)})</h3>
       <div class="ip-rows">${hits.slice(0,40).map(p=>rowHtml(p)).join('')||'<div class="ip-empty">لا موضع يطابق هذا البحث.</div>'}</div>`;
     host.querySelectorAll('[data-ip-open]').forEach(el=>el.addEventListener('click',()=>{
       const p=STORE.rows.find(x=>x.id===el.dataset.ipOpen);if(p)openPos(p);
@@ -243,7 +275,11 @@
 
   function openPos(p){
     if(!p)return;
-    STORE.view='player';STORE.pos=p;current=p.from;saveLast(p);render();
+    saveLast(p);
+    /* على المقرأة يذهب الموضع إلى مشغّل المقرأة نفسه فلا يعمل مشغّلان في وقت واحد.
+       الصفحة تكتب onPlay وتعيد false إن تعذر، وحينها يعمل المشغّل الداخلي كما في المعاينة. */
+    if(typeof STORE.onPlay==='function'&&STORE.onPlay(p)!==false){render();return;}
+    STORE.view='player';STORE.pos=p;current=p.from;render();
     if(player.on)playFromStart();
   }
   function renderPlayer(root){
@@ -350,7 +386,8 @@
       const from=Number(f.value);
       const to=Number(t.value);
       const err=validateRange(surah,from,to);
-      if(err){msg.textContent=err;msg.style.color='#a33a2a';return;}
+      if(err){msg.textContent=err;msg.classList.add('ip-err');return;}
+      msg.classList.remove('ip-err');
       const p={id:'mine-'+Date.now(),title:surahName(surah)+' ('+from+'-'+to+')',surah,from,to,
                ayat:to-from+1,theme:'',surahName:surahName(surah),mine:true};
       STORE.mine.unshift(p);saveMine();
@@ -378,6 +415,7 @@
   function mount(opts){
     const o=opts||{};
     STORE.url=o.dataUrl||DEFAULT_URL;
+    STORE.onPlay=typeof o.onPlay==='function'?o.onPlay:null;
     const boot=()=>load(STORE.url).then(render).catch(err=>{
       const root=rootEl();
       if(root){style();root.innerHTML=`<div class="ip-wrap">${headHtml('مواضع الإمامة')}
@@ -386,5 +424,5 @@
     });
     if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
   }
-  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,validateRange,version:'ip11'};
+  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,validateRange,version:'ip12'};
 })(globalThis);
