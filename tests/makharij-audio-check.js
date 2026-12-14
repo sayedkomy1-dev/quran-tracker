@@ -29,5 +29,5 @@ ok('إبراز حرف متكرر',(M.highlight('بِسْمِ اللَّهِ','ب
 ok('لا ينكسر مع حرف خاص',typeof M.highlight('a+b','+')==='string',M.highlight('a+b','+'));
 ok('ينظّف الوسم',M.highlight('<b>ب</b>','ب').indexOf('&lt;b&gt;')===0,M.highlight('<b>ب</b>','ب'));
 ok('decorate بلا بيانات لا ينكسر',M.decorate({querySelectorAll:()=>[]})===0);
-ok('الإصدار mak1',M.version==='mak1',M.version);
+ok('الإصدار mak2',M.version==='mak2',M.version);
 process.exit(fails?1:0);
