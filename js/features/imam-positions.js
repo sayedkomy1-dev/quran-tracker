@@ -189,7 +189,7 @@ html[data-portal-theme="dark"][data-maqraa] .ip-ayah{color:#eef4ea}
 
   function renderHome(root){
     const last=STORE.last;
-    const chip=last?`<div class="ip-chip" data-ip-continue>▶ تابع من حيث توقفت<span>${titleHtml(last.title)} · ${esc(surahName(last.surah))}</span></div>`:'';
+    const chip=last?`<div class="ip-chip" data-ip-continue>▶ تابع من حيث توقفت<span>${titleHtml(last.title)}</span></div>`:'';
     const themes=STORE.themes.map(t=>`<button type="button" class="ip-theme" data-ip-theme="${esc(t.name)}">
         <b>${esc(t.name)}</b><small>${countText(t.count,'pos')}</small><i>${esc(themeHint(t.name))}</i></button>`).join('');
     const mine=STORE.mine.length?`<h3 class="ip-h3">إضافاتي (${ar(STORE.mine.length)})</h3>
@@ -424,5 +424,5 @@ html[data-portal-theme="dark"][data-maqraa] .ip-ayah{color:#eef4ea}
     });
     if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
   }
-  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,validateRange,version:'ip12'};
+  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,validateRange,version:'ip13'};
 })(globalThis);
