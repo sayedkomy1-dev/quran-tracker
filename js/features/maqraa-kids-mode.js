@@ -39,6 +39,13 @@
     if(state.on){state.prevTheme=doc.documentElement.dataset.portalTheme||'dark';setTheme('kids');setFont('xl');}
     paintSwitch();
     $('gcKidsToggle')?.addEventListener('click',toggle);
+    // شريحتا الرأس: مخرج واضح من الوضع في الشاشة الرئيسية وفي مركز التحفيظ.
+    ['gcKidsChip','gcKidsChipReader'].forEach(id=>{
+      const chip=$(id);
+      if(!chip)return;
+      chip.hidden=false;
+      chip.addEventListener('click',()=>{disable();g.toast?.('أُوقف وضع الأطفال','success');});
+    });
   }
   if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
   g.ImamKidsMode={isOn:()=>state.on,set:on=>{on?enable():disable();},toggle};
