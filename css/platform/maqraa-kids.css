@@ -1,4 +1,9 @@
 /* وضع الأطفال: نص أكبر، زرّان كبيران، وخيارات مختصرة. نفس ثيم kids الموجود. */
+/* تنبيه لمن يقرأ هذا الملف لاحقًا: القاعدة أدناه تُخفي كل صفوف الخيارات المتقدمة
+   (data-adv) ما دام وضع الأطفال مفعّلًا: البحث، والتفسير، وسجل المحفوظ، وعدّاد الختمة،
+   والسرعة، وجودة الصوت، وتكرار الآية. هذه الميزات موجودة وتعمل، وهي مخفية فقط.
+   لا «تصلح» ميزة لأنها لا تظهر: ابحث أولًا عن data-kids على <html>. والمخرج من الوضع
+   هو شريحة الرأس أدناه، وهي ظاهرة في كل شاشة ما دام الوضع مفعّلًا. */
 html[data-kids="1"] .tahfeez-ayah{font-size:1.32em;line-height:2.1}
 html[data-kids="1"] .gc-actions button,html[data-kids="1"] .gc-big{min-height:64px;font-size:18px;border-radius:18px}
 html[data-kids="1"] .gc-opt-row[data-adv]{display:none!important}
@@ -6,3 +11,10 @@ html[data-kids="1"] .gc-brand b{font-size:19px}
 html[data-kids="1"] .gc-wird{background:linear-gradient(135deg,#eafaf0,#fffaf0);border-color:#bfe6cd}
 html[data-kids="1"] .gc-wird-actions button{min-height:52px;font-size:14px}
 html[data-kids="1"] .tafsir-box,html[data-kids="1"] #gcSearchStatus,html[data-kids="1"] #gcAudioQualityNote{display:none}
+
+/* شريحة الخروج من وضع الأطفال: تظهر في رأس الصفحة ورأس مركز التحفيظ معًا،
+   لأن الوضع يخفي أشياء في الشاشتين، ولا يجوز أن يكون الخروج من شاشة واحدة فقط. */
+.gc-kids-chip{display:none;align-items:center;gap:6px;background:#fff3d6;color:#6b4a00;border:1px solid #e6c982;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.gc-kids-chip::before{content:"🧸";font-size:14px}
+html[data-kids="1"] .gc-kids-chip{display:inline-flex}
+html[data-kids="1"] .gc-kids-chip:active{transform:scale(.97)}
