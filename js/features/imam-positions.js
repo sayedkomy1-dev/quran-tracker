@@ -353,8 +353,8 @@
     if(!(from>=1))return 'اكتب رقم آية البداية.';
     if(!(to>=1))return 'اكتب رقم آية النهاية.';
     const max=AYAH_COUNTS[surah-1]||0;
-    if(from>max||to>max)return 'سورة '+surahName(surah)+' فيها '+ar(max)+' آية، فلا يصح رقم أكبر من ذلك.';
-    if(to<from)return 'آخر الآية قبل أولها. اقلب الرقمين أو صحّحهما.';
+    if(from>max||to>max)return 'سورة '+surahName(surah)+' فيها '+countText(max,'ayah')+' فقط، فلا يصح رقم أكبر من ذلك.';
+    if(to<from)return 'آية النهاية قبل آية البداية. صحّح الرقمين.';
     return '';
   }
 
@@ -377,5 +377,5 @@
     });
     if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
   }
-  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,validateRange,version:'ip7'};
+  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,validateRange,version:'ip8'};
 })(globalThis);
