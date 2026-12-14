@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/platform/maqraa-search.css?v=search2">
 <link rel="stylesheet" href="css/platform/maqraa-tafsir.css?v=tafsir1">
 <link rel="stylesheet" href="css/platform/maqraa-memorised.css?v=mem1">
-<link rel="stylesheet" href="css/platform/maqraa-kids.css?v=kids2">
+<link rel="stylesheet" href="css/platform/maqraa-kids.css?v=kids3">
 <link rel="stylesheet" href="css/platform/maqraa-khatma.css?v=khatma1">
 <link rel="stylesheet" href="css/platform/install-app.css?v=install-app1">
 <link rel="stylesheet" href="css/platform/public-experience.css?v=11.12.1-beta.27">
@@ -32,6 +32,7 @@
   <header class="gc-top">
     <div class="gc-brand"><img src="icon-96.png" alt=""><div><b>مقرأة الإمام</b><span>تلاوة وحفظ بلا حساب</span></div></div>
     <div class="gc-top-actions">
+      <button type="button" id="gcKidsChip" class="gc-kids-chip" aria-label="وضع الأطفال مفعّل — اضغط للإيقاف">وضع الأطفال · إيقاف</button>
       <button type="button" id="guestThemeToggle" aria-pressed="true">☾ ليلي</button>
       <button type="button" id="gcFont" aria-label="تكبير خط المصحف">أ++</button>
     </div>
@@ -272,7 +273,7 @@
         <button type="button" class="tahfeez-icon-btn" onclick="closeGuardianTahfeez()" aria-label="رجوع">←</button>
         <div><span>مركز التحفيظ</span><b id="tahfeezStudentName">الطالب</b></div>
       </div>
-      <div class="tahfeez-top-actions"><span id="tahfeezNetState" class="tahfeez-net">متصل</span><button type="button" id="tahfeezSettingsToggle" class="tahfeez-icon-btn" onclick="tahfeezToggleSettings()" aria-label="إعدادات" aria-controls="tahfeezSettings" aria-expanded="true">⚙</button></div>
+      <div class="tahfeez-top-actions"><button type="button" id="gcKidsChipReader" class="gc-kids-chip" aria-label="وضع الأطفال مفعّل — اضغط للإيقاف">وضع الأطفال · إيقاف</button><span id="tahfeezNetState" class="tahfeez-net">متصل</span><button type="button" id="tahfeezSettingsToggle" class="tahfeez-icon-btn" onclick="tahfeezToggleSettings()" aria-label="إعدادات" aria-controls="tahfeezSettings" aria-expanded="true">⚙</button></div>
     </header>
 
     <div class="tahfeez-layout">
@@ -390,7 +391,7 @@
 <script src="js/features/maqraa-tafsir.js?v=tafsir1"></script>
 <script src="js/features/maqraa-memorised-screen.js?v=mem1"></script>
 <script src="js/features/maqraa-audio-quality.js?v=aq1"></script>
-<script src="js/features/maqraa-kids-mode.js?v=kids2"></script>
+<script src="js/features/maqraa-kids-mode.js?v=kids3"></script>
 <script src="js/features/maqraa-share-image.js?v=share2"></script>
 <script src="js/features/maqraa-group-khatma.js?v=khatma2"></script>
 <script src="js/features/maqraa-reminder-time.js?v=rem1"></script>
