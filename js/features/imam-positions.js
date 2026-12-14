@@ -68,6 +68,12 @@
     return 'من الآية '+ar(p.from)+' إلى '+ar(p.to)+' · '+countText(p.ayat,'ayah');
   }
 
+  /* سطر الصف: «السورة · من الآية إلى» لا ينكسر، والعدد يتبعه، وعلى العرض الضيّق ينزل وحده سطرًا مقصودًا */
+  function rowSub(p){
+    const parts=rangeText(p).split(' · ');
+    return '<span class="ip-s1">'+esc(p.surahName||surahName(p.surah))+' · '+esc(parts[0])+'</span>'+
+      (parts[1]?'<span class="ip-dot"> · </span><span class="ip-s2">'+esc(parts[1])+'</span>':'');
+  }
   function readStore(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v??def;}catch(_){return def;}}
   function writeStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}
   function loadMine(){STORE.mine=readStore(MINE_KEY,[])||[];}
@@ -114,6 +120,9 @@
 .ip-r-main{flex:1;min-width:0}
 .ip-row b{display:block;font-size:13.5px;color:#0b3128;line-height:1.5}
 .ip-row small{color:#617468;font-size:11.5px}
+.ip-s1{white-space:nowrap}
+.ip-s2{white-space:nowrap}
+@media(max-width:360px){.ip-s2{display:block}.ip-dot{display:none}}
 .ip-badge{background:#fff3d6;border:1px solid #f0d79a;color:#7a5a12;border-radius:8px;padding:2px 7px;font-size:10.5px;font-weight:800;flex:none}
 .ip-play{width:34px;height:34px;border-radius:50%;border:0;background:#145a3a;color:#fff;font-size:13px;cursor:pointer;flex:none}
 .ip-empty{border:1px dashed #dbe6dd;border-radius:14px;padding:18px;text-align:center;color:#617468;font-size:12.5px;background:#fbfdfb}
@@ -191,7 +200,7 @@
   function rowHtml(p,key,isMine){
     return `<div class="ip-row" ${isMine?`data-ip-open-mine="${String(key).replace('mine','')}"`:`data-ip-open="${esc(p.id)}"`}>
       <button type="button" class="ip-play">▶</button>
-      <div class="ip-r-main"><b>${titleHtml(p.title)}</b><small>${esc(p.surahName||surahName(p.surah))} · ${esc(rangeText(p))}</small></div>
+      <div class="ip-r-main"><b>${titleHtml(p.title)}</b><small>${rowSub(p)}</small></div>
       ${isMine?'<span class="ip-badge">من إضافاتي</span>':''}
     </div>`;
   }
@@ -377,5 +386,5 @@
     });
     if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
   }
-  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,validateRange,version:'ip9'};
+  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,validateRange,version:'ip10'};
 })(globalThis);
