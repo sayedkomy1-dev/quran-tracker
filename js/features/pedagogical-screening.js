@@ -149,14 +149,15 @@
       const track=effectiveTrack(p);
       const overridden=!!(p.override&&p.override.track);
       const flags=p.flags.filter(f=>f.weight>0);
-      const ladder=p.primaryChallengeKey==='weak_reading_foundation'
+      const ladder=(p.primaryChallengeKey==='weak_reading_foundation'||track==='تأسيس قرائي')
         ? `<div class="ped-plan"><b>سلّم التأسيس المقترح</b><br>${LADDER.map(x=>'• '+esc(x)).join('<br>')}</div>`:'';
+      const why=(p.override&&p.override.note)?`<p class="ped-note">سبب حكمك: ${esc(p.override.note)}</p>`:'';
       card.innerHTML=`<div class="ped-head"><b>🧭 الفرز التربوي</b><small>${esc((p.updatedAt||'').slice(0,10))}</small></div>
         <div class="ped-track">${esc(track)}</div>
-        ${overridden?`<p class="ped-note">حكم المحفظ. أداة الفرز اقترحت: ${esc(p.suggestedTrack)}</p>`:''}
+        ${overridden?`<p class="ped-note">حكم المحفظ. أداة الفرز اقترحت: ${esc(p.suggestedTrack)}</p>${why}`:''}
         <p class="ped-sub">أسرع ما يلتقط به: ${esc(p.learningStyle)}</p>
         ${flags.length?flags.map(f=>`<div class="ped-flag"><span>${esc(f.label)}</span><small>وزن ${esc(f.weight)}</small></div>`).join(''):'<div class="ped-flag"><span>لا ملاحظة تحتاج تدخلًا</span><small>متوازن</small></div>'}
-        <div class="ped-plan">${esc(p.teacherRecommendation||'')}</div>
+        <div class="ped-plan">${overridden?'<b>خطة الأداة للطالب:</b> ':''}${esc(p.teacherRecommendation||'')}</div>
         ${ladder}
         <div class="ped-actions">
           <button type="button" class="ped-btn" data-ped-open>إعادة الفرز</button>
@@ -244,12 +245,12 @@
     style();
     const tryRender=()=>{try{renderCard();}catch(err){console.warn('[pedagogical]',err);}};
     tryRender();
-    g.setInterval(tryRender,4000);
+    g.setInterval(tryRender,800);
     doc.addEventListener('click',e=>{
       const b=e.target?.closest?.('[data-student-open],[data-st-open]');
       if(b)g.setTimeout(tryRender,400);
     },true);
   }
   if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
-  g.ImamPedagogicalScreening={QUESTIONS,TRACKS,CHALLENGES,evaluate,open:openSheet,override:openOverride,render:renderCard,version:'ped1'};
+  g.ImamPedagogicalScreening={QUESTIONS,TRACKS,CHALLENGES,evaluate,open:openSheet,override:openOverride,render:renderCard,version:'ped2'};
 })(globalThis);
