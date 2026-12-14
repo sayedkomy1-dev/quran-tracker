@@ -58,7 +58,7 @@
     const res=await fetch(DATA_URL,{cache:'force-cache'});
     if(!res.ok)throw new Error('HTTP '+res.status);
     const json=await res.json();
-    (json.letters||[]).forEach(l=>{if(l&&l.letter)state.letters.set(String(l.letter),l);});
+    (json.letters||[]).forEach(l=>{if(!l||!l.letter)return;const k=String(l.letter).replace(/\u0640/g,'');state.letters.set(k,l);const first=k.charAt(0);if(first&&!state.letters.has(first))state.letters.set(first,l);});
     state.ready=true;
   }
 
@@ -144,5 +144,5 @@
   }
 
   if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
-  g.ImamMakharijAudio={audioUrl,NAMES,ayahLabel,highlight,decorate,play,stop,version:'mak1'};
+  g.ImamMakharijAudio={audioUrl,NAMES,ayahLabel,highlight,decorate,play,stop,version:'mak2'};
 })(globalThis);
