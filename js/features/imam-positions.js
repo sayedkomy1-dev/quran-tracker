@@ -10,6 +10,16 @@
   const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const AR='٠١٢٣٤٥٦٧٨٩';
   const ar=n=>String(n).replace(/[0-9]/g,d=>AR[Number(d)]);
+  const PLURAL={pos:['موضع','موضعان','مواضع','موضعًا'],ayah:['آية','آيتان','آيات','آية']};
+  function count(n,kind){const f=PLURAL[kind];const x=Math.abs(Number(n))%100;
+    if(Number(n)===1)return f[0];if(Number(n)===2)return f[1];
+    if(x>=3&&x<=10)return f[2];return f[3];}
+  function countText(n,kind){return ar(n)+' '+count(n,kind);}
+  /* العنوان حرفيًا كما خزّنه، مع عزل المدى الرقمي حتى لا يقلبه اتجاه النص */
+  function titleHtml(t){
+    const s=esc(t);
+    return s.replace(/(\((?:\d|[٠-٩])\s*[-–—]\s*(?:\d|[٠-٩])\))/g,'<span dir="ltr" style="unicode-bidi:isolate">$1</span>');
+  }
   const DEFAULT_URL='data/imam-positions.json';
   const LAST_KEY='wlq.imamPos.last';
   const MINE_KEY='wlq.imamPos.mine';
@@ -51,7 +61,7 @@
       if(surah>st[0]||(surah===st[0]&&ayah>=st[1]))j=i+1;}
     return j;
   }
-  function rangeText(p){return 'من الآية '+ar(p.from)+' إلى '+ar(p.to)+' · '+ar(p.ayat)+' آية';}
+  function rangeText(p){return 'من الآية '+ar(p.from)+' إلى '+ar(p.to)+' · '+countText(p.ayat,'ayah');}
 
   function readStore(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v??def;}catch(_){return def;}}
   function writeStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}
@@ -134,7 +144,7 @@
     const last=STORE.last;
     const chip=last?`<div class="ip-chip" data-ip-continue>▶ تابع من حيث توقفت<span>${esc(last.title)} · ${esc(surahName(last.surah))}</span></div>`:'';
     const themes=STORE.themes.map(t=>`<button type="button" class="ip-theme" data-ip-theme="${esc(t.name)}">
-        <b>${esc(t.name)}</b><small>${ar(t.count)} موضعًا</small><i>${esc(themeHint(t.name))}</i></button>`).join('');
+        <b>${esc(t.name)}</b><small>${countText(t.count,'pos')}</small><i>${esc(themeHint(t.name))}</i></button>`).join('');
     const mine=STORE.mine.length?`<h3 style="font-size:13px;margin:18px 0 8px;color:#0b3128">إضافاتي (${ar(STORE.mine.length)})</h3>
       <div class="ip-rows">${STORE.mine.map((p,i)=>rowHtml(p,'mine'+i,true)).join('')}</div>`:'';
     const total=STORE.rows.length;
@@ -147,7 +157,7 @@
       <div class="ip-filter">تصفية بالجزء <select data-ip-juz><option value="0">كل الأجزاء</option>${JUZ_STARTS.map((_,i)=>`<option value="${i+1}">الجزء ${ar(i+1)}</option>`).join('')}</select><span>مشتقة من تقسيم المصحف، لا من بياناته</span></div>
       <div data-ip-juzres></div>
       ${mine}
-      <p class="ip-note">${total?esc(ar(total))+' موضعًا من قائمته، تُقرأ من ملف واحد. ':''}التشغيل آية آية من مشغّل المقرأة بلا قفز على أوقات، والصوت من everyayah. آخر موضع وإضافاتك على جهازك وحده.</p>
+      <p class="ip-note">${total?esc(ar(total)+' '+count(total,'pos'))+' من قائمته، تُقرأ من ملف واحد. ':''}التشغيل آية آية من مشغّل المقرأة بلا قفز على أوقات، والصوت من everyayah. آخر موضع وإضافاتك على جهازك وحده.</p>
     </div>`;
     const c=root.querySelector('[data-ip-continue]');
     if(c)c.addEventListener('click',()=>openPos(last));
@@ -171,14 +181,14 @@
   function rowHtml(p,key,isMine){
     return `<div class="ip-row" ${isMine?`data-ip-open-mine="${String(key).replace('mine','')}"`:`data-ip-open="${esc(p.id)}"`}>
       <button type="button" class="ip-play">▶</button>
-      <div class="ip-r-main"><b>${esc(p.title)}</b><small>${esc(p.surahName||surahName(p.surah))} · ${esc(rangeText(p))}</small></div>
+      <div class="ip-r-main"><b>${titleHtml(p.title)}</b><small>${esc(p.surahName||surahName(p.surah))} · ${esc(rangeText(p))}</small></div>
       ${isMine?'<span class="ip-badge">من إضافاتي</span>':''}
     </div>`;
   }
   function renderTheme(root){
     const rows=STORE.rows.filter(p=>p.theme===STORE.theme);
     root.innerHTML=`<div class="ip-wrap">
-      ${headHtml(STORE.theme+' — '+ar(rows.length)+' موضعًا',true)}
+      ${headHtml(STORE.theme+' — '+countText(rows.length,'pos'),true)}
       <div class="ip-rows">${rows.map(p=>rowHtml(p)).join('')||'<div class="ip-empty">لا مواضع في هذا الموضوع.</div>'}</div>
     </div>`;
     root.querySelector('[data-ip-back]').addEventListener('click',()=>{STORE.view='home';STORE.theme=null;render();});
@@ -317,5 +327,5 @@
     });
     if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
   }
-  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,version:'ip2'};
+  g.ImamPositions={mount,load,normalize,audioUrl,juzOf,rangeText,version:'ip3'};
 })(globalThis);
