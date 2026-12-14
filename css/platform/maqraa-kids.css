@@ -14,7 +14,10 @@ html[data-kids="1"] .tafsir-box,html[data-kids="1"] #gcSearchStatus,html[data-ki
 
 /* شريحة الخروج من وضع الأطفال: تظهر في رأس الصفحة ورأس مركز التحفيظ معًا،
    لأن الوضع يخفي أشياء في الشاشتين، ولا يجوز أن يكون الخروج من شاشة واحدة فقط. */
-.gc-kids-chip{display:none;align-items:center;gap:6px;background:#fff3d6;color:#6b4a00;border:1px solid #e6c982;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.gc-kids-chip{align-items:center;gap:6px;background:#fff3d6;color:#6b4a00;border:1px solid #e6c982;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer}
 .gc-kids-chip::before{content:"🧸";font-size:14px}
-html[data-kids="1"] .gc-kids-chip{display:inline-flex}
+/* مخفية افتراضيًا بخصوصية تكفي لتغلّب على قواعد الأزرار في الرأسين. */
+.gc-top-actions .gc-kids-chip,.tahfeez-top-actions .gc-kids-chip{display:none}
+html[data-kids="1"] .gc-top-actions .gc-kids-chip,
+html[data-kids="1"] .tahfeez-top-actions .gc-kids-chip{display:inline-flex}
 html[data-kids="1"] .gc-kids-chip:active{transform:scale(.97)}
