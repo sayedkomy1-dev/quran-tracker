@@ -240,7 +240,10 @@
       audio.playbackRate=clamp($('tahfeezSpeed').value,.5,1.5,1);audio.volume=clamp($('tahfeezVolume').value,0,1,1);
       state.activeAudioToken=request;audio.dataset.playToken=String(request);audio.dataset.offline=src.offline?'1':'0';audio.src=src.blob?state.objectUrl:src.src;audio.load();
       await waitForMediaReady(audio,request);if(request!==state.playRequest)return;
-      if(resetTime)audio.currentTime=0;
+      // A freshly assigned src already starts at zero. Seeking to 0 here was redundant
+      // and on Android WebView can start output at the next MPEG sync frame, which with
+      // Mishari's lead-in-free clips is heard as a missing letter at the start.
+      if(resetTime&&audio.currentTime>0.05){try{audio.currentTime=0;}catch(_){}}
       await audio.play();if(request!==state.playRequest)return;state.preparing=false;state.playing=true;state.paused=false;updatePlayButton();
       try{g.ImamGuardianEngagement?.log?.('ayah_listen',1,{chapter:r.chapter,ayah:a,cycle:state.cycle,itemLoop:state.itemLoop,mode:state.practiceMode,offline:!!src.offline});}catch(_){}
     }catch(e){if(request!==state.playRequest)return;state.mediaReadyCleanup?.();state.mediaReadyCleanup=null;state.activeAudioToken=0;state.preparing=false;state.playing=false;state.paused=false;updatePlayButton();$('tahfeezPlaybackState').textContent=navigator.onLine===false?'الصوت غير محفوظ لهذا الموضع':'تعذر تحميل الآية أو تشغيلها';toast(navigator.onLine===false?'هذه الآية غير محفوظة على الجهاز؛ اتصل بالإنترنت أو نزّلها مسبقًا':'تعذر تشغيل الآية. أعد المحاولة أو انتقل للآية التالية');}
