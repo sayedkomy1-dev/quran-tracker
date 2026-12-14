@@ -38,7 +38,7 @@
     try{
       const timing=await wordTiming(chapter,ayah,wordIndex,word);await new Promise((resolve,reject)=>{if(audio.readyState>=1)return resolve();const ok=()=>{cleanup();resolve();},bad=()=>{cleanup();reject(new Error('AUDIO_LOAD'));},cleanup=()=>{audio.removeEventListener('loadedmetadata',ok);audio.removeEventListener('error',bad);};audio.addEventListener('loadedmetadata',ok,{once:true});audio.addEventListener('error',bad,{once:true});audio.load();});
       if(timing){audio.currentTime=Math.max(0,timing.start-.12);await audio.play();const stopAt=timing.end+.22;const guard=()=>{if(audio.currentTime>=stopAt){audio.pause();audio.removeEventListener('timeupdate',guard);}};audio.addEventListener('timeupdate',guard);wordStopTimer=setTimeout(()=>{audio.pause();audio.removeEventListener('timeupdate',guard);},Math.max(800,(stopAt-Math.max(0,timing.start-.12))*1300));toast(`🔊 ${word||'الكلمة'} — بصوت الشيخ مشاري`);}
-      else{audio.currentTime=0;await audio.play();toast(`تعذر قص الكلمة بدقة؛ تم تشغيل الآية ${ayah} بصوت الشيخ مشاري`);}
+      else{if(audio.currentTime>0.05)audio.currentTime=0;await audio.play();toast(`تعذر قص الكلمة بدقة؛ تم تشغيل الآية ${ayah} بصوت الشيخ مشاري`);}
       try{g.ImamGuardianEngagement?.log?.('correction_audio_play',1,{chapter,ayah,wordIndex,precise:!!timing});}catch(_){}
     }catch(err){console.warn('[guardian word pronunciation]',err);toast('تعذر تشغيل النطق الآن');}
   }
