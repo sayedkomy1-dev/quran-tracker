@@ -137,3 +137,12 @@ body.calm-mode #app,body.calm-mode .wrap{padding-top:0!important}
 html body.v11-stage2 #pg-checkin>.card,body.v11-stage2 #pg-checkin>.card{border-top:0!important}
 /* احتياط: لو التطبيق لم يفعّل أي صفحة، تظهر الرئيسية بدل شاشة فارغة */
 body:not(:has(.pg.on)) #pg-home{display:block!important}
+/* احتياط ثابت: التطبيق يضيف كلاسات جاهزية تخفي كل ما في #pg-home غير #v9Home،
+   وبما أن رئيسية «هدوء» هي الطفل الوحيد، تصبح الصفحة فارغة. نُبقي رئيسيتنا ظاهرة. */
+#pg-home.v9-home-ready > #cHome.c-home,
+#pg-home.v92-home-ready > #cHome.c-home,
+#pg-home.v11-ready > #cHome.c-home{display:block!important}
+/* لو حقن التطبيق مركز أوامره القديم في الرئيسية، يبقى مخفيًا: الظاهر هو تصميم «هدوء» */
+#pg-home.v9-home-ready > #v9Home,
+#pg-home.v92-home-ready > #v9Home,
+#pg-home.v11-ready > #v9Home{display:none!important}
