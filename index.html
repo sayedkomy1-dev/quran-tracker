@@ -149,38 +149,8 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 .sg-meter{height:10px;background:var(--line,#e5e7eb);border-radius:99px;overflow:hidden;margin:10px 0}.sg-meter i{display:block;height:100%;width:0;background:var(--gm,#16845b);transition:width .2s}.sg-meter i[data-level="warning"]{background:#c58a16}.sg-meter i[data-level="critical"]{background:#c0392b}.sg-details{font-size:12px;line-height:1.8}.sg-alert{padding:9px 11px;border-radius:9px;background:var(--soft,#f4f6f5);margin:8px 0}.sg-alert[data-level="warning"]{border-inline-start:4px solid #c58a16}.sg-alert[data-level="critical"]{border-inline-start:4px solid #c0392b}.sg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.sg-grid>div{padding:8px;border:1px solid var(--line,#e5e7eb);border-radius:8px;display:grid}.sg-grid small{color:var(--muted,#667085)}.sg-details details{border-top:1px solid var(--line,#e5e7eb);padding:6px 0}.sg-details summary{cursor:pointer;font-weight:600}.sg-details ul{margin:5px 0;padding-inline-start:20px;overflow-wrap:anywhere}.sg-protection{color:var(--muted,#667085);font-size:11px;margin-top:9px}.sg-global-alert{position:sticky;top:0;z-index:10050;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 14px;background:#fff2d8;color:#694500;border-bottom:1px solid #e4bd6d;font-size:12px;line-height:1.7}.sg-global-alert button{border:0;border-radius:7px;padding:5px 10px;background:#ead3a4;color:#503800;white-space:nowrap}
 </style>
 
-<link rel="stylesheet" href="fonts/arabic/ibm-plex.css">
-<link rel="stylesheet" href="css/platform/wlq-calm.css?v=calm2">
 </head>
 <body class="imam-global-redesign imam-design-bridge">
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
- <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5z"/></symbol>
- <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M3.2 20v-1.6a5.8 5.8 0 0 1 11.6 0V20"/><path d="M16.2 5.2a3.4 3.4 0 0 1 0 6.6"/><path d="M17.4 14.6a5.4 5.4 0 0 1 3.4 5V20"/></symbol>
- <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M8.4 12.2l2.6 2.6 4.6-5"/></symbol>
- <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V9"/><path d="M10 20V4.5"/><path d="M16 20v-7"/><path d="M21.5 20H2.5"/></symbol>
- <symbol id="i-msg" viewBox="0 0 24 24"><path d="M20.5 14.6a2.4 2.4 0 0 1-2.4 2.4H8.2L4 20.6V5.8a2.4 2.4 0 0 1 2.4-2.4h11.7a2.4 2.4 0 0 1 2.4 2.4z"/></symbol>
- <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="6.6" height="6.6" rx="2"/><rect x="13.8" y="3.6" width="6.6" height="6.6" rx="2"/><rect x="3.6" y="13.8" width="6.6" height="6.6" rx="2"/><rect x="13.8" y="13.8" width="6.6" height="6.6" rx="2"/></symbol>
- <symbol id="i-chev" viewBox="0 0 24 24"><path d="M14.5 6.5L9 12l5.5 5.5"/></symbol>
- <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="M20.5 20.5l-4.2-4.2"/></symbol>
- <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.4 19.2a2.2 2.2 0 0 1 2.2-2.2h13"/><path d="M6.6 3.4h13v17.4h-13a2.2 2.2 0 0 1-2.2-2.2V5.6a2.2 2.2 0 0 1 2.2-2.2z"/><path d="M9.6 8.2h6.6"/></symbol>
- <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H2.8a2 2 0 1 1 0-4H3a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.1V4a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11h.2a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1z"/></symbol>
- <symbol id="i-tasks" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 2.3 2.3L16 9"/></symbol>
- <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
- <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5L3.5 10.2l6.6 2.6 2.6 6.6z"/><path d="M20.5 3.5l-9.2 9.3"/></symbol>
- <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4.6h12v15.8l-6-4.2-6 4.2z"/></symbol>
- <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></symbol>
- <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 16h10v4H7z"/></symbol>
- <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
- <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></symbol>
- <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="m14 6 4 4"/></symbol>
- <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
- <symbol id="i-link" viewBox="0 0 24 24"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12 6.5 13.5a3.5 3.5 0 0 0 5 5L13 17"/><path d="M16 12l1.5-1.5a3.5 3.5 0 0 0-5-5L11 7"/></symbol>
- <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M8 3v4M16 3v4M4 11h16"/></symbol>
- <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m9 13-1 8 4-2.5L16 21l-1-8"/></symbol>
- <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.8"/></symbol>
-</svg>
-
 
 <!-- ════════════ OFFLINE BANNER ════════════ -->
 <div id="offline-bar">📵 لا يوجد اتصال — التطبيق يعمل من الذاكرة المحلية</div>
@@ -246,59 +216,9 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 <div id="uxPageStrip" class="ux-page-strip" hidden aria-live="off"><div class="ux-page-context"><span>مساحة العمل</span><span class="ux-crumb-sep" aria-hidden="true">/</span><strong id="uxCurrentPage">الرئيسية</strong></div><span class="ux-page-help">أكاديمية الإمام · إدارة التعليم والمتابعة</span></div>
 
 <!-- ══════════════ HOME ══════════════ -->
-
 <div class="pg on" id="pg-home">
- <div class="c-home">
-  <div class="c-btop">
-    <div class="c-top">
-      <div class="c-brand"><i></i><span>بالقرآن نحيا</span></div>
-      <div class="c-avatar">س</div>
-    </div>
-    <div class="c-hello"><div class="c-hi">مساء الخير،</div><h1 id="cName">أستاذ</h1></div>
-    <div class="c-lead">حلقتك اليوم جاهزة</div>
-    <div class="c-sub">حضور، تسميع، ومتابعة — كل شيء في مكان واحد</div>
-    <button class="c-gold" type="button" onclick="goPage('session')">
-      <span>ابدأ الحصة</span>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg>
-    </button>
-  </div>
-  <div class="c-sheet">
-    <div class="c-nums">
-      <button class="c-num" type="button" onclick="goPage('session')"><b class="c-num-v" id="cNumToday">٠</b><span class="c-num-l">حصص اليوم</span></button>
-      <button class="c-num" type="button" onclick="goPage('students')"><b class="c-num-v" id="cNumStudents">٠</b><span class="c-num-l">الطلاب</span></button>
-      <button class="c-num" type="button" onclick="goPage('checkin')"><b class="c-num-v" id="cNumAbsent">٠</b><span class="c-num-l">الغياب</span></button>
-    </div>
-    <div class="c-note" id="cTodayNote">لا حصص اليوم بعد</div>
-    <button class="c-more" type="button" onclick="goPage('tools')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-grid"/></svg>
-      <span class="c-lab">كل الأدوات</span>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg>
-    </button>
-  </div>
-  <div class="c-quick">
-    <button class="c-q" type="button" onclick="goPage('checkin')"><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg></span><span class="c-lab">الحضور</span></button>
-    <button class="c-q" type="button" onclick="goPage('students')"><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-users"/></svg></span><span class="c-lab">الطلاب</span></button>
-    <button class="c-q" type="button" onclick="goPage('reports')"><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="c-lab">التقارير</span></button>
-    <button class="c-q" type="button" id="teacherInboxHomeButton"><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-msg"/></svg></span><span class="c-lab">الرسائل</span></button>
-  </div>
- </div>
-</div>
-
-<div class="pg" id="pg-tools">
-  <div class="c-head">
-    <button class="c-back" type="button" onclick="goPage('home')" aria-label="رجوع"><svg class="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button>
-    <div><h1>كل الأدوات</h1><div class="c-sub">الحضور، التقارير، الرسائل، والإعدادات</div></div>
-  </div>
-  <div class="c-grid">
-    <button class="c-tile" type="button" onclick="goPage('checkin')"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span class="c-lab">الحضور</span></button>
-    <button class="c-tile" type="button" onclick="goPage('students')"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-users"/></svg><span class="c-lab">الطلاب</span></button>
-    <button class="c-tile" type="button" onclick="goPage('reports')"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chart"/></svg><span class="c-lab">التقارير</span></button>
-    <button class="c-tile" type="button" onclick="goPage('settings')"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cog"/></svg><span class="c-lab">الإعدادات</span></button>
-    <button class="c-tile" type="button" onclick="goPage('tasks')"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-tasks"/></svg><span class="c-lab">المهام والمتابعة</span></button>
-    <a class="c-tile" href="imam-positions.html"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bookmark"/></svg><span class="c-lab">مواضع الإمامة</span></a>
-    <a class="c-tile" href="academy-portals.html"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-grid"/></svg><span class="c-lab">دليل الخدمات</span></a>
-    <a class="c-tile" href="maqraa.html" target="_blank" rel="noopener"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-book"/></svg><span class="c-lab">المقرأة الحرة</span></a>
-  </div>
+  <div id="rc3HomeIntro" class="rc3-home-intro"><div><span>أكاديمية الإمام / منصة العمل</span><h1>مساحة العمل اليومية</h1><p>الحصص، المتابعة، إدارة الحلقة والطلاب في مكان واحد.</p></div><div class="rc3-home-intro-links"><a href="academy-portals.html">دليل الخدمات ←</a><a href="imam-positions.html">مواضع الإمامة</a><a href="maqraa.html" target="_blank" rel="noopener">المقرأة الحرة · تطبيق مستقل</a></div></div>
+  <!-- إحصائيات سريعة -->
   <div class="sg">
     <div class="sc"><div class="sn" id="stTotal">0</div><div class="sl">إجمالي الطلاب</div></div>
     <div class="sc"><div class="sn" id="stToday">0</div><div class="sl">حصص اليوم</div></div>
@@ -330,7 +250,15 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
     </div>
   </div>
 
-    <!-- بطاقة الإنجاز اليومي (streak) -->
+  <div class="smart-actions home-actions">
+    <button class="quick-action" onclick="goPage('checkin')"><span>✅</span><b>الحضور</b></button>
+    <button class="quick-action" onclick="goPage('session')"><span>📖</span><b>بدء حصة</b></button>
+    <button class="quick-action" onclick="openAddSt()"><span>➕</span><b>طالب جديد</b></button>
+    <button class="quick-action" onclick="openQuickSearch()"><span>🔎</span><b>بحث سريع</b></button>
+    <button class="quick-action" id="teacherInboxHomeButton"><span>💬</span><b>رسائل أولياء الأمور</b></button>
+  </div>
+
+  <!-- بطاقة الإنجاز اليومي (streak) -->
   <div id="streakCard" class="streak-card" style="display:none">
     <div class="streak-num" id="streakNum">0</div>
     <div class="streak-info">
@@ -373,22 +301,17 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
     <div class="ch">📅 آخر الحصص</div>
     <div id="recentSes"></div>
   </div>
-
 </div>
 
 <!-- ══════════════ CHECK-IN ══════════════ -->
 <div class="pg" id="pg-checkin">
-  <div class="c-head">
-    <button class="c-back" type="button" onclick="goPage('home')" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button>
-    <div><h1>الحضور</h1><div class="sub">تسجيل حضور اليوم</div></div>
-  </div>
   <div class="ci-done-bar" id="ciDoneBar">✅ تم تسجيل الحضور لجميع الطلاب اليوم</div>
   <div class="card" style="margin-bottom:12px">
-    <div class="ch"><span class="c-chico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-tasks"/></svg></span>تسجيل حضور اليوم</div>
+    <div class="ch">📋 تسجيل حضور اليوم</div>
     <div id="ciDate" style="font-size:12px;color:var(--mut);margin-top:4px"></div>
   </div>
   <div id="ciList"></div>
-  <button class="btn btn-wa mt8" onclick="sendAllWA()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:6px"><use href="#i-send"/></svg>إرسال تقارير لجميع الحاضرين</button>
+  <button class="btn btn-wa mt8" onclick="sendAllWA()">📤 إرسال تقارير لجميع الحاضرين</button>
   <div style="height:20px"></div>
 </div>
 
@@ -423,13 +346,9 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 
 <!-- ══════════════ STUDENTS ══════════════ -->
 <div class="pg" id="pg-students">
-  <div class="c-head">
-    <button class="c-back" type="button" onclick="goPage('home')" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button>
-    <div><h1>الطلاب</h1><div class="sub">حلقة الإمام</div></div>
-  </div>
   <div style="display:flex;gap:8px;margin-bottom:12px">
     <div style="flex:1;position:relative">
-      <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--c-muted);display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><use href="#i-search"/></svg></span>
+      <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mut)">🔍</span>
       <input type="text" id="searchIn" placeholder="ابحث عن طالب..." oninput="filterSt()" style="padding-right:38px;width:100%;padding:10px 38px 10px 12px;border:1.5px solid var(--bdr);border-radius:10px;font-size:14px;font-family:inherit;background:var(--wh);color:var(--txt);direction:rtl">
     </div>
     <select id="filterLevel" onchange="filterSt()" class="student-filter">
@@ -442,8 +361,8 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
       <option value="">كل المجموعات</option>
     </select>
   </div>
-  <button class="btn btn-wa mb8" onclick="openBroadcastComposer()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:6px"><use href="#i-msg"/></svg>مركز التواصل مع أولياء الأمور</button>
-  <button class="btn btn-g st-add-inline" type="button" onclick="openAddSt()" aria-label="إضافة طالب جديد"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="vertical-align:-3px;margin-left:6px"><use href="#i-plus"/></svg>إضافة طالب جديد</button>
+  <button class="btn btn-wa mb8" onclick="openBroadcastComposer()">💬 مركز التواصل مع أولياء الأمور</button>
+  <button class="btn btn-g st-add-inline" type="button" onclick="openAddSt()" aria-label="إضافة طالب جديد">➕ إضافة طالب جديد</button>
   <div id="stList"></div>
 </div>
 
@@ -771,16 +690,12 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 
 <!-- ══════════════ REPORTS ══════════════ -->
 <div class="pg" id="pg-reports">
-  <div class="c-head">
-    <button class="c-back" type="button" onclick="goPage('home')" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button>
-    <div><h1>التقارير</h1><div class="sub">تقارير الحلقة والطلاب</div></div>
-  </div>
   <section class="card v109-entry-card">
-    <div class="v109-entry-copy"><span class="c-chico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chart"/></svg></span><div><b>تحليلات وتقارير الحلقة</b><small>متوسط الإتقان، الحضور، اتجاهات الطلاب، نقاط التثبيت، وترتيب الأداء حسب الفترة.</small></div></div>
+    <div class="v109-entry-copy"><span class="v109-entry-icon">📊</span><div><b>تحليلات وتقارير الحلقة</b><small>متوسط الإتقان، الحضور، اتجاهات الطلاب، نقاط التثبيت، وترتيب الأداء حسب الفترة.</small></div></div>
     <button class="btn btn-g" onclick="goPage('analytics')">فتح تحليلات الحلقة</button>
   </section>
   <div class="card">
-    <div class="ch"><span class="c-chico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chart"/></svg></span>التقرير الشهري للطالب</div>
+    <div class="ch">📊 التقرير الشهري للطالب</div>
     <div class="fld">
       <label>اختر الطالب</label>
       <select id="repSt" onchange="renderReport()">
@@ -794,13 +709,13 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
   </div>
   <!-- أدوات التصدير -->
   <div class="export-row">
-    <button class="btn btn-out btn-sm" onclick="exportCSV()"><span class="c-chico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-down"/></svg></span>CSV</button>
-    <button class="btn btn-out btn-sm" onclick="printReport()"><span class="c-chico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-print"/></svg></span>طباعة</button>
-    <button class="btn btn-out btn-sm" onclick="goPage('compare')"><span class="c-chico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chart"/></svg></span>مقارنة</button>
+    <button class="btn btn-out btn-sm" onclick="exportCSV()">📥 CSV</button>
+    <button class="btn btn-out btn-sm" onclick="printReport()">🖨️ طباعة</button>
+    <button class="btn btn-out btn-sm" onclick="goPage('compare')">🏅 مقارنة</button>
   </div>
   <!-- التقويم الشهري -->
   <div class="card" id="calCard" style="display:none">
-    <div class="ch"><span class="c-chico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chart"/></svg></span>التقويم الشهري</div>
+    <div class="ch">📅 التقويم الشهري</div>
     <div id="calGrid"></div>
     <div class="cal-legend">
       <span><div class="cal-dot" style="background:var(--gm)"></div> حضور</span>
@@ -816,10 +731,6 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 
 <!-- ══════════════ SETTINGS ══════════════ -->
 <div class="pg" id="pg-settings">
-  <div class="c-head">
-    <button class="c-back" type="button" onclick="goPage('home')" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button>
-    <div><h1>الإعدادات</h1><div class="sub">ضبط الحلقة والحساب</div></div>
-  </div>
 <div data-imam-audio-library></div>
 <div class="card" id="imamStorageManager">
   <div class="ch">🧰 إدارة التخزين والكاش</div>
@@ -1207,7 +1118,7 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 <div class="mo" id="broadcastModal">
   <div class="mo-box broadcast-box guardian-center">
     <div class="mo-title guardian-center-title">
-      <div><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:6px"><use href="#i-msg"/></svg>مركز التواصل مع أولياء الأمور</span><small>جهّز الرسالة وراجعها ثم افتح WhatsApp — الإرسال النهائي يدوي.</small></div>
+      <div><span>💬 مركز التواصل مع أولياء الأمور</span><small>جهّز الرسالة وراجعها ثم افتح WhatsApp — الإرسال النهائي يدوي.</small></div>
       <button class="mo-x" onclick="closeBroadcastComposer()">✕</button>
     </div>
 
@@ -1396,6 +1307,5 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 <script src="js/features/rc9-lesson-flow.js?v=beta28-rc9" defer></script>
 <script src="js/features/rc10-teacher-fast-path.js?v=beta28-rc10" defer></script>
 <script src="js/features/rc11-teacher-flow.js?v=beta48-banner" defer></script>
-<script src="js/features/wlq-calm.js?v=calm2" defer></script>
 </body>
 </html>
