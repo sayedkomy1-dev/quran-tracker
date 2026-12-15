@@ -77,13 +77,17 @@
       if (dp !== null) present = dp;
       if (da !== null) absent = da;
     }
-    setNum('cNumToday', present);
+    setNum('cNumToday', todaySes.length || present);
     setNum('cNumStudents', students);
     setNum('cNumAbsent', absent);
     var el = document.getElementById('cTodayNote');
     if (el) {
       var n = todaySes.length || present;
-      var txt = n ? (n === 1 ? 'حصة واحدة اليوم' : toArabic(n) + ' حصص اليوم') : 'لا حصص اليوم بعد';
+      var txt = !n ? 'لا حصص اليوم بعد'
+        : n === 1 ? 'حصة واحدة اليوم'
+        : n === 2 ? 'حصتان اليوم'
+        : n <= 10 ? toArabic(n) + ' حصص اليوم'
+        : toArabic(n) + ' حصة اليوم';
       if (el.textContent !== txt) el.textContent = txt;
     }
   }
@@ -146,6 +150,18 @@
     });
   }
 
+  var homeTemplate = null;
+  function captureHome() {
+    if (homeTemplate) return;
+    var mine = document.querySelector('#pg-home > .c-home');
+    if (mine) homeTemplate = mine.cloneNode(true);
+  }
+  function ensureHome() {
+    var home = document.getElementById('pg-home');
+    if (!home || !homeTemplate) return;
+    if (home.querySelector(':scope > .c-home')) return;
+    home.insertBefore(homeTemplate.cloneNode(true), home.firstChild);
+  }
   function hideLegacyHome() {
     var home = document.getElementById('pg-home');
     if (!home) return;
@@ -190,6 +206,7 @@
       var el = document.getElementById(id);
       if (el && el.classList.contains('on')) { try { arabize(el); } catch (e) {} try { iconize(el); } catch (e) {} }
     });
+    try { ensureHome(); } catch (e) {}
     try { hideLegacyHome(); } catch (e) {}
     try { numbers(); } catch (e) {}
     try { greet(); } catch (e) {}
@@ -203,7 +220,7 @@
   function schedule() { if (pending) return; pending = true; setTimeout(function () { pending = false; tick(); }, 140); }
 
   function start() {
-    greet(); tick();
+    captureHome(); greet(); tick();
     [600, 1500, 3500, 7000, 12000].forEach(function (t) { setTimeout(tick, t); });
     new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   }
