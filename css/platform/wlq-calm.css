@@ -1,0 +1,134 @@
+/* ── تصميم «هدوء» ── خط واحد، أخضر واحد، ذهبي للتنبيه فقط، ورق دافئ */
+:root{
+  --c-green:#0F3D2B; --c-green-2:#0B2E20; --c-gold:#C9A227; --c-paper:#FAF7F1;
+  --c-card:#FFFDF8; --c-ink:#12251C; --c-muted:#8C948C; --c-line:#E8E1D2; --c-soft:#F1EBDD;
+  --c-shadow:0 10px 30px -22px rgba(18,37,28,.65);
+}
+body{font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif!important}
+#pg-home,#pg-home *,#pg-tools,#pg-tools *,#pg-students,#pg-students *,#pg-checkin,#pg-checkin *,#pg-reports,#pg-reports *,#pg-settings,#pg-settings *{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif!important}
+#pg-home.on,#pg-tools.on,#pg-students.on,#pg-checkin.on,#pg-reports.on,#pg-settings.on{background:var(--c-paper)}
+
+/* ── الرئيسية: افتتاحية خضراء + ورقة أرقام ── */
+#pg-home{display:none}
+#pg-home.on{padding:0;min-height:100vh;display:block;background:var(--c-paper)}
+.c-btop{background:linear-gradient(168deg,#134530 0%,#0B2E20 100%);padding:26px 24px 86px;border-radius:0 0 34px 34px}
+.c-top{display:flex;align-items:center;justify-content:space-between}
+.c-brand{display:flex;align-items:center;gap:8px}
+.c-brand i{width:7px;height:7px;border-radius:50%;background:var(--c-gold);display:block}
+.c-brand span{font-size:11.5px;letter-spacing:.6px;color:rgba(255,255,255,.55)}
+.c-avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);color:#E4C568;display:grid;place-items:center;font-size:13px;font-weight:600}
+.c-hello{margin-top:30px}
+.c-hello .c-hi{font-size:12.5px;color:rgba(255,255,255,.55)}
+.c-hello h1{margin:4px 0 0;font-size:21px;font-weight:500;color:#fff;letter-spacing:-.3px}
+.c-lead{margin-top:24px;font-size:31px;font-weight:600;color:#fff;line-height:1.35;letter-spacing:-.6px}
+.c-sub{margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.8}
+.c-gold{margin-top:26px;width:100%;height:58px;border:0;border-radius:18px;background:linear-gradient(180deg,#D9B23C,#C9A227);color:#12301F;
+  font:inherit;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;
+  box-shadow:0 4px 10px -8px rgba(201,162,39,.35)}
+.c-gold:active{transform:translateY(1px)}
+.c-sheet{margin:-60px 16px 0;background:var(--c-card);border-radius:26px;padding:20px 18px 6px;box-shadow:0 18px 40px -28px rgba(18,37,28,.6);position:relative}
+.c-nums{display:flex;align-items:stretch}
+.c-num{flex:1;background:none;border:0;font:inherit;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0;cursor:pointer;color:var(--c-green)}
+.c-num+.c-num{border-inline-start:1px solid var(--c-line)}
+.c-num-v{font-size:27px;font-weight:600;letter-spacing:-.5px;line-height:1.25}
+.c-num-l{font-size:11.5px;color:var(--c-muted);font-weight:500}
+.c-note{margin:16px 0 0;text-align:center;font-size:12.5px;color:#9AA39B}
+.c-more{margin-top:14px;padding:16px 2px 14px;border-top:1px solid var(--c-line);display:flex;align-items:center;gap:12px;color:#22362C;cursor:pointer;background:none;border:0;font:inherit;width:100%;text-align:right}
+.c-more .c-lab{flex:1;font-size:14.5px;font-weight:500}
+.c-more svg{color:#A8B0A9}
+
+/* ── صفحة كل الأدوات والصفحات الداخلية ── */
+#pg-tools.on,#pg-students.on,#pg-checkin.on,#pg-reports.on,#pg-settings.on{padding:22px 20px 44px}
+.c-head{display:flex;align-items:center;gap:14px;margin:0 0 18px;background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+.c-back{width:38px;height:38px;border-radius:50%;background:var(--c-soft);display:grid;place-items:center;color:var(--c-green);cursor:pointer;border:0;flex:0 0 auto}
+.c-head h1{margin:0;font-size:24px;font-weight:600;color:var(--c-green);letter-spacing:-.3px}
+.c-head .c-sub{font-size:12px;color:var(--c-muted);margin-top:3px}
+#pg-tools .card,#pg-students .card,#pg-checkin .card,#pg-reports .card,#pg-settings .card{
+  border:0!important;border-radius:22px!important;background:var(--c-card)!important;box-shadow:var(--c-shadow)!important;padding:20px!important;margin-bottom:14px}
+#pg-tools .ch,#pg-checkin .ch,#pg-reports .ch,#pg-settings .ch,#pg-students .ch{font-size:16px!important;font-weight:600;color:var(--c-green);margin-bottom:10px}
+#pg-tools .sg,#pg-tools .insight-grid,#pg-tools .goal-grid{gap:10px!important}
+#pg-tools .sc,#pg-tools .insight-item,#pg-tools .goal-item{background:var(--c-card);border:0;border-radius:18px;padding:16px 12px;box-shadow:var(--c-shadow);position:relative;overflow:hidden}
+#pg-tools .sc::before,#pg-tools .sc::after{display:none!important}
+#pg-tools .sn,#pg-tools .insight-item strong,#pg-tools .goal-item strong{font-size:24px!important;color:var(--c-green);font-weight:600}
+#pg-tools .sl,#pg-tools .insight-item span,#pg-tools .goal-item span{font-size:11px!important;color:var(--c-muted)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.c-tile{background:var(--c-card);border:0;border-radius:20px;padding:18px 16px;box-shadow:var(--c-shadow);display:flex;flex-direction:column;gap:10px;align-items:flex-start;font:inherit;color:var(--c-green);cursor:pointer;text-align:right}
+.c-tile .c-lab{font-size:14px;font-weight:500;color:#22362C}
+.c-tile{text-decoration:none!important}
+.c-tile svg{color:var(--c-green)}
+
+/* حقول وأزرار موحدة */
+#pg-students input[type=text],#pg-students select,#pg-checkin input,#pg-checkin select,#pg-settings input,#pg-settings select,#pg-reports select{
+  border:0!important;border-radius:14px!important;background:#fff!important;padding:13px 15px!important;font:inherit;font-size:13.5px;color:var(--c-ink);
+  box-shadow:0 6px 18px -14px rgba(18,37,28,.5)}
+#pg-students .btn,#pg-checkin .btn,#pg-reports .btn,#pg-settings .btn,#pg-tools .btn{border-radius:14px!important;padding:13px 16px!important;font-size:14px!important;font-weight:500;border:0}
+#pg-students .btn-g,#pg-checkin .btn-g,#pg-reports .btn-g,#pg-tools .btn-g{background:var(--c-green)!important;color:#fff!important}
+#pg-students .btn-wa,#pg-checkin .btn-wa{background:var(--c-soft)!important;color:var(--c-green)!important}
+/* صفوف القوائم المولّدة */
+#stList>div,#ciList>div,#todayQueue>div,#recentSes>div{
+  background:var(--c-card)!important;border:0!important;border-radius:20px!important;padding:16px 18px!important;margin-bottom:10px!important;box-shadow:var(--c-shadow)!important}
+#pg-students .st-add-inline{margin-bottom:14px}
+/* وضع «هدوء»: شريط علوي واحد بدل الشريط القديم */
+#pg-students .v11-page-hero,#pg-checkin .v11-page-hero,#pg-reports .v11-page-hero,#pg-settings .v11-page-hero{display:none!important}
+body.calm-mode .hdr,body.calm-mode #mainNav,body.calm-mode #uxPageStrip,body.calm-mode #install-banner{display:none!important}
+body.calm-mode{padding-top:0!important;background:var(--c-paper)!important}
+body.calm-mode #app,body.calm-mode .wrap{padding-top:0!important}
+#pg-tools,#pg-students,#pg-checkin,#pg-reports,#pg-settings{padding-top:26px}
+/* حركة خفيفة */
+@keyframes c-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pg[data-c-enter="1"]{animation:c-in .22s ease-out both}
+@media (prefers-reduced-motion: reduce){
+  .pg[data-c-enter="1"]{animation:none!important}
+  .c-gold:active{transform:none!important}
+}
+
+/* ── تفاصيل الصفحات الداخلية ── */
+.c-chico{display:inline-flex;vertical-align:-4px;margin-inline-end:7px;color:var(--c-green)}
+.c-chico svg{display:block}
+#pg-reports .export-row{display:flex;gap:8px;margin:0 0 14px}
+#pg-reports .export-row .btn{flex:1;background:var(--c-card)!important;color:var(--c-green)!important;box-shadow:var(--c-shadow);display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px!important;padding:12px 8px!important}
+#pg-reports .v109-entry-card{display:block!important}
+#pg-reports .v109-entry-copy{display:flex;gap:12px;align-items:flex-start}
+#pg-reports .v109-entry-icon{background:var(--c-soft);border-radius:14px;width:40px;height:40px;display:grid;place-items:center;flex:0 0 auto}
+#pg-students>.card:first-of-type{margin-top:0}
+#pg-tools .sc *::before,#pg-tools .sc *::after{display:none!important}
+#pg-home>.c-home{display:block}
+#pg-home>.c-home+*{display:none!important}
+.c-quick{display:flex;justify-content:space-between;gap:6px;padding:30px 10px 0}
+.c-quick .c-q{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--c-green);cursor:pointer;background:none;border:0;font:inherit;padding:0}
+.c-quick .c-ico{width:48px;height:48px;border-radius:16px;background:var(--c-soft);display:grid;place-items:center}
+.c-quick .c-lab{font-size:12.5px;font-weight:500;color:#22362C}
+/* صف أدوات الطلاب: يبدأ تحت الرأس ولا يتداخل معه */
+#pg-students>.c-head{position:relative;z-index:3;margin:0 0 22px!important}
+#pg-students>.c-head+div{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:0 0 14px!important;position:static!important;width:auto!important}
+#pg-students>.c-head+div>*{min-width:0!important;width:100%!important;margin:0!important}
+#pg-students>.c-head+div>*:first-child{grid-column:1/-1!important}
+/* الرأس كان يلتقط position:sticky من أنماط التطبيق فيطفو فوق شريط التصفية */
+#pg-students>.c-head,#pg-checkin>.c-head,#pg-reports>.c-head,#pg-settings>.c-head,#pg-tools>.c-head{position:static!important;top:auto!important}
+/* حقل البحث في الطلاب: نفس شكل بقية الحقول، وبلا فراغ زائد فوقه */
+#pg-students input[type=search],#pg-students input[type=text]{
+  background:#fff!important;border:0!important;border-radius:14px!important;padding:13px 42px 13px 15px!important;
+  font:inherit;font-size:13.5px;color:var(--c-ink);box-shadow:0 6px 18px -14px rgba(18,37,28,.5);width:100%!important;height:auto!important;min-height:46px}
+#pg-students>.c-head+div{align-items:start!important}
+#pg-students>.c-head+div>*:first-child{height:auto!important;margin:0!important;padding:0!important}
+/* البحث: أي input في صف الطلاب، والحاوية بارتفاع ثابت */
+#pg-students>.c-head+div>div:first-child{height:46px!important;min-height:0!important;max-height:46px!important;overflow:visible!important}
+#pg-students>.c-head+div>div:first-child input{
+  background:#fff!important;border:0!important;border-radius:14px!important;height:46px!important;
+  padding:0 42px 0 15px!important;font:inherit;font-size:13.5px;color:var(--c-ink);width:100%!important;
+  box-shadow:0 6px 18px -14px rgba(18,37,28,.5)}
+/* الحضور: إخفاء الأثر الخطي وأي شريط علوي داخل البطاقات */
+#pg-checkin .card::before,#pg-checkin .card::after,#pg-reports .card::before,#pg-reports .card::after,#pg-tools .card::before,#pg-tools .card::after{display:none!important}
+#pg-checkin .ci-done-bar{border:0!important}
+/* الشرطة الزخرفية بجانب عنوان البطاقة */
+#pg-tools .ch::before,#pg-tools .ch::after,#pg-checkin .ch::before,#pg-checkin .ch::after,#pg-reports .ch::before,#pg-reports .ch::after,#pg-students .ch::before,#pg-students .ch::after{display:none!important;content:none!important}
+/* أرقام بطاقات الإحصاء: حجم واضح */
+#pg-tools .sg>div,#pg-tools .sc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:92px}
+#pg-tools .sc b,#pg-tools .sc .sn,#pg-tools .sg>div>b,#pg-tools .sg>div>.sn{font-size:30px!important;line-height:1.2!important;font-weight:600!important;color:var(--c-green)!important}
+#pg-tools .sc span,#pg-tools .sg>div>span{font-size:12px!important;color:var(--c-muted)!important}
+.c-emo{width:15px;height:15px;display:inline-block;vertical-align:-3px;margin-inline-end:5px;color:currentColor}
+/* أيقونات أزرار البطاقة: إخفاء الإيموجي القادم من CSS ووضع أيقونة خطية */
+#stList .v9-icon-btn::before,#stList .v9-icon-btn::after{content:none!important}
+#stList .v9-icon-btn{display:grid;place-items:center;color:var(--c-green)}
+#stList .v9-icon-btn svg{width:18px;height:18px}
+#pg-checkin .ci-done-bar{border:0!important}
