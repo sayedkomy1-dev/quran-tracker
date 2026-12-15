@@ -644,7 +644,7 @@ d03d20b2e161527e98cc63433fceead6b4f748e3c4952c2af9bcfcf555fbf7c3  ./maqraa-andro
 9d68306843bdca55e882a6da567003ab2260d44d4de61c171a45d61f7f4b8b35  ./maqraa-android/www/offline.html
 44f683db8f18e1e96fa43ef046354fc301b3430e79abef6ae2b787e8664705e0  ./maqraa.html
 c42287c90742813c63bcb99043537358f028c2c3313f57eb1f836d9e92b5979d  ./maqraa.webmanifest
-f2ca139618adb55b9f2b00022fdf35f82e1d440864347dca866d9263e314e9dd  ./package.json
+89308ff3cb7748675544d54a8b25f82855873dec95f4ca1d52828d8b04059f64  ./package.json
 006233681e5b9057b512f30a2d188752516a20b1d0c3728d5f463922d2c2e255  ./placement-center-1191.css
 714c0006dae19e65c61e5a4e353adc0e89317871d33ddbf4425dc48cdde72a80  ./privacy.html
 c328381c6471d948a58ff4542ada95bc77bebe7c3ac2842cc0faab347fd591cc  ./progress-bridge-1111.css
@@ -732,7 +732,7 @@ f89314ba9af25b2eb08b9d437fc0f8614a4062099691daccf799807cc665536d  ./sync-core.js
 2c46679379ddeacb58fc54b2608472c67fca55fab4e01acaa60acb75525eb3e3  ./terms.html
 b8a9f6ca3fb7a86d908b84fb7d2aadd706753a17e481b48a387781bf7951fa42  ./tests/academic-exams-1111-check.js
 0bcd590f2e48540e1fc2d427e1642d4345e3ecc00f0efc59886e8b2dffac7a60  ./tests/academy-learning-check.js
-7664f7acb8264dac3f5486c17e6c3611d648eee25ba620acd888105ec5cfe1b4  ./tests/academy-life-review8-check.js
+a69efb01bb91b599826e6ed7e26e86aa7c3a713a5bdc317c765561f4624b5cb4  ./tests/academy-life-review8-check.js
 7ff8dd3a8387371906f98ce3595b08407be70a96ae2ffe7e2c4a8f474f2eaf7b  ./tests/academy-mobile-header-hotfix1-check.js
 00e4246fd4925fe26ad9105de9069521e293e9820eb8ac6f46910b63d9fdf7f6  ./tests/academy-mobile-header-hotfix2-check.js
 8fbecf466e12a8b5309929f230029f9e72b2b5ac6f9bfa14a74cf68a7779545a  ./tests/academy-mobile-header-hotfix3-check.js
@@ -851,9 +851,11 @@ be325dbe4f6d64e73e7702be47f77bed54d5f8090ee89b3e733d7076ce6867e8  ./tests/legacy
 88eb0c6fa1c871027ac9631d2193a09d911d1f49954e8f98dfc9854311faefcf  ./tests/maqraa-hifz-check.js
 f0f0f8ee5d623fb954077429457f62dd85129160af3e95040b774c7040ff6448  ./tests/maqraa-khatma-check.js
 2acefb2e09f936e464c65d6b12403b0c40f83c28b7e7c36b1a9b1a758c2a9d4a  ./tests/maqraa-kids-check.js
+b9bb391bbcfc714e76768772f82f1948395ef5be1cd26c1f1bd3b817fffc18bd  ./tests/maqraa-memorised-check.js
 c209f32f1d94bec8b8cf2584b204e520b00795bd2343f49c7739f6a759b17cf0  ./tests/maqraa-reminder-check.js
 c6d37d5eb5d79950366a4c5f526fd85a4f54e2e839faf715795c58a320782605  ./tests/maqraa-search-check.js
 81ab460fa213d5d33faf7a067ae5b9a25abdfce3f98dca81e3ec586fa7ecd037  ./tests/maqraa-share-image-check.js
+d8ab1e3177bde27626c1103bdd815e33ca18096d4c4f02169d4d69a1ee2c0197  ./tests/maqraa-tafsir-check.js
 80f49286b9298083b96e2fc13e882ca88f5eb63f8d8744f9fc7d322984bf574f  ./tests/maqraa-wird-check.js
 a3fb4a39a50ec7eced19b682082df2e101c0b5ca5b7b47bafacdd86157a2e276  ./tests/measure-rc11-mobile.py
 7c4ca6cc89020f6f0c7cfbcc559edf399108cd5e9ed85b923add685d526a0801  ./tests/mobile-home-beta10-check.js
