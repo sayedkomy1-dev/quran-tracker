@@ -3,6 +3,7 @@
    Read-only learning player: range/single/group repetition, talaqqin mode,
    full transport controls, QPC Hafs text cache, and optional offline audio. */
 (function guardianTahfeezFeature(g){
+  const AR='٠١٢٣٤٥٦٧٨٩';const ar=n=>String(n).replace(/[0-9]/g,d=>AR[Number(d)]);
   const SURAS=[
     ['الفاتحة',7],['البقرة',286],['آل عمران',200],['النساء',176],['المائدة',120],['الأنعام',165],['الأعراف',206],['الأنفال',75],['التوبة',129],['يونس',109],['هود',123],['يوسف',111],['الرعد',43],['إبراهيم',52],['الحجر',99],['النحل',128],['الإسراء',111],['الكهف',110],['مريم',98],['طه',135],['الأنبياء',112],['الحج',78],['المؤمنون',118],['النور',64],['الفرقان',77],['الشعراء',227],['النمل',93],['القصص',88],['العنكبوت',69],['الروم',60],['لقمان',34],['السجدة',30],['الأحزاب',73],['سبأ',54],['فاطر',45],['يس',83],['الصافات',182],['ص',88],['الزمر',75],['غافر',85],['فصلت',54],['الشورى',53],['الزخرف',89],['الدخان',59],['الجاثية',37],['الأحقاف',35],['محمد',38],['الفتح',29],['الحجرات',18],['ق',45],['الذاريات',60],['الطور',49],['النجم',62],['القمر',55],['الرحمن',78],['الواقعة',96],['الحديد',29],['المجادلة',22],['الحشر',24],['الممتحنة',13],['الصف',14],['الجمعة',11],['المنافقون',11],['التغابن',18],['الطلاق',12],['التحريم',12],['الملك',30],['القلم',52],['الحاقة',52],['المعارج',44],['نوح',28],['الجن',28],['المزمل',20],['المدثر',56],['القيامة',40],['الإنسان',31],['المرسلات',50],['النبأ',40],['النازعات',46],['عبس',42],['التكوير',29],['الانفطار',19],['المطففين',36],['الانشقاق',25],['البروج',22],['الطارق',17],['الأعلى',19],['الغاشية',26],['الفجر',30],['البلد',20],['الشمس',15],['الليل',21],['الضحى',11],['الشرح',8],['التين',8],['العلق',19],['القدر',5],['البينة',8],['الزلزلة',8],['العاديات',11],['القارعة',11],['التكاثر',8],['العصر',3],['الهمزة',9],['الفيل',5],['قريش',4],['الماعون',7],['الكوثر',3],['الكافرون',6],['النصر',3],['المسد',5],['الإخلاص',4],['الفلق',5],['الناس',6]
   ];
@@ -87,8 +88,8 @@
     const r=currentRange();
     const guide=g.ImamTahfeezFlow?.openingGuide?.(r.chapter,r.from)||{istiadhah:true,basmala:r.from===1&&r.chapter!==1&&r.chapter!==9};const istiadhah=$('tahfeezIstiadhah');if(istiadhah)istiadhah.hidden=!guide.istiadhah;const basmala=$('tahfeezBasmala');if(basmala)basmala.hidden=!guide.basmala;
     if($('tahfeezSurahLabel'))$('tahfeezSurahLabel').textContent=`سورة ${r.surah}`;
-    if($('tahfeezRangeLabel'))$('tahfeezRangeLabel').textContent=`الآيات ${r.from}–${r.to}`;
-    if($('tahfeezNowSurah'))$('tahfeezNowSurah').textContent=`سورة ${r.surah}`;if($('tahfeezNowAyah'))$('tahfeezNowAyah').textContent=`الآية ${clamp(state.selectedAyah,r.from,r.to,r.from)}`;
+    if($('tahfeezRangeLabel'))$('tahfeezRangeLabel').textContent=`الآيات ${ar(r.from)}–${ar(r.to)}`;
+    if($('tahfeezNowSurah'))$('tahfeezNowSurah').textContent=`سورة ${r.surah}`;if($('tahfeezNowAyah'))$('tahfeezNowAyah').textContent=`الآية ${ar(clamp(state.selectedAyah,r.from,r.to,r.from))}`;
   }
   function repeatBounds(){
     const r=currentRange();
@@ -130,18 +131,18 @@
   }
   function verseText(a){return state.verses.find(v=>Number(v.ayah)===Number(a))?.text||'';}
   function updateFocus(){
-    const a=state.selectedAyah||currentRange().from,text=verseText(a);if($('tahfeezFocusMeta'))$('tahfeezFocusMeta').textContent=`الآية ${a}`;if($('tahfeezFocusText'))$('tahfeezFocusText').textContent=text||'سيظهر هنا موضع التدريب الحالي.';
-    if($('tahfeezRepeatBadge'))$('tahfeezRepeatBadge').textContent=state.playing||state.paused?`الدورة ${state.cycle} · التكرار ${state.itemLoop}`:'اختر وضع التدريب ثم ابدأ';applyTextVisibility();
+    const a=state.selectedAyah||currentRange().from,text=verseText(a);if($('tahfeezFocusMeta'))$('tahfeezFocusMeta').textContent=`الآية ${ar(a)}`;if($('tahfeezFocusText'))$('tahfeezFocusText').textContent=text||'سيظهر هنا موضع التدريب الحالي.';
+    if($('tahfeezRepeatBadge'))$('tahfeezRepeatBadge').textContent=state.playing||state.paused?`الدورة ${ar(state.cycle)} · التكرار ${ar(state.itemLoop)}`:'اختر وضع التدريب ثم ابدأ';applyTextVisibility();
   }
   function updateSessionProgress(doneOverride){
     const seq=state.sequence.length?state.sequence:buildSequence(),cycles=clamp($('tahfeezRepeat')?.value,1,30,1),itemMax=$('tahfeezTutor')?.checked?clamp($('tahfeezTutorRepeat')?.value,1,20,3):1,total=Math.max(1,seq.length*cycles*itemMax);
     let done=Number.isFinite(doneOverride)?doneOverride:((Math.max(1,state.cycle)-1)*seq.length*itemMax+Math.max(0,state.sequenceIndex)*itemMax+Math.max(0,state.itemLoop-1));done=Math.max(0,Math.min(total,done));const pct=Math.round(done/total*100);
-    if($('tahfeezProgressBar'))$('tahfeezProgressBar').style.width=`${pct}%`;if($('tahfeezProgressPct'))$('tahfeezProgressPct').textContent=`${pct}%`;if($('tahfeezProgressText'))$('tahfeezProgressText').textContent=done>=total?'اكتملت جلسة التدريب':state.playing||state.paused?`${practiceLabel()} · الآية ${state.selectedAyah}`:'جاهز لبدء الجلسة';
+    if($('tahfeezProgressBar'))$('tahfeezProgressBar').style.width=`${pct}%`;if($('tahfeezProgressPct'))$('tahfeezProgressPct').textContent=ar(pct)+'٪';if($('tahfeezProgressText'))$('tahfeezProgressText').textContent=done>=total?'اكتملت جلسة التدريب':state.playing||state.paused?`${practiceLabel()} · الآية ${ar(state.selectedAyah)}`:'جاهز لبدء الجلسة';
   }
   function clearCountdown(){if(state.countdownTimer){clearInterval(state.countdownTimer);state.countdownTimer=null;}state.countdownEnd=0;const c=$('tahfeezCountdown');if(c){c.hidden=true;c.textContent='';}document.querySelector('.tahfeez-reader')?.classList.remove('talaqqin-wait');}
   function scheduleNext(fn,ms){
     clearTimeout(state.timer);clearCountdown();if(ms<=250){state.timer=setTimeout(()=>{state.timer=null;fn();},Math.max(0,ms));updatePlayButton();return;}state.countdownEnd=Date.now()+ms;document.querySelector('.tahfeez-reader')?.classList.add('talaqqin-wait');const c=$('tahfeezCountdown');
-    const tick=()=>{const left=Math.max(0,Math.ceil((state.countdownEnd-Date.now())/1000));if(c){c.hidden=false;c.textContent=`ردد الآن · ${left} ث`;}if($('tahfeezPlaybackState'))$('tahfeezPlaybackState').textContent=`ردد الآن · ${left} ثوانٍ`;};tick();state.countdownTimer=setInterval(tick,250);
+    const tick=()=>{const left=Math.max(0,Math.ceil((state.countdownEnd-Date.now())/1000));if(c){c.hidden=false;c.textContent=`ردد الآن · ${ar(left)} ث`;}if($('tahfeezPlaybackState'))$('tahfeezPlaybackState').textContent=`ردد الآن · ${ar(left)} ثوانٍ`;};tick();state.countdownTimer=setInterval(tick,250);
     state.timer=setTimeout(()=>{state.timer=null;clearCountdown();fn();},ms);updatePlayButton();
   }
   function textCacheKey(ch){return `${TEXT_PREFIX}${ch}`;}
@@ -184,7 +185,7 @@
     const key=`${state.textChapter}:${r.from}:${r.to}:${bounds.from}:${bounds.to}`;
     if(renderKey===key&&el.querySelector('.tahfeez-ayah')){paintAyah(state.selectedAyah,state.playing&&!state.timer,false);applyTextVisibility();updateFocus();return;}
     renderKey=key;selectedNode=playingNode=null;
-    el.innerHTML=rows.map(v=>`<span role="button" tabindex="0" class="tahfeez-ayah ${v.ayah===state.selectedAyah?'selected':''} ${v.ayah>=bounds.from&&v.ayah<=bounds.to?'target':''}" data-ayah="${v.ayah}"><span>${esc(v.text)}</span><i>${v.ayah}</i></span>`).join(' ');
+    el.innerHTML=rows.map(v=>`<span role="button" tabindex="0" class="tahfeez-ayah ${v.ayah===state.selectedAyah?'selected':''} ${v.ayah>=bounds.from&&v.ayah<=bounds.to?'target':''}" data-ayah="${v.ayah}"><span>${esc(v.text)}</span></span>`).join(' ');
     selectedNode=el.querySelector('.selected');applyTextVisibility();updateFocus();
   }
   function paintAyah(a,playing=false,scroll=true){
@@ -202,12 +203,12 @@
     else if(state.repeatMode==='group'){
       const b=repeatBounds();if(state.selectedAyah<b.from||state.selectedAyah>b.to){setRepeatMode('range');toast('الآية خارج المجموعة؛ سيتم الإكمال حتى نهاية المقدار المحدد');}
     }
-    $('tahfeezNowAyah').textContent=`الآية ${state.selectedAyah}`;
+    $('tahfeezNowAyah').textContent=`الآية ${ar(state.selectedAyah)}`;
     paintAyah(state.selectedAyah);updateFocus();saveLast();
     if(play)startPlayback();
   }
   function setPlayingAyah(a){
-    const r=currentRange(),last=state.lastState,changed=!last||last.chapter!==r.chapter||last.from!==r.from||last.to!==r.to||last.ayah!==a||last.practiceMode!==state.practiceMode;state.selectedAyah=a;$('tahfeezNowAyah').textContent=`الآية ${a}`;paintAyah(a,true);updateFocus();if(changed||!state.lastState)saveLast();
+    const r=currentRange(),last=state.lastState,changed=!last||last.chapter!==r.chapter||last.from!==r.from||last.to!==r.to||last.ayah!==a||last.practiceMode!==state.practiceMode;state.selectedAyah=a;$('tahfeezNowAyah').textContent=`الآية ${ar(a)}`;paintAyah(a,true);updateFocus();if(changed||!state.lastState)saveLast();
   }
   function buildSequence(){const b=repeatBounds();const plan=g.ImamTahfeezFlow?.plan?.({from:b.from,to:b.to,selected:state.selectedAyah});if(plan)return plan.sequence;const arr=[];for(let a=b.from;a<=b.to;a++)arr.push(a);return arr;}
   async function audioSource(ch,ayah,rec){
@@ -232,7 +233,7 @@
   async function playCurrentItem(resetTime=true){
     clearTimeout(state.timer);state.timer=null;const request=++state.playRequest;state.preparing=true;state.playing=false;state.paused=false;state.activeAudioToken=0;
     const a=state.sequence[state.sequenceIndex];if(!a){state.preparing=false;finishPlayback();return;}
-    const r=currentRange(),rec=$('tahfeezReciter').value,audio=$('tahfeezAudio');setPlayingAyah(a);$('tahfeezPlaybackState').textContent=`الدورة ${state.cycle} · الآية ${a}`;updateSessionProgress();updatePlayButton();
+    const r=currentRange(),rec=$('tahfeezReciter').value,audio=$('tahfeezAudio');setPlayingAyah(a);$('tahfeezPlaybackState').textContent=`الدورة ${ar(state.cycle)} · الآية ${ar(a)}`;updateSessionProgress();updatePlayButton();
     try{
       const src=await audioSource(r.chapter,a,rec);if(request!==state.playRequest)return;
       state.mediaReadyCleanup?.();state.mediaReadyCleanup=null;audio.pause();audio.removeAttribute('src');try{audio.load();}catch(_){}revokeObject();
@@ -269,7 +270,7 @@
     const tutor=!!$('tahfeezTutor').checked;
     const itemMax=tutor?clamp($('tahfeezTutorRepeat').value,1,20,3):ayahRepeat;
     const pause=tutor?clamp($('tahfeezTutorPause').value,0,30,2)*1000:(ayahRepeat>1?clamp($('tahfeezAyahPause')?.value,1,30,4)*1000:150);
-    if(state.itemLoop<itemMax){state.itemLoop++;updateSessionProgress();$('tahfeezPlaybackState').textContent=`ردد الآية ${state.sequence[state.sequenceIndex]} · ${state.itemLoop}/${itemMax}`;scheduleNext(()=>playCurrentItem(),pause);return;}
+    if(state.itemLoop<itemMax){state.itemLoop++;updateSessionProgress();$('tahfeezPlaybackState').textContent=`ردد الآية ${ar(state.sequence[state.sequenceIndex])} · ${ar(state.itemLoop)}/${ar(itemMax)}`;scheduleNext(()=>playCurrentItem(),pause);return;}
     state.itemLoop=1;
     if(state.sequenceIndex<state.sequence.length-1){state.sequenceIndex++;updateSessionProgress();scheduleNext(()=>playCurrentItem(),pause);return;}
     const cycles=clamp($('tahfeezRepeat').value,1,30,1);
@@ -293,7 +294,7 @@
   function updatePlayButton(){const b=$('tahfeezPlayBtn');if(!b)return;const active=state.preparing||!!state.timer||state.playing&&!$('tahfeezAudio').paused;b.textContent=active?'Ⅱ':'▶';b.setAttribute('aria-label',active?'إيقاف مؤقت':'تشغيل');}
   function jumpAyah(delta){const r=currentRange(),b=state.repeatMode==='group'?repeatBounds():r,active=state.playing||state.preparing||state.paused||!!state.timer,next=clamp(state.selectedAyah+delta,b.from,b.to,b.from);if(next===state.selectedAyah)return;selectAyah(next,active);}
   function seekBy(sec){const audio=$('tahfeezAudio');if(!audio||!Number.isFinite(audio.duration))return;audio.currentTime=clamp(audio.currentTime+sec,0,audio.duration,0);}
-  function fmtTime(n){n=Math.max(0,Number(n)||0);return `${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}`;}
+  function fmtTime(n){n=Math.max(0,Number(n)||0);return ar(`${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}`);}
   function syncSeek(){const a=$('tahfeezAudio'),range=$('tahfeezSeek');if(!a||!range)return;const d=Number(a.duration)||0,c=Number(a.currentTime)||0;range.value=d?String(Math.round(c/d*1000)):'0';$('tahfeezCurrentTime').textContent=fmtTime(c);$('tahfeezDuration').textContent=fmtTime(d);}
   function seekInput(){const a=$('tahfeezAudio'),range=$('tahfeezSeek');if(a&&Number.isFinite(a.duration)&&a.duration>0)a.currentTime=(Number(range.value)||0)/1000*a.duration;}
   function toggleMute(){const a=$('tahfeezAudio');a.muted=!a.muted;$('tahfeezMuteBtn').textContent=a.muted?'🔇':'🔊';}
@@ -361,7 +362,7 @@
   function loadAssignment(){
     stop();const a=state.assignment;if(!a)return toast('لا يوجد تكليف حفظ جديد من المحفظ حاليًا');const idx=SURAS.findIndex(x=>x[0]===a.surah);if(idx<0)return toast('تعذر تحديد السورة من التكليف');
     try{g.ImamGuardianEngagement?.log?.('assignment_load',1,{surah:String(a.surah||''),from:Number(a.from)||1,to:Number(a.to)||Number(a.from)||1});}catch(_){}
-    $('tahfeezSurah').value=String(idx+1);fillAyahSelectors(false);const max=surahAyahs(idx+1),from=a.full?1:clamp(a.from,1,max,1),to=a.full?max:clamp(a.to,from,max,from);$('tahfeezFrom').value=String(from);$('tahfeezTo').value=String(to);updateTargetSelectors();state.selectedAyah=from;$('tahfeezNowAyah').textContent=`الآية ${from}`;loadText();refreshOfflineStatus();toast('تم تحميل تكليف المحفظ');
+    $('tahfeezSurah').value=String(idx+1);fillAyahSelectors(false);const max=surahAyahs(idx+1),from=a.full?1:clamp(a.from,1,max,1),to=a.full?max:clamp(a.to,from,max,from);$('tahfeezFrom').value=String(from);$('tahfeezTo').value=String(to);updateTargetSelectors();state.selectedAyah=from;$('tahfeezNowAyah').textContent=`الآية ${ar(from)}`;loadText();refreshOfflineStatus();toast('تم تحميل تكليف المحفظ');
   }
   function open(options={}){
     const shell=$('guardianTahfeez');if(!shell)return;if(state.open)return;state.open=true;shell.hidden=false;shell.setAttribute('aria-hidden','false');document.body.classList.add('tahfeez-open');setNet();
@@ -405,7 +406,7 @@
     document.querySelectorAll('#tahfeezPracticeModes button').forEach(btn=>btn.addEventListener('click',()=>setPracticeMode(btn.dataset.practice,true)));
     $('tahfeezTutor').addEventListener('change',()=>{if(state.playing||state.paused||state.preparing||state.timer)stop();tutorChanged();});$('tahfeezSpeed').addEventListener('change',()=>{const a=$('tahfeezAudio');a.playbackRate=Number($('tahfeezSpeed').value)||1;savePrefs();});$('tahfeezReciter').addEventListener('change',()=>{stop();refreshOfflineStatus();savePrefs();});
     $('tahfeezVolume').addEventListener('input',()=>{const a=$('tahfeezAudio');a.volume=Number($('tahfeezVolume').value)||0;});$('tahfeezVolume').addEventListener('change',savePrefs);
-    const audio=$('tahfeezAudio');audio.addEventListener('ended',audioEnded);audio.addEventListener('timeupdate',syncSeek);audio.addEventListener('loadedmetadata',syncSeek);audio.addEventListener('play',()=>{state.playing=true;state.paused=false;updatePlayButton();});audio.addEventListener('pause',()=>{if(audio.ended)return;updatePlayButton();});audio.addEventListener('error',()=>{if(state.open&&audio.getAttribute('src')&&Number(audio.dataset.playToken)===state.playRequest&&state.activeAudioToken===state.playRequest){state.preparing=false;state.playing=false;state.paused=false;state.activeAudioToken=0;updatePlayButton();$('tahfeezPlaybackState').textContent=navigator.onLine===false?'هذا الصوت غير محفوظ Offline':'تعذر تحميل ملف الآية؛ حاول مرة أخرى';}});$('tahfeezSeek').addEventListener('input',seekInput);
+    const audio=$('tahfeezAudio');audio.addEventListener('ended',audioEnded);audio.addEventListener('timeupdate',syncSeek);audio.addEventListener('loadedmetadata',syncSeek);audio.addEventListener('play',()=>{state.playing=true;state.paused=false;updatePlayButton();updateSessionProgress();updateFocus();});audio.addEventListener('pause',()=>{if(audio.ended)return;updatePlayButton();updateSessionProgress();updateFocus();});audio.addEventListener('error',()=>{if(state.open&&audio.getAttribute('src')&&Number(audio.dataset.playToken)===state.playRequest&&state.activeAudioToken===state.playRequest){state.preparing=false;state.playing=false;state.paused=false;state.activeAudioToken=0;updatePlayButton();$('tahfeezPlaybackState').textContent=navigator.onLine===false?'هذا الصوت غير محفوظ Offline':'تعذر تحميل ملف الآية؛ حاول مرة أخرى';}});$('tahfeezSeek').addEventListener('input',seekInput);
     window.addEventListener('online',()=>{setNet();refreshOfflineStatus();});window.addEventListener('offline',setNet);window.addEventListener('popstate',()=>{if(state.open)close(true);});
     updateLabels();updateLoopState();updateFocus();updateSessionProgress(0);applyTextVisibility();setNet();
   }
