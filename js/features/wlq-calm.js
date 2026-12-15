@@ -22,12 +22,27 @@
     }
   }
 
-  function snap() {
+  function scopeKey() {
     try {
-      var k = Object.keys(localStorage).filter(function (x) { return /snapshot/.test(x); })[0];
-      var d = JSON.parse(localStorage.getItem(k) || '{}');
-      return (d && d.snapshot) || d || {};
-    } catch (e) { return {}; }
+      var sc = (typeof storageScopeUserId !== 'undefined') ? String(storageScopeUserId || '') : '';
+      if (sc) return 'wlq.account.' + sc + '.snapshot.v2';
+    } catch (e) {}
+    return '';
+  }
+  function readSnap() {
+    var best = null, bestScore = -1, pref = scopeKey();
+    try {
+      Object.keys(localStorage).filter(function (k) { return /snapshot/.test(k); }).forEach(function (k) {
+        try {
+          var d = JSON.parse(localStorage.getItem(k) || '{}');
+          var s = (d && d.snapshot) || d || {};
+          var score = ((s.students || []).length * 10) + (s.sessions || []).length;
+          if (k === pref) score += 1;
+          if (score > bestScore) { bestScore = score; best = s; }
+        } catch (e) {}
+      });
+    } catch (e) {}
+    return best || {};
   }
   function isoDay(d) {
     var m = d.getMonth() + 1, day = d.getDate();
@@ -48,17 +63,20 @@
     return isNaN(n) ? null : n;
   }
   function numbers() {
-    var d = snap(), today = isoDay(new Date());
+    var d = readSnap(), today = isoDay(new Date());
     var all = Array.isArray(d.sessions) ? d.sessions : [];
+    var students = Array.isArray(d.students) ? d.students.length : 0;
     var todaySes = all.filter(function (x) {
       return String(x && (x.sessionDate || x.date || '')).slice(0, 10) === today;
     });
-    var students = domNum('stTotal');
-    var present = domNum('stToday');
-    var absent = domNum('stAbsent');
-    if (students === null) students = Array.isArray(d.students) ? d.students.length : 0;
-    if (present === null) present = todaySes.filter(function (x) { return x.status !== 'غاب'; }).length;
-    if (absent === null) absent = todaySes.filter(function (x) { return x.status === 'غاب'; }).length;
+    var present = todaySes.filter(function (x) { return x.status !== 'غاب'; }).length;
+    var absent = todaySes.filter(function (x) { return x.status === 'غاب'; }).length;
+    if (!students && !all.length) {
+      var dt = domNum('stTotal'), dp = domNum('stToday'), da = domNum('stAbsent');
+      if (dt !== null) students = dt;
+      if (dp !== null) present = dp;
+      if (da !== null) absent = da;
+    }
     setNum('cNumToday', present);
     setNum('cNumStudents', students);
     setNum('cNumAbsent', absent);
@@ -69,32 +87,6 @@
       if (el.textContent !== txt) el.textContent = txt;
     }
   }
-
-  function polishStudents() {
-    var si = document.getElementById('searchIn');
-    if (si) {
-      var st = si.style;
-      st.setProperty('background', '#fff', 'important');
-      st.setProperty('border', '0', 'important');
-      st.setProperty('border-radius', '14px', 'important');
-      st.setProperty('height', '46px', 'important');
-      st.setProperty('padding', '0 42px 0 15px', 'important');
-      st.setProperty('box-shadow', '0 6px 18px -14px rgba(18,37,28,.5)', 'important');
-      st.setProperty('font-family', "'IBM Plex Sans Arabic',system-ui,sans-serif", 'important');
-      st.setProperty('font-size', '13.5px', 'important');
-    }
-    ['filterLevel', 'filterGroup'].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (!el) return;
-      el.style.setProperty('background', '#fff', 'important');
-      el.style.setProperty('border', '0', 'important');
-      el.style.setProperty('border-radius', '14px', 'important');
-      el.style.setProperty('height', '46px', 'important');
-      el.style.setProperty('box-shadow', '0 6px 18px -14px rgba(18,37,28,.5)', 'important');
-      el.style.setProperty('font-family', "'IBM Plex Sans Arabic',system-ui,sans-serif", 'important');
-    });
-  }
-
   var EMO = {
     '✅':'i-check','☑':'i-check','✔':'i-check','❌':'i-x','✖':'i-x','✕':'i-x',
     '🌙':'i-moon','📅':'i-calendar','📆':'i-calendar','🗓':'i-calendar',
@@ -106,7 +98,7 @@
     '▶':'i-play','⏱':'i-clock','⏰':'i-clock','🕐':'i-clock','🔍':'i-search','🔎':'i-search','ℹ':'i-book'
   };
   var EKEYS = Object.keys(EMO).map(function (k) { return k.replace(/\uFE0F/g, ''); });
-  var ERE = new RegExp('(' + EKEYS.join('|') + ')\uFE0F?', 'g');
+  var ERE = new RegExp('(' + EKEYS.join('|') + ')\\uFE0F?', 'g');
 
   function iconNode(id) {
     var ns = 'http://www.w3.org/2000/svg';
@@ -137,6 +129,7 @@
       if (ERE.test(n.nodeValue)) nodes.push(n);
     }
     nodes.forEach(function (node) {
+      try {
       var txt = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
       ERE.lastIndex = 0;
       while ((m = ERE.exec(txt))) {
@@ -149,18 +142,10 @@
       }
       if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
       if (node.parentNode) node.parentNode.replaceChild(frag, node);
+      } catch (e) {}
     });
   }
 
-  function polishIcons() {
-    var btns = document.querySelectorAll('#stList .v9-icon-btn, #pg-students .v9-icon-btn');
-    Array.prototype.forEach.call(btns, function (b, i) {
-      if (b.querySelector('svg')) return;
-      b.appendChild(iconNode(i === 0 ? 'i-play' : 'i-edit'));
-    });
-    var bar = document.querySelector('#pg-checkin .ci-done-bar');
-    if (bar && bar.getBoundingClientRect().height < 6) bar.style.setProperty('display', 'none', 'important');
-  }
   function hideLegacyHome() {
     var home = document.getElementById('pg-home');
     if (!home) return;
@@ -174,16 +159,11 @@
   function greet() {
     var el = document.getElementById('cName');
     if (!el) return;
-    try {
-      var k = Object.keys(localStorage).filter(function (x) { return /snapshot/.test(x); })[0];
-      var d = JSON.parse(localStorage.getItem(k) || '{}');
-      var nm = (d.snapshot && d.snapshot.settings && (d.snapshot.settings.teacherName || d.snapshot.settings.name)) || '';
-      if (nm) el.textContent = nm;
-    } catch (e) {}
+    var d = readSnap();
+    var st = d.settings || {};
+    var nm = String(st.name || st.teacherName || '').trim();
+    if (nm && el.textContent !== nm) el.textContent = nm;
   }
-
-
-
   var lastPage = null;
   function tick() {
     var active = null;
@@ -208,12 +188,15 @@
     }
     PAGES.forEach(function (id) {
       var el = document.getElementById(id);
-      if (el && el.classList.contains('on')) { arabize(el); iconize(el); }
+      if (el && el.classList.contains('on')) { try { arabize(el); } catch (e) {} try { iconize(el); } catch (e) {} }
     });
-    hideLegacyHome();
-    numbers();
-    polishStudents();
-    polishIcons();
+    try { hideLegacyHome(); } catch (e) {}
+    try { numbers(); } catch (e) {}
+    try { greet(); } catch (e) {}
+    try { polishStudents(); } catch (e) {}
+    try { polishAttendance(); } catch (e) {}
+    try { polishIcons(); } catch (e) {}
+    try { polishArc(); } catch (e) {}
   }
 
   var pending = false;
@@ -221,6 +204,7 @@
 
   function start() {
     greet(); tick();
+    [600, 1500, 3500, 7000, 12000].forEach(function (t) { setTimeout(tick, t); });
     new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
