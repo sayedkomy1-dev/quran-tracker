@@ -132,3 +132,5 @@ body.calm-mode #app,body.calm-mode .wrap{padding-top:0!important}
 #stList .v9-icon-btn{display:grid;place-items:center;color:var(--c-green)}
 #stList .v9-icon-btn svg{width:18px;height:18px}
 #pg-checkin .ci-done-bar{border:0!important}
+/* القوس الأخضر أعلى بطاقة الحضور: قاعدة قديمة في legacy-features بمحدد أقوى */
+html body.v11-stage2 #pg-checkin>.card,body.v11-stage2 #pg-checkin>.card{border-top:0!important}
