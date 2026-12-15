@@ -88,8 +88,6 @@
     <button type="button" id="gcShare"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/></svg> سمّعها لحد</button>
   </div>
 
-  <section id="ipRoot" class="gc-ip" aria-label="مواضع الإمامة"></section>
-
 </main>
 
 <div hidden aria-hidden="true">
@@ -400,23 +398,5 @@
 <script src="js/features/maqraa-native.js?v=native1"></script>
 <script src="js/features/install-app.js?v=install-app1"></script>
 <script src="js/features/offline-recitation.js?v=offline-audio1"></script>
-<script src="js/features/imam-positions.js?v=ip14" defer></script>
-<script defer>
-/* مواضع الإمامة: القسم يقرأ ملف تصديره كما هو، والتشغيل يذهب إلى مشغّل المقرأة نفسه
-   (نفس المشغّل الذي يفتحه زر «استمع») حتى لا يعمل مشغّلان في وقت واحد. */
-document.addEventListener('DOMContentLoaded',function(){
-  if(!window.ImamPositions)return;
-  window.ImamPositions.mount({dataUrl:'data/imam-positions.json',onPlay:function(p){
-    var api=window.ImamGuardianTahfeez;
-    if(!api||!api.openCorrectionRange)return false;
-    api.openCorrectionRange({surah:p.surahName||'',from:p.from,to:p.to,startAyah:p.from,practiceMode:'listen'});
-    setTimeout(function(){
-      var a=document.getElementById('tahfeezAudio');
-      if(a&&a.paused){try{if(window.tahfeezPlayPause)window.tahfeezPlayPause();}catch(e){}}
-    },300);
-    return true;
-  }});
-});
-</script>
 <script src="js/features/sw-update-boot.js?v=apk1"></script>
 </body></html>
