@@ -9,8 +9,9 @@ body{font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-
 #pg-home.on,#pg-tools.on,#pg-students.on,#pg-checkin.on,#pg-reports.on,#pg-settings.on{background:var(--c-paper)}
 
 /* ── الرئيسية: افتتاحية خضراء + ورقة أرقام ── */
-#pg-home{display:none}
-#pg-home.on{padding:0;min-height:100vh;display:block;background:var(--c-paper)}
+/* لا نخفي الرئيسية بأنفسنا: العرض يتبع كلاسات التطبيق (.pg/.on) حتى لا تصبح الشاشة فارغة */
+#pg-home{padding:0;min-height:100vh;background:var(--c-paper)}
+#pg-home>.c-home{display:block!important}
 .c-btop{background:linear-gradient(168deg,#134530 0%,#0B2E20 100%);padding:26px 24px 86px;border-radius:0 0 34px 34px}
 .c-top{display:flex;align-items:center;justify-content:space-between}
 .c-brand{display:flex;align-items:center;gap:8px}
@@ -134,3 +135,5 @@ body.calm-mode #app,body.calm-mode .wrap{padding-top:0!important}
 #pg-checkin .ci-done-bar{border:0!important}
 /* القوس الأخضر أعلى بطاقة الحضور: قاعدة قديمة في legacy-features بمحدد أقوى */
 html body.v11-stage2 #pg-checkin>.card,body.v11-stage2 #pg-checkin>.card{border-top:0!important}
+/* احتياط: لو التطبيق لم يفعّل أي صفحة، تظهر الرئيسية بدل شاشة فارغة */
+body:not(:has(.pg.on)) #pg-home{display:block!important}
