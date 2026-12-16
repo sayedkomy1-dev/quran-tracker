@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#202329">
 <link rel="manifest" href="maqraa.webmanifest?v=beta29-rc17"><meta name="description" content="تحفيظ القرآن الكريم للضيف دون حساب، مع الاستماع والتكرار والتلقين وحفظ موضع التوقف والعلامات">
 <title>المقرأة الحرة — أكاديمية الإمام</title>
+<link rel="stylesheet" href="maqraa-quran-reader.css?v=mqr1">
 <script src="js/core/offline-bootstrap.js?v=11.12.1-beta.50"></script>
 <link rel="canonical" href="maqraa.html"><link rel="icon" href="favicon.png"><link rel="stylesheet" href="guardian-tahfeez.css?v=11.2.0-s4.1">
 <link rel="stylesheet" href="guest-practice.css?v=11.7.4.1">
@@ -80,6 +81,7 @@
 
   <div class="gc-actions">
     <button type="button" class="gc-big gc-listen" id="gcListen">▶ استمع</button>
+    <button type="button" class="gc-big" id="mqrOpenBtn" title="قارئ القرآن بنفس هيئة قرآن تريكر">📖 قارئ القرآن</button>
     <button type="button" class="gc-big gc-memorize" id="gcMemorize"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/><path d="M9 8.5h6"/></svg> احفظ</button>
   </div>
 
@@ -380,6 +382,7 @@
 <script src="js/features/tahfeez-flow-rc14.js?v=beta29-rc17"></script>
 <script src="js/features/guardian-tahfeez.js?v=beta29-rc18-hifz1-read3"></script>
 <script src="js/features/guest-practice.js?v=beta28-rc13"></script>
+<script src="maqraa-quran-reader.js?v=mqr1"></script>
 <script src="js/features/beta28-portal-ux.js?v=beta28-rc13" defer></script>
 <script src="js/features/rc3-experience.js?v=beta28-rc13" defer></script>
 <script src="js/features/portal-clarity.js?v=portal-clarity-rc1" defer></script>
@@ -399,4 +402,18 @@
 <script src="js/features/install-app.js?v=install-app1"></script>
 <script src="js/features/offline-recitation.js?v=offline-audio1"></script>
 <script src="js/features/sw-update-boot.js?v=apk1"></script>
+<script>
+(function(){
+  var b=document.getElementById('mqrOpenBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var ch=Number((document.getElementById('tahfeezSurah')||{}).value||1)||1;
+    var txt=(document.getElementById('gcAyahRange')||{}).textContent||'';
+    var nums=(txt.match(/[\u0660-\u0669\d]+/g)||[]).map(function(x){return Number(x.replace(/[\u0660-\u0669]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}));}).filter(function(n){return n>0;});
+    var from=nums[0]||1, to=nums[1]||from;
+    if(to<from) to=from;
+    window.MaqraaQuranReader.open({surah:ch,from:from,to:to});
+  });
+})();
+</script>
 </body></html>
