@@ -169,10 +169,8 @@
       var ay = Number(a.dataset.ayah);
       S.selected = ay;
       box.querySelectorAll('.mqr-ayah').forEach(function (x) { x.classList.toggle('selected', Number(x.dataset.ayah) === S.selected); });
-      /* الضغطة العادية: تبدأ التلاوة من هذه الآية بنفس إعدادات التكرار */
-      CFG.mode = 'ayah';
-      var m = document.getElementById('mqrMode'); if (m) m.value = 'ayah';
-      play();
+      /* الضغطة العادية: تبدأ من هذه الآية وتكمل إلى آخر المقدار بإعدادات التكرار المحفوظة */
+      play({ from: ay });
     });
   }
 
@@ -301,6 +299,8 @@
       navigator.mediaSession.setActionHandler('stop', function () { stopPlayback(); });
       navigator.mediaSession.setActionHandler('nexttrack', function () { playNext(); });
       navigator.mediaSession.setActionHandler('previoustrack', function () { playPrev(); });
+      navigator.mediaSession.setActionHandler('seekbackward', function () { if (S.audio) S.audio.currentTime = Math.max(0, S.audio.currentTime - 10); });
+      navigator.mediaSession.setActionHandler('seekforward', function () { if (S.audio) { var d = S.audio.duration; S.audio.currentTime = isFinite(d) ? Math.min(d, S.audio.currentTime + 10) : S.audio.currentTime + 10; } });
     } catch (_) {}
   }
   function setMediaMeta(ayah) {
@@ -344,7 +344,8 @@
     play();
   }
 
-  async function play() {
+  async function play(opts) {
+    opts = opts || {};
     if (!S.ayahs.length) return;
     /* لا يبدأ التشغيل أبدًا بقارئ قديم: نتبنّى اختيار المقرأة الحالي أولًا */
     syncReciterFromMaqraa();
@@ -352,10 +353,11 @@
       var card = document.getElementById('tahfeezReciter');
       if (card && card.value) { CFG.reciter = String(card.value); CFG.seededFrom = CFG.reciter; saveCfg(); }
     }
-    stopPlayback(); S.stopFlag = false; S.playing = true;
-    var list = CFG.mode === 'ayah'
+    stopPlayback(); S.stopFlag = false; S.playing = true; S.paused = false;
+    var startAt = Number(opts.from || S.from) || S.from;
+    var list = (CFG.mode === 'ayah' && !opts.from)
       ? S.ayahs.filter(function (a) { return a.ayah === S.selected; })
-      : S.ayahs;
+      : S.ayahs.filter(function (a) { return a.ayah >= startAt; });
     for (var pass = 0; pass < Math.max(1, Number(CFG.rangeRepeat) || 1); pass++) {
       for (var i = 0; i < list.length; i++) {
         if (S.stopFlag) return;
@@ -365,7 +367,8 @@
         markPlaying(a.ayah, true);
         status('يتلو: ' + name(S.surah) + ' — آية ' + a.ayah + ' · ' + reciterLabel(CFG.reciter));
         setMediaMeta(a.ayah);
-        for (var rep = 0; rep < Math.max(1, Number(CFG.ayahRepeat) || 1); rep++) {
+        var reps = Math.max(1, Number(CFG.ayahRepeat) || 1) + ((opts.repeatFirst && pass === 0 && i === 0) ? 1 : 0);
+        for (var rep = 0; rep < reps; rep++) {
           if (S.stopFlag) return;
           var ok = await playOnce(everyAyahURL(S.surah, a.ayah));
           if (!ok) { status('تعذر تشغيل الصوت لهذه الآية.'); markPlaying(a.ayah, false); return; }
@@ -484,7 +487,23 @@
       '    </div></div>',
       '  </div>',
       '  <div class="mqr-status" id="mqrStatus"></div>',
-      '  <div class="mqr-foot"><button class="mqr-btn play" id="mqrPlay">▶ تشغيل التلاوة</button><button class="mqr-btn stop" id="mqrStop">إيقاف</button></div>',
+      '  <div class="mqr-player">',
+      '    <div class="mqr-seekrow"><span class="mqr-time" id="mqrCur">0:00</span>',
+      '      <input type="range" class="mqr-seek" id="mqrSeek" min="0" max="1000" value="0" step="1" aria-label="موضع التلاوة">',
+      '      <span class="mqr-time" id="mqrDur">—</span></div>',
+      '    <div class="mqr-transport">',
+      '      <button type="button" class="mqr-tb" id="mqrBack10" aria-label="عشر ثوانٍ للخلف">−10</button>',
+      '      <button type="button" class="mqr-tb play" id="mqrPlay" aria-label="تشغيل أو إيقاف مؤقت">▶</button>',
+      '      <button type="button" class="mqr-tb" id="mqrStop" aria-label="إيقاف">■</button>',
+      '      <button type="button" class="mqr-tb" id="mqrFwd10" aria-label="عشر ثوانٍ للأمام">+10</button>',
+      '      <button type="button" class="mqr-tb speed" id="mqrSpeedBtn" aria-label="سرعة التلاوة">1×</button>',
+      '    </div>',
+      '    <div class="mqr-quick">',
+      '      <button type="button" class="mqr-qb" id="mqrRepeatThen">أعد الآية ثم أكمل</button>',
+      '      <button type="button" class="mqr-qb" id="mqrFromStart">من أول المقدار</button>',
+      '    </div>',
+      '    <div class="mqr-volrow"><span>الصوت</span><input type="range" class="mqr-vol" id="mqrVol" min="0" max="1" step="0.05" value="1" aria-label="مستوى الصوت"></div>',
+      '  </div>',
       '</div>'
     ].join('');
     document.body.appendChild(mo);
@@ -533,8 +552,76 @@
     document.getElementById('mqrClose').onclick = function () { stopPlayback(); mo.classList.remove('open'); };
     mo.addEventListener('click', function (e) { if (e.target === mo) { stopPlayback(); mo.classList.remove('open'); } });
     document.querySelectorAll('.mqr-tab').forEach(function (b) { b.onclick = function () { setTab(b.dataset.tab); }; });
-    document.getElementById('mqrPlay').onclick = function () { play(); };
-    document.getElementById('mqrStop').onclick = function () { stopPlayback(); };
+    /* ── المشغّل: كل شيء على عنصر الصوت نفسه، والشريط يعكس زمنه الحقيقي ── */
+    var seek = document.getElementById('mqrSeek');
+    var playBtn = document.getElementById('mqrPlay');
+    function fmtTime(t) {
+      t = Math.max(0, Math.round(Number(t) || 0));
+      return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+    }
+    function paintSeek() {
+      var a = S.audio, d = a ? a.duration : NaN, cur = a ? a.currentTime : 0;
+      var cEl = document.getElementById('mqrCur'), dEl = document.getElementById('mqrDur');
+      if (cEl) cEl.textContent = fmtTime(cur);
+      if (dEl) dEl.textContent = (isFinite(d) && d > 0) ? fmtTime(d) : '—';
+      if (seek && document.activeElement !== seek) seek.value = (isFinite(d) && d > 0) ? String(Math.round(cur / d * 1000)) : '0';
+      if ('mediaSession' in navigator && 'setPositionState' in navigator.mediaSession && isFinite(d) && d > 0) {
+        try { navigator.mediaSession.setPositionState({ duration: d, position: Math.min(cur, d), playbackRate: Number(CFG.speed) || 1 }); } catch (_) {}
+      }
+    }
+    if (S.audio) {
+      ['timeupdate', 'loadedmetadata', 'durationchange', 'play', 'pause', 'ended'].forEach(function (ev) {
+        S.audio.addEventListener(ev, function () {
+          paintSeek();
+          if (playBtn) playBtn.textContent = (!S.audio.paused && S.audio.src) ? '⏸' : '▶';
+        });
+      });
+    }
+    if (seek) {
+      ['touchstart', 'touchmove', 'pointerdown'].forEach(function (ev) {
+        seek.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true });
+      });
+    }
+    if (seek) seek.oninput = function () {
+      var d = S.audio ? S.audio.duration : NaN;
+      if (isFinite(d) && d > 0) S.audio.currentTime = d * (Number(seek.value) / 1000);
+    };
+    document.getElementById('mqrBack10').onclick = function () { if (S.audio) S.audio.currentTime = Math.max(0, S.audio.currentTime - 10); };
+    document.getElementById('mqrFwd10').onclick = function () {
+      if (!S.audio) return;
+      var d = S.audio.duration;
+      S.audio.currentTime = isFinite(d) ? Math.min(d, S.audio.currentTime + 10) : S.audio.currentTime + 10;
+    };
+    var speedBtn = document.getElementById('mqrSpeedBtn');
+    function paintSpeed() {
+      if (speedBtn) speedBtn.textContent = (Number(CFG.speed) || 1) + '×';
+      var sel = document.getElementById('mqrSpeed'); if (sel) sel.value = String(CFG.speed);
+    }
+    if (speedBtn) speedBtn.onclick = function () {
+      var seq = [0.75, 0.85, 1, 1.25];
+      var i = seq.indexOf(Number(CFG.speed));
+      CFG.speed = seq[(i + 1) % seq.length];
+      saveCfg();
+      if (S.audio) S.audio.playbackRate = CFG.speed;
+      paintSpeed();
+    };
+    paintSpeed();
+    var vol = document.getElementById('mqrVol');
+    if (vol) {
+      var v0 = (typeof CFG.volume === 'number') ? CFG.volume : 1;
+      vol.value = String(v0);
+      if (S.audio) S.audio.volume = v0;
+      vol.oninput = function () { CFG.volume = Number(vol.value); saveCfg(); if (S.audio) S.audio.volume = CFG.volume; };
+    }
+    document.getElementById('mqrRepeatThen').onclick = function () { play({ from: S.selected, repeatFirst: true }); };
+    document.getElementById('mqrFromStart').onclick = function () { play({ from: S.from }); };
+    if (playBtn) playBtn.onclick = function () {
+      if (S.audio && S.audio.src && !S.audio.paused) { try { S.audio.pause(); } catch (_) {} setPlaybackState('paused'); return; }
+      if (S.audio && S.audio.src && S.audio.paused && S.playing) { S.audio.play().catch(function () {}); setPlaybackState('playing'); return; }
+      play({ from: S.selected });
+    };
+    document.getElementById('mqrStop').onclick = function () { stopPlayback(); paintSeek(); };
+    paintSeek();
     var bind = function (id, key, num) {
       var el = document.getElementById(id);
       el.value = String(CFG[key]);
