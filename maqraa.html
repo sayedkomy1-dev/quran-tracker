@@ -26,6 +26,32 @@
 <link rel="stylesheet" href="css/platform/rc3-experience.css?v=beta29-rc17">
 <link rel="stylesheet" href="css/platform/rc14-tahfeez-flow.css?v=beta29-rc17">
 <link rel="stylesheet" href="css/platform/portal-clarity-2026-12.css?v=portal-clarity-rc1">
+<script id="maqraa-mode-default">
+/* زر صغير للوضع الثاني + حارس: لو الصفحة بقت فارغة، انتقل للنسخة الأخرى بدل شاشة بيضا. */
+(function(){
+  try{localStorage.setItem('wlq:maqraa-mode','classic');}catch(e){}
+  function go(){try{localStorage.setItem('wlq:maqraa-mode','calm');}catch(e){}location.href='maqraa-calm.html';}
+  function watch(){try{
+    var shell=document.querySelector('.gc-shell');var r=shell?Math.round(shell.getBoundingClientRect().height):0;
+    var body=document.body?document.body.innerText.replace(/\s+/g,''):'';
+    if(r<80&&body.length<160){go();}
+  }catch(e){}}
+  setTimeout(watch,6000);setTimeout(watch,12000);
+  function mount(){
+    try{
+      if(document.getElementById('maqraaModeBtn'))return;
+      var host=document.querySelector('.gc-top-actions');if(!host)return;
+      var b=document.createElement('button');b.id='maqraaModeBtn';b.type='button';
+      b.title='الوضع الجديد — هدوء';b.setAttribute('aria-label','تجربة الوضع الجديد');
+      b.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:4px"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7z"/></svg>هدوء';
+      b.addEventListener('click',go);
+      host.insertBefore(b,host.firstChild);
+    }catch(e){}
+  }
+  [0,300,800,1600,3000,6000].forEach(function(t){setTimeout(mount,t);});
+  document.addEventListener('DOMContentLoaded',mount);
+})();
+</script>
 <body class="imam-portal-refresh">
 <main class="gc-shell">
 
