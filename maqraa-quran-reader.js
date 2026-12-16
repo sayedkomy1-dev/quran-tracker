@@ -118,10 +118,98 @@
     var box = document.getElementById('mqrText');
     if (!box || box.dataset.bound) return;
     box.dataset.bound = '1';
+    var lpTimer = null, lpFired = false, lpAyah = 0;
+    function clearLp() { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } }
+    box.addEventListener('pointerdown', function (e) {
+      var a = e.target.closest('.mqr-ayah'); if (!a) return;
+      lpAyah = Number(a.dataset.ayah); lpFired = false; clearLp();
+      lpTimer = setTimeout(function () {
+        lpFired = true; clearLp();
+        try { if (navigator.vibrate) navigator.vibrate(12); } catch (_) {}
+        openTafsir(S.surah, lpAyah);
+      }, 480);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { box.addEventListener(ev, clearLp); });
+    box.addEventListener('contextmenu', function (e) { if (e.target.closest('.mqr-ayah')) e.preventDefault(); });
     box.addEventListener('click', function (e) {
       var a = e.target.closest('.mqr-ayah'); if (!a) return;
-      S.selected = Number(a.dataset.ayah);
+      if (lpFired) { lpFired = false; return; }   /* الضغطة المطولة فتحت التفسير */
+      var ay = Number(a.dataset.ayah);
+      S.selected = ay;
       box.querySelectorAll('.mqr-ayah').forEach(function (x) { x.classList.toggle('selected', Number(x.dataset.ayah) === S.selected); });
+      /* الضغطة العادية: تبدأ التلاوة من هذه الآية بنفس إعدادات التكرار */
+      CFG.mode = 'ayah';
+      var m = document.getElementById('mqrMode'); if (m) m.value = 'ayah';
+      play();
+    });
+  }
+
+  /* ── التفسير: خمس نسخ من spa5k/tafsir_api (ملفات JSON ثابتة على jsDelivr،
+     مصدرها QUL/Tarteel، تُقرأ آية بآية عند الطلب ولا تُخزَّن في المستودع) ── */
+  var TAFSIR_EDITIONS = [
+    { key: 'muyassar',  label: 'الميسر',   slug: 'ar-tafsir-muyassar',    src: 'التفسير الميسر — مجمع الملك فهد (QUL #38)' },
+    { key: 'jalalayn',  label: 'الجلالين', slug: 'ar-tafsir-al-jalalayn', src: 'تفسير الجلالين — المحلي والسيوطي (QUL #523)' },
+    { key: 'razi',      label: 'الرازي',   slug: 'tafsir-al-razi',        src: 'مفاتيح الغيب — فخر الدين الرازي (QUL #488)' },
+    { key: 'ibnkathir', label: 'ابن كثير', slug: 'ar-tafsir-ibn-kathir',  src: 'تفسير ابن كثير (QUL #22)' },
+    { key: 'saadi',     label: 'السعدي',   slug: 'ar-tafsir-as-saadi',    src: 'تيسير الكريم الرحمن — السعدي (QUL #308)' }
+  ];
+  var TAFSIR_KEY = 'mqr:tafsir:edition';
+  function tafsirEdition() {
+    var k = null;
+    try { k = localStorage.getItem(TAFSIR_KEY); } catch (_) {}
+    return TAFSIR_EDITIONS.find(function (e) { return e.key === k; }) || TAFSIR_EDITIONS[0];
+  }
+  function tafsirUrl(ed, s, a) {
+    return 'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/' + ed.slug + '/' + s + '/' + a + '.json';
+  }
+  var TAF = { surah: 1, ayah: 1, req: 0 };
+  async function loadTafsir(ed) {
+    var body = document.getElementById('mqrTafsirBody');
+    var src = document.getElementById('mqrTafsirSrc');
+    if (!body) return;
+    var req = TAF.req = (TAF.req || 0) + 1;
+    body.textContent = 'جارٍ تحميل التفسير…';
+    if (src) src.textContent = ed.src;
+    try {
+      var r = await fetch(tafsirUrl(ed, TAF.surah, TAF.ayah), { cache: 'force-cache' });
+      if (!r.ok) throw new Error(String(r.status));
+      var d = await r.json();
+      if (req !== TAF.req) return;
+      var txt = (d && (d.text || d.tafsir)) || '';
+      body.textContent = txt || 'لا يوجد نص لهذه الآية في هذه النسخة.';
+    } catch (e) {
+      if (req !== TAF.req) return;
+      body.textContent = 'تعذر تحميل التفسير الآن. جرّب نسخة أخرى.';
+    }
+  }
+  function openTafsir(surah, ayah) {
+    if (!S.el) build();
+    TAF.surah = Number(surah) || 1; TAF.ayah = Number(ayah) || 1;
+    var mo = document.getElementById('mqrTafsirMo');
+    if (!mo) return;
+    var title = document.getElementById('mqrTafsirTitle');
+    if (title) title.textContent = 'تفسير الآية ' + TAF.ayah + ' — ' + name(TAF.surah);
+    var box = mo.querySelector('.mqr-tbox');
+    if (box) box.dataset.theme = CFG.theme === 'night' ? 'night' : 'cream';
+    mo.classList.add('open'); mo.setAttribute('aria-hidden', 'false');
+    renderTafsirChips();
+    loadTafsir(tafsirEdition());
+  }
+  function renderTafsirChips() {
+    var wrap = document.getElementById('mqrTafsirEditions');
+    if (!wrap) return;
+    var cur = tafsirEdition().key;
+    wrap.innerHTML = TAFSIR_EDITIONS.map(function (e) {
+      return '<button type="button" class="mqr-tchip' + (e.key === cur ? ' on' : '') + '" data-ed="' + e.key + '">' + esc(e.label) + '</button>';
+    }).join('');
+    wrap.querySelectorAll('.mqr-tchip').forEach(function (b) {
+      b.onclick = function () {
+        var ed = TAFSIR_EDITIONS.find(function (x) { return x.key === b.dataset.ed; });
+        if (!ed) return;
+        try { localStorage.setItem(TAFSIR_KEY, ed.key); } catch (_) {}
+        wrap.querySelectorAll('.mqr-tchip').forEach(function (x) { x.classList.toggle('on', x === b); });
+        loadTafsir(ed);
+      };
     });
   }
 
@@ -349,6 +437,31 @@
       '</div>'
     ].join('');
     document.body.appendChild(mo);
+    /* لوحة التفسير — بنفس فئة اللوحات، لكن بكلاساتها الخاصة حتى لا تتعارض مع أزرار القارئ */
+    var tf = document.createElement('div');
+    tf.className = 'mqr-tmo'; tf.id = 'mqrTafsirMo'; tf.setAttribute('aria-hidden', 'true');
+    tf.innerHTML = [
+      '<div class="mqr-tbox" role="dialog" aria-modal="true" aria-label="تفسير الآية" data-theme="cream">',
+      '  <div class="mqr-thead"><button type="button" class="mqr-tx" id="mqrTafsirClose" aria-label="إغلاق">✕</button>',
+      '    <div class="mqr-ttl" id="mqrTafsirTitle">التفسير</div>',
+      '    <button type="button" class="mqr-tx mqr-tx-t" id="mqrTafsirTheme" aria-label="الوضع الليلي">ليلي</button></div>',
+      '  <div class="mqr-tbody"><div class="mqr-tchips" id="mqrTafsirEditions"></div>',
+      '    <div class="mqr-ttext" id="mqrTafsirBody">…</div>',
+      '    <div class="mqr-tnote" id="mqrTafsirSrc"></div></div>',
+      '  <div class="mqr-tfoot"><button type="button" class="mqr-tbtn" id="mqrTafsirDone">إغلاق</button></div>',
+      '</div>'
+    ].join('');
+    document.body.appendChild(tf);
+    var tfClose = function () { tf.classList.remove('open'); tf.setAttribute('aria-hidden', 'true'); };
+    document.getElementById('mqrTafsirClose').onclick = tfClose;
+    document.getElementById('mqrTafsirDone').onclick = tfClose;
+    tf.addEventListener('click', function (e) { if (e.target === tf) tfClose(); });
+    document.getElementById('mqrTafsirTheme').onclick = function () {
+      var b = tf.querySelector('.mqr-tbox');
+      var n = b.dataset.theme === 'night' ? 'cream' : 'night';
+      b.dataset.theme = n;
+      this.textContent = n === 'night' ? 'نهاري' : 'ليلي';
+    };
     /* عنصر وسائط واحد دائم في الصفحة: يبقى مملوكًا للمتصفح فيكمل التشغيل
        والتكرار مع الشاشة المغلقة أو التطبيق في الخلفية. لا مؤقتات للانتقال. */
     S.audio = document.getElementById('mqrAudio');
@@ -411,5 +524,5 @@
     render();
   }
 
-  g.MaqraaQuranReader = { open: open, _state: S, _cfg: CFG };
+  g.MaqraaQuranReader = { open: open, openTafsir: openTafsir, _state: S, _cfg: CFG };
 })(window);
