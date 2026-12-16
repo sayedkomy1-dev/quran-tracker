@@ -118,10 +118,42 @@
     var box = document.getElementById('mqrText');
     if (!box || box.dataset.bound) return;
     box.dataset.bound = '1';
+    /* على الهاتف قد يكون هدف الـclick هو حاوية النص لا الآية نفسها (فراغ بين السطور)،
+       فنحدّد الآية من نقطة اللمس: العنصر، ثم موضع المؤشر النصي، ثم أقرب آية هندسيًا. */
+    function ayahFromPoint(x, y) {
+      if (x == null || y == null || (x === 0 && y === 0)) return null;
+      var el = document.elementFromPoint(x, y);
+      var a = el && el.closest ? el.closest('.mqr-ayah') : null;
+      if (a) return a;
+      var node = null;
+      try {
+        if (document.caretRangeFromPoint) { var r = document.caretRangeFromPoint(x, y); if (r) node = r.startContainer; }
+        else if (document.caretPositionFromPoint) { var pp = document.caretPositionFromPoint(x, y); if (pp) node = pp.offsetNode; }
+      } catch (_) {}
+      if (node) {
+        var e2 = node.nodeType === 3 ? node.parentElement : node;
+        a = e2 && e2.closest ? e2.closest('.mqr-ayah') : null;
+        if (a) return a;
+      }
+      var best = null, bd = Infinity;
+      box.querySelectorAll('.mqr-ayah').forEach(function (sp) {
+        var r2 = sp.getBoundingClientRect();
+        var dx = x < r2.left ? r2.left - x : (x > r2.right ? x - r2.right : 0);
+        var dy = y < r2.top ? r2.top - y : (y > r2.bottom ? y - r2.bottom : 0);
+        var d = dx * dx + dy * dy;
+        if (d < bd) { bd = d; best = sp; }
+      });
+      return best;
+    }
+    function ayahFor(e) {
+      var a = e.target && e.target.closest ? e.target.closest('.mqr-ayah') : null;
+      if (a) return a;
+      return ayahFromPoint(e.clientX, e.clientY);
+    }
     var lpTimer = null, lpFired = false, lpAyah = 0;
     function clearLp() { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } }
     box.addEventListener('pointerdown', function (e) {
-      var a = e.target.closest('.mqr-ayah'); if (!a) return;
+      var a = ayahFor(e); if (!a) return;
       lpAyah = Number(a.dataset.ayah); lpFired = false; clearLp();
       lpTimer = setTimeout(function () {
         lpFired = true; clearLp();
@@ -132,7 +164,7 @@
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { box.addEventListener(ev, clearLp); });
     box.addEventListener('contextmenu', function (e) { if (e.target.closest('.mqr-ayah')) e.preventDefault(); });
     box.addEventListener('click', function (e) {
-      var a = e.target.closest('.mqr-ayah'); if (!a) return;
+      var a = ayahFor(e); if (!a) return;
       if (lpFired) { lpFired = false; return; }   /* الضغطة المطولة فتحت التفسير */
       var ay = Number(a.dataset.ayah);
       S.selected = ay;
@@ -314,6 +346,12 @@
 
   async function play() {
     if (!S.ayahs.length) return;
+    /* لا يبدأ التشغيل أبدًا بقارئ قديم: نتبنّى اختيار المقرأة الحالي أولًا */
+    syncReciterFromMaqraa();
+    if (CFG.reciter && reciterList().every(function (r) { return r[0] !== CFG.reciter; })) {
+      var card = document.getElementById('tahfeezReciter');
+      if (card && card.value) { CFG.reciter = String(card.value); CFG.seededFrom = CFG.reciter; saveCfg(); }
+    }
     stopPlayback(); S.stopFlag = false; S.playing = true;
     var list = CFG.mode === 'ayah'
       ? S.ayahs.filter(function (a) { return a.ayah === S.selected; })
@@ -506,6 +544,11 @@
     rsel.innerHTML = reciterList().map(function (r) {
       return '<option value="' + esc(r[0]) + '">' + esc(r[1]) + '</option>';
     }).join('');
+    if (CFG.reciter && reciterList().every(function (r) { return r[0] !== CFG.reciter; })) {
+      var extra = document.createElement('option');
+      extra.value = CFG.reciter; extra.textContent = CFG.reciter;
+      rsel.appendChild(extra);
+    }
     if (CFG.reciter) rsel.value = CFG.reciter;
     if (!rsel.value && rsel.options.length) { CFG.reciter = rsel.options[0].value; saveCfg(); }
     rsel.onchange = function () { CFG.reciter = rsel.value; saveCfg(); };
