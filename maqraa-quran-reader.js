@@ -148,6 +148,7 @@
      مصدرها QUL/Tarteel، تُقرأ آية بآية عند الطلب ولا تُخزَّن في المستودع) ── */
   var TAFSIR_EDITIONS = [
     { key: 'muyassar',  label: 'الميسر',   slug: 'ar-tafsir-muyassar',    src: 'التفسير الميسر — مجمع الملك فهد (QUL #38)' },
+    { key: 'montakhab', label: 'المنتخب',  kind: 'quranpedia',            src: 'المنتخب في تفسير القرآن الكريم — المجلس الأعلى للشئون الإسلامية، مصر (quranpedia.net #10)' },
     { key: 'jalalayn',  label: 'الجلالين', slug: 'ar-tafsir-al-jalalayn', src: 'تفسير الجلالين — المحلي والسيوطي (QUL #523)' },
     { key: 'razi',      label: 'الرازي',   slug: 'tafsir-al-razi',        src: 'مفاتيح الغيب — فخر الدين الرازي (QUL #488)' },
     { key: 'ibnkathir', label: 'ابن كثير', slug: 'ar-tafsir-ibn-kathir',  src: 'تفسير ابن كثير (QUL #22)' },
@@ -160,7 +161,19 @@
     return TAFSIR_EDITIONS.find(function (e) { return e.key === k; }) || TAFSIR_EDITIONS[0];
   }
   function tafsirUrl(ed, s, a) {
+    if (ed.kind === 'quranpedia') {
+      return 'https://api.quranpedia.net/v1/ayah/' + s + '/' + a + '/book/10';
+    }
     return 'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/' + ed.slug + '/' + s + '/' + a + '.json';
+  }
+  /* كل مصدر يرجّع شكلًا مختلفًا: spa5k {text}، والموسوعة القرآنية {content:[{text}]} */
+  function tafsirText(ed, d) {
+    if (!d) return '';
+    if (ed.kind === 'quranpedia') {
+      var c = d.content || [];
+      return c.map(function (x) { return (x && x.text) || ''; }).filter(Boolean).join('\n\n');
+    }
+    return d.text || d.tafsir || '';
   }
   var TAF = { surah: 1, ayah: 1, req: 0 };
   async function loadTafsir(ed) {
@@ -175,7 +188,7 @@
       if (!r.ok) throw new Error(String(r.status));
       var d = await r.json();
       if (req !== TAF.req) return;
-      var txt = (d && (d.text || d.tafsir)) || '';
+      var txt = tafsirText(ed, d);
       body.textContent = txt || 'لا يوجد نص لهذه الآية في هذه النسخة.';
     } catch (e) {
       if (req !== TAF.req) return;
