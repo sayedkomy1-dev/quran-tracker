@@ -267,6 +267,8 @@
 
   function stopPlayback() {
     S.stopFlag = true;
+    S.playing = false;
+    S.paused = false;
     S.onEnded = null;
     setPlaybackState('paused');
     clearTimeout(S.timer);
@@ -616,8 +618,9 @@
     document.getElementById('mqrRepeatThen').onclick = function () { play({ from: S.selected, repeatFirst: true }); };
     document.getElementById('mqrFromStart').onclick = function () { play({ from: S.from }); };
     if (playBtn) playBtn.onclick = function () {
-      if (S.audio && S.audio.src && !S.audio.paused) { try { S.audio.pause(); } catch (_) {} setPlaybackState('paused'); return; }
-      if (S.audio && S.audio.src && S.audio.paused && S.playing) { S.audio.play().catch(function () {}); setPlaybackState('playing'); return; }
+      /* إيقاف مؤقت ثم استئناف من نفس الموضع؛ بعد «إيقاف» يبدأ السلسلة من الآية المختارة */
+      if (S.audio && S.audio.src && !S.audio.paused) { try { S.audio.pause(); } catch (_) {} S.paused = true; setPlaybackState('paused'); return; }
+      if (S.audio && S.audio.src && S.audio.paused && S.paused) { S.paused = false; S.audio.play().catch(function () {}); setPlaybackState('playing'); return; }
       play({ from: S.selected });
     };
     document.getElementById('mqrStop').onclick = function () { stopPlayback(); paintSeek(); };
