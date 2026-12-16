@@ -14,7 +14,7 @@ const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
 // New reader-only shell must not overwrite an already-installed offline release.
-const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-apk4' + '-hifz1' + '-hifz2' + '-bcast1' + '-bcast2' + '-bcast3' + '-bcast4' + '-presets1' + '-presets2' + '-wird1' + '-wird2' + '-read1' + '-read2' + '-read3' + '-search1' + '-search2' + '-tafsir1' + '-mem1' + '-bq1' + '-aq1' + '-kids1' + '-kids2' + '-share1' + '-share2' + '-khatma1' + '-khatma2' + '-rem1' + '-ip1' + '-ip2' + '-ip3' + '-fix4' + '-ipmove1' + '-logic1';
+const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-apk4' + '-hifz1' + '-hifz2' + '-bcast1' + '-bcast2' + '-bcast3' + '-bcast4' + '-presets1' + '-presets2' + '-wird1' + '-wird2' + '-read1' + '-read2' + '-read3' + '-search1' + '-search2' + '-tafsir1' + '-mem1' + '-bq1' + '-aq1' + '-kids1' + '-kids2' + '-share1' + '-share2' + '-khatma1' + '-khatma2' + '-rem1' + '-ip1' + '-ip2' + '-ip3' + '-fix4' + '-ipmove1' + '-logic1' + '-flash1';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
 const APP_VERSION = '11.12.1-beta.50';
@@ -182,7 +182,7 @@ const CRITICAL_FRESH_SHELL = [
   './js/core/runtime.js?v=11.12.1-beta.50',
   './js/core/boot-health.js?v=11.12.1-beta.50',
   './js/core/offline-bootstrap.js?v=11.12.1-beta.50',
-  './js/features/role-home.js?v=beta29-rc17',
+  './js/features/role-home.js?v=beta29-rc17-flash1',
   './js/features/supervisor-dashboard.js?v=rc30-3-ui-polish',
   './js/features/teacher-admin.js?v=teacher-admin-rc1',
   './role-home.css?v=11.12.1-beta.27',
@@ -294,7 +294,7 @@ const APP_SHELL = [
   './js/features/guardian-tahfeez.js?v=beta29-rc17',
   './role-home.css?v=11.12.1-beta.27',
   './ux-guidance.css?v=11.7.4.2',
-  './js/features/role-home.js?v=beta29-rc17',
+  './js/features/role-home.js?v=beta29-rc17-flash1',
   './js/features/academy-analytics-1112.js?v=11.12.1-beta.27',
   './academy-analytics-1112.css?v=11.12.1-beta.27',
   './js/features/ux-guidance.js?v=11.12.1-beta.27',
@@ -478,7 +478,7 @@ const CORE_SHELL = [
   './js/features/guardian-tahfeez.js?v=beta29-rc17',
   './role-home.css?v=11.12.1-beta.27',
   './ux-guidance.css?v=11.7.4.2',
-  './js/features/role-home.js?v=beta29-rc17',
+  './js/features/role-home.js?v=beta29-rc17-flash1',
   './js/features/ux-guidance.js?v=11.12.1-beta.27',
 
 
