@@ -121,6 +121,10 @@
 .mqr-treasure-ico svg{color:#1d5c3f}
 .mqr-tbox[data-theme="night"] .mqr-treasure-ico svg{color:#8fd0ad}
 
-/* قارئ القرآن: زر أساسي واضح، إطار بلون النص ليعمل في النهاري والليلي */
-#mqrOpenBtn{background:transparent;border:2px solid currentColor;color:inherit;box-shadow:none}
-#mqrOpenBtn:hover{background:rgba(29,92,63,.10)}
+.mqr-tchips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px}
+.mqr-tchip{border:1px solid #e2d3a6;background:#fffdf4;color:#0f3d2b;border-radius:999px;padding:8px 14px;font:700 13px inherit;cursor:pointer;white-space:nowrap}
+.mqr-tchip.on{background:#1d5c3f;border-color:#1d5c3f;color:#fff}
+.mqr-ttext{background:#fffdf4;border:1px solid #e6d8aa;border-radius:14px;padding:12px 14px;font-size:15px;line-height:2;color:#1c2b23;white-space:pre-wrap;min-height:120px}
+.mqr-tbox[data-theme="night"] .mqr-tchip{background:#18201b;border-color:#2b3831;color:#a9bdb0}
+.mqr-tbox[data-theme="night"] .mqr-tchip.on{background:#1f6b4a;border-color:#1f6b4a;color:#fff}
+.mqr-tbox[data-theme="night"] .mqr-ttext{background:#151d18;border-color:#2b3831;color:#e7f0e8}
