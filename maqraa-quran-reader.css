@@ -7,11 +7,11 @@
 /* MQR — قارئ القرآن على طريقة «قرآن تريكر» داخل المقرأة (مكوّن مستقل) */
 .mqr-mo{position:fixed;inset:0;background:rgba(8,30,22,.55);z-index:9998;display:none;align-items:flex-end;justify-content:center}
 .mqr-mo.open{display:flex}
-.mqr-box{width:min(560px,100%);max-height:94dvh;background:#fffdf8;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(6,40,28,.25)}
+.mqr-box{width:min(560px,100%);max-height:96dvh;background:#fffdf8;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(6,40,28,.25)}
 .mqr-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #ece4d3;background:#fffdf8}
 .mqr-x{width:40px;height:40px;border-radius:12px;border:1px solid #dbe7e0;background:#eef6f1;color:#0f3d2b;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer}
 .mqr-title{flex:1;text-align:center;font-weight:800;color:#0f3d2b;font-size:16px}
-.mqr-body{overflow-y:auto;padding:10px 12px 16px;display:flex;flex-direction:column;gap:10px}
+.mqr-body{overflow-y:auto;padding:10px 12px 18px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .mqr-open{background:#fbf6e7;border:1px solid #e8d9ae;border-radius:16px;padding:12px 14px;text-align:center;color:#1c3a2b}
 .mqr-open .b1{font-size:19px;margin:0 0 6px;font-family:'Amiri Quran','Traditional Arabic',serif}
 .mqr-open .b2{font-size:19px;margin:0;color:#8a6d1f;font-family:'Amiri Quran','Traditional Arabic',serif}
@@ -40,7 +40,7 @@
 .mqr-btn{flex:1;border:0;border-radius:14px;padding:12px;font-weight:800;font-size:14px;cursor:pointer}
 .mqr-btn.play{background:#1d5c3f;color:#fff}
 .mqr-btn.stop{background:#f1ece0;color:#5a4a2a}
-.mqr-status{font-size:11px;color:#6f7b73;text-align:center;padding:0 12px 8px}
+.mqr-status{flex:0 0 auto;padding:6px 14px;font-size:12px;color:#5a6b60;background:#fffdf8;border-top:1px solid #ece4d3;position:relative;z-index:2;text-align:center}
 .mqr-pages{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#5d6b63}
 .mqr-pagechips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
 .mqr-chip{border:1px solid #d7c98f;background:#fffdf6;color:#7a6116;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;flex:0 0 auto}
@@ -75,7 +75,7 @@
 .mqr-box[data-theme="night"] .mqr-ayah.selected{background:rgba(255,255,255,.07);box-shadow:0 0 0 1px rgba(255,255,255,.14)}
 .mqr-box[data-theme="night"] .mqr-ayah.playing{background:rgba(199,162,59,.22);box-shadow:0 0 0 2px rgba(199,162,59,.38)}
 .mqr-box[data-theme="night"] .mqr-btn.stop{background:#1b241f;color:#c9d8cd}
-.mqr-box[data-theme="night"] .mqr-status{color:#9fb3a6}
+.mqr-box[data-theme="night"] .mqr-status{background:#121714;border-top-color:#25302a;color:#9fb3a6}
 .mqr-theme{width:44px;height:38px;flex:0 0 auto;font-size:12px;font-weight:800}
 .mqr-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
 @media(max-width:420px){.mqr-title{font-size:13.5px}.mqr-head{gap:8px;padding:10px 10px}}
@@ -128,3 +128,36 @@
 .mqr-tbox[data-theme="night"] .mqr-tchip{background:#18201b;border-color:#2b3831;color:#a9bdb0}
 .mqr-tbox[data-theme="night"] .mqr-tchip.on{background:#1f6b4a;border-color:#1f6b4a;color:#fff}
 .mqr-tbox[data-theme="night"] .mqr-ttext{background:#151d18;border-color:#2b3831;color:#e7f0e8}
+
+/* ── مشغّل التلاوة: شريط تقدم، ±١٠، سرعة، إعادة الآية، من أول المقدار، صوت ── */
+.mqr-player{flex:0 0 auto;border-top:1px solid #ece4d3;background:#fffdf8;padding:6px 12px calc(6px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+.mqr-seekrow{display:flex;align-items:center;gap:8px}
+.mqr-time{font-size:11px;color:#7d7a68;min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.mqr-seek{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:#e6dcc4;outline:none;touch-action:none}
+.mqr-seek::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#1d5c3f;border:2px solid #fffdf8;box-shadow:0 1px 4px rgba(6,40,28,.3)}
+.mqr-seek::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#1d5c3f;border:2px solid #fffdf8}
+.mqr-transport{display:flex;align-items:center;gap:8px}
+.mqr-tb{flex:1;min-width:0;border:1px solid #dbe7e0;background:#eef6f1;color:#0f3d2b;border-radius:12px;padding:9px 6px;
+        font:800 13px inherit;cursor:pointer;font-variant-numeric:tabular-nums}
+.mqr-tb.play{flex:1.4;background:#1d5c3f;border-color:#1d5c3f;color:#fff;font-size:16px}
+.mqr-tb.speed{flex:0 0 58px;background:#f3efdf;border-color:#e6d8aa;color:#5a4a2a}
+.mqr-quick{display:flex;gap:8px}
+.mqr-qb{flex:1;border:1px dashed #cfd9d2;background:transparent;color:#0f3d2b;border-radius:12px;padding:8px 6px;
+       font:700 12.5px inherit;cursor:pointer}
+.mqr-qb:active{background:#eef6f1}
+.mqr-volrow{display:flex;align-items:center;gap:8px;font-size:11px;color:#7d7a68}
+.mqr-vol{flex:1;-webkit-appearance:none;appearance:none;height:5px;border-radius:999px;background:#e6dcc4;outline:none;touch-action:none}
+.mqr-vol::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#7d7a68;border:2px solid #fffdf8}
+.mqr-vol::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#7d7a68;border:2px solid #fffdf8}
+/* ليلي */
+.mqr-box[data-theme="night"] .mqr-player{background:#121714;border-color:#25302a}
+.mqr-box[data-theme="night"] .mqr-time,.mqr-box[data-theme="night"] .mqr-volrow{color:#9fb3a6}
+.mqr-box[data-theme="night"] .mqr-seek,.mqr-box[data-theme="night"] .mqr-vol{background:#2b3831}
+.mqr-box[data-theme="night"] .mqr-seek::-webkit-slider-thumb{background:#8fd0ad;border-color:#121714}
+.mqr-box[data-theme="night"] .mqr-seek::-moz-range-thumb{background:#8fd0ad;border-color:#121714}
+.mqr-box[data-theme="night"] .mqr-tb{background:#1b241f;border-color:#2c3a32;color:#cfe3d6}
+.mqr-box[data-theme="night"] .mqr-tb.play{background:#1f6b4a;border-color:#1f6b4a;color:#fff}
+.mqr-box[data-theme="night"] .mqr-tb.speed{background:#18201b;border-color:#2b3831;color:#d8c68a}
+.mqr-box[data-theme="night"] .mqr-qb{border-color:#33443a;color:#cfe3d6}
+.mqr-box[data-theme="night"] .mqr-qb:active{background:#1b241f}
+.mqr-box[data-theme="night"] .mqr-vol::-webkit-slider-thumb{background:#8fd0ad;border-color:#121714}
