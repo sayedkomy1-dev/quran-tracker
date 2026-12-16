@@ -9,7 +9,7 @@
 // Compatibility marker for Tahfeez Stage 1 offline checks: './guardian-tahfeez.css?v=11.2.0-s1.1' | './js/features/guardian-tahfeez.js?v=11.2.0-s1.1'
 // Compatibility markers for historical static regression checks: quran-pwa-v11.2.0-error1.1 | uiStage:'11.2-error-marking-1.1' | './js/features/teacher-error-marking.js?v=beta48-banner'
 // Stage 1 compatibility: quran-pwa-v11.5.0-student-finance1 ./student-finance.css?v=11.5.0-s1 ./js/features/student-finance.js?v=11.5.0-s1
-const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow' + '-rc30-1-roster-delete-repair' + '-rc30-1-local-tombstone-backup' + '-rc30-2-update-detection-voice-share' + '-maqraa-modes1';
+const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow' + '-rc30-1-roster-delete-repair' + '-rc30-1-local-tombstone-backup' + '-rc30-2-update-detection-voice-share' + '-calm-redesign3';
 // Review5 candidate cache is separate from installed Review4; failed installation keeps the old shell.
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
@@ -22,7 +22,6 @@ const SUPABASE_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 // Never populate a new release's essential code from an old offline cache.
 // A temporarily unreachable deployment must leave the previous worker active.
 const CRITICAL_FRESH_SHELL = [
-  './maqraa-calm.html',
   './auth.js?v=beta28-rc13',
   './js/features/storage-governor.js?v=rc30-17-install-retry',
   './js/features/storage-reclaim.js?v=rc30-17-install-retry',
@@ -851,9 +850,8 @@ self.addEventListener('fetch', event => {
       const portalNav=url.pathname.endsWith('/guardian-portal.html');
       const guardianLoginNav=url.pathname.endsWith('/guardian-login.html');
       const maqraaNav=url.pathname.endsWith('/maqraa.html');
-      const maqraaCalmNav=url.pathname.endsWith('/maqraa-calm.html');
       const guestNav=url.pathname.endsWith('/guest-practice.html');
-      const fallback=maqraaCalmNav?'./maqraa-calm.html':maqraaNav?'./maqraa.html':guestNav?'./guest-practice.html':portalNav?'./guardian-portal.html':guardianLoginNav?'./guardian-login.html':'./index.html';
+      const fallback=maqraaNav?'./maqraa.html':guestNav?'./guest-practice.html':portalNav?'./guardian-portal.html':guardianLoginNav?'./guardian-login.html':'./index.html';
       const cached=(await matchLocalAsset(cache,req))
         ||(await matchLocalAsset(cache,new Request(absolute(fallback),{credentials:'same-origin'})))
         ||(await matchLocalAsset(cache,new Request(absolute('./index.html'),{credentials:'same-origin'})));
