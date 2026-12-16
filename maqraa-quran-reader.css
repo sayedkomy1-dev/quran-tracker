@@ -84,3 +84,43 @@
 .mqr-box[data-theme="night"] .mqr-pages{color:#9fb3a6}
 .mqr-box[data-theme="night"] .note{color:#8fa396}
 .mqr-box[data-theme="cream"] .mqr-mushaf{background:#fffdf4;border-color:#e6d8aa}
+
+/* كنوز المقرأة — نفس لغة القارئ، كريمي/ليلي */
+.mqr-treasures{display:flex;flex-direction:column;background:#fffdf4;border:1px solid #e6d8aa;border-radius:16px;overflow:hidden}
+.mqr-treasure{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid #efe6cf;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:#132c20;text-align:right;text-decoration:none;cursor:pointer;width:100%}
+.mqr-treasure:first-child{border-top:0}
+.mqr-treasure-ico{width:34px;height:34px;border-radius:12px;background:#f3efdf;display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+.mqr-treasure-txt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.mqr-treasure-txt b{font-size:14px;font-weight:700}
+.mqr-treasure-txt small{font-size:11.5px;color:#7d7a68}
+.mqr-treasure-chev{color:#a8b0a9;flex:0 0 auto}
+.mqr-tbox[data-theme="night"] .mqr-treasures{background:#18201b;border-color:#2b3831}
+.mqr-tbox[data-theme="night"] .mqr-treasure{border-top-color:#25302a;color:#e7f0e8}
+.mqr-tbox[data-theme="night"] .mqr-treasure-ico{background:#1f2a23}
+.mqr-tbox[data-theme="night"] .mqr-treasure-txt small{color:#9fb3a6}
+.mqr-tmo{position:fixed;inset:0;background:rgba(8,30,22,.55);z-index:9999;display:none;align-items:flex-end;justify-content:center}
+.mqr-tmo.open{display:flex}
+.mqr-tbox{width:min(560px,100%);max-height:94dvh;background:#fffdf8;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(6,40,28,.25)}
+.mqr-thead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #ece4d3;background:#fffdf8}
+.mqr-tx{width:40px;height:40px;border-radius:12px;border:1px solid #dbe7e0;background:#eef6f1;color:#0f3d2b;font-size:19px;line-height:1;display:grid;place-items:center;cursor:pointer;font-family:inherit;padding:0}
+.mqr-tx-t{width:auto;padding:0 12px;font-size:12px;font-weight:800}
+.mqr-ttl{flex:1;text-align:center;font-weight:800;color:#0f3d2b;font-size:16px}
+.mqr-tbody{overflow-y:auto;padding:10px 12px 16px;display:flex;flex-direction:column;gap:10px}
+.mqr-tfoot{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #ece4d3;background:#fffdf8}
+.mqr-tbtn{flex:1;border:0;border-radius:14px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;background:#f1ece0;color:#5a4a2a;font-family:inherit}
+.mqr-tbox[data-theme="cream"]{background:#fdf8ea}
+.mqr-tbox[data-theme="cream"] .mqr-thead,.mqr-tbox[data-theme="cream"] .mqr-tfoot{background:#fdf8ea;border-color:#e8d9ae}
+.mqr-tbox[data-theme="night"]{background:#121714;color:#e6efe7}
+.mqr-tbox[data-theme="night"] .mqr-thead,.mqr-tbox[data-theme="night"] .mqr-tfoot{background:#121714;border-color:#25302a}
+.mqr-tbox[data-theme="night"] .mqr-ttl{color:#e9f2ea}
+.mqr-tbox[data-theme="night"] .mqr-tx{background:#1b241f;border-color:#2c3a32;color:#cfe3d6}
+.mqr-tbox[data-theme="night"] .mqr-tbtn{background:#1b241f;color:#cfe3d6}
+
+.mqr-tnote{font-size:12px;line-height:1.7;color:#7d7a68;text-align:center;padding:2px 6px}
+.mqr-tbox[data-theme="night"] .mqr-tnote{color:#9fb3a6}
+.mqr-treasure-ico svg{color:#1d5c3f}
+.mqr-tbox[data-theme="night"] .mqr-treasure-ico svg{color:#8fd0ad}
+
+/* قارئ القرآن: زر أساسي واضح، إطار بلون النص ليعمل في النهاري والليلي */
+#mqrOpenBtn{background:transparent;border:2px solid currentColor;color:inherit;box-shadow:none}
+#mqrOpenBtn:hover{background:rgba(29,92,63,.10)}
