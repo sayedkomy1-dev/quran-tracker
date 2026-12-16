@@ -1,0 +1,92 @@
+/* المقرأة — الوضع الثاني «هدوء»: نفس الصفحة ونفس العناصر، بلون وطباعة هدوء فقط */
+body.maqraa-calm{
+  --c-ink:#12352b; --c-paper:#f7f3ea; --c-card:#ffffff; --c-gold:#c9a227; --c-soft:#efe9da;
+  background:var(--c-paper)!important; color:var(--c-ink)!important;
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif!important;
+}
+body.maqraa-calm .gc-shell{background:var(--c-paper)!important;color:var(--c-ink)!important;padding-bottom:28px}
+
+/* الرأس */
+body.maqraa-calm .gc-top{
+  flex-direction:column!important;align-items:stretch!important;gap:12px!important;
+  background:linear-gradient(180deg,#123f33 0%,#0e3229 100%)!important;
+  border-radius:0 0 26px 26px!important;
+  padding:16px 16px 22px!important;
+  box-shadow:0 10px 26px rgba(18,53,43,.18)!important;
+  border:0!important;
+}
+body.maqraa-calm .gc-brand{justify-content:flex-start!important}
+body.maqraa-calm .gc-top-actions{flex-wrap:wrap!important;justify-content:flex-start!important;gap:8px!important}
+body.maqraa-calm .gc-brand b{color:#fff!important;font-size:19px!important;font-weight:700!important}
+body.maqraa-calm .gc-brand span{color:rgba(255,255,255,.72)!important;font-size:12px!important}
+body.maqraa-calm .gc-brand img{border-radius:12px!important;box-shadow:0 0 0 1px rgba(255,255,255,.22)!important}
+body.maqraa-calm .gc-top-actions button{
+  background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.30)!important;
+  color:#fff!important;border-radius:99px!important;height:32px!important;padding:0 11px!important;
+  font-family:inherit!important;font-size:11.5px!important;font-weight:600!important;
+}
+body.maqraa-calm .gc-kids-chip{background:rgba(201,162,39,.22)!important;border-color:rgba(201,162,39,.55)!important;color:#ffe9a8!important}
+
+/* العنوان */
+body.maqraa-calm .gc-title{color:var(--c-ink)!important;font-size:15px!important;font-weight:700!important;margin:18px 4px 10px!important}
+
+/* البطاقات */
+body.maqraa-calm .gc-choice,
+body.maqraa-calm .gc-continue,
+body.maqraa-calm .gc-wird{
+  background:var(--c-card)!important;border:0!important;border-radius:18px!important;
+  box-shadow:0 2px 12px rgba(18,53,43,.07),0 0 0 1px rgba(18,53,43,.05)!important;
+  color:var(--c-ink)!important;
+}
+body.maqraa-calm .gc-choice small{color:#7d8b84!important;font-size:11px!important;font-weight:600!important}
+body.maqraa-calm .gc-choice b{color:var(--c-ink)!important;font-size:16px!important;font-weight:700!important}
+body.maqraa-calm .gc-choice em{color:#8a978f!important;font-size:11.5px!important}
+body.maqraa-calm .gc-choice-go{color:var(--c-gold)!important;font-weight:700!important}
+body.maqraa-calm .gc-continue b,
+body.maqraa-calm .gc-wird b{color:var(--c-ink)!important}
+body.maqraa-calm .gc-continue span,
+body.maqraa-calm .gc-wird span{color:#5c6b63!important}
+body.maqraa-calm .gc-wird{border-inline-start:4px solid var(--c-gold)!important;border-radius:14px 18px 18px 14px!important}
+
+/* الأزرار */
+body.maqraa-calm .gc-big{border-radius:16px!important;font-family:inherit!important;font-weight:700!important;font-size:17px!important;height:58px!important}
+body.maqraa-calm .gc-listen{
+  background:linear-gradient(180deg,#d9b545 0%,#c9a227 100%)!important;
+  color:#2c2200!important;border:0!important;
+  box-shadow:0 8px 18px rgba(201,162,39,.28)!important;
+}
+body.maqraa-calm .gc-memorize{
+  background:var(--c-card)!important;color:var(--c-ink)!important;
+  border:1.5px solid rgba(18,53,43,.22)!important;box-shadow:none!important;
+}
+body.maqraa-calm .gc-continue button,
+body.maqraa-calm .gc-wird-actions button{
+  background:var(--c-soft)!important;color:var(--c-ink)!important;border:0!important;
+  border-radius:12px!important;font-family:inherit!important;font-weight:700!important;
+}
+body.maqraa-calm .gc-utils button{
+  background:transparent!important;border:1px solid rgba(18,53,43,.16)!important;color:#3d4d45!important;
+  border-radius:99px!important;font-family:inherit!important;font-weight:600!important;
+}
+
+/* الشيتات والأوراق */
+body.maqraa-calm .gc-sheet{background:var(--c-card)!important;color:var(--c-ink)!important;border-radius:22px 22px 0 0!important}
+body.maqraa-calm .gc-sheet b{color:var(--c-ink)!important}
+body.maqraa-calm .gc-sheet-head button{background:var(--c-soft)!important;color:var(--c-ink)!important;border:0!important;border-radius:10px!important;font-family:inherit!important}
+
+/* شريط التشغيل */
+body.maqraa-calm .gc-stopbar{background:#12352b!important;color:#fff!important;border-radius:99px!important;font-family:inherit!important}
+
+/* زر الرجوع للوضع القديم: في الرأس مع بقية الأزرار */
+body.maqraa-calm #maqraaModeBtn{order:-1}
+
+@media (prefers-color-scheme: dark){
+  body.maqraa-calm{--c-paper:#f7f3ea;--c-card:#ffffff;--c-ink:#12352b}
+}
+/* شريط التثبيت وبقية الأشرطة: نفس لغة هدوء */
+body.maqraa-calm .gc-install,
+body.maqraa-calm #gcInstall{background:#fff!important;color:var(--c-ink)!important;
+  border:1px solid rgba(18,53,43,.10)!important;border-radius:16px!important;box-shadow:0 2px 12px rgba(18,53,43,.06)!important}
+body.maqraa-calm .gc-install *{color:var(--c-ink)!important}
+body.maqraa-calm .gc-install button{background:var(--c-soft)!important;color:var(--c-ink)!important;border:0!important;border-radius:12px!important}
+body.maqraa-calm .gc-offline{background:#fff4d8!important;color:#6b4e00!important;border-radius:12px!important}
