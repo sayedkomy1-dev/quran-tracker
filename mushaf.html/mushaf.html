@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fdf8ea">
+<title>المصحف — المقرأة</title>
+<style>
+  :root{
+    --paper:#fdf8ea; --ink:#12281e; --muted:#7d7a68; --line:#e6d8aa; --accent:#1d5c3f; --chip:#fffdf4;
+  }
+  html[data-theme="night"]{
+    --paper:#0f1512; --ink:#e7f0e8; --muted:#9fb3a6; --line:#25302a; --accent:#8fd0ad; --chip:#18201b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  body{background:var(--paper);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+       display:flex;flex-direction:column;height:100dvh;overflow:hidden;transition:background .2s}
+  .mf-top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex:0 0 auto}
+  .mf-btn{appearance:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);
+          border-radius:12px;padding:8px 12px;font:600 13px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .mf-pos{flex:1;text-align:center;font-weight:800;font-size:14px;color:var(--muted)}
+  .mf-stage{flex:1 1 auto;position:relative;display:flex;align-items:center;justify-content:center;padding:6px 10px 0;overflow:hidden}
+  .mf-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
+                border-radius:10px;background:#fff;box-shadow:0 6px 24px rgba(6,40,28,.12)}
+  /* نفس معالجة صفحة المصحف في القارئ ليلًا */
+  html[data-theme="night"] .mf-stage img{filter:invert(.90) sepia(.13) saturate(.72) brightness(.98) contrast(1.08)}
+  .mf-zone{position:absolute;top:0;bottom:0;width:26%;border:0;background:transparent;cursor:pointer;z-index:2}
+  .mf-zone.prev{right:0} .mf-zone.next{left:0}
+  .mf-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .mf-play{flex:1;border:0;border-radius:14px;padding:12px;font:800 15px inherit;background:var(--accent);color:#fff;cursor:pointer}
+  html[data-theme="night"] .mf-play{color:#0f1512}
+  .mf-status{font-size:12px;color:var(--muted);min-width:96px;text-align:center}
+  .mf-loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+  .mf-loading.on{display:flex}
+  body.bare .mf-top,body.bare .mf-bar{opacity:0;pointer-events:none}
+  .mf-top,.mf-bar{transition:opacity .25s}
+</style>
+</head>
+<body>
+<header class="mf-top">
+  <a class="mf-btn" href="maqraa.html" aria-label="رجوع للمقرأة">‹ المقرأة</a>
+  <div class="mf-pos" id="mfPos">صفحة ١ من ٦٠٤</div>
+  <button class="mf-btn" id="mfTheme" type="button">ليلي</button>
+</header>
+<main class="mf-stage" id="mfStage">
+  <button class="mf-zone prev" id="mfPrev" aria-label="الصفحة السابقة" type="button"></button>
+  <button class="mf-zone next" id="mfNext" aria-label="الصفحة التالية" type="button"></button>
+  <img id="mfPage" alt="صفحة المصحف" src="">
+  <div class="mf-loading" id="mfLoading">جارٍ تحميل الصفحة…</div>
+</main>
+<footer class="mf-bar">
+  <button class="mf-play" id="mfPlay" type="button">▶ تلاوة هذه الصفحة</button>
+  <div class="mf-status" id="mfStatus">—</div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var CDN = 'https://cdn.quran.ws/svg/pages/v1.1.1/hafs-kfqc';
+  var PAGE_KEY = 'mqr:mushaf:page';
+  var THEME_KEY = 'mqr:mushaf:theme';
+  var CFG_KEY = 'mqr:cfg:v1';
+  var TOTAL = 604;
+  var RECITER_NAMES = { 'Alafasy_128kbps':'الشيخ مشاري العفاسي', 'Husary_128kbps':'الشيخ محمود الحصري',
+                        'Minshawy_Murattal_128kbps':'الشيخ المنشاوي', 'Abdul_Basit_Murattal_192kbps':'الشيخ عبد الباسط',
+                        'Maher_AlMuaiqly_128kbps':'الشيخ ماهر المعيقلي' };
+
+  var img = document.getElementById('mfPage');
+  var pos = document.getElementById('mfPos');
+  var loading = document.getElementById('mfLoading');
+  var statusEl = document.getElementById('mfStatus');
+  var playBtn = document.getElementById('mfPlay');
+  var page = 1;
+  var map = null;           /* page -> [{s,a}, …] بالترتيب */
+  var audio = new Audio();
+  audio.preload = 'auto';
+  audio.setAttribute('playsinline','');
+  var playing = false, queue = [], qi = 0, currentPage = 0;
+
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[Number(d)]; }); }
+  function cfg(){ try { return JSON.parse(localStorage.getItem(CFG_KEY) || '{}') || {}; } catch(_) { return {}; } }
+  function reciter(){ var c = cfg().reciter; return (c && /^[A-Za-z0-9_]+$/.test(c)) ? c : 'Alafasy_128kbps'; }
+  function reciterName(){ var r = reciter(); return RECITER_NAMES[r] || r.replace(/_/g,' '); }
+  function pad3(n){ return String(n).padStart(3,'0'); }
+
+  function applyTheme(t){
+    document.documentElement.setAttribute('data-theme', t === 'night' ? 'night' : 'cream');
+    document.getElementById('mfTheme').textContent = t === 'night' ? 'نهاري' : 'ليلي';
+    try { localStorage.setItem(THEME_KEY, t); } catch(_) {}
+  }
+
+  function showPage(n){
+    n = Math.min(TOTAL, Math.max(1, Number(n) || 1));
+    page = n;
+    loading.classList.add('on');
+    img.style.visibility = 'hidden';
+    var im = new Image();
+    im.onload = function(){ img.src = im.src; img.style.visibility=''; loading.classList.remove('on'); };
+    im.onerror = function(){ loading.textContent = 'تعذر تحميل الصفحة الآن.'; };
+    im.src = CDN + '/' + pad3(n) + '.svg';
+    pos.textContent = 'صفحة ' + ar(n) + ' من ' + ar(TOTAL);
+    try { localStorage.setItem(PAGE_KEY, String(n)); } catch(_) {}
+    /* تحميل مسبق للصفحة التالية */
+    if (n < TOTAL) { var pre = new Image(); pre.src = CDN + '/' + pad3(n+1) + '.svg'; }
+    if (playing) { if (currentPage !== n) { stopPlay(); } }
+  }
+
+  function loadMap(){
+    return fetch('assets/maqraa/ayah-page-map.json', { cache:'force-cache' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d || !Array.isArray(d.surahs) || d.surahs.length !== 114) return null;
+        var byPage = {};
+        for (var s = 1; s <= 114; s++){
+          var arr = d.surahs[s-1] || [];
+          for (var a = 1; a <= arr.length; a++){
+            var p = Number(arr[a-1]); if (!p) continue;
+            (byPage[p] = byPage[p] || []).push({ s: s, a: a });
+          }
+        }
+        return byPage;
+      })
+      .catch(function(){ return null; });
+  }
+
+  function ayahUrl(s, a){
+    return 'https://everyayah.com/data/' + encodeURIComponent(reciter()) + '/' + pad3(s) + pad3(a) + '.mp3';
+  }
+
+  function setMedia(s, a){
+    if (!('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new window.MediaMetadata({
+        title: 'الآية ' + ar(a) + ' — سورة ' + ar(s),
+        artist: reciterName(),
+        album: 'المصحف — صفحة ' + ar(page)
+      });
+      navigator.mediaSession.setActionHandler('pause', stopPlay);
+      navigator.mediaSession.setActionHandler('play', startPlay);
+    } catch(_) {}
+  }
+
+  function playAyah(){
+    var item = queue[qi];
+    if (!item) { stopPlay(); return; }
+    audio.src = ayahUrl(item.s, item.a);
+    audio.playbackRate = Number(cfg().speed) || 1;
+    setMedia(item.s, item.a);
+    statusEl.textContent = 'الآية ' + ar(item.a) + ' · ' + ar(queue.length - qi) + ' باقية';
+    audio.play().catch(function(){ statusEl.textContent = 'اضغط تشغيل للمتابعة'; playing = false; playBtn.textContent = '▶ تلاوة هذه الصفحة'; });
+  }
+
+  function startPlay(){
+    if (!map) { statusEl.textContent = 'جارٍ التحضير…'; return; }
+    if (!queue.length || currentPage !== page){
+      queue = (map[page] || []).slice(); qi = 0; currentPage = page;
+    }
+    if (!queue.length) { statusEl.textContent = 'لا تلاوة لهذه الصفحة'; return; }
+    playing = true; playBtn.textContent = '⏸ إيقاف التلاوة';
+    playAyah();
+  }
+
+  function stopPlay(){
+    playing = false; queue = []; qi = 0; currentPage = 0;
+    try { audio.pause(); } catch(_) {}
+    playBtn.textContent = '▶ تلاوة هذه الصفحة';
+    statusEl.textContent = reciterName();
+  }
+
+  audio.addEventListener('ended', function(){
+    if (!playing) return;
+    qi++;
+    if (qi < queue.length) playAyah(); else stopPlay();
+  });
+  audio.addEventListener('error', function(){ if (playing) { qi++; if (qi < queue.length) playAyah(); else stopPlay(); } });
+
+  /* تنقّل: أزرار، سحب، لوحة مفاتيح */
+  document.getElementById('mfPrev').onclick = function(){ showPage(page - 1); };
+  document.getElementById('mfNext').onclick = function(){ showPage(page + 1); };
+  var sx = 0, sy = 0, moved = false;
+  var stage = document.getElementById('mfStage');
+  stage.addEventListener('touchstart', function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; moved = false; }, { passive:true });
+  stage.addEventListener('touchmove', function(e){ if (Math.abs(e.touches[0].clientX - sx) > 12) moved = true; }, { passive:true });
+  stage.addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? showPage(page + 1) : showPage(page - 1); return; }
+    if (!moved) document.body.classList.toggle('bare');   /* ضغطة واحدة تخفي الأشرطة */
+  }, { passive:true });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft') showPage(page + 1);
+    if (e.key === 'ArrowRight') showPage(page - 1);
+  });
+  document.getElementById('mfTheme').onclick = function(){
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'night' ? 'cream' : 'night');
+  };
+  playBtn.onclick = function(){ playing ? stopPlay() : startPlay(); };
+
+  /* البداية: آخر صفحة قرأها، وإلا صفحة موضع المقرأة */
+  var start = 1;
+  try { start = Number(localStorage.getItem(PAGE_KEY)) || 1; } catch(_) {}
+  applyTheme((function(){ try { return localStorage.getItem(THEME_KEY) || 'cream'; } catch(_) { return 'cream'; } })());
+  statusEl.textContent = reciterName();
+  showPage(start);
+  loadMap().then(function(m){ map = m; });
+})();
+</script>
+</body>
+</html>
