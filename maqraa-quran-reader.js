@@ -136,6 +136,8 @@
 
   function stopPlayback() {
     S.stopFlag = true;
+    S.onEnded = null;
+    setPlaybackState('paused');
     clearTimeout(S.timer);
     if (S.audio) { try { S.audio.pause(); S.audio.currentTime = 0; } catch (_) {} }
     document.querySelectorAll('.mqr-ayah.playing').forEach(function (x) { x.classList.remove('playing'); });
@@ -145,14 +147,69 @@
   function playOnce(src) {
     return new Promise(function (resolve) {
       var a = S.audio;
-      a.src = src; a.playbackRate = Number(CFG.speed) || 1;
-      a.onended = function () { resolve(true); };
-      a.onerror = function () { resolve(false); };
-      a.play().catch(function () { resolve(false); });
+      var done = false;
+      function finish(ok) { if (done) return; done = true; resolve(ok); }
+      S.onEnded = function () { finish(true); };
+      a.src = src;
+      a.playbackRate = Number(CFG.speed) || 1;
+      try { a.load(); } catch (_) {}
+      a.play().then(function () { setPlaybackState('playing'); }).catch(function () { finish(false); });
     });
   }
 
   function wait(ms) { return new Promise(function (r) { S.timer = setTimeout(r, ms); }); }
+
+  /* شاشة القفل: عنوان السورة والآية والقارئ + أزرار التشغيل والإيقاف والتالي */
+  function initMediaSession() {
+    if (!('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.setActionHandler('play', function () { play(); });
+      navigator.mediaSession.setActionHandler('pause', function () { stopPlayback(); });
+      navigator.mediaSession.setActionHandler('stop', function () { stopPlayback(); });
+      navigator.mediaSession.setActionHandler('nexttrack', function () { playNext(); });
+      navigator.mediaSession.setActionHandler('previoustrack', function () { playPrev(); });
+    } catch (_) {}
+  }
+  function setMediaMeta(ayah) {
+    if (!('mediaSession' in navigator) || !window.MediaMetadata) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: 'سورة ' + name(S.surah) + ' — الآية ' + ayah,
+        artist: reciterLabel(CFG.reciter),
+        album: 'المقرأة الحرة — أكاديمية الإمام',
+        artwork: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }
+        ]
+      });
+      navigator.mediaSession.playbackState = 'playing';
+    } catch (_) {}
+  }
+  function setPlaybackState(state) {
+    if (!('mediaSession' in navigator)) return;
+    try { navigator.mediaSession.playbackState = state; } catch (_) {}
+  }
+  /* التنقل من شاشة القفل: الآية التالية/السابقة داخل النطاق */
+  function playNext() {
+    if (!S.ayahs.length) return;
+    var i = S.ayahs.findIndex(function (a) { return a.ayah === S.selected; });
+    var next = S.ayahs[Math.min(S.ayahs.length - 1, Math.max(0, i + 1))];
+    if (!next) return;
+    S.selected = next.ayah;
+    CFG.mode = 'ayah';
+    var m = document.getElementById('mqrMode'); if (m) m.value = 'ayah';
+    play();
+  }
+  function playPrev() {
+    if (!S.ayahs.length) return;
+    var i = S.ayahs.findIndex(function (a) { return a.ayah === S.selected; });
+    var prev = S.ayahs[Math.max(0, i - 1)];
+    if (!prev) return;
+    S.selected = prev.ayah;
+    CFG.mode = 'ayah';
+    var m = document.getElementById('mqrMode'); if (m) m.value = 'ayah';
+    play();
+  }
 
   async function play() {
     if (!S.ayahs.length) return;
@@ -168,6 +225,7 @@
         document.querySelectorAll('.mqr-ayah').forEach(function (x) { x.classList.toggle('selected', Number(x.dataset.ayah) === a.ayah); });
         markPlaying(a.ayah, true);
         status('يتلو: ' + name(S.surah) + ' — آية ' + a.ayah + ' · ' + reciterLabel(CFG.reciter));
+        setMediaMeta(a.ayah);
         for (var rep = 0; rep < Math.max(1, Number(CFG.ayahRepeat) || 1); rep++) {
           if (S.stopFlag) return;
           var ok = await playOnce(everyAyahURL(S.surah, a.ayah));
@@ -291,7 +349,20 @@
       '</div>'
     ].join('');
     document.body.appendChild(mo);
-    S.audio = new Audio(); S.audio.preload = 'none';
+    /* عنصر وسائط واحد دائم في الصفحة: يبقى مملوكًا للمتصفح فيكمل التشغيل
+       والتكرار مع الشاشة المغلقة أو التطبيق في الخلفية. لا مؤقتات للانتقال. */
+    S.audio = document.getElementById('mqrAudio');
+    if (!S.audio) {
+      S.audio = document.createElement('audio');
+      S.audio.id = 'mqrAudio';
+      S.audio.preload = 'auto';
+      S.audio.setAttribute('playsinline', '');
+      S.audio.style.display = 'none';
+      document.body.appendChild(S.audio);
+    }
+    S.audio.addEventListener('ended', function () { if (S.onEnded) { var f = S.onEnded; S.onEnded = null; f(); } });
+    S.audio.addEventListener('error', function () { if (S.onEnded) { var f = S.onEnded; S.onEnded = null; f(); } });
+    initMediaSession();
 
     document.getElementById('mqrTheme').onclick = function () { applyTheme(CFG.theme === 'night' ? 'cream' : 'night'); };
     applyTheme(CFG.theme);
