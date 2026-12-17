@@ -1,6 +1,28 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-guest-practice="1" data-maqraa="1" data-portal-theme="dark">
 <head>
+<script>
+/* زرار «استماع» يفتح صفحة المصحف المطبوعة على آخر وقفة — قبل أي سكربت تاني */
+(function(){
+  function go(){
+    var ch=17,ay=51;
+    try{
+      var s=JSON.parse(localStorage.getItem('wlq.guest.practice.v1')||'null');
+      if(s&&s.last&&s.last.chapter&&s.last.ayah){ch=Number(s.last.chapter);ay=Number(s.last.ayah);}
+    }catch(_){}
+    location.href='listen.html?surah='+ch+'&ayah='+ay;
+  }
+  function hit(ev){
+    var t=ev.target, el=(t&&t.closest)?t.closest('#gcListen'):null;
+    if(!el)return;
+    ev.preventDefault();ev.stopImmediatePropagation();ev.stopPropagation();
+    go();
+  }
+  window.addEventListener('pointerdown',hit,true);
+  window.addEventListener('click',hit,true);
+})();
+</script>
+
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#202329">
 <link rel="manifest" href="maqraa.webmanifest?v=beta29-rc17"><meta name="description" content="تحفيظ القرآن الكريم للضيف دون حساب، مع الاستماع والتكرار والتلقين وحفظ موضع التوقف والعلامات">
@@ -454,22 +476,5 @@
   }
 })();
 </script>
-<script>
-/* زرار «استماع» في الرئيسية يفتح شاشة الصفحة المطبوعة على آخر وقفة */
-(function(){
-  function go(ev){
-    var t=ev.target;
-    var el=(t&&t.closest)?t.closest('#gcListen'):null;
-    if(!el)return;
-    ev.preventDefault();ev.stopImmediatePropagation();ev.stopPropagation();
-    var ch=17,ay=51;
-    try{
-      var s=JSON.parse(localStorage.getItem('wlq.guest.practice.v1')||'null');
-      if(s&&s.last&&s.last.chapter&&s.last.ayah){ch=Number(s.last.chapter);ay=Number(s.last.ayah);}
-    }catch(_){}
-    location.href='listen.html?surah='+ch+'&ayah='+ay;
-  }
-  document.addEventListener('click',go,true);
-})();
-</script>
+
 </body></html>
