@@ -851,6 +851,19 @@ self.addEventListener('fetch', event => {
   if(req.mode==='navigate'){
     event.respondWith((async()=>{
       const cache=await caches.open(ACTIVE_CACHE_NAME);
+      // صفحة المصحف المطبوعة: من الشبكة أولًا ثم الكاش، ولا تُستبدل بصفحة التطبيق.
+      if(url.pathname.endsWith('/listen.html')){
+        try{
+          const res=await fetchWithTimeout(req,6000,{cache:'no-store'});
+          if(res&&res.ok){
+            cacheRuntimeResponse(cache,new Request(absolute('./listen.html'),{credentials:'same-origin'}),res).catch(()=>{});
+            return res;
+          }
+        }catch(_){}
+        const c=await matchLocalAsset(cache,new Request(absolute('./listen.html'),{credentials:'same-origin'}));
+        if(c)return c;
+        return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><body style="font-family:Tahoma,Arial;padding:28px;line-height:2">لا يوجد اتصال بالإنترنت الآن. أعد فتح الصفحة عندما يعود الاتصال.</body></html>',{status:503,headers:{'content-type':'text/html; charset=utf-8'}});
+      }
       const portalNav=url.pathname.endsWith('/guardian-portal.html');
       const guardianLoginNav=url.pathname.endsWith('/guardian-login.html');
       const maqraaNav=url.pathname.endsWith('/maqraa.html');
