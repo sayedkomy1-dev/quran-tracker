@@ -6,7 +6,7 @@ for(const source of [player,library,guest,teacher,read('js/features/rc3-experien
 for(const page of ['index.html','guest-practice.html','guardian-portal.html','guardian-login.html','academy-portals.html','academy-learning.html','academy-mushaf.html'])assert(read(page).includes('css/platform/rc3-experience.css?v=beta29-rc17'),page+' missing RC3 CSS');
 assert(sw.includes(`'./css/platform/rc3-experience.css?v=beta29-rc17'`));assert(sw.includes(`'./js/features/rc3-experience.js?v=beta28-rc13'`));
 assert(sw.includes('RC3 HTML is not available'));
-assert(read('index.html').includes('id="rc3HomeIntro"'));
+assert(read('index.html').includes('id="cHome"'));
 assert(read('guardian-portal.html').includes('data-rc3-tab="family"'));
 assert(read('guardian-portal.html').includes('id="portalFinanceCard" hidden'));
 assert(teacher.includes('app_supervision_access')&&teacher.includes('filterActions'));
