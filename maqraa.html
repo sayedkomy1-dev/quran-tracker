@@ -455,23 +455,21 @@
 })();
 </script>
 <script>
-/* محلي فقط: زرار «استماع» في الرئيسية يفتح شاشة الصفحة المطبوعة على آخر وقفة */
+/* زرار «استماع» في الرئيسية يفتح شاشة الصفحة المطبوعة على آخر وقفة */
 (function(){
-  function wire(){
-    var el=document.getElementById('gcListen');
-    if(!el||el.dataset.wlqWired)return;
-    el.dataset.wlqWired='1';
-    el.addEventListener('click',function(ev){
-      ev.preventDefault();ev.stopImmediatePropagation();
-      var ch=17,ay=51;
-      try{
-        var s=JSON.parse(localStorage.getItem('wlq.guest.practice.v1')||'null');
-        if(s&&s.last&&s.last.chapter&&s.last.ayah){ch=Number(s.last.chapter);ay=Number(s.last.ayah);}
-      }catch(_){}
-      location.href='listen.html?surah='+ch+'&ayah='+ay;
-    },true);
+  function go(ev){
+    var t=ev.target;
+    var el=(t&&t.closest)?t.closest('#gcListen'):null;
+    if(!el)return;
+    ev.preventDefault();ev.stopImmediatePropagation();ev.stopPropagation();
+    var ch=17,ay=51;
+    try{
+      var s=JSON.parse(localStorage.getItem('wlq.guest.practice.v1')||'null');
+      if(s&&s.last&&s.last.chapter&&s.last.ayah){ch=Number(s.last.chapter);ay=Number(s.last.ayah);}
+    }catch(_){}
+    location.href='listen.html?surah='+ch+'&ayah='+ay;
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
+  document.addEventListener('click',go,true);
 })();
 </script>
 </body></html>
