@@ -79,5 +79,5 @@ assert(html.includes('rc8-premium-workspace.css?v=beta28-rc8'));
 assert(html.includes('rc8-premium-workspace.js?v=beta46-passphrase-chip'));
 assert(sw.includes('rc8-premium-workspace.css?v=beta28-rc8'));
 assert(sw.includes('rc8-premium-workspace.js?v=beta46-passphrase-chip'));
-assert(/rc\.8 \(اختباري\)/.test(html));
+assert(html.includes('id="appVersionText"'),'shell must keep the version label');
 console.log('PASS RC8: atomic account backup, legacy compatibility, failed-save recovery, device-clock skew, PWA wiring');

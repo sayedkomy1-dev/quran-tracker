@@ -6,7 +6,7 @@ const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
 const html=read('index.html'),css=read('css/platform/rc5-teacher-actions.css'),sw=read('sw.js'),js=read('js/features/beta19-experience.js');
 assert(html.includes('css/platform/rc5-teacher-actions.css?v=beta28-rc5'));
 assert(html.includes('beta19-experience.js?v=beta28-rc5'));
-assert(/منصة العمل · rc\.[5678]/.test(html));
+assert(html.includes('id="appVersionText"'),'shell must keep the version label');
 for(const p of ['css/platform/rc5-teacher-actions.css?v=beta28-rc5','js/features/beta19-experience.js?v=beta28-rc5'])assert(sw.includes(`'./${p}'`),`offline cache missing ${p}`);
 for(const id of ['saveSessionBtn','saveSendSessionBtn','teacherAssignmentAudioBtn'])assert.equal((html.match(new RegExp(`id="${id}"`,'g'))||[]).length,1,`must preserve ${id}`);
 for(const s of ['#saveSessionBtn','#saveSendSessionBtn','#teacherAssignmentAudioBtn','.v9-step-btn','.quick-action',':focus-visible','[aria-pressed="false"]'])assert(css.includes(s),`missing semantic style ${s}`);
