@@ -37,6 +37,12 @@
   }
   function paint(role){
     const home=$('pg-home');if(!home)return;
+    // The calm home owns #pg-home: it hides every legacy child on its next tick,
+    // so prepending the workspace hub there only flashes it. Skip only when the
+    // calm home is actually rendered; if it is missing, empty or hidden, paint
+    // as before so a slow or failed home still shows something.
+    const calmHome=home.querySelector(':scope > .c-home');
+    if(calmHome && calmHome.offsetHeight>0 && String(calmHome.textContent||'').trim())return;
     if(!actions[role])role='teacher';
     let box=$('roleHomeHub');if(!box){box=g.document.createElement('section');box.id='roleHomeHub';box.className='role-home-hub';box.dir='rtl';home.prepend(box);}
     lastRole=role;

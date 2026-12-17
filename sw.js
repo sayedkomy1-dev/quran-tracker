@@ -9,7 +9,7 @@
 // Compatibility marker for Tahfeez Stage 1 offline checks: './guardian-tahfeez.css?v=11.2.0-s1.1' | './js/features/guardian-tahfeez.js?v=11.2.0-s1.1'
 // Compatibility markers for historical static regression checks: quran-pwa-v11.2.0-error1.1 | uiStage:'11.2-error-marking-1.1' | './js/features/teacher-error-marking.js?v=beta48-banner'
 // Stage 1 compatibility: quran-pwa-v11.5.0-student-finance1 ./student-finance.css?v=11.5.0-s1 ./js/features/student-finance.js?v=11.5.0-s1
-const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow' + '-rc30-1-roster-delete-repair' + '-rc30-1-local-tombstone-backup' + '-rc30-2-update-detection-voice-share';
+const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow' + '-rc30-1-roster-delete-repair' + '-rc30-1-local-tombstone-backup' + '-rc30-2-update-detection-voice-share' + '-calm-redesign3';
 // Review5 candidate cache is separate from installed Review4; failed installation keeps the old shell.
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
@@ -33,11 +33,12 @@ const CRITICAL_FRESH_SHELL = [
   './js/features/guardian-audio-assist.js?v=beta29-rc17',
   './js/features/tahfeez-flow-rc14.js?v=beta28-rc14',
   './css/platform/rc14-tahfeez-flow.css?v=beta28-rc14',
-  './js/features/guardian-tahfeez.js?v=beta29-rc18-hifz1-read2',
+  './js/features/guardian-tahfeez.js?v=beta29-rc18-hifz1-read3',
   './js/features/beta28-portal-ux.js?v=beta28-rc13',
   './css/platform/rc13-portal-learning.css?v=rc30-3-ui-polish',
   './css/platform/temporary-media.css?v=beta28-rc13',
   './maqraa.html',
+  './mushaf.html',
   './css/platform/guest-chooser.css?v=gp-chooser3',
   './js/features/guest-chooser.js?v=gp-chooser4-hifz1',
   './css/platform/maqraa-hifz.css?v=hifz2',
@@ -67,7 +68,7 @@ const CRITICAL_FRESH_SHELL = [
   './css/platform/maqraa-khatma.css?v=khatma1',
   './css/platform/maqraa-kids.css?v=kids4',
   './css/platform/maqraa-memorised.css?v=mem1',
-  './v8.js?v=rc32-key-guard',
+  './v8.js?v=logic1',
   './css/platform/rc8-premium-workspace.css?v=beta28-rc8',
   './css/platform/rc9-lesson-flow.css?v=beta28-rc9',
   './js/features/rc9-lesson-flow.js?v=beta28-rc9',
@@ -85,7 +86,7 @@ const CRITICAL_FRESH_SHELL = [
   './css/platform/temporary-media.css?v=beta28-rc13',
   './js/features/temporary-media-share.js?v=beta28-rc13',
   './js/features/assignment-audio-share.js?v=beta29-rc17',
-  './js/features/session-intelligence-119.js?v=beta48-banner',
+  './js/features/session-intelligence-119.js?v=logic1',
   './css/platform/rc3-experience.css?v=beta29-rc17',
   './js/features/rc3-experience.js?v=beta28-rc13',
   './js/features/guest-palette.js?v=beta28-candidate2',
@@ -106,7 +107,7 @@ const CRITICAL_FRESH_SHELL = [
   './guardian-home-recitation-rc16.css?v=rc17',
   './js/features/guardian-portal-view.js?v=rc16',
   './js/features/guest-practice.js?v=beta28-rc13',
-  './js/features/session-intelligence-119.js?v=beta48-banner',
+  './js/features/session-intelligence-119.js?v=logic1',
   './js/features/offline-audio-library.js?v=beta29-rc17-aq1',
   './js/features/temporary-media-share.js?v=beta28-rc13',
   './css/platform/temporary-media.css?v=beta28-rc13',
@@ -139,6 +140,7 @@ const CRITICAL_FRESH_SHELL = [
   './js/features/academy-learning.js?v=rc16',
   './data/academy-learning-materials.json',
   './data/imam-positions.json',
+  './imam-positions.html',
   './js/features/imam-positions.js?v=ip14',
   './css/platform/academy-portal-suite.css?v=11.12.1-beta.27-review7',
   './js/features/academy-portal-suite.js?v=rc16',
@@ -181,7 +183,7 @@ const CRITICAL_FRESH_SHELL = [
   './js/core/runtime.js?v=11.12.1-beta.50',
   './js/core/boot-health.js?v=11.12.1-beta.50',
   './js/core/offline-bootstrap.js?v=11.12.1-beta.50',
-  './js/features/role-home.js?v=beta29-rc17',
+  './js/features/role-home.js?v=beta29-rc17-flash1',
   './js/features/supervisor-dashboard.js?v=rc30-3-ui-polish',
   './js/features/teacher-admin.js?v=teacher-admin-rc1',
   './role-home.css?v=11.12.1-beta.27',
@@ -277,6 +279,7 @@ const APP_SHELL = [
   './imam-board-display.js?v=11.12.1-beta.27',
   './guest-practice.html',
   './maqraa.html',
+  './mushaf.html',
   './css/platform/guest-chooser.css?v=gp-chooser3',
   './js/features/guest-chooser.js?v=gp-chooser4-hifz1',
   './css/platform/maqraa-hifz.css?v=hifz2',
@@ -293,7 +296,7 @@ const APP_SHELL = [
   './js/features/guardian-tahfeez.js?v=beta29-rc17',
   './role-home.css?v=11.12.1-beta.27',
   './ux-guidance.css?v=11.7.4.2',
-  './js/features/role-home.js?v=beta29-rc17',
+  './js/features/role-home.js?v=beta29-rc17-flash1',
   './js/features/academy-analytics-1112.js?v=11.12.1-beta.27',
   './academy-analytics-1112.css?v=11.12.1-beta.27',
   './js/features/ux-guidance.js?v=11.12.1-beta.27',
@@ -322,7 +325,7 @@ const APP_SHELL = [
   './js/features/circle-management-1110.js?v=11.11.1',
   './placement-center-1191.css?v=11.9.2',
   './js/features/placement-center-1191.js?v=11.9.2',
-  './js/features/session-intelligence-119.js?v=beta48-banner',
+  './js/features/session-intelligence-119.js?v=logic1',
   './teacher-error-marking.css?v=11.8.0',
   './correction-document.css?v=11.7.4.5',
   './smart-revision.css?v=11.3.0-s1',
@@ -440,7 +443,8 @@ const APP_SHELL = [
   './role-home.css?v=beta29-rc17',
   './js/features/role-home.js?v=rc17',
   './css/platform/rc3-experience.css?v=beta29-rc17',
-  './maqraa.html'
+  './maqraa.html',
+  './mushaf.html'
 ];
 
 // If any of these are unavailable, activating the new worker would make the
@@ -461,6 +465,7 @@ const CORE_SHELL = [
   './js/features/guardian-tahfeez.js?v=beta29-rc17',
   './guest-practice.html',
   './maqraa.html',
+  './mushaf.html',
   './css/platform/guest-chooser.css?v=gp-chooser3',
   './js/features/guest-chooser.js?v=gp-chooser4-hifz1',
   './css/platform/maqraa-hifz.css?v=hifz2',
@@ -477,7 +482,7 @@ const CORE_SHELL = [
   './js/features/guardian-tahfeez.js?v=beta29-rc17',
   './role-home.css?v=11.12.1-beta.27',
   './ux-guidance.css?v=11.7.4.2',
-  './js/features/role-home.js?v=beta29-rc17',
+  './js/features/role-home.js?v=beta29-rc17-flash1',
   './js/features/ux-guidance.js?v=11.12.1-beta.27',
 
 
@@ -486,7 +491,7 @@ const CORE_SHELL = [
   './js/features/circle-management-1110.js?v=11.11.1',
   './placement-center-1191.css?v=11.9.2',
   './js/features/placement-center-1191.js?v=11.9.2',
-  './js/features/session-intelligence-119.js?v=beta48-banner',
+  './js/features/session-intelligence-119.js?v=logic1',
   './teacher-error-marking.css?v=11.8.0',
   './correction-document.css?v=11.7.4.5',
   './smart-revision.css?v=11.3.0-s1',
@@ -846,6 +851,19 @@ self.addEventListener('fetch', event => {
   if(req.mode==='navigate'){
     event.respondWith((async()=>{
       const cache=await caches.open(ACTIVE_CACHE_NAME);
+      // صفحة المصحف المطبوعة: من الشبكة أولًا ثم الكاش، ولا تُستبدل بصفحة التطبيق.
+      if(url.pathname.endsWith('/listen.html')){
+        try{
+          const res=await fetchWithTimeout(req,6000,{cache:'no-store'});
+          if(res&&res.ok){
+            cacheRuntimeResponse(cache,new Request(absolute('./listen.html'),{credentials:'same-origin'}),res).catch(()=>{});
+            return res;
+          }
+        }catch(_){}
+        const c=await matchLocalAsset(cache,new Request(absolute('./listen.html'),{credentials:'same-origin'}));
+        if(c)return c;
+        return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><body style="font-family:Tahoma,Arial;padding:28px;line-height:2">لا يوجد اتصال بالإنترنت الآن. أعد فتح الصفحة عندما يعود الاتصال.</body></html>',{status:503,headers:{'content-type':'text/html; charset=utf-8'}});
+      }
       const portalNav=url.pathname.endsWith('/guardian-portal.html');
       const guardianLoginNav=url.pathname.endsWith('/guardian-login.html');
       const maqraaNav=url.pathname.endsWith('/maqraa.html');

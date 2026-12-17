@@ -95,7 +95,6 @@
     const add=k=>{
       if(skip[k])return;
       checks.push(requirement('range-'+k,`اختر سورة ${ACT[k]} وحدد الآيات أو اختر السورة كاملة`,has(k),'important',k+'-s'));
-      if(k!=='new')checks.push(requirement('grade-'+k,`اختر نتيجة تقييم ${ACT[k]}`,hasGrade(k),'important','pgr-'+k));
     };
     if(kind==='new'||kind==='mixed'){add('new');if(!skip.new)checks.push(requirement('grade-new','اختر نتيجة تسميع الحفظ الجديد (أتقن / يحتاج تثبيت / أخطأ مرة أخرى)',hasGrade('new'),'important','pgr-new'));}
     if(kind==='review'||kind==='mixed'){
@@ -106,7 +105,6 @@
       if(hasNew&&d.actualRecitation?.new&&!hasGrade('new')&&!skip.new)checks.push(requirement('grade-new','نتيجة موضع الحفظ الجديد الذي تم تسميعه',false,'important','pgr-new'));
       const hasActualEvidence=Object.values(d.prevGrades||{}).some(Boolean)||Object.values(d.actualRecitation||{}).some(Boolean)||!!d.recitationErrors?.length;
       if(!hasNew&&!hasReview()&&!extras.length&&!hasActualEvidence)checks.push(requirement('activities','تحديد نشاط الحصة أو تأكيد عدم تنفيذه',!!skip.new&&!!skip.rec,'important','im119Kind'));
-      for(const k of ['rec','far'])if(has(k)&&!skip[k])checks.push(requirement('grade-'+k,`تقييم ${ACT[k]}`,hasGrade(k),'important','pgr-'+k));
     }
     if(kind==='placement'||kind==='exam'){
       const target=kind==='placement'?'placement':'exam';

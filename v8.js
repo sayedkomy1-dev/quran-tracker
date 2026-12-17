@@ -244,6 +244,8 @@ function markSectionComplete(key){
 }
 
 function smartContinueFromAssessment(key,grade){
+  // Keep an assignment the teacher already entered for this lesson; no UI change, no message.
+  if(['new','rec','far'].includes(key)){const _f=document.getElementById(key+'-s'),_tog=document.getElementById('tog-'+key);if(_f&&String(_f.value||'').trim()&&_tog&&_tog.classList.contains('on'))return;}
   if(!curStId||!V8_PASS_GRADES.has(grade)){if(grade==='ضعيف')v8Toast('تم إبقاء التكليف كما هو ليُعاد تثبيته','info');return;}
   const dateKey=document.getElementById('sesDate')?.value||localDateKey(),prev=v8LatestPresent(curStId,dateKey,editingSessionId||'');if(!prev)return;
   const dir=reviewDirections[key]===-1?-1:1,st=v8Student(),mode=st?.nextMode||'same';

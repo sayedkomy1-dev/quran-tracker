@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>معاينة التصميم — أكاديمية الإمام</title>
+<link rel="stylesheet" href="/fonts/arabic/ibm-plex.css">
+<style>
+:root{--c-green:#0F3D2B;--c-gold:#C9A227;--c-paper:#FAF7F1;--c-card:#FFFDF8;--c-soft:#F1EBDD;--c-line:#E8E1D2;--c-muted:#8C948C;--c-ink:#12251C;--sh:0 10px 30px -22px rgba(18,37,28,.65)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--c-paper);color:var(--c-ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;padding-bottom:96px}
+.screen{display:none;min-height:100vh}
+.screen.on{display:block}
+.btop{background:linear-gradient(168deg,#134530 0%,#0B2E20 100%);padding:26px 24px 86px;border-radius:0 0 34px 34px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.55);font-size:11.5px;letter-spacing:.6px}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--c-gold);display:block}
+.avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);color:#E4C568;display:grid;place-items:center;font-size:13px;font-weight:600}
+.hello{margin-top:30px;font-size:12.5px;color:rgba(255,255,255,.55)}
+.name{margin:4px 0 0;font-size:21px;font-weight:500;color:#fff}
+.lead{margin-top:24px;font-size:31px;font-weight:600;color:#fff;line-height:1.35;letter-spacing:-.6px}
+.sub{margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.8}
+.gold{margin-top:26px;width:100%;height:58px;border:0;border-radius:18px;background:linear-gradient(180deg,#D9B23C,#C9A227);color:#12301F;font:inherit;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 4px 10px -8px rgba(201,162,39,.35)}
+.sheet{margin:-60px 16px 0;background:var(--c-card);border-radius:26px;padding:20px 18px 6px;box-shadow:0 18px 40px -28px rgba(18,37,28,.6);position:relative}
+.nums{display:flex;align-items:stretch}
+.num{flex:1;background:none;border:0;font:inherit;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0;color:var(--c-green)}
+.num+.num{border-inline-start:1px solid var(--c-line)}
+.num b{font-size:27px;font-weight:600;line-height:1.25}
+.num span{font-size:11.5px;color:var(--c-muted);font-weight:500}
+.note{margin:16px 0 0;text-align:center;font-size:12.5px;color:#9AA39B}
+.more{margin-top:14px;padding:16px 2px 14px;border-top:1px solid var(--c-line);display:flex;align-items:center;gap:12px;color:#22362C;background:none;border:0;font:inherit;width:100%;text-align:right;cursor:pointer}
+.more .lab{flex:1;font-size:14.5px;font-weight:500}
+.more svg{color:#A8B0A9}
+.quick{display:flex;justify-content:space-between;gap:6px;padding:30px 10px 0}
+.q{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--c-green);background:none;border:0;font:inherit;cursor:pointer}
+.q i{width:48px;height:48px;border-radius:16px;background:var(--c-soft);display:grid;place-items:center}
+.q span{font-size:12.5px;font-weight:500;color:#22362C}
+.page{padding:26px 20px 20px}
+.head{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.back{width:38px;height:38px;border-radius:50%;background:var(--c-soft);display:grid;place-items:center;color:var(--c-green);border:0}
+.head h1{margin:0;font-size:24px;font-weight:600;color:var(--c-green)}
+.head .s{font-size:12px;color:var(--c-muted);margin-top:3px}
+.card{border-radius:22px;background:var(--c-card);box-shadow:var(--sh);padding:20px;margin-bottom:14px}
+.ch{font-size:16px;font-weight:600;color:var(--c-green);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tile{background:var(--c-card);border:0;border-radius:20px;padding:18px 16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px;align-items:flex-start;font:inherit;color:var(--c-green);cursor:pointer;text-align:right;width:100%}
+.tile span{font-size:14px;font-weight:500;color:#22362C}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{background:var(--c-card);border-radius:18px;padding:16px 12px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;gap:2px}
+.stat b{font-size:30px;font-weight:600;color:var(--c-green);line-height:1.2}
+.stat span{font-size:12px;color:var(--c-muted)}
+.search{background:#fff;border:0;border-radius:14px;padding:13px 42px 13px 15px;font:inherit;font-size:13.5px;width:100%;box-shadow:0 6px 18px -14px rgba(18,37,28,.5);margin-bottom:10px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.filters select{background:#fff;border:0;border-radius:14px;padding:13px 15px;font:inherit;font-size:13.5px;box-shadow:0 6px 18px -14px rgba(18,37,28,.5)}
+.btn{background:var(--c-green);color:#fff;border:0;border-radius:14px;padding:13px 16px;font:inherit;font-size:14px;font-weight:500;width:100%;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:12px;background:var(--c-card);border-radius:20px;padding:16px 18px;box-shadow:var(--sh);margin-bottom:10px}
+.row .who{flex:1}
+.row .who b{font-size:15px;color:var(--c-ink)}
+.row .who small{display:block;font-size:11.5px;color:var(--c-muted);margin-top:3px}
+.pill{font-size:11px;padding:4px 10px;border-radius:999px;background:var(--c-soft);color:var(--c-green)}
+.att{display:flex;gap:8px}
+.att button{border:1.5px solid var(--c-line);background:var(--c-card);border-radius:12px;padding:8px 10px;font:inherit;font-size:12.5px;color:var(--c-green);display:flex;align-items:center;gap:5px}
+.att button.on{border-color:var(--c-green);background:#EAF3EE;font-weight:600}
+.exp{display:flex;gap:8px;margin-bottom:14px}
+.exp button{flex:1;background:var(--c-card);color:var(--c-green);border:0;border-radius:14px;padding:12px 8px;font:inherit;font-size:13px;box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;gap:6px}
+.empty{border:1.5px dashed var(--c-line);border-radius:20px;padding:44px 20px;text-align:center;color:var(--c-muted);font-size:13px}
+.tabbar{position:fixed;inset-inline:12px;bottom:14px;background:var(--c-card);border-radius:22px;box-shadow:0 18px 40px -18px rgba(18,37,28,.55);display:flex;padding:8px;gap:4px;z-index:9}
+.tabbar button{flex:1;border:0;background:none;font:inherit;font-size:11px;color:var(--c-muted);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:16px;cursor:pointer}
+.tabbar button.on{background:var(--c-soft);color:var(--c-green);font-weight:600}
+svg{flex:0 0 auto}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10-6.5z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.9-4.6 5.5-4.6S14 16 14.6 19"/><path d="M16 5.4a3 3 0 0 1 0 5.6"/><path d="M17.5 14.6c2 .5 3.2 2 3.5 4.4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><path d="m8.4 12.2 2.5 2.5 4.7-4.9"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></symbol>
+<symbol id="i-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M4.2 7.5l2.2 1.3M17.6 15.2l2.2 1.3M4.2 16.5l2.2-1.3M17.6 8.8l2.2-1.3"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 2.3 2.3L16 9"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 16h10v4H7z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="m14 6 4 4"/></symbol>
+</svg>
+
+<!-- الرئيسية -->
+<section class="screen on" id="s-home">
+  <div class="btop">
+    <div class="top"><div class="brand"><i></i><span>بالقرآن نحيا</span></div><div class="avatar">م</div></div>
+    <div class="hello">مساء الخير،</div><h1 class="name">محمد سيد</h1>
+    <div class="lead">حلقتك اليوم جاهزة</div>
+    <div class="sub">حضور، تسميع، ومتابعة — كل شيء في مكان واحد</div>
+    <button class="gold"><span>ابدأ الحصة</span><svg width="20" height="20"><use href="#i-chev"/></svg></button>
+  </div>
+  <div class="sheet">
+    <div class="nums">
+      <div class="num"><b>٢</b><span>حصص اليوم</span></div>
+      <div class="num"><b>٣</b><span>الطلاب</span></div>
+      <div class="num"><b>٠</b><span>الغياب</span></div>
+    </div>
+    <div class="note">حصتان اليوم</div>
+    <button class="more"><svg width="20" height="20"><use href="#i-grid"/></svg><span class="lab">كل الأدوات</span><svg width="18" height="18"><use href="#i-chev"/></svg></button>
+  </div>
+  <div class="quick">
+    <button class="q" data-go="s-checkin"><i><svg width="20" height="20"><use href="#i-check"/></svg></i><span>الحضور</span></button>
+    <button class="q" data-go="s-students"><i><svg width="20" height="20"><use href="#i-users"/></svg></i><span>الطلاب</span></button>
+    <button class="q" data-go="s-reports"><i><svg width="20" height="20"><use href="#i-chart"/></svg></i><span>التقارير</span></button>
+    <button class="q" data-go="s-tools"><i><svg width="20" height="20"><use href="#i-msg"/></svg></i><span>الرسائل</span></button>
+  </div>
+</section>
+
+<!-- كل الأدوات -->
+<section class="screen" id="s-tools">
+  <div class="page">
+    <div class="head"><div><h1>كل الأدوات</h1><div class="s">الحضور، التقارير، الرسائل، والإعدادات</div></div></div>
+    <div class="grid">
+      <button class="tile"><svg width="22" height="22"><use href="#i-users"/></svg><span>الطلاب</span></button>
+      <button class="tile"><svg width="22" height="22"><use href="#i-check"/></svg><span>الحضور</span></button>
+      <button class="tile"><svg width="22" height="22"><use href="#i-chart"/></svg><span>التقارير</span></button>
+      <button class="tile"><svg width="22" height="22"><use href="#i-cog"/></svg><span>الإعدادات</span></button>
+      <button class="tile"><svg width="22" height="22"><use href="#i-tasks"/></svg><span>المهام والمتابعة</span></button>
+      <button class="tile"><svg width="22" height="22"><use href="#i-msg"/></svg><span>الرسائل</span></button>
+      <button class="tile"><svg width="22" height="22"><use href="#i-grid"/></svg><span>دليل الخدمات</span></button>
+      <button class="tile"><svg width="22" height="22"><use href="#i-print"/></svg><span>الشهادات</span></button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>٢</b><span>حصص اليوم</span></div>
+      <div class="stat"><b>٣</b><span>إجمالي الطلاب</span></div>
+      <div class="stat"><b>٠</b><span>غياب اليوم</span></div>
+      <div class="stat"><b>٧</b><span>حصص الشهر</span></div>
+    </div>
+    <div class="card"><div class="ch"><svg width="18" height="18"><use href="#i-chart"/></svg>نشاط آخر ٧ أيام</div><div class="empty">معدل الحضور ٩٤٪ هذا الأسبوع</div></div>
+  </div>
+</section>
+
+<!-- الطلاب -->
+<section class="screen" id="s-students">
+  <div class="page">
+    <div class="head"><div><h1>الطلاب</h1><div class="s">حلقة الإمام</div></div></div>
+    <input class="search" placeholder="ابحث عن طالب..." readonly>
+    <div class="filters"><select><option>كل المستويات</option></select><select><option>كل المجموعات</option></select></div>
+    <button class="btn">إضافة طالب جديد</button>
+    <div class="row"><div class="who"><b>أحمد محمود</b><small>آخر حصة ١٥ ديسمبر · ١٢ آية</small></div><span class="pill">مبتدئ</span><button class="back" style="width:34px;height:34px"><svg width="16" height="16"><use href="#i-edit"/></svg></button></div>
+    <div class="row"><div class="who"><b>يوسف عبد الله</b><small>آخر حصة ١٤ ديسمبر · ٨ آيات</small></div><span class="pill">متوسط</span><button class="back" style="width:34px;height:34px"><svg width="16" height="16"><use href="#i-edit"/></svg></button></div>
+    <div class="row"><div class="who"><b>عمر خالد</b><small>لم يسجل بعد</small></div><span class="pill">مبتدئ</span><button class="back" style="width:34px;height:34px"><svg width="16" height="16"><use href="#i-edit"/></svg></button></div>
+  </div>
+</section>
+
+<!-- الحضور -->
+<section class="screen" id="s-checkin">
+  <div class="page">
+    <div class="head"><div><h1>الحضور</h1><div class="s">تسجيل حضور اليوم</div></div></div>
+    <div class="card"><div class="ch"><svg width="18" height="18"><use href="#i-tasks"/></svg>تسجيل حضور اليوم</div><div style="font-size:12px;color:var(--c-muted)">الثلاثاء، ١٥ ديسمبر ٢٠٢٦</div></div>
+    <div class="row"><div class="who"><b>أحمد محمود</b><small>حضر</small></div><div class="att"><button class="on"><svg width="14" height="14"><use href="#i-check"/></svg>حضر</button><button><svg width="14" height="14"><use href="#i-x"/></svg>غاب</button><button><svg width="14" height="14"><use href="#i-moon"/></svg>إجازة</button></div></div>
+    <div class="row"><div class="who"><b>يوسف عبد الله</b><small>لم يسجل بعد</small></div><div class="att"><button><svg width="14" height="14"><use href="#i-check"/></svg>حضر</button><button><svg width="14" height="14"><use href="#i-x"/></svg>غاب</button><button><svg width="14" height="14"><use href="#i-moon"/></svg>إجازة</button></div></div>
+    <div class="row"><div class="who"><b>عمر خالد</b><small>لم يسجل بعد</small></div><div class="att"><button><svg width="14" height="14"><use href="#i-check"/></svg>حضر</button><button><svg width="14" height="14"><use href="#i-x"/></svg>غاب</button><button><svg width="14" height="14"><use href="#i-moon"/></svg>إجازة</button></div></div>
+  </div>
+</section>
+
+<!-- التقارير -->
+<section class="screen" id="s-reports">
+  <div class="page">
+    <div class="head"><div><h1>التقارير</h1><div class="s">تقارير الحلقة والطلاب</div></div></div>
+    <div class="card"><div class="ch"><svg width="18" height="18"><use href="#i-chart"/></svg>تحليلات وتقارير الحلقة</div><div style="font-size:12.5px;color:var(--c-muted);line-height:1.9">متوسط الإتقان، الحضور، اتجاهات الطلاب، نقاط التثبيت، وترتيب الأداء حسب الفترة.</div></div>
+    <div class="card"><div class="ch"><svg width="18" height="18"><use href="#i-chart"/></svg>التقرير الشهري للطالب</div>
+      <div style="font-size:12px;color:var(--c-muted);margin:6px 0 4px">اختر الطالب</div><select style="width:100%;background:#fff;border:0;border-radius:14px;padding:13px 15px;font:inherit;font-size:13.5px"><option>أحمد محمود</option></select>
+      <div style="font-size:12px;color:var(--c-muted);margin:12px 0 4px">الشهر</div><select style="width:100%;background:#fff;border:0;border-radius:14px;padding:13px 15px;font:inherit;font-size:13.5px"><option>ديسمبر ٢٠٢٦</option></select>
+    </div>
+    <div class="exp"><button><svg width="16" height="16"><use href="#i-down"/></svg>CSV</button><button><svg width="16" height="16"><use href="#i-print"/></svg>طباعة</button><button><svg width="16" height="16"><use href="#i-chart"/></svg>مقارنة</button></div>
+    <div class="empty"><svg width="34" height="34" style="color:#9AA39B"><use href="#i-chart"/></svg><div style="margin-top:10px">اختر الطالب والشهر</div></div>
+  </div>
+</section>
+
+<nav class="tabbar">
+  <button class="on" data-go="s-home"><svg width="20" height="20"><use href="#i-grid"/></svg>الرئيسية</button>
+  <button data-go="s-tools"><svg width="20" height="20"><use href="#i-tasks"/></svg>الأدوات</button>
+  <button data-go="s-students"><svg width="20" height="20"><use href="#i-users"/></svg>الطلاب</button>
+  <button data-go="s-checkin"><svg width="20" height="20"><use href="#i-check"/></svg>الحضور</button>
+  <button data-go="s-reports"><svg width="20" height="20"><use href="#i-chart"/></svg>التقارير</button>
+</nav>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tabbar button');
+  function show(id){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});
+    tabs.forEach(function(b){b.classList.toggle('on',b.dataset.go===id)});
+    window.scrollTo(0,0);
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-go]');
+    if(t){show(t.dataset.go);}
+  });
+})();
+</script>
+</body>
+</html>
