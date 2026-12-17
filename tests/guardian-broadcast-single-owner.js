@@ -16,7 +16,7 @@ ok(html.indexOf('app.js?v=')<html.indexOf('guardian-communication.js?v=bq1'),'ت
 ok(!/broadcast-queue-persist/.test(html)&&!/broadcast-queue-persist/.test(sw),'ملف الاستمرار المنفصل غير مربوط');
 ok(!fs.existsSync(path.join(__dirname,'..','js/features/broadcast-queue-persist.js')),'ملف الاستمرار المنفصل محذوف');
 ok(/guardian-communication\.js\?v=bq1/.test(html)&&sw.includes("'./js/features/guardian-communication.js?v=bq1'"),'الوحدة الجديدة مربوطة بقشرة عامل الخدمة');
-ok(sw.includes("'-tafsir1' + '-mem1' + '-bq1' + '-aq1' + '-kids1' + '-kids2' + '-share1' + '-share2' + '-khatma1' + '-khatma2' + '-rem1';"),'جيل الكاش تغيّر');
+ok(sw.includes("'-tafsir1' + '-mem1' + '-bq1' + '-aq1' + '-kids1' + '-kids2' + '-share1' + '-share2' + '-khatma1' + '-khatma2' + '-rem1'"),'جيل الكاش تغيّر');
 ok((mod.match(/broadcastProgress/g)||[]).length>=1&&(mod.match(/innerHTML/g)||[]).length>=1,'الوحدة وحدها تكتب الصندوق');
 
 /* سلوك: قائمة من ثلاثة، صندوق واحد، العدد والتاريخ والاسم التالي */

@@ -3,13 +3,13 @@
 const home=rd('index.html'),ports=rd('academy-portals.html'),learn=rd('academy-learning.html'),mushaf=rd('academy-mushaf.html'),reader=rd('js/features/academy-mushaf.js'),life=rd('js/features/academy-life.js'),sw=rd('sw.js');
 assert(home.includes('css/platform/academy-life.css?v=11.12.1-beta.27-life-review8-mobile-hotfix2'));
 for(const page of [ports,learn])assert(page.includes('css/platform/academy-life.css?v=11.12.1-beta.27-life-review8'));
-assert(home.includes('js/features/academy-life.js?v=11.12.1-beta.27-life-review8'));
+assert(home.includes('js/features/academy-life.js?v=rc16'));
 assert(life.includes('getElementById(\'imamAcademySuite\')'));assert(life.includes('academy-mushaf.html'));
 assert(!reader.includes('mushaf604/page-'));assert(!reader.includes('cdn.quran.ws/svg/pages'));
 assert(reader.includes('https://raw.githubusercontent.com/akram-seid/quran-hd-images/main/images/'));
 assert(!mushaf.includes('data-mushaf-source'));assert(mushaf.includes('amRetry'));
 assert(mushaf.includes('amZoomIn'));assert(mushaf.includes('amFocus'));assert(mushaf.includes('amTheme'));
-for(const asset of ['css/platform/academy-life.css?v=11.12.1-beta.27-life-review8-mobile-hotfix2','js/features/academy-life.js?v=11.12.1-beta.27-life-review8','css/platform/academy-mushaf.css?v=11.12.1-beta.27-hd-only','js/features/academy-mushaf.js?v=11.12.1-beta.27-hd-only'])assert(sw.split(asset).length>=3,`${asset} must appear in both shell lists`);
+for(const asset of ['css/platform/academy-life.css?v=11.12.1-beta.27-life-review8-mobile-hotfix2','js/features/academy-life.js?v=rc16','css/platform/academy-mushaf.css?v=11.12.1-beta.27-hd-only','js/features/academy-mushaf.js?v=11.12.1-beta.27-hd-only'])assert(sw.split(asset).length>=3,`${asset} must appear in both shell lists`);
 assert(sw.includes("'-academy-life-review8' + '-mobile-hotfix3'"));assert(sw.includes("'-mushaf-hd-only'"));assert(reader.includes("const KEY='imam.public.mushaf.lastpage.v1'"));
 for(const bad of [/studentId/,/saveSession\(/,/writeStudent\(/,/donationCount/,/autoplay/])assert(!bad.test(reader));
 assert(!/\.quran-ayah[^\n]*letter-spacing\s*:\s*[1-9]/.test(rd('css/platform/academy-life.css')));

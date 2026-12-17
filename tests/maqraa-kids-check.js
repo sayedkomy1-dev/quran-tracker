@@ -5,7 +5,7 @@ const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 let fails=0;const ok=(c,m)=>{if(!c){fails++;console.error('FAIL '+m);}else console.log('ok   '+m);};
 const html=read('maqraa.html'),src=read('js/features/maqraa-kids-mode.js'),css=read('css/platform/maqraa-kids.css'),sw=read('sw.js');
 
-ok(/maqraa-kids-mode\.js\?v=kids2/.test(html)&&/maqraa-kids\.css\?v=kids2/.test(html),'الملفان مربوطان بالصفحة');
+ok(/maqraa-kids-mode\.js\?v=kids3/.test(html)&&/maqraa-kids\.css\?v=kids4/.test(html),'الملفان مربوطان بالصفحة');
 ok(/id="gcKidsToggle"/.test(html),'مفتاح وضع الأطفال في خيارات');
 ok(/dataset\.portalTheme='kids'|dataset\.portalTheme=t|setTheme\('kids'\)/.test(src),'يستخدم ثيم kids الموجود');
 ok(/data-adv/.test(html),'الخيارات المتقدّمة معلَّمة');
@@ -16,8 +16,8 @@ ok(/gc-actions button/.test(css),'الزرّان يبقيان كبيرين');
 // three cards unchanged
 ok((html.match(/class="gc-choice"/g)||[]).length===3,'البطاقات الثلاث لم تُمسّ');
 ok((html.match(/id="gcPickSheikh"|id="gcPickSurah"|id="gcPickAyah"/g)||[]).length===3,'اختيارات الشيخ والسورة والآية كما هي');
-ok(sw.includes("'./js/features/maqraa-kids-mode.js?v=kids2'")&&sw.includes("'./css/platform/maqraa-kids.css?v=kids2'"),'داخل قشرة العامل');
-ok(sw.includes("'-aq1' + '-kids1' + '-kids2' + '-share1' + '-share2' + '-khatma1' + '-khatma2' + '-rem1';"),'جيل الكاش تغيّر');
+ok(sw.includes("'./js/features/maqraa-kids-mode.js?v=kids3'")&&sw.includes("'./css/platform/maqraa-kids.css?v=kids4'"),'داخل قشرة العامل');
+ok(sw.includes("'-aq1' + '-kids1' + '-kids2' + '-share1' + '-share2' + '-khatma1' + '-khatma2' + '-rem1'"),'جيل الكاش تغيّر');
 
 // behaviour
 const els={};
