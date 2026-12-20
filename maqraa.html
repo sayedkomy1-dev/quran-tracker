@@ -96,6 +96,20 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
   .gc-mode{border:1px solid #e6dcc2;background:#fdfbf3;color:#1c2b22;border-radius:12px;padding:12px 8px;font:800 13px inherit}
   .gc-mode.on{background:#145a3a;color:#fdfbf3;border-color:#145a3a}
   .gc-sec{font-size:14px;font-weight:800;margin:16px 0 8px;color:inherit;opacity:.95}
+  /* MAQRAA_RESUME_CARD: حالة واضحة وأهداف لمس مريحة دون تغيير تخطيط المقرأة. */
+  html[data-maqraa] #gcContinue>div{min-width:0;overflow-wrap:anywhere;flex:1 1 160px}
+  html[data-maqraa] #gcContinueBtn{min-height:44px;max-width:100%;white-space:normal;line-height:1.55}
+  html[data-maqraa] #gcContinueBtn:focus-visible{outline:3px solid #b78c36;outline-offset:3px}
+  html[data-maqraa] #gcContinue[data-empty="1"]{background:var(--gc-card,#fff);border-color:var(--gc-line,#e2e7df)}
+  html[data-maqraa] #gcContinue[data-empty="1"] b,
+  html[data-maqraa] #gcContinue[data-empty="1"] span{color:var(--gc-ink,#17251d)}
+  html[data-maqraa] #gcContinueBtn:disabled{background:var(--gc-card,#fff);color:var(--gc-mut,#6f7d73);border:1px solid var(--gc-line,#e2e7df);box-shadow:none;cursor:not-allowed}
+  html[data-maqraa][data-portal-theme="dark"] #gcContinue[data-empty="1"]{background:#0f271b;border-color:#345443}
+  html[data-maqraa][data-portal-theme="dark"] #gcContinue[data-empty="1"] b,
+  html[data-maqraa][data-portal-theme="dark"] #gcContinue[data-empty="1"] span{color:#e7f0e8}
+  html[data-maqraa][data-portal-theme="dark"] #gcContinueBtn:disabled{background:#153125;color:#bed2c3;border-color:#375747}
+  @media(max-width:480px){html[data-maqraa] #gcContinueBtn{width:100%;padding:10px 12px}}
+  @media(prefers-reduced-motion:reduce){html[data-maqraa] #gcContinueBtn{transition:none;animation:none}}
 </style>
 <body class="imam-portal-refresh">
 <main class="gc-shell">
@@ -164,9 +178,9 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
     <button type="button" class="gc-mode" data-home-mode="test">اختبار ذاتي</button>
   </div>
   <h2 class="gc-sec">مساحتي الخاصة</h2>
-  <section id="gcContinue" class="gc-continue" hidden>
-    <div><b>آخر موضع</b><span id="gcContinueText">—</span><em id="gcContinueSub"></em></div>
-    <button type="button" id="gcContinueBtn">↩ أكمل من آخر موضع</button>
+  <section id="gcContinue" class="gc-continue" data-empty="1">
+    <div aria-live="polite" aria-atomic="true"><b>آخر موضع</b><span id="gcContinueText">لم تبدأ أي جلسة بعد</span><em id="gcContinueSub"></em></div>
+    <button type="button" id="gcContinueBtn" disabled aria-disabled="true">↩ أكمل من آخر موضع</button>
   </section>
   <div class="gc-actions">
     <button type="button" class="gc-big gc-listen" id="gcListen">▶ استمع</button>
@@ -598,29 +612,60 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
   })();
 </script>
 <script>
+  /* MAQRAA_RESUME_CARD: read-only guest state; never infer a saved session from UI text. */
   (function(){
+    'use strict';
     var box=document.getElementById('gcContinue');
-    if(!box)return;
+    var label=document.getElementById('gcContinueText');
+    var sub=document.getElementById('gcContinueSub');
+    var btn=document.getElementById('gcContinueBtn');
+    if(!box||!label||!sub||!btn)return;
+    function ar(n){return String(n).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[Number(x)];});}
+    function savedPosition(){
+      try{
+        var last=window.GuestTahfeez?.read?.().last;
+        if(!last)return null;
+        var chapter=Number(last.chapter),ayah=Number(last.ayah);
+        if(!Number.isInteger(chapter)||chapter<1||chapter>114||!Number.isInteger(ayah)||ayah<1)return null;
+        var max=Number(window.ImamGuardianTahfeez?.ayahCount?.(chapter));
+        if(Number.isInteger(max)&&max>0&&ayah>max)return null;
+        return {chapter:chapter,ayah:ayah,mode:last.practiceMode};
+      }catch(_){return null;}
+    }
+    function setText(el,value){if(el.textContent!==value)el.textContent=value;}
     function fill(){
-      box.hidden=false;
-      var t=document.getElementById('gcContinueText');
-      var sub=document.getElementById('gcContinueSub');
-      var btn=document.getElementById('gcContinueBtn');
-      var empty=!t||!t.textContent||t.textContent.trim()==='—'||t.textContent.trim()==='';
-      if(empty){
-        if(t)t.textContent='لم تبدأ أي جلسة بعد';
-        if(sub)sub.textContent='';
-        if(btn){btn.setAttribute('aria-disabled','true');btn.style.opacity='.55';}
-        box.setAttribute('data-empty','1');
-      }else{
-        if(btn){btn.removeAttribute('aria-disabled');btn.style.opacity='';}
+      var last=savedPosition();
+      if(box.hidden)box.hidden=false;
+      if(last){
+        var name='';
+        try{name=window.ImamGuestChooser?.surahName?.(last.chapter)||'';}catch(_){}
+        var modes={listen:'استماعًا',tutor:'تلقينًا',stabilize:'تثبيتًا',test:'اختبارًا ذاتيًا',hifz:'حفظًا'};
+        setText(label,(name?'سورة '+name:'سورة رقم '+ar(last.chapter))+' — الآية '+ar(last.ayah));
+        setText(sub,Object.prototype.hasOwnProperty.call(modes,last.mode)?'آخر جلسة كانت '+modes[last.mode]:'');
+        btn.disabled=false;
+        btn.removeAttribute('aria-disabled');
         box.removeAttribute('data-empty');
+      }else{
+        setText(label,'لم تبدأ أي جلسة بعد');
+        setText(sub,'');
+        btn.disabled=true;
+        btn.setAttribute('aria-disabled','true');
+        box.setAttribute('data-empty','1');
       }
     }
+    // guest-chooser may hide/repaint the card; reconcile on actual state changes.
+    // Guarding text/hidden assignments makes this observer converge without a timer.
+    if(typeof MutationObserver==='function'){
+      var observer=new MutationObserver(fill);
+      observer.observe(box,{attributes:true,attributeFilter:['hidden']});
+      [label,sub,document.getElementById('guestLast')].forEach(function(el){
+        if(el)observer.observe(el,{childList:true,characterData:true,subtree:true});
+      });
+    }
+    window.addEventListener('wlq:guest-position',fill);
+    window.addEventListener('pageshow',fill);
+    document.addEventListener('DOMContentLoaded',fill,{once:true});
     fill();
-    new MutationObserver(fill).observe(box,{attributes:true,attributeFilter:['hidden']});
-    setTimeout(fill,1500);setTimeout(fill,4000);
-    document.addEventListener('click',function(){setTimeout(fill,300);},true);
   })();
 </script>
 <script>
