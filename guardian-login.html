@@ -20,6 +20,15 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
 <link rel="stylesheet" href="css/platform/reference-palette.css?v=beta28-candidate2">
 <link rel="stylesheet" href="css/platform/rc3-experience.css?v=beta29-rc17">
 <link rel="stylesheet" href="css/platform/guardian-entry.css?v=gp-entry1">
+<style>
+/* P1-02: على الموبايل نموذج الدخول قبل بطاقة آية الساعة */
+@media (max-width:899px){
+  .gp-entry-grid{display:flex;flex-direction:column}
+  .gp-login-card{order:-1}
+  .gp-verse-card{order:1}
+  .gp-login-card input{font-size:16px;min-height:48px}
+}
+</style>
 </head>
 <body class="imam-portal-refresh">
 <main class="gp-entry-wrap">
@@ -87,5 +96,18 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
 <script src="data/guardian-entry-verses.js?v=gp-entry1"></script>
 <script src="js/features/guardian-entry-verse.js?v=gp-entry1"></script>
 <script src="guardian-login.js?v=11.0.0"></script>
+<script>
+/* P1-09: خانة الرمز تقبل الأرقام العربية وتحوّلها للعرض اللاتيني — القيمة المخزنة ما تتغيرش */
+(function(){
+  function toLatin(v){return String(v||'').replace(/[\u0660-\u0669]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[\u06F0-\u06F9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);});}
+  function wire(){
+    var pin=document.getElementById('guardianPin');
+    if(!pin)return;
+    pin.addEventListener('input',function(){var v=toLatin(this.value);if(v!==this.value)this.value=v;});
+    pin.addEventListener('paste',function(){var el=this;setTimeout(function(){var v=toLatin(el.value);if(v!==el.value)el.value=v;},0);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
+})();
+</script>
 </body>
 </html>
