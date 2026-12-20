@@ -2,26 +2,50 @@
 <html lang="ar" dir="rtl" data-guest-practice="1" data-maqraa="1" data-portal-theme="dark">
 <head>
 <script>
-/* زرار «استماع» يفتح صفحة المصحف المطبوعة على آخر وقفة — قبل أي سكربت تاني */
+/* مصدر واحد لاختيار المقرأة (السورة + من + إلى + القارئ) يستخدمه «استماع» و«احفظ» */
 (function(){
-  function go(){
-    var ch=17,ay=51;
+  function num(v,d){var n=Number(v);return (isFinite(n)&&n>0)?n:d;}
+  function selection(){
+    var st=(window.ImamGuestChooser&&window.ImamGuestChooser.state)||null;
+    var ch=num(st&&st.surah,1), from=num(st&&st.from,1), to=num(st&&st.to,from);
+    if(to<from)to=from;
+    var id=(st&&st.sheikh)||'', folder='';
     try{
-      var s=JSON.parse(localStorage.getItem('wlq.guest.practice.v1')||'null');
-      if(s&&s.last&&s.last.chapter&&s.last.ayah){ch=Number(s.last.chapter);ay=Number(s.last.ayah);}
+      var list=(window.ImamGuestChooser&&window.ImamGuestChooser.reciters)?window.ImamGuestChooser.reciters():[];
+      for(var i=0;i<list.length;i++){if(list[i].id===id){folder=list[i].folder||'';break;}}
     }catch(_){}
-    location.href='listen.html?surah='+ch+'&ayah='+ay;
+    if(!folder){try{folder=JSON.parse(localStorage.getItem('mqr:cfg:v1')||'{}').reciter||'';}catch(_){}}
+    return {chapter:ch,from:from,to:to,reciter:folder||'Alafasy_128kbps'};
+  }
+  window.MaqraaSelection=selection;
+  function listenURL(){var s=selection();return 'listen.html?surah='+s.chapter+'&ayah='+s.from+'&to='+s.to+'&reciter='+encodeURIComponent(s.reciter);}
+  function syncTahfeez(){
+    var s=selection(), ch=document.getElementById('tahfeezSurah');
+    if(!ch)return;
+    if(String(ch.value)!==String(s.chapter)){ch.value=String(s.chapter);ch.dispatchEvent(new Event('change',{bubbles:true}));}
+    setTimeout(function(){
+      var f=document.getElementById('tahfeezFrom'), t=document.getElementById('tahfeezTo');
+      if(!f||!t)return;
+      if(String(f.value)!==String(s.from)){f.value=String(s.from);f.dispatchEvent(new Event('change',{bubbles:true}));}
+      if(String(t.value)!==String(s.to)){t.value=String(s.to);t.dispatchEvent(new Event('change',{bubbles:true}));}
+    },0);
   }
   function hit(ev){
-    var t=ev.target, el=(t&&t.closest)?t.closest('#gcListen'):null;
+    var t=ev.target, el=(t&&t.closest)?t.closest('#gcListen,#gcMemorize'):null;
     if(!el)return;
-    ev.preventDefault();ev.stopImmediatePropagation();ev.stopPropagation();
-    go();
+    if(el.id==='gcListen'){
+      ev.preventDefault();ev.stopImmediatePropagation();ev.stopPropagation();
+      location.href=listenURL();
+    } else {
+      syncTahfeez();   /* احفظ: نضبط الاختيار قبل ما يفتح التحفيظ، وما نمنعش معالجه */
+    }
   }
   window.addEventListener('pointerdown',hit,true);
   window.addEventListener('click',hit,true);
 })();
 </script>
+
+
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#202329">
