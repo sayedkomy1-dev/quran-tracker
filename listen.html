@@ -279,7 +279,7 @@
     document.getElementById('pfoot').textContent=ar(page);
     document.getElementById('pos').textContent='صفحة '+ar(page)+' من ٦٠٤';
     paintSurah();
-    var _tk=document.getElementById('tSurah');if(_tk&&NAMES[curSurah])_tk.textContent=NAMES[curSurah];
+    var _tk=document.getElementById('tSurah');var _cs=(lines&&lines.length)?lines[0].surah:curSurah;if(_tk&&NAMES[_cs])_tk.textContent=NAMES[_cs];
     var j=document.getElementById('juz');
     if(j&&nav&&nav.juz){var cur=1;nav.juz.forEach(function(x){if(x.page<=page)cur=x.n;});j.textContent='الجزء '+ar(cur);}
   }
