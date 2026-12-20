@@ -532,9 +532,9 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
   var b=document.getElementById('mqrOpenBtn');   /* اختياري الآن: القارئ هو صفحة المقرأة */
   function openFromMaqraa(){
     var ch=Number((document.getElementById('tahfeezSurah')||{}).value||1)||1;
-    var txt=(document.getElementById('gcAyahRange')||{}).textContent||'';
-    var nums=(txt.match(/[\u0660-\u0669\d]+/g)||[]).map(function(x){return Number(x.replace(/[\u0660-\u0669]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}));}).filter(function(n){return n>0;});
-    var from=nums[0]||1, to=nums[1]||from;
+    /* النطاق من حقول النطاق نفسها، مش من تحليل نص الواجهة */
+    var fEl=document.getElementById('tahfeezFrom'), tEl=document.getElementById('tahfeezTo');
+    var from=Number(fEl&&fEl.value)||1, to=Number(tEl&&tEl.value)||from;
     if(to<from) to=from;
     if(!window.MaqraaQuranReader) return;
     window.MaqraaQuranReader.open({surah:ch,from:from,to:to});
