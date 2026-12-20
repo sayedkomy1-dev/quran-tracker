@@ -28,6 +28,8 @@
       if(!f||!t)return;
       if(String(f.value)!==String(s.from)){f.value=String(s.from);f.dispatchEvent(new Event('change',{bubbles:true}));}
       if(String(t.value)!==String(s.to)){t.value=String(s.to);t.dispatchEvent(new Event('change',{bubbles:true}));}
+      var r=document.getElementById('tahfeezReciter');
+      if(r&&s.reciter&&r.value!==s.reciter&&Array.prototype.some.call(r.options,function(o){return o.value===s.reciter;})){r.value=s.reciter;r.dispatchEvent(new Event('change',{bubbles:true}));}
     },0);
   }
   function hit(ev){
