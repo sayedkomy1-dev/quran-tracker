@@ -83,6 +83,19 @@ html[data-maqraa][data-portal-theme="dark"] .gc-choice em,
 html[data-theme="dark"][data-maqraa] .gc-choice em{color:#e4eee7}
 /* P1-07: مؤشر تركيز واضح داخل الأوراق */
 html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-offset:2px}
+  .gc-hero{background:linear-gradient(160deg,#123f2b,#0d2c1f);color:#f4efdf;border-radius:16px;padding:18px 16px;margin:10px 0 14px}
+  .gc-hero small{display:block;font-size:11.5px;opacity:.8;margin-bottom:6px}
+  .gc-hero b{display:block;font-size:22px;line-height:1.25;margin-bottom:6px}
+  .gc-hero p{margin:0;font-size:12.5px;line-height:1.7;opacity:.9}
+  .gc-steps{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+  .gc-step{display:flex;align-items:center;gap:10px;background:#fdfbf3;border:1px solid #e6dcc2;border-radius:12px;padding:10px 12px;color:#1c2b22}
+  .gc-step i{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#dff0e4;color:#145a3a;font-style:normal;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .gc-step b{display:block;font-size:13.5px}
+  .gc-step small{display:block;font-size:11px;color:#6c7669;margin-top:2px}
+  .gc-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+  .gc-mode{border:1px solid #e6dcc2;background:#fdfbf3;color:#1c2b22;border-radius:12px;padding:12px 8px;font:800 13px inherit}
+  .gc-mode.on{background:#145a3a;color:#fdfbf3;border-color:#145a3a}
+  .gc-sec{font-size:14px;font-weight:800;margin:16px 0 8px;color:inherit;opacity:.95}
 </style>
 <body class="imam-portal-refresh">
 <main class="gc-shell">
@@ -96,13 +109,25 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
     </div>
   </header>
 
+
+  <section class="gc-hero">
+    <small>مساحة تعلّم مفتوحة للجميع</small>
+    <b>مقرأة الإمام</b>
+    <p>مساحتك المستقلة للتلاوة والحفظ والمراجعة. اختر القارئ والسورة والآيات، واستمع وكرّر وتدرّب بالتلقين دون الحاجة إلى حساب.</p>
+  </section>
+
+  <div class="gc-steps">
+    <div class="gc-step"><i>١</i><span><b>حدد المقدار</b><small>السورة والآيات والقارئ</small></span></div>
+    <div class="gc-step"><i>٢</i><span><b>اختر طريقة التعلم</b><small>استماع أو تلقين أو تثبيت</small></span></div>
+    <div class="gc-step"><i>٣</i><span><b>اضغط أي آية</b><small>يقرأ منها ويكمل تلقائيًا</small></span></div>
+  </div>
   <div class="gc-install" id="gcInstall" data-install-slot hidden></div>
 
 <button type="button" class="gc-stopbar" id="gcStopBar">■ إيقاف التشغيل</button>
 
   <section id="gcContinue" class="gc-continue" hidden>
-    <div><b>كمّل من حيث وقفت</b><span id="gcContinueText">—</span><em id="gcContinueSub"></em></div>
-    <button type="button" id="gcContinueBtn">كمّل الآن</button>
+    <div><b>آخر موضع</b><span id="gcContinueText">—</span><em id="gcContinueSub"></em></div>
+    <button type="button" id="gcContinueBtn">↩ أكمل من آخر موضع</button>
   </section>
 
   <section id="gcWird" class="gc-wird" hidden>
@@ -120,7 +145,7 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
 
   <div id="gcOffline" class="gc-offline" hidden></div>
 
-  <h2 class="gc-title">اختر ما تريد حفظه أو الاستماع إليه</h2>
+  <h2 class="gc-sec">١ · حدد المقدار</h2>
   <div class="gc-choices">
     <button type="button" class="gc-choice" id="gcPickSheikh">
       <span class="gc-choice-main"><small>الشيخ</small><b id="gcSheikhName">—</b><em id="gcSheikhStyle"></em></span>
@@ -136,9 +161,17 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
     </button>
   </div>
 
+  <h2 class="gc-sec">٢ · اختر طريقة التعلم</h2>
+  <div class="gc-modes" id="gcModes">
+    <button type="button" class="gc-mode on" data-home-mode="listen">استماع</button>
+    <button type="button" class="gc-mode" data-home-mode="tutor">تلقين</button>
+    <button type="button" class="gc-mode" data-home-mode="stabilize">تثبيت</button>
+    <button type="button" class="gc-mode" data-home-mode="test">اختبار ذاتي</button>
+  </div>
+  <h2 class="gc-sec">مساحتي الخاصة</h2>
   <div class="gc-actions">
     <button type="button" class="gc-big gc-listen" id="gcListen">▶ استمع</button>
-    <button type="button" class="gc-big gc-memorize" id="gcMemorize"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/><path d="M9 8.5h6"/></svg> ابدأ الحفظ</button>
+    <button type="button" class="gc-big gc-memorize" id="gcMemorize"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/><path d="M9 8.5h6"/></svg> ابدأ التحفيظ</button>
   </div>
 
   <div class="gc-utils">
@@ -542,5 +575,19 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,300);});else setTimeout(boot,300);
 })();
+</script>
+<script>
+  (function(){
+    document.querySelectorAll('[data-home-mode]').forEach(function(b){
+      b.addEventListener('click',function(){
+        document.querySelectorAll('[data-home-mode]').forEach(function(x){x.classList.remove('on');});
+        b.classList.add('on');
+        var t=document.querySelector('[data-practice="'+b.getAttribute('data-home-mode')+'"]');
+        if(t)t.click();
+        var st=document.getElementById('gcMemorize');
+        if(st)st.click();
+      });
+    });
+  })();
 </script>
 </body></html>
