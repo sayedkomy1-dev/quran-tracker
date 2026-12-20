@@ -315,7 +315,10 @@
   // ===== المشغل والتزامن =====
   var audio=new Audio(), playing=false, AYIDX=0;
   function pad3(n){return ('00'+n).slice(-3);}
-  function audioURL(a){return 'https://everyayah.com/data/Alafasy_128kbps/'+pad3(a.surah)+pad3(a.ayah)+'.mp3';}
+  function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(_){return '';}}
+  function recFolder(){var r=qs('reciter');try{r=decodeURIComponent(r);}catch(_){} return r||'Alafasy_128kbps';}
+  function rangeTo(){var t=Number(qs('to')||0);return t>0?t:0;}
+  function audioURL(a){return 'https://everyayah.com/data/'+recFolder()+'/'+pad3(a.surah)+pad3(a.ayah)+'.mp3';}
   function pageAyahs(){
     var seen={},arr=[];
     lines.forEach(function(w){if(!seen[w.vid]){seen[w.vid]=1;arr.push({vid:w.vid,surah:w.surah,ayah:w.ayah});}});
@@ -349,7 +352,8 @@
     if(arr[0]){AYIDX=0;setNow(arr[0]);highlight(arr[0].vid);}
   }
   audio.onended=function(){
-    var arr=pageAyahs();
+    var arr=pageAyahs(), tEnd=rangeTo();
+    if(tEnd&&arr[AYIDX]&&arr[AYIDX].ayah>=tEnd){playing=false;paintPP();return;}
     if(AYIDX+1<arr.length)playIdx(AYIDX+1);
     else if(page<604)load(page+1).then(function(){playIdx(0);});
   };
