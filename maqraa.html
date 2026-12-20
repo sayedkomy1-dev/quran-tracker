@@ -73,6 +73,17 @@
 <link rel="stylesheet" href="css/platform/rc3-experience.css?v=beta29-rc17">
 <link rel="stylesheet" href="css/platform/rc14-tahfeez-flow.css?v=beta29-rc17">
 <link rel="stylesheet" href="css/platform/portal-clarity-2026-12.css?v=portal-clarity-rc1">
+<style>
+/* P1-05: وضوح النصوص الثانوية داخل المقرأة فقط */
+html[data-maqraa] .gc-choice small{font-size:13.5px;font-weight:700}
+html[data-maqraa] .gc-choice em{font-size:13px;opacity:.92}
+html[data-maqraa] .gc-title{font-size:20px;line-height:1.5}
+html[data-maqraa] .gc-sheet small{font-size:13px}
+html[data-maqraa][data-portal-theme="dark"] .gc-choice em,
+html[data-theme="dark"][data-maqraa] .gc-choice em{color:#e4eee7}
+/* P1-07: مؤشر تركيز واضح داخل الأوراق */
+html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-offset:2px}
+</style>
 <body class="imam-portal-refresh">
 <main class="gc-shell">
 
@@ -109,7 +120,7 @@
 
   <div id="gcOffline" class="gc-offline" hidden></div>
 
-  <h2 class="gc-title">اختر بسهولة</h2>
+  <h2 class="gc-title">اختر ما تريد حفظه أو الاستماع إليه</h2>
   <div class="gc-choices">
     <button type="button" class="gc-choice" id="gcPickSheikh">
       <span class="gc-choice-main"><small>الشيخ</small><b id="gcSheikhName">—</b><em id="gcSheikhStyle"></em></span>
@@ -120,20 +131,20 @@
       <span class="gc-choice-go">تغيير</span>
     </button>
     <button type="button" class="gc-choice" id="gcPickAyah">
-      <span class="gc-choice-main"><small>الآية</small><b id="gcAyahRange">—</b><em id="gcAyahMeta"></em></span>
+      <span class="gc-choice-main"><small>نطاق الآيات</small><b id="gcAyahRange">—</b><em id="gcAyahMeta"></em></span>
       <span class="gc-choice-go">تغيير</span>
     </button>
   </div>
 
   <div class="gc-actions">
     <button type="button" class="gc-big gc-listen" id="gcListen">▶ استمع</button>
-    <button type="button" class="gc-big gc-memorize" id="gcMemorize"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/><path d="M9 8.5h6"/></svg> احفظ</button>
+    <button type="button" class="gc-big gc-memorize" id="gcMemorize"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/><path d="M9 8.5h6"/></svg> ابدأ الحفظ</button>
   </div>
 
   <div class="gc-utils">
     <button type="button" id="gcOptions"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg> خيارات</button>
     <button type="button" id="mqrTreasuresBtn" title="كنوز المقرأة — الأدوات المهمة">كنوز المقرأة</button>
-    <button type="button" id="gcShare"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/></svg> سمّعها لحد</button>
+    <button type="button" id="gcShare"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/></svg> مشاركة التلاوة</button>
   </div>
 
 
@@ -480,11 +491,7 @@
     window.MaqraaQuranReader.open({surah:ch,from:from,to:to});
   }
   if(b) b.addEventListener('click',openFromMaqraa);
-  /* القارئ هو المقرأة نفسها: يفتح على طول عند الدخول، وبضغطة ✕ يرجع للصفحة الرئيسية */
-  (function autoOpen(tries){
-    if(window.MaqraaQuranReader){ setTimeout(openFromMaqraa, 250); return; }
-    if((tries||0) < 20) setTimeout(function(){ autoOpen((tries||0)+1); }, 150);
-  })(0);
+  /* P0-03: القارئ ما يفتحش لوحده — يفتح بس لما المستخدم يضغط */
   var tb=document.getElementById('mqrTreasuresBtn'), tmo=document.getElementById('mqrTreasuresMo');
   function openTreasures(){ if(!tmo) return; tmo.classList.add('open'); tmo.setAttribute('aria-hidden','false'); }
   function closeTreasures(){ if(!tmo) return; tmo.classList.remove('open'); tmo.setAttribute('aria-hidden','true'); }
@@ -501,4 +508,39 @@
 })();
 </script>
 
+<script>
+/* P1-07: إرجاع التركيز لزر الفتح + حصر التركيز داخل الورقة المفتوحة
+   P1-04: إعدادات التلاوة مطوية افتراضيًا */
+(function(){
+  var opener=null;
+  function focusables(box){return Array.prototype.filter.call(box.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'),function(e){return !e.disabled&&e.offsetParent!==null;});}
+  document.addEventListener('keydown',function(e){
+    var open=document.querySelector('.gc-sheet.open');
+    if(!open)return;
+    if(e.key==='Tab'){
+      var f=focusables(open);if(!f.length)return;
+      var i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus();}
+      else if(!e.shiftKey&&(i===f.length-1||i===-1)){e.preventDefault();f[0].focus();}
+    }
+    if(e.key==='Escape'&&opener){setTimeout(function(){try{opener.focus();}catch(_){}},60);}
+  },true);
+  var mo=new MutationObserver(function(rows){
+    rows.forEach(function(r){
+      var el=r.target;
+      if(!el.classList||!el.classList.contains('gc-sheet'))return;
+      if(el.classList.contains('open')){
+        opener=document.activeElement;
+        var f=focusables(el); if(f.length)setTimeout(function(){f[0].focus();},50);
+      }else if(opener){var o=opener;opener=null;setTimeout(function(){try{o.focus();}catch(_){}},50);}
+    });
+  });
+  function boot(){
+    document.querySelectorAll('.gc-sheet').forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:['class']});});
+    var set=document.getElementById('tahfeezSettings');
+    if(set&&!set.classList.contains('collapsed')&&typeof window.tahfeezToggleSettings==='function')window.tahfeezToggleSettings();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,300);});else setTimeout(boot,300);
+})();
+</script>
 </body></html>
