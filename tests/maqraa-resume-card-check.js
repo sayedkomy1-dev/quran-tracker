@@ -14,6 +14,10 @@ assert.match(html, /id="gcContinueBtn" disabled aria-disabled="true"/);
 assert.match(html, /id="gcContinue" class="gc-continue" data-empty="1"/);
 assert.match(html, /#gcContinueBtn\{min-height:44px/);
 assert.match(html, /@media\(max-width:480px\)\{html\[data-maqraa\] #gcContinueBtn\{width:100%/);
+// Day colors must survive missing guest-chooser custom properties.
+assert.match(html, /#gcContinue\[data-empty="1"\]\{background:var\(--gc-card,#fff\);border-color:var\(--gc-line,#e2e7df\)\}/);
+assert.match(html, /#gcContinue\[data-empty="1"\] span\{color:var\(--gc-ink,#17251d\)\}/);
+assert.match(html, /#gcContinueBtn:disabled\{background:var\(--gc-card,#fff\);color:var\(--gc-mut,#6f7d73\);border:1px solid var\(--gc-line,#e2e7df\)/);
 for (const phrase of ['حدد المقدار', 'اختر طريقة التعلم', 'اضغط أي آية', 'ابدأ التحفيظ', 'أكمل من آخر موضع']) assert.ok(html.includes(phrase), phrase);
 
 function harness(initial) {
@@ -132,7 +136,7 @@ r.win.GuestTahfeez = r.guest; r.fire('DOMContentLoaded'); saved();
 r.win.ImamGuestChooser.surahName = () => { throw new Error('names not ready'); };
 r.fire('pageshow'); saved(); assert.equal(label.textContent, 'سورة رقم ١٨ — الآية ٤٢');
 assert.ok(r.reads > 0);
-console.log('PASS: inline JavaScript syntax, initial/empty state, native disabled markup, real saved state, modes, stale chooser repaint, position changes, invalid/missing data, observer convergence, unchanged synthetic record, responsive CSS guards.');
+console.log('PASS: inline JavaScript syntax, initial/empty state, native disabled markup, real saved state, modes, stale chooser repaint, position changes, invalid/missing data, observer convergence, unchanged synthetic record, responsive CSS and day-color fallback guards.');
 console.log('CSS guards verify rules, not actual browser rendering.');
 
 // Optional isolated browser test (requires an already-installed Playwright
@@ -154,6 +158,27 @@ async function browserCheck() {
           await page.setContent(`<!doctype html><html lang="ar" dir="rtl" data-maqraa="1" data-portal-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif}${chooserCSS}\n${inlineCSS}</style></head><body><main class="gc-shell">${cardHTML}<p id="guestLast" hidden></p></main><script>window.GuestTahfeez={read:()=>({last:window.fixtureLast})};window.ImamGuestChooser={surahName:()=> 'الكهف'};window.ImamGuardianTahfeez={ayahCount:()=>110};</script><script>${script}</script></body></html>`);
           const button = page.locator('#gcContinueBtn');
           assert.ok(await button.isDisabled());
+          const expectedColors = theme === 'light'
+            ? ['rgb(255, 255, 255)', 'rgb(226, 231, 223)', 'rgb(23, 37, 29)', 'rgb(23, 37, 29)', 'rgb(255, 255, 255)', 'rgb(111, 125, 115)', 'rgb(226, 231, 223)']
+            : ['rgb(15, 39, 27)', 'rgb(52, 84, 67)', 'rgb(231, 240, 232)', 'rgb(231, 240, 232)', 'rgb(21, 49, 37)', 'rgb(190, 210, 195)', 'rgb(55, 87, 71)'];
+          for (const missingTokens of [false, true]) {
+            const colors = await page.evaluate(missing => {
+              for (const token of ['--gc-card', '--gc-line', '--gc-ink', '--gc-mut']) {
+                if (missing) document.documentElement.style.setProperty(token, 'initial');
+                else document.documentElement.style.removeProperty(token);
+              }
+              const style = selector => getComputedStyle(document.querySelector(selector));
+              const card = style('#gcContinue'), btn = style('#gcContinueBtn');
+              return [card.backgroundColor, card.borderTopColor, style('#gcContinue b').color,
+                style('#gcContinue span').color, btn.backgroundColor, btn.color, btn.borderTopColor];
+            }, missingTokens);
+            assert.deepEqual(colors, expectedColors, `${theme}, missing tokens: ${missingTokens}`);
+          }
+          await page.evaluate(() => {
+            for (const token of ['--gc-card', '--gc-line', '--gc-ink', '--gc-mut']) {
+              document.documentElement.style.removeProperty(token);
+            }
+          });
           for (const last of [null,{chapter:18,ayah:42,practiceMode:'tutor'}]) {
             await page.evaluate(value => {
               window.fixtureLast = value;
