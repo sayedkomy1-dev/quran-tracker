@@ -30,12 +30,12 @@
       <div class="gpd-bank-cell gpd-bank-today">
         <small>بنك حسناتك اليوم</small>
         <strong>${fmt(today.hasanat)}</strong>
-        <span>${today.letters?`${fmt(today.letters)} حرفًا × ١٠`:'لا تسميع مسجّل اليوم'}</span>
+        <span>${n(today.letters)!==null?`${fmt(today.letters)} حرفًا × ١٠`:'—'}</span>
       </div>
       <div class="gpd-bank-cell">
         <small>إجمالي الحسنات</small>
         <strong>${fmt(total.hasanat)}</strong>
-        <span>${total.letters?`من ${fmt(total.letters)} حرفًا محفوظًا`:'—'}</span>
+        <span>${n(total.letters)!==null?`من ${fmt(total.letters)} حرفًا محفوظًا`:'—'}</span>
       </div>
       <p class="gpd-bank-note">«من قرأ حرفًا من كتاب الله فله به حسنة، والحسنة بعشر أمثالها»</p>
     </div>`;
@@ -74,7 +74,7 @@
     const a=data?.assignmentDetail||null;
     if(!a)return `<section class="gpd-card"><div class="gpd-card-head"><b>تكليف اليوم</b><small>لم يُنشر تكليف بعد</small></div><p class="gpd-empty">لم يسجّل المحفظ تكليفًا لهذا الطالب بعد.</p></section>`;
     const juz=(Array.isArray(a.juz)?a.juz:[]).filter(Boolean);
-    const juzCard=juz.length?`<article class="gpd-amount gpd-amount-juz"><div class="gpd-amount-head"><span class="gpd-amount-icon" aria-hidden="true">${IC.list}</span><div><b>السور والأجزاء</b><small>${esc(juz.slice(0,6).join(' · '))}${juz.length>6?` و${juz.length-6} غيرها`:''}</small></div></div>${a.juzLetters?`<div class="gpd-amount-meta"><span>${fmt(a.juzLetters)} حرفًا</span><span>${fmt(a.juzHasanat)} حسنة</span></div>`:''}</article>`:'';
+    const juzCard=juz.length?`<article class="gpd-amount gpd-amount-juz"><div class="gpd-amount-head"><span class="gpd-amount-icon" aria-hidden="true">${IC.list}</span><div><b>السور والأجزاء</b><small>${esc(juz.slice(0,6).join(' · '))}${juz.length>6?` و${juz.length-6} غيرها`:''}</small></div></div>${n(a.juzLetters)!==null?`<div class="gpd-amount-meta"><span>${fmt(a.juzLetters)} حرفًا</span><span>${fmt(a.juzHasanat)} حسنة</span></div>`:''}</article>`:'';
     const cards=[amountCard('new',a.new),amountCard('near',a.near),amountCard('far',a.far),juzCard].filter(Boolean).join('');
     return `<section class="gpd-card gpd-assignment">
       <div class="gpd-card-head"><div><b>تكليف اليوم</b><small>${esc(a.date&&a.date!=='—'?`من حصة ${a.date}`:'من آخر حصة مسجّلة')}</small></div></div>

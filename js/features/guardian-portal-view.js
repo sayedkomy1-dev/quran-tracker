@@ -32,7 +32,8 @@
   }
   function tokenFromHash(key){return uuid(hashParams().get(key));}
   function validSnapshot(data){return !!(data&&data.v===1&&data.student&&data.metrics&&data.academy);}
-  function pct(v){return Number.isFinite(Number(v))?`${Math.round(Number(v))}%`:'—';}
+  /* غير المسجّل ليس صفرًا: «—» بدل «٠٪» */
+  function pct(v){const raw=(v===null||v===undefined||(typeof v==='string'&&v.trim()===''))?null:Number(v);return Number.isFinite(raw)?`${Math.round(raw)}%`:'—';}
   function statusClass(s){return s==='حضر'?'present':s==='غاب'?'absent':'vacation';}
   function safeDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?null:d;}
   function formatDateTime(value){const d=safeDate(value);return d?d.toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'—';}
