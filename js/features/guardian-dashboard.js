@@ -1,6 +1,6 @@
 'use strict';
 /* أكاديمية الإمام — لوحة ولي الأمر بعد الدخول (gp-dashboard1)
-   ترتيب الشاشة كما طلبه: ترحيب ← عدّاد حسنات ← بلاطات الأبناء ← تكليف اليوم
+   ترتيب الشاشة كما طلبه: ترحيب ← عدّاد حسنات ← بلاطات الأبناء ← التكليف الحالي
    (حفظ جديد / مراجعة قريبة / مراجعة بعيدة / سور وأجزاء) مع «استمع» و«احفظ» لكل مقدار،
    ثم تقرير الابن: الحصة السابقة، ملاحظات المحفظ من الحصة، الأخطاء، ما أُتقن وما بقي، ورسوم الأداء.
    لا رقم يُخترع هنا: كل قيمة تأتي من اللقطة المنشورة، وما لم يُسجَّل يظهر كـ«غير مسجل». */
@@ -72,12 +72,12 @@
 
   function assignmentBlock(data){
     const a=data?.assignmentDetail||null;
-    if(!a)return `<section class="gpd-card"><div class="gpd-card-head"><b>تكليف اليوم</b><small>لم يُنشر تكليف بعد</small></div><p class="gpd-empty">لم يسجّل المحفظ تكليفًا لهذا الطالب بعد.</p></section>`;
+    if(!a)return `<section class="gpd-card"><div class="gpd-card-head"><b>التكليف الحالي</b><small>لم يُنشر تكليف بعد</small></div><p class="gpd-empty">لم يسجّل المحفظ تكليفًا لهذا الطالب بعد.</p></section>`;
     const juz=(Array.isArray(a.juz)?a.juz:[]).filter(Boolean);
     const juzCard=juz.length?`<article class="gpd-amount gpd-amount-juz"><div class="gpd-amount-head"><span class="gpd-amount-icon" aria-hidden="true">${IC.list}</span><div><b>السور والأجزاء</b><small>${esc(juz.slice(0,6).join(' · '))}${juz.length>6?` و${juz.length-6} غيرها`:''}</small></div></div>${n(a.juzLetters)!==null?`<div class="gpd-amount-meta"><span>${fmt(a.juzLetters)} حرفًا</span><span>${fmt(a.juzHasanat)} حسنة</span></div>`:''}</article>`:'';
     const cards=[amountCard('new',a.new),amountCard('near',a.near),amountCard('far',a.far),juzCard].filter(Boolean).join('');
     return `<section class="gpd-card gpd-assignment">
-      <div class="gpd-card-head"><div><b>تكليف اليوم</b><small>${esc(a.date&&a.date!=='—'?`من حصة ${a.date}`:'من آخر حصة مسجّلة')}</small></div></div>
+      <div class="gpd-card-head"><div><b>التكليف الحالي</b><small>${esc(a.date&&a.date!=='—'?`من حصة ${a.date}`:'من آخر حصة مسجّلة')}</small></div></div>
       ${cards||'<p class="gpd-empty">لا يوجد تكليف مسجّل.</p>'}
     </section>`;
   }
