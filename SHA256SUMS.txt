@@ -580,7 +580,7 @@ d58c7f79d55a9364c4c2b6937094fecad41772734e04713b6f04c4237d08c536  ./js/features/
 561b891793710ced9655090f39129f46d79616cef9e11756097856d14ac9a03a  ./js/features/maqraa-native.js
 51cabbcba2c4bb99792e7cb97231a087bd9e8ef9d5869bcd964e61d460e34711  ./js/features/maqraa-reminder-time.js
 6df9103821462346138a2a8f58180959aa7227555e7063bce0eacf5841b9f1a6  ./js/features/maqraa-search.js
-7425bcc2e738c9818d6018f6bcf5165984adffc4e17f9692db4c34d9db0e0ea0  ./js/features/maqraa-share-image.js
+43947ebed6c66de457e8464f4e2ba2bcdeacff279dd7ef4e6edd7de59b63bd6e  ./js/features/maqraa-share-image.js
 7ff5ba4acc6b6b2a6e99d09e859d4e9c0af6eba520a009084dc8230d0d208297  ./js/features/maqraa-tafsir.js
 f778cd593f3649b36354bf6fa47558ebdf579e2d97f6e1a2107d72204743f804  ./js/features/maqraa-wird.js
 bf7dcc4e4f720daa304a9b69a3cdbdf458cd804b9c03b9cb4006c49588da9b74  ./js/features/memorised-log.js
@@ -660,7 +660,7 @@ d03d20b2e161527e98cc63433fceead6b4f748e3c4952c2af9bcfcf555fbf7c3  ./maqraa-andro
 9d68306843bdca55e882a6da567003ab2260d44d4de61c171a45d61f7f4b8b35  ./maqraa-android/www/offline.html
 3f9ff5a2a60c5c6c525c65e6303d916e8d8b48da05332ae1551cd5bf64c41098  ./maqraa-quran-reader.css
 33dd893fbe71c8e6f81482c97dcc9aca7218c472209d1a0b224c443d418d70f5  ./maqraa-quran-reader.js
-62035b03d1db8909ee47a4263b0d2376bd81d9532496020c7fdbc65517e7b0ca  ./maqraa.html
+79105c46d1cf52fbf7255482cf7a3462013ecae44ab8fae895940be86aee06a5  ./maqraa.html
 c42287c90742813c63bcb99043537358f028c2c3313f57eb1f836d9e92b5979d  ./maqraa.webmanifest
 9bea938bb2fa12ba49c5e1a7af5c7e3cacfeac4b192acfd8ff92de830ca76526  ./mushaf.html
 2ba97a150224b6e4f065f5f7fa80ccb9b5accef73a11f7469ebffdfb6687df49  ./package.json
