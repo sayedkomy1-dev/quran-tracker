@@ -20,6 +20,7 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
 <link rel="stylesheet" href="css/platform/reference-palette.css?v=beta28-candidate2">
 <link rel="stylesheet" href="css/platform/rc3-experience.css?v=beta29-rc17">
 <link rel="stylesheet" href="css/platform/guardian-entry.css?v=gp-entry1">
+</head>
 <style>
 /* P1-02: على الموبايل نموذج الدخول قبل بطاقة آية الساعة */
 @media (max-width:899px){
@@ -29,7 +30,6 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
   .gp-login-card input{font-size:16px;min-height:48px}
 }
 </style>
-</head>
 <body class="imam-portal-refresh">
 <main class="gp-entry-wrap">
 
@@ -71,7 +71,7 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
 
       <form id="guardianLoginForm" novalidate>
         <label for="guardianPhone">رقم الهاتف</label>
-        <input id="guardianPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" maxlength="18" required>
+        <input id="guardianPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="٠١xxxxxxxxx" maxlength="18" required>
 
         <label for="guardianPin">رمز الدخول PIN</label>
         <input id="guardianPin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" dir="ltr" placeholder="••••••" maxlength="6" pattern="[0-9]{6}" required>
@@ -97,16 +97,35 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
 <script src="js/features/guardian-entry-verse.js?v=gp-entry1"></script>
 <script src="guardian-login.js?v=11.0.0"></script>
 <script>
-/* P1-09: خانة الرمز تقبل الأرقام العربية وتحوّلها للعرض اللاتيني — القيمة المخزنة ما تتغيرش */
+/* P1-09: خانة الرمز تقبل الأرقام العربية وتحوّلها للعرض اللاتيني — القيمة المخزنة ما تتغيرش
+   P1-02: ترتيب الـDOM نفسه على الموبايل (الديسكتوب زي ما هو)
+   الحديث: نفس خط الآية عشان التشكيل يقف صح */
 (function(){
   function toLatin(v){return String(v||'').replace(/[\u0660-\u0669]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[\u06F0-\u06F9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);});}
-  function wire(){
+  function wirePin(){
     var pin=document.getElementById('guardianPin');
-    if(!pin)return;
+    if(!pin||pin.dataset.wired)return;pin.dataset.wired='1';
     pin.addEventListener('input',function(){var v=toLatin(this.value);if(v!==this.value)this.value=v;});
     pin.addEventListener('paste',function(){var el=this;setTimeout(function(){var v=toLatin(el.value);if(v!==el.value)el.value=v;},0);});
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
+  function order(){
+    var grid=document.querySelector('.gp-entry-grid');
+    if(!grid)return;
+    var login=grid.querySelector('.gp-login-card'), verse=grid.querySelector('.gp-verse-card');
+    if(!login||!verse)return;
+    var mobile=window.matchMedia('(max-width:899px)').matches;
+    if(mobile&&grid.firstElementChild!==login)grid.insertBefore(login,verse);
+    else if(!mobile&&grid.firstElementChild!==verse)grid.insertBefore(verse,login);
+  }
+  function hadithFont(){
+    var t=document.getElementById('gpVerseText'), h=document.getElementById('gpVerseHadith');
+    if(!t||!h)return;
+    var f=getComputedStyle(t).fontFamily;
+    if(f)h.style.fontFamily=f;
+  }
+  function boot(){wirePin();order();hadithFont();setTimeout(hadithFont,600);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+  window.addEventListener('resize',order);
 })();
 </script>
 </body>
