@@ -604,17 +604,14 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
         document.querySelectorAll('[data-home-mode]').forEach(function(x){x.classList.remove('on');});
         b.classList.add('on');
         var mode=b.getAttribute('data-home-mode');
-        var t=document.querySelector('[data-practice="'+mode+'"]');
-        if(t)t.click();
-        var st=document.getElementById('gcMemorize');
-        if(st)st.click();
-        setTimeout(function(){
-          try{if(window.ImamGuardianTahfeez&&ImamGuardianTahfeez.setPracticeMode)ImamGuardianTahfeez.setPracticeMode(mode);}catch(_){}
-          /* اختيار طريقة تعلم من الرئيسية لا يعني وضع الحفظ */
-          try{if(mode!=='hifz'&&window.MaqraaHifz&&window.MaqraaHifz.exit)window.MaqraaHifz.exit();}catch(_){}
-          var again=document.querySelector('[data-practice="'+mode+'"]');
-          if(again&&!again.classList.contains('active'))again.click();
-        },600);
+        var sel=typeof window.MaqraaSelection==='function'?window.MaqraaSelection():null;
+        var name='',st=window.ImamGuestChooser&&window.ImamGuestChooser.state||{};
+        try{name=window.ImamGuestChooser&&window.ImamGuestChooser.surahName?window.ImamGuestChooser.surahName(Number(st.surah||sel&&sel.chapter||1)):'';}catch(_){}
+        var api=window.ImamGuardianTahfeez;
+        if(api&&api.openCorrectionRange&&name){
+          api.openCorrectionRange({surah:name,from:Number(st.from||sel&&sel.from||1),to:Number(st.to||sel&&sel.to||st.from||1),startAyah:Number(st.from||sel&&sel.from||1),practiceMode:mode});
+          if(mode==='listen')setTimeout(function(){try{window.tahfeezPlayPause&&window.tahfeezPlayPause();}catch(_){}},350);
+        }
       });
     });
   })();
