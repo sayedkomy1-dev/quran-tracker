@@ -69,16 +69,20 @@
   .surahlist button{display:flex;width:100%;align-items:center;justify-content:space-between;border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 2px;font:600 12px inherit;color:var(--ink)}
   .surahlist button i{font-style:normal;color:var(--muted);font-size:11px}
   .shnote{font-size:10.5px;color:var(--muted);padding:2px 2px 8px}
+  .bar button,#theme,#fontBtn,#imgBtn,#autoBtn{min-height:44px;min-width:44px}
+  .player button{min-width:44px;min-height:44px}
+  .lines{min-width:0;max-width:100%}
+  .ln,.lnwrap{min-width:0;max-width:100%}
 </style>
 </head>
 <body>
 <div class="bar">
   <b id="pos">صفحة ١ من ٦٠٤</b>
   <span class="bgrp">
-    <button id="fontBtn">ذكي</button>
-    <button id="imgBtn">صورة</button>
-    <button id="autoBtn">تقليب</button>
-    <button id="theme">ليلي</button>
+    <button id="fontBtn" aria-label="عرض النص">عرض النص</button>
+    <button id="imgBtn" aria-label="صورة المصحف">صورة المصحف</button>
+    <button id="autoBtn" aria-label="تقليب تلقائي">تقليب تلقائي</button>
+    <button id="theme" aria-label="الوضع الليلي">ليلي</button>
   </span>
 </div>
 <div class="stage">
@@ -90,13 +94,13 @@
   </div>
 </div>
 <div class="player" id="player">
-  <button class="pp" id="pp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button>
+  <button class="pp" id="pp" aria-label="تشغيل التلاوة"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button>
   <div class="t"><span id="nowAy">سورة الإسراء · آية ٥١</span><i id="nowRec">مشغل الصفحة</i></div>
-  <button id="prevAy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button id="nextAy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="prevAy" aria-label="الآية السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="nextAy" aria-label="الآية التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 <div class="tools">
-  <button id="openIdx" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>صفحات</button>
+  <button id="openIdx" class="on" aria-label="فهرس المصحف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>فهرس المصحف</button>
   <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>علامات</button>
   <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4l2.4 5.2 5.6.6-4.2 3.8 1.2 5.5L12 16.6 6.9 19.1 8.2 13.6 4 9.8l5.6-.6z"/></svg>مفضلات</button>
   <button id="nightBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>ليلي</button>
@@ -213,12 +217,21 @@
 
   function paintCur(){
     if(!CURVID)return;
+    (function(){
+      var cur=null;
+      for(var i=0;i<lines.length;i++){if(lines[i].vid===CURVID){cur=lines[i];break;}}
+      if(!cur)return;
+      var el=document.getElementById('nowAy');
+      if(el)el.textContent='سورة '+(NAMES[cur.surah]||'')+' · آية '+ar(cur.ayah);
+    })();
     Array.prototype.forEach.call(document.querySelectorAll('.ay'),function(e){e.classList.remove('hl');});
     Array.prototype.forEach.call(document.querySelectorAll('.ay[data-v="'+CURVID+'"]'),function(e){e.classList.add('hl');});
     var L=document.getElementById('lines'); if(L)L.setAttribute('data-cur',String(CURVID));
   }
 
   function load(p){
+    var box0=document.getElementById('lines');
+    if(box0&&!lines.length)box0.innerHTML='<div class="ln loading">جارٍ تحميل الصفحة…</div>';
     if(IMGMODE&&IMGS[p]){page=p;render();return Promise.resolve();}
     return Promise.all([
       pageFetch(p),
