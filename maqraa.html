@@ -607,6 +607,8 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
         if(st)st.click();
         setTimeout(function(){
           try{if(window.ImamGuardianTahfeez&&ImamGuardianTahfeez.setPracticeMode)ImamGuardianTahfeez.setPracticeMode(mode);}catch(_){}
+          /* اختيار طريقة تعلم من الرئيسية لا يعني وضع الحفظ */
+          try{if(mode!=='hifz'&&window.MaqraaHifz&&window.MaqraaHifz.exit)window.MaqraaHifz.exit();}catch(_){}
           var again=document.querySelector('[data-practice="'+mode+'"]');
           if(again&&!again.classList.contains('active'))again.click();
         },600);
