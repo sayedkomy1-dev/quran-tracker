@@ -534,11 +534,12 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
   var b=document.getElementById('mqrOpenBtn');   /* اختياري الآن: القارئ هو صفحة المقرأة */
   function openFromMaqraa(){
     var sel=(typeof window.MaqraaSelection==='function')?window.MaqraaSelection():null;
-    var ch=Number(sel&&sel.chapter)||Number((document.getElementById('tahfeezSurah')||{}).value)||1;
-    /* النطاق من المصدر الواحد MaqraaSelection، مش من تحليل نص الواجهة */
+    var chooser=window.ImamGuestChooser&&window.ImamGuestChooser.state||null;
+    var ch=Number(sel&&sel.chapter)||Number(chooser&&chooser.surah)||1;
+    /* النطاق من الحالة الفعلية للاختيار، وليس من النص الظاهر في البطاقة */
     var fEl=document.getElementById('tahfeezFrom'), tEl=document.getElementById('tahfeezTo');
-    var from=Number(sel&&sel.from)||Number(fEl&&fEl.value)||1;
-    var to=Number(sel&&sel.to)||Number(tEl&&tEl.value)||from;
+    var from=Number(sel&&sel.from)||Number(chooser&&chooser.from)||Number(fEl&&fEl.value)||1;
+    var to=Number(sel&&sel.to)||Number(chooser&&chooser.to)||Number(tEl&&tEl.value)||from;
     if(to<from) to=from;
     if(!window.MaqraaQuranReader) return;
     window.MaqraaQuranReader.open({surah:ch,from:from,to:to});
