@@ -14,6 +14,8 @@ assert.match(html, /id="gcContinueBtn" disabled aria-disabled="true"/);
 assert.match(html, /id="gcContinue" class="gc-continue" data-empty="1"/);
 assert.match(html, /#gcContinueBtn\{min-height:44px/);
 assert.match(html, /@media\(max-width:480px\)\{html\[data-maqraa\] #gcContinueBtn\{width:100%/);
+// The desktop-only resume-card width cap must not disappear.
+assert.match(html, /@media\s*\(\s*min-width\s*:\s*1024px\s*\)\s*\{\s*html\[data-maqraa\]\s+#gcContinue\s*\{[^{}]*\bmax-width\s*:\s*560px\s*(?:;|\})/, 'desktop resume card must be capped at 560px from 1024px');
 // Day colors must survive missing guest-chooser custom properties.
 assert.match(html, /#gcContinue\[data-empty="1"\]\{background:var\(--gc-card,#fff\);border-color:var\(--gc-line,#e2e7df\)\}/);
 assert.match(html, /#gcContinue\[data-empty="1"\] span\{color:var\(--gc-ink,#17251d\)\}/);
@@ -188,9 +190,11 @@ async function browserCheck() {
             const result = await page.evaluate(() => {
               const card = document.getElementById('gcContinue').getBoundingClientRect();
               const button = document.getElementById('gcContinueBtn').getBoundingClientRect();
-              return {height:button.height, within:button.left>=card.left && button.right<=card.right && button.bottom<=card.bottom, overflow:document.documentElement.scrollWidth>innerWidth};
+              const shell = document.querySelector('.gc-shell').getBoundingClientRect();
+              return {height:button.height, within:button.left>=card.left && button.right<=card.right && button.bottom<=card.bottom, overflow:document.documentElement.scrollWidth>innerWidth, cardWidth:card.width, centerOffset:Math.abs((card.left+card.right-shell.left-shell.right)/2)};
             });
             assert.ok(result.height>=44 && result.within && !result.overflow, JSON.stringify({width,height,theme,result}));
+            if (width === 1440) assert.ok(result.cardWidth <= 560 && result.centerOffset <= 1, 'desktop resume card width/centering: ' + JSON.stringify({width,height,theme,result}));
           }
           console.log(`PASS isolated browser card: ${width}x${height}, ${theme}, empty and saved`);
         }
