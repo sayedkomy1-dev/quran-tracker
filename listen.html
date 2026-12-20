@@ -516,7 +516,7 @@
       if(ayEl&&Math.abs(dx)<12&&Math.abs(dy)<12&&dt<550){var v=ayEl.getAttribute('data-v');ayEl=null;tapPlay(v);return;}
       ayEl=null;
       if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4&&dt<900){
-        if(dx<0&&page<604)load(page+1);else if(dx>0&&page>1)load(page-1);
+        var _go=(dx<0)?(page<604?page+1:0):(page>1?page-1:0);if(_go)load(_go).then(function(){var t3=document.getElementById('tSurah');var sl=(lines&&lines.length)?lines[0].surah:0;if(t3&&NAMES[sl])t3.textContent=NAMES[sl];});
       }
     },{passive:true});
     document.addEventListener('pointercancel',function(){active=false;cancelLP();ayEl=null;},{passive:true});
@@ -644,7 +644,7 @@
     inp.focus();
   }
   function closeField(){var bar=sfEl('smart');if(bar)bar.hidden=true;}
-  function applySurah(n){n=Number(n);if(!n)return;closeField();load(surahPage(n));var t=sfEl('tSurah');if(t)t.textContent=NAMES[n]||('سورة '+n);}
+  function applySurah(n){n=Number(n);if(!n)return;closeField();var t=sfEl('tSurah');if(t)t.textContent=NAMES[n]||('سورة '+n);load(surahPage(n)).then(function(){var t2=sfEl('tSurah');if(t2)t2.textContent=NAMES[n]||('سورة '+n);});}
   function applyRec(f){setRec(f);closeField();if(playing){var a=pageAyahs()[AYIDX];if(a){audio.src=audioURL(a);audio.playbackRate=P.speed;audio.play().catch(function(){});}}}
   function applyRange(from,to){
     from=arToNum(from);to=arToNum(to);if(!from||!to||to<from)return;
