@@ -408,7 +408,7 @@ eaec00f41bdc2437c57c7ba1a69a518ee566ab47e1312ec75314c159db4df917  ./assets/kfgqp
 77023feff6cfd8700200e1eec326959afd1a39ceb1016ac490523c7f825505b4  ./assets/mushaf-title-ornament.svg
 db229c0b427bd24bbc2aee0b6bd5629c019cbd1b1e1540672d2bc62bff3e53cd  ./assets/uthman_taha_regular.otf
 2e8d0f7c9b8b58828a642a506e08607454b5cd220daebb30194d0d2c78d132b3  ./auth.css
-cf59cc5107e317debfb2a8c3ff81de388fb20ee24564506f82ab49941112733d  ./auth.js
+f1ffad1b86051effad1792425fde143590d2096e47e37faac76a3afbc0275ad8  ./auth.js
 5fadbade6084700133269ab6c9b067a7a3f027cc26e442e92204bf359cbd1d16  ./branding/academy-badge-source.png
 0e691950ab4f6b647638f354d738285459846a39bb653c78e5e12c55d87cb074  ./branding/academy-icon-source.png
 53436d5e047c1a69346ba62c67e4f3539a5cc4e09407b4bc88cdea4e054ec454  ./circle-management-1110.css
@@ -742,7 +742,7 @@ ce5ebe40e60843b65f8dbc03d05e432691b13602a0570b3db582b197adc36c26  ./sql/supervis
 2b51c2968f5f1ebd9115b2a32143d8c27522a7f0492e84cfbaa05d752dbe35a0  ./sql/teacher-ratings-supervision.sql
 120f6961ec0260d238c1b1f96a93ae48e322e9f3bb97d85b3bf6fdddf44180c1  ./sql/teacher-whatsapp-verification.sql
 a441e76faad32eeed15bcb6a6d228ff9b144485b0e2afa6c6e43c7aa1592f019  ./student-finance.css
-d0c12b3e471c3f37ed48e52e765701118dc7b36dddae9c7653123e1e5d2fad6f  ./sw.js
+0005326ea285f32ede3761b844c4cb3d3bff13676841a6fc573df422452ce9cc  ./sw.js
 f89314ba9af25b2eb08b9d437fc0f8614a4062099691daccf799807cc665536d  ./sync-core.js
 355e88e036ccdc352de29856d5e00d12b12851b733b1e0329e794b9bf67f127b  ./teacher-error-marking.css
 6ded9e2d16eee83e18d2516cc85902444d938536f27f14d32a168552ef73e4fd  ./teacher-home-recitation-rc16.css
