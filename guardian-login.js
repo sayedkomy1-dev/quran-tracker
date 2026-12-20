@@ -54,7 +54,7 @@
     e.preventDefault();
     const phoneValue=normalizeForDisplay(phone.value),pinValue=normalizePin(pin.value);
     phone.value=phoneValue;pin.value=pinValue;
-    if(!validPhone(phoneValue)){setState('error','اكتب رقم هاتف مصري صحيح مثل ٠١٢٣٤٥٦٧٨٩٠.');phone.focus();return;}
+    if(!validPhone(phoneValue)){setState('error','اكتب رقم هاتف مصري صحيح مثل ⁦٠١٢٣٤٥٦٧٨٩٠⁩.');phone.focus();return;}
     if(!validPin(pinValue)){setState('error','رمز الدخول يجب أن يتكوّن من 6 أرقام.');pin.focus();return;}
     submit.disabled=true;setState('loading','جارٍ التحقق من بيانات الدخول…');
     try{
