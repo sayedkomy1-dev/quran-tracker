@@ -109,7 +109,7 @@
   .topbar::-webkit-scrollbar{display:none}
   .topbar .tkn{height:30px;display:inline-flex;align-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:0 11px;font:700 12px inherit;white-space:nowrap;flex:0 0 auto}
   .topbar .cur{color:var(--muted);border-style:dashed;flex:0 0 auto;display:inline-flex;align-items:center;line-height:1;padding:0 10px}
-  #player{height:64px;padding:0 10px;gap:8px;align-items:center}
+  #player{height:64px;padding:0 10px;padding-bottom:env(safe-area-inset-bottom);gap:8px;align-items:center}
   #player .pp{width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:0;background:var(--accent);color:var(--paper);display:flex;align-items:center;justify-content:center}
   #player .pp svg{width:22px;height:22px}
   .seg{display:flex;flex:1 1 auto;gap:2px;border:1px solid var(--line);border-radius:12px;padding:2px;min-width:0}
@@ -557,6 +557,7 @@
       if(ayEl&&Math.abs(dx)<10&&Math.abs(dy)<10&&dt<500){var v=ayEl.getAttribute('data-v');ayEl=null;tapPlay(v);return;}
       ayEl=null;
       if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5&&dt<900){
+        if(playing){audio.pause();playing=false;paintPP();}
         var _go=(dx<0)?(page<604?page+1:0):(page>1?page-1:0);if(_go)load(_go).then(function(){var t3=document.getElementById('tSurah');var sl=(lines&&lines.length)?lines[0].surah:0;if(t3&&NAMES[sl])t3.textContent=NAMES[sl];});
       }
     },{passive:true});
@@ -743,6 +744,31 @@
     setTimeout(updateOfflineHint,1500);
     window.addEventListener('online',updateOfflineHint);
     window.addEventListener('offline',function(){dlState('مفيش نت — الصوت المحفوظ بس اللي هيشتغل');});
+  })();
+
+  /* ===== شاشة القفل + إيقاف التتابع عند التقليب بالإيد + أسهم الكيبورد ===== */
+  function msMeta(){
+    if(!('mediaSession' in navigator))return;
+    var a=pageAyahs()[AYIDX];if(!a)return;
+    try{
+      navigator.mediaSession.metadata=new MediaMetadata({
+        title:'سورة '+(NAMES[a.surah]||'')+' · آية '+ar(a.ayah),
+        artist:recName(REC),album:'welivequran.online'
+      });
+      navigator.mediaSession.setActionHandler('play',function(){playIdx(AYIDX);});
+      navigator.mediaSession.setActionHandler('pause',function(){audio.pause();playing=false;paintPP();});
+      navigator.mediaSession.setActionHandler('nexttrack',function(){playIdx(AYIDX+1);});
+      navigator.mediaSession.setActionHandler('previoustrack',function(){playIdx(AYIDX-1);});
+    }catch(_){}
+  }
+  (function(){
+    var _sn=setNow;setNow=function(a){_sn(a);msMeta();};
+    document.addEventListener('keydown',function(e){
+      if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+      if(e.key==='ArrowLeft'&&page<604){load(page+1);}
+      else if(e.key==='ArrowRight'&&page>1){load(page-1);}
+      else if(e.key===' '){e.preventDefault();document.getElementById('pp').click();}
+    });
   })();
   window.__player=window.__player||{};
   window.__player.state=function(){var a=curA();return {idx:AYIDX,page:page,mode:P.mode,speed:P.speed,repAyah:P.repAyah,leftA:P.leftA,repPassage:P.repPassage,A:P.A,B:P.B,sleep:P.sleepMin,ayah:a?a.ayah:0};};
