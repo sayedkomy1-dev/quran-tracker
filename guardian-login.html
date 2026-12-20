@@ -77,14 +77,14 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
 
     <section class="gp-login-card guardian-login-card" aria-labelledby="guardianLoginTitle">
       <h1 id="guardianLoginTitle">دخول ولي الأمر</h1>
-      <p class="gp-login-lead">برقم الهاتف المسجل لدينا ورمز الدخول من المحفظ</p>
+      <p class="gp-login-lead">برقم الهاتف المسجل لدينا ورمز الدخول الذي أرسله لك المحفّظ (٦ أرقام)</p>
 
       <form id="guardianLoginForm" novalidate>
         <label for="guardianPhone">رقم الهاتف</label>
         <input id="guardianPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="٠١٢٣٤٥٦٧٨٩٠" maxlength="18" required>
 
         <label for="guardianPin">رمز الدخول PIN</label>
-        <div class="pin-wrap"><input id="guardianPin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" dir="ltr" placeholder="••••••" maxlength="6" pattern="[0-9]{6}" required><button type="button" class="pin-eye" id="guardianPinEye" aria-pressed="false" aria-controls="guardianPin" aria-label="إظهار رمز الدخول">إظهار</button></div>
+        <div class="pin-wrap"><input id="guardianPin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" dir="ltr" placeholder="٦ أرقام" maxlength="6" pattern="[0-9]{6}" required><button type="button" class="pin-eye" id="guardianPinEye" aria-pressed="false" aria-controls="guardianPin" aria-label="إظهار رمز الدخول">إظهار</button></div>
 
         <button class="gp-login-submit" id="guardianLoginSubmit" type="submit">دخول إلى صفحة الطالب</button>
         <div id="guardianLoginState" class="guardian-login-state" role="status" aria-live="polite"></div>
