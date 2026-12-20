@@ -121,14 +121,9 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
     <div class="gc-step"><i>٢</i><span><b>اختر طريقة التعلم</b><small>استماع أو تلقين أو تثبيت</small></span></div>
     <div class="gc-step"><i>٣</i><span><b>اضغط أي آية</b><small>يقرأ منها ويكمل تلقائيًا</small></span></div>
   </div>
-  <div class="gc-install" id="gcInstall" data-install-slot hidden></div>
 
 <button type="button" class="gc-stopbar" id="gcStopBar">■ إيقاف التشغيل</button>
 
-  <section id="gcContinue" class="gc-continue" hidden>
-    <div><b>آخر موضع</b><span id="gcContinueText">—</span><em id="gcContinueSub"></em></div>
-    <button type="button" id="gcContinueBtn">↩ أكمل من آخر موضع</button>
-  </section>
 
   <section id="gcWird" class="gc-wird" hidden>
     <div class="gc-wird-main">
@@ -169,6 +164,10 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
     <button type="button" class="gc-mode" data-home-mode="test">اختبار ذاتي</button>
   </div>
   <h2 class="gc-sec">مساحتي الخاصة</h2>
+  <section id="gcContinue" class="gc-continue" hidden>
+    <div><b>آخر موضع</b><span id="gcContinueText">—</span><em id="gcContinueSub"></em></div>
+    <button type="button" id="gcContinueBtn">↩ أكمل من آخر موضع</button>
+  </section>
   <div class="gc-actions">
     <button type="button" class="gc-big gc-listen" id="gcListen">▶ استمع</button>
     <button type="button" class="gc-big gc-memorize" id="gcMemorize"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/><path d="M9 8.5h6"/></svg> ابدأ التحفيظ</button>
@@ -179,6 +178,8 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
     <button type="button" id="mqrTreasuresBtn" title="كنوز المقرأة — الأدوات المهمة">كنوز المقرأة</button>
     <button type="button" id="gcShare"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/></svg> مشاركة التلاوة</button>
   </div>
+  <div class="gc-install" id="gcInstall" data-install-slot hidden></div>
+
 
 
   <div class="mqr-tmo" id="mqrTreasuresMo" aria-hidden="true">
@@ -588,6 +589,32 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
         if(st)st.click();
       });
     });
+  })();
+</script>
+<script>
+  (function(){
+    var box=document.getElementById('gcContinue');
+    if(!box)return;
+    function fill(){
+      box.hidden=false;
+      var t=document.getElementById('gcContinueText');
+      var sub=document.getElementById('gcContinueSub');
+      var btn=document.getElementById('gcContinueBtn');
+      var empty=!t||!t.textContent||t.textContent.trim()==='—'||t.textContent.trim()==='';
+      if(empty){
+        if(t)t.textContent='لم تبدأ أي جلسة بعد';
+        if(sub)sub.textContent='';
+        if(btn){btn.setAttribute('aria-disabled','true');btn.style.opacity='.55';}
+        box.setAttribute('data-empty','1');
+      }else{
+        if(btn){btn.removeAttribute('aria-disabled');btn.style.opacity='';}
+        box.removeAttribute('data-empty');
+      }
+    }
+    fill();
+    new MutationObserver(fill).observe(box,{attributes:true,attributeFilter:['hidden']});
+    setTimeout(fill,1500);setTimeout(fill,4000);
+    document.addEventListener('click',function(){setTimeout(fill,300);},true);
   })();
 </script>
 </body></html>
