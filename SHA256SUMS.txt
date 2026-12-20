@@ -462,6 +462,7 @@ c424fc14b6753389034f00351167ed431edd5294eb91a11e16ab92121c3a669e  ./data/academy
 03cb6829911755399ce978725b848f87958d155f9e2ffc4c5c13e281297d7836  ./data/nav.json
 f511b9af27f57d1ca2dae35d1a51ceef69501355ba126cd8babf4ed93c79c8a5  ./data/quran-letters.js
 04a4f0f891837c6fbadf78fbcda5cf74dffb5e9256dd0425f4382c856207456e  ./data/quran.json
+5055df10fe964d70d84849bf95b73b0dff8530fe0bac7065bbcca733e81156d2  ./data/tafsir.json
 2688d53b47a9493826e86b2000e32a56d4fa0852ef360fc001fc24bcc422df3c  ./docs/BETA11-REFRESH-AND-LEGACY-MAINTENANCE.md
 1ec8c7f961f0390d7b61a06909d0862380c04c463ffc2fe03aaded306ac1727f  ./docs/BETA11-TEST-GUIDE.md
 c0691c27a6fa47b1876ba923a88767bf4a4ff9dec72a960cbbaaaebd371b8d3c  ./docs/BETA20-ACCEPTANCE-PLAN.md
@@ -499,8 +500,8 @@ a6198580db56912185bf5e74534ae9ae5ab5c75763df73e41662c5b71c050c1e  ./guardian-das
 a76e2923dddd517444d7ba698934bf501edc84fbe4b2803cbe596773d2dbb2b0  ./guardian-finance.css
 df4cc48232dffb451af3f3940cde8bed183d2401bb9d0b5b2c55c5fb4035c4aa  ./guardian-home-recitation-rc16.css
 5e1f94c0b8c00298b6e8b6b5f32101af1284c55bac766831ba573af3c27144af  ./guardian-login.css
-cedf09fd54bf9b71d76e8cff8601afd43bd4074217ce4eeaa13b95ae0b30fe44  ./guardian-login.html
-f2a0fbac2ecef1194b9137339d3427c3828948a73111836c42d589ffbe1195e7  ./guardian-login.js
+b9ee4174c4ae60110e887ef47048cd98f9d49dc0f42009e486d81d0c53bfaaa7  ./guardian-login.html
+5662e8dc12c986c701f91972d5408a0aa41102eaf2a1dd229c600f90903ea014  ./guardian-login.js
 ac7032bbf76eed3ba33c7b205a149671b21fad17ff0e812db40d44be35893599  ./guardian-manifest.json
 132d8628d772b8c2826f45b7721edd32458c700bce8794b26297580de822ba83  ./guardian-messages.css
 9b4f022cd16637aa3cc6fb950bd83a835208efec8b1258ecb1782c8b72a245cb  ./guardian-portal.css
@@ -634,7 +635,7 @@ a29eff5aee0d11a9e536f63bbd79bebfbf23de8154cc1be4b95304dabc8626db  ./js/features/
 ca76b47aca5c2b391895e4396b5f7a24aad0c6d4cc208b8476cbc52882792ca4  ./js/features/v11-ui.js
 97caa00b6a374f61c053d3c8fc9f6b272125166c2a7c62bdf3ed72aacd37d0f2  ./js/features/wlq-calm.js
 56cefa34d2438aad348e6a22e1909b94654e40ea31ab3f173fa848ed891b9bac  ./learning-growth-rc16.css
-833a073d0990f83bb0bdd52a0d7ef4a05a5ecd96c188ff092d14488a143e615b  ./listen.html
+fcea1e31634f615af826486215d5b391f5fe83e40c26d8657cf597b09cf70998  ./listen.html
 8a7f58cb41378856c44ce362b14d6d9b0b80e2b99066bcec3ee17ba201837a32  ./manifest.json
 2d1c7d9c94f602238a5c40d5dfa06ca17eedf78da980934925e3b1a0b4b139ae  ./maqraa-android/.gitignore
 d376a6e741ca23406ba3d2551b4621b7f9a879b0c20f68c5993b71e26e316f53  ./maqraa-android/README.md
@@ -659,10 +660,10 @@ d03d20b2e161527e98cc63433fceead6b4f748e3c4952c2af9bcfcf555fbf7c3  ./maqraa-andro
 9d68306843bdca55e882a6da567003ab2260d44d4de61c171a45d61f7f4b8b35  ./maqraa-android/www/offline.html
 3f9ff5a2a60c5c6c525c65e6303d916e8d8b48da05332ae1551cd5bf64c41098  ./maqraa-quran-reader.css
 33dd893fbe71c8e6f81482c97dcc9aca7218c472209d1a0b224c443d418d70f5  ./maqraa-quran-reader.js
-550d980889d67fe879a4dc41c7a5ead80e6ada25f4cd8ab4b2d642d4e148694f  ./maqraa.html
+62035b03d1db8909ee47a4263b0d2376bd81d9532496020c7fdbc65517e7b0ca  ./maqraa.html
 c42287c90742813c63bcb99043537358f028c2c3313f57eb1f836d9e92b5979d  ./maqraa.webmanifest
 9bea938bb2fa12ba49c5e1a7af5c7e3cacfeac4b192acfd8ff92de830ca76526  ./mushaf.html
-89308ff3cb7748675544d54a8b25f82855873dec95f4ca1d52828d8b04059f64  ./package.json
+2ba97a150224b6e4f065f5f7fa80ccb9b5accef73a11f7469ebffdfb6687df49  ./package.json
 006233681e5b9057b512f30a2d188752516a20b1d0c3728d5f463922d2c2e255  ./placement-center-1191.css
 714c0006dae19e65c61e5a4e353adc0e89317871d33ddbf4425dc48cdde72a80  ./privacy.html
 c328381c6471d948a58ff4542ada95bc77bebe7c3ac2842cc0faab347fd591cc  ./progress-bridge-1111.css
@@ -741,7 +742,7 @@ ce5ebe40e60843b65f8dbc03d05e432691b13602a0570b3db582b197adc36c26  ./sql/supervis
 2b51c2968f5f1ebd9115b2a32143d8c27522a7f0492e84cfbaa05d752dbe35a0  ./sql/teacher-ratings-supervision.sql
 120f6961ec0260d238c1b1f96a93ae48e322e9f3bb97d85b3bf6fdddf44180c1  ./sql/teacher-whatsapp-verification.sql
 a441e76faad32eeed15bcb6a6d228ff9b144485b0e2afa6c6e43c7aa1592f019  ./student-finance.css
-d058cb7146af4f465f37ae9a4efc5b55dfc136cb7f3fd3bce5476f22735d901b  ./sw.js
+d0c12b3e471c3f37ed48e52e765701118dc7b36dddae9c7653123e1e5d2fad6f  ./sw.js
 f89314ba9af25b2eb08b9d437fc0f8614a4062099691daccf799807cc665536d  ./sync-core.js
 355e88e036ccdc352de29856d5e00d12b12851b733b1e0329e794b9bf67f127b  ./teacher-error-marking.css
 6ded9e2d16eee83e18d2516cc85902444d938536f27f14d32a168552ef73e4fd  ./teacher-home-recitation-rc16.css
@@ -871,6 +872,7 @@ f0f0f8ee5d623fb954077429457f62dd85129160af3e95040b774c7040ff6448  ./tests/maqraa
 2acefb2e09f936e464c65d6b12403b0c40f83c28b7e7c36b1a9b1a758c2a9d4a  ./tests/maqraa-kids-check.js
 b9bb391bbcfc714e76768772f82f1948395ef5be1cd26c1f1bd3b817fffc18bd  ./tests/maqraa-memorised-check.js
 c209f32f1d94bec8b8cf2584b204e520b00795bd2343f49c7739f6a759b17cf0  ./tests/maqraa-reminder-check.js
+8ba98a6cd08f8ab23503e267ac2e6d9d1c599a0b0e945b6c6c646cba128e40c3  ./tests/maqraa-resume-card-check.js
 c6d37d5eb5d79950366a4c5f526fd85a4f54e2e839faf715795c58a320782605  ./tests/maqraa-search-check.js
 81ab460fa213d5d33faf7a067ae5b9a25abdfce3f98dca81e3ec586fa7ecd037  ./tests/maqraa-share-image-check.js
 d8ab1e3177bde27626c1103bdd815e33ca18096d4c4f02169d4d69a1ee2c0197  ./tests/maqraa-tafsir-check.js
