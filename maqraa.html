@@ -277,7 +277,7 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
       <div class="gc-opt-row"><span>ورد يومي</span><button type="button" class="gc-pill" id="gcWirdSetup">إعداد</button></div>
       <div class="gc-opt-row"><span>وقت التذكير</span><button type="button" class="gc-pill" id="gcReminderOpen"><span id="gcReminderLabel">غير مضبوط</span></button></div>
       <div class="gc-opt-row" data-adv="1"><span>البحث في المصحف</span><button type="button" class="gc-pill" id="gcSearchOpen">ابحث</button></div>
-      <div class="gc-opt-row"><span>التلاوات على الجهاز</span><button type="button" class="gc-pill" id="gcOffline">تحميل</button></div>
+      <div class="gc-opt-row"><span>التلاوات على الجهاز</span><button type="button" class="gc-pill" id="gcOfflineBtn">تحميل</button></div>
       <div class="gc-opt-row" data-adv="1"><span>جودة الصوت</span><div class="gc-pills" id="gcAudioQuality"><button type="button" data-aq="full" class="on" aria-pressed="true">كاملة</button><button type="button" data-aq="light" aria-pressed="false">أخف</button></div></div>
       <p class="gc-note" id="gcAudioQualityNote" hidden></p>
       <div class="gc-opt-row"><span>حجم الخط</span><div class="gc-pills gc-pills-3" id="gcOptFont"><button type="button" data-gc-font="sm">صغير</button><button type="button" data-gc-font="md" class="on">متوسط</button><button type="button" data-gc-font="lg">كبير</button></div></div>
@@ -583,10 +583,16 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
       b.addEventListener('click',function(){
         document.querySelectorAll('[data-home-mode]').forEach(function(x){x.classList.remove('on');});
         b.classList.add('on');
-        var t=document.querySelector('[data-practice="'+b.getAttribute('data-home-mode')+'"]');
+        var mode=b.getAttribute('data-home-mode');
+        var t=document.querySelector('[data-practice="'+mode+'"]');
         if(t)t.click();
         var st=document.getElementById('gcMemorize');
         if(st)st.click();
+        setTimeout(function(){
+          try{if(window.ImamGuardianTahfeez&&ImamGuardianTahfeez.setPracticeMode)ImamGuardianTahfeez.setPracticeMode(mode);}catch(_){}
+          var again=document.querySelector('[data-practice="'+mode+'"]');
+          if(again&&!again.classList.contains('active'))again.click();
+        },600);
       });
     });
   })();
@@ -615,6 +621,16 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
     new MutationObserver(fill).observe(box,{attributes:true,attributeFilter:['hidden']});
     setTimeout(fill,1500);setTimeout(fill,4000);
     document.addEventListener('click',function(){setTimeout(fill,300);},true);
+  })();
+</script>
+<script>
+  (function(){
+    var b=document.getElementById('gcOfflineBtn');
+    if(!b)return;
+    b.addEventListener('click',function(){
+      var sh=document.getElementById('gcSheetOffline');
+      if(sh){sh.classList.add('open');}
+    });
   })();
 </script>
 </body></html>
