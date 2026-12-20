@@ -6,7 +6,8 @@
    لا رقم يُخترع هنا: كل قيمة تأتي من اللقطة المنشورة، وما لم يُسجَّل يظهر كـ«غير مسجل». */
 (function guardianDashboard(g){
   const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const n=v=>Number.isFinite(Number(v))?Number(v):null;
+  /* غير المسجّل (null / undefined / نص فارغ) ليس صفرًا: يرجع null ويُعرض «—». الصفر الحقيقي يبقى صفرًا. */
+  const n=v=>{if(v===null||v===undefined)return null;if(typeof v==='string'&&v.trim()==='')return null;const x=Number(v);return Number.isFinite(x)?x:null;};
   function fmt(v){const x=n(v);return x===null?'—':x.toLocaleString('ar-EG');}
   function money0(){return '';}
   function pct(v){const x=n(v);return x===null?'—':`${x.toLocaleString('ar-EG',{minimumFractionDigits:0,maximumFractionDigits:1})}%`;}
