@@ -191,6 +191,8 @@
       <div class="prow" id="movedTools"><button id="prevAy" class="pb" aria-label="الآية السابقة">الآية السابقة</button><button id="nextAy" class="pb" aria-label="الآية التالية">الآية التالية</button></div>
       
       <div class="presets" id="presets">
+        <button id="dlChip">تنزيل النطاق</button>
+        <span id="dlState" style="font-size:10.5px;color:var(--muted);flex:1 1 100%;margin-top:2px"></span>
         <button data-preset="listen">استماع</button>
         <button data-preset="dictate">تلقين</button>
         <button data-preset="consolidate">تثبيت</button>
@@ -464,8 +466,7 @@
   function playIdx(i){
     var arr=pageAyahs();if(i<0||i>=arr.length)return;
     AYIDX=i;var a=arr[i];setNow(a);highlight(a.vid);
-    audio.src=audioURL(a);
-    audio.play().then(function(){playing=true;paintPP();}).catch(function(){playing=false;paintPP();});
+    if(window.playWithCache){window.playWithCache(audioURL(a));}else{audio.src=audioURL(a);audio.play().then(function(){playing=true;paintPP();}).catch(function(){playing=false;paintPP();});}
   }
   function startAt(s,a){
     var arr=pageAyahs();
@@ -685,9 +686,67 @@
   })();
   var _oldHighlight=highlight;
   highlight=function(vid){_oldHighlight(vid);savePos();};
+
+  /* ===== تنزيل النطاق أوفلاين بحالة واضحة ===== */
+  var CACHE_NAME='wlq-audio-v1';
+  function pad3b(n){return ('00'+n).slice(-3);}
+  function rangeURLs(){
+    var s0=Number(qs('surah')||0)||curSurah;
+    var from=Number(qs('ayah')||0)||1;
+    var to=rangeTo()||from;
+    if(to<from)to=from;
+    var arr=[];
+    for(var a=from;a<=to;a++)arr.push('https://everyayah.com/data/'+REC+'/'+pad3b(s0)+pad3b(a)+'.mp3');
+    return arr;
+  }
+  function dlState(t){var e=document.getElementById('dlState');if(e)e.textContent=t;}
+  function openCache(){return (window.caches?caches.open(CACHE_NAME):Promise.reject(new Error('no cache')));}
+  function cacheRange(){
+    if(!window.caches){dlState('المتصفح ده مش بيدعم الحفظ أوفلاين');return;}
+    var urls=rangeURLs();if(!urls.length){dlState('حدد النطاق الأول');return;}
+    var done=0;
+    dlState('بحفظ ٠ من '+ar(urls.length));
+    openCache().then(function(c){
+      var i=0;
+      function step(){
+        if(i>=urls.length){dlState('محفوظ أوفلاين · '+ar(urls.length)+' آية');updateOfflineHint();return;}
+        var u=urls[i++];
+        c.match(u).then(function(hit){
+          if(hit){done++;dlState('بحفظ '+ar(done)+' من '+ar(urls.length));return step();}
+          return fetch(u,{mode:'cors'}).then(function(r){if(r&&r.ok)return c.put(u,r.clone());}).then(function(){done++;dlState('بحفظ '+ar(done)+' من '+ar(urls.length));step();}).catch(function(){step();});
+        }).catch(function(){step();});
+      }
+      step();
+    }).catch(function(){dlState('الحفظ مش متاح على المتصفح ده');});
+  }
+  function updateOfflineHint(){
+    var a=pageAyahs()[AYIDX];if(!a)return;
+    var u=audioURL(a);
+    openCache().then(function(c){return c.match(u);}).then(function(hit){
+      if(hit){dlState('الآية الحالية محفوظة أوفلاين');}
+      else if(!navigator.onLine){dlState('هذا الصوت غير محفوظ Offline');}
+      else{dlState('الآية الحالية مش محفوظة أوفلاين');}
+    }).catch(function(){});
+  }
+  /* التشغيل من الكاش لو موجود، وإلا من الشبكة */
+  function playWithCache(url){
+    function net(){audio.src=url;audio.play().then(function(){playing=true;paintPP();}).catch(function(){playing=false;paintPP();});}
+    if(!window.caches){net();return;}
+    openCache().then(function(c){return c.match(url);}).then(function(hit){
+      if(hit){hit.blob().then(function(b){audio.src=URL.createObjectURL(b);audio.play().then(function(){playing=true;paintPP();}).catch(function(){playing=false;paintPP();});}).catch(net);}
+      else net();
+    }).catch(net);
+  }
+  (function(){
+    var chip=document.getElementById('dlChip');
+    if(chip)chip.onclick=cacheRange;
+    setTimeout(updateOfflineHint,1500);
+    window.addEventListener('online',updateOfflineHint);
+    window.addEventListener('offline',function(){dlState('مفيش نت — الصوت المحفوظ بس اللي هيشتغل');});
+  })();
   window.__player=window.__player||{};
   window.__player.state=function(){var a=curA();return {idx:AYIDX,page:page,mode:P.mode,speed:P.speed,repAyah:P.repAyah,leftA:P.leftA,repPassage:P.repPassage,A:P.A,B:P.B,sleep:P.sleepMin,ayah:a?a.ayah:0};};
-  window.__player.setMode=setMode;window.__player.setSpeed=setSpeed;window.__player.setRepAyah=setRepAyah;window.__player.setRepPassage=setRepPassage;window.__player.setAB=setAB;window.__player.setSleep=setSleep;window.__player.advance=advance;
+  window.__player.setMode=setMode;window.playWithCache=playWithCache;window.__player.cacheRange=cacheRange;window.__player.offlineHint=updateOfflineHint;window.__player.setSpeed=setSpeed;window.__player.setRepAyah=setRepAyah;window.__player.setRepPassage=setRepPassage;window.__player.setAB=setAB;window.__player.setSleep=setSleep;window.__player.advance=advance;
   /* ===== الشريط الذكي: سورة / نطاق / قارئ — بأربع طرق ===== */
   var RECS=[['Alafasy_128kbps','مشاري العفاسي'],['Abdul_Basit_Murattal_192kbps','عبد الباسط (مرتل)'],['Husary_128kbps','محمود الحصري'],['Minshawy_Murattal_128kbps','المنشاوي (مرتل)'],['MaherAlMuaiqly128kbps','ماهر المعيقلي'],['Abdurrahmaan_As-Sudais_192kbps','عبد الرحمن السديس'],['Ghamadi_40kbps','سعد الغامدي'],['ahmed_ibn_ali_al_ajamy_128kbps','أحمد العجمي'],['Yasser_Ad-Dussary_128kbps','ياسر الدوسري'],['Muhammad_Ayyoub_128kbps','محمد أيوب']];
   var REC=qs('reciter')||'Alafasy_128kbps';
