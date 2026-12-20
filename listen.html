@@ -108,7 +108,7 @@
   .topbar{flex:0 0 auto;display:flex;gap:6px;align-items:center;height:48px;padding:0 10px;background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
   .topbar::-webkit-scrollbar{display:none}
   .topbar .tkn{height:30px;display:inline-flex;align-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:0 11px;font:700 12px inherit;white-space:nowrap;flex:0 0 auto}
-  .topbar .cur{color:var(--muted);border-style:dashed;max-width:44vw;overflow:hidden;text-overflow:ellipsis;display:inline-block;line-height:28px}
+  .topbar .cur{color:var(--muted);border-style:dashed;flex:0 0 auto;display:inline-flex;align-items:center;line-height:1;padding:0 10px}
   #player{height:64px;padding:0 10px;gap:8px;align-items:center}
   #player .pp{width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:0;background:var(--accent);color:var(--paper);display:flex;align-items:center;justify-content:center}
   #player .pp svg{width:22px;height:22px}
@@ -125,6 +125,12 @@
   #movedTools button{flex:0 0 auto;height:32px;display:inline-flex;align-items:center;gap:4px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);font:700 11.5px inherit}
   #movedTools button svg{width:14px;height:14px;flex:0 0 14px}
   #movedTools button.on{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+  .presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .presets button{flex:1 1 auto;height:34px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px;font:700 11.5px inherit;padding:0 8px}
+  .presets button.on{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+  #lines.blurred .ln{filter:blur(5px)}
+  #resumeChip{display:none}
+  #resumeChip.on{display:inline-flex}
 </style>
 </head>
 <body>
@@ -184,6 +190,13 @@
     <div class="shbody"><i id="modeLbl">استماع</i>
       <div class="prow" id="movedTools"><button id="prevAy" class="pb" aria-label="الآية السابقة">الآية السابقة</button><button id="nextAy" class="pb" aria-label="الآية التالية">الآية التالية</button></div>
       
+      <div class="presets" id="presets">
+        <button data-preset="listen">استماع</button>
+        <button data-preset="dictate">تلقين</button>
+        <button data-preset="consolidate">تثبيت</button>
+        <button data-preset="test">اختبار ذاتي</button>
+        <button id="resumeChip">أكمل من آخر موضع</button>
+      </div>
       <div class="prow"><span class="plab">الحالة</span><button class="pb on" data-mode="listen">استماع</button><button class="pb" data-mode="dictate">تلقين</button><button class="pb" data-mode="memorize">حفظ</button></div>
       <div class="prow"><span class="plab">السرعة</span><button class="pb" data-sp="0.75">٠.٧٥×</button><button class="pb on" data-sp="1">١×</button><button class="pb" data-sp="1.25">١.٢٥×</button><button class="pb" data-sp="1.5">١.٥×</button></div>
       <div class="prow"><span class="plab">تكرار الآية</span><button class="pb on" data-ra="0">بدون</button><button class="pb" data-ra="3">٣</button><button class="pb" data-ra="5">٥</button><button class="pb" data-ra="10">١٠</button></div>
@@ -317,7 +330,7 @@
       for(var i=0;i<lines.length;i++){if(lines[i].vid===CURVID){cur=lines[i];break;}}
       if(!cur)return;
       var el=document.getElementById('nowAy');
-      if(el)el.textContent='سورة '+(NAMES[cur.surah]||'')+' · آية '+ar(cur.ayah);
+      if(el)el.textContent='آية '+ar(cur.ayah);
     })();
     Array.prototype.forEach.call(document.querySelectorAll('.ay'),function(e){e.classList.remove('hl');});
     Array.prototype.forEach.call(document.querySelectorAll('.ay[data-v="'+CURVID+'"]'),function(e){e.classList.add('hl');});
@@ -441,7 +454,7 @@
   }
   function setNow(a){
     if(!a)return;
-    document.getElementById('nowAy').textContent='سورة '+(NAMES[a.surah]||'')+' · آية '+ar(a.ayah);
+    document.getElementById('nowAy').textContent='آية '+ar(a.ayah);
   }
   function paintPP(){
     document.getElementById('pp').innerHTML=playing
@@ -624,7 +637,7 @@
   /* ===== الشريطان الجديدان: نقل الأدوات القديمة للورقة + نقطة الأدوات ===== */
   (function(){
     var mt=document.getElementById('movedTools'),oldBar=document.getElementById('oldBar'),tr=document.getElementById('toolsRow');
-    function move(src){if(!src||!mt)return;Array.prototype.slice.call(src.children).forEach(function(b){b.removeAttribute('hidden');mt.appendChild(b);});}
+    function move(src){if(!src||!mt)return;var list=[];Array.prototype.slice.call(src.children).forEach(function(b){if(b.classList&&b.classList.contains('bgrp')){Array.prototype.slice.call(b.children).forEach(function(c){list.push(c);});}else{list.push(b);}});list.forEach(function(b){if(b.id==='nightBtn'){b.remove();return;}b.removeAttribute('hidden');mt.appendChild(b);});}
     move(oldBar);move(tr);
     if(oldBar)oldBar.remove();
     if(tr)tr.remove();
@@ -635,6 +648,43 @@
     var on=!!(P.repAyah||P.repPassage||P.sleepMin||P.B||(P.speed&&P.speed!==1));
     var tb=document.getElementById('toolsBtn');if(tb)tb.classList.toggle('has',on);
   }
+
+  /* ===== الأوضاع الأربعة كضغطة واحدة + أكمل من آخر موضع + اختبار ذاتي ===== */
+  var PRESETS={
+    listen:{mode:'listen',repAyah:0,repPassage:0,speed:1,blur:false},
+    dictate:{mode:'dictate',repAyah:3,repPassage:0,speed:1,blur:false},
+    consolidate:{mode:'listen',repAyah:5,repPassage:2,speed:1,blur:false},
+    test:{mode:'memorize',repAyah:0,repPassage:0,speed:1,blur:true}
+  };
+  function setBlur(on){var L=document.getElementById('lines');if(L)L.classList.toggle('blurred',!!on);var b=document.getElementById('revealChip');if(b)b.hidden=!on;}
+  function applyPreset(name){
+    var c=PRESETS[name];if(!c)return;
+    setMode(c.mode);setRepAyah(c.repAyah);setRepPassage(c.repPassage);setSpeed(c.speed);setBlur(c.blur);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'),function(b){b.classList.toggle('on',b.getAttribute('data-preset')===name);});
+    var rc=document.getElementById('revealChip');if(rc&&c.blur)rc.hidden=false;
+  }
+  function savePos(){
+    try{var a=pageAyahs()[AYIDX];localStorage.setItem('wlq-pos',JSON.stringify({p:page,s:a?a.surah:0,a:a?a.ayah:0,t:Date.now()}));}catch(_){}
+  }
+  function resumePos(){
+    try{var raw=localStorage.getItem('wlq-pos');if(!raw)return null;var o=JSON.parse(raw);if(o&&o.p)return o;}catch(_){}
+    return null;
+  }
+  (function(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'),function(b){b.onclick=function(){applyPreset(b.getAttribute('data-preset'));};});
+    var rc=document.getElementById('resumeChip'),saved=resumePos();
+    if(rc&&saved&&!qs('page')&&!qs('surah')){rc.classList.add('on');rc.onclick=function(){rc.classList.remove('on');startAy=[String(saved.s||1),String(saved.a||1)];load(saved.p).then(function(){var i=startAyah(saved.s||1,saved.a||1);if(i>=0){AYIDX=i;setNow(pageAyahs()[i]);highlight(pageAyahs()[i].vid);}});};}
+    var rev=document.createElement('button');rev.id='revealChip';rev.className='pb';rev.textContent='اكشف';rev.hidden=true;
+    rev.onclick=function(){setBlur(false);};
+    var pr=document.getElementById('presets');if(pr)pr.appendChild(rev);
+    var oldPlay=window.__player.playIdx;
+    window.__player.applyPreset=applyPreset;
+    window.__player.savePos=savePos;
+    window.__player.resume=resumePos;
+    window.__player.blurred=function(){var L=document.getElementById('lines');return !!(L&&L.classList.contains('blurred'));};
+  })();
+  var _oldHighlight=highlight;
+  highlight=function(vid){_oldHighlight(vid);savePos();};
   window.__player=window.__player||{};
   window.__player.state=function(){var a=curA();return {idx:AYIDX,page:page,mode:P.mode,speed:P.speed,repAyah:P.repAyah,leftA:P.leftA,repPassage:P.repPassage,A:P.A,B:P.B,sleep:P.sleepMin,ayah:a?a.ayah:0};};
   window.__player.setMode=setMode;window.__player.setSpeed=setSpeed;window.__player.setRepAyah=setRepAyah;window.__player.setRepPassage=setRepPassage;window.__player.setAB=setAB;window.__player.setSleep=setSleep;window.__player.advance=advance;
