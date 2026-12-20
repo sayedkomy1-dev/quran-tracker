@@ -1,4 +1,4 @@
-/* We Live Quran — Authentication & Access Control v10.10.0 Stage 5.3
+/* We Live Quran — Authentication & Access Control v10.10.0 Stage 5.3 (auth-lib resilience)
  * Google OAuth via Supabase, server-enforced app access, trusted-device offline fallback.
  */
 'use strict';
@@ -11,9 +11,15 @@
     ownerEmail:'info.welivequran@gmail.com'
   });
   const SUPABASE_CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-  const SUPABASE_LOAD_TIMEOUT=2200;
+  const SUPABASE_CDN_ORIGIN='https://cdn.jsdelivr.net';
+  // المكتبة ~٢٢٠ كيلوبايت من CDN عام. الميزانية القديمة ٢٫٢ ثانية كانت تنتهي
+  // والصفحة نفسها لسه بتحمّل، فيظهر خطأ دخول بدل ما ننتظر. الميزانية دلوقتي
+  // تبدأ بعد ما الصفحة تبقى جاهزة، وطويلة بما يكفي لشبكة 3G/2G بطيئة.
+  const SUPABASE_LOAD_TIMEOUT=15000;
+  const SUPABASE_PAGE_READY_WAIT=8000;
   const PROFILE_VERIFY_TIMEOUT=3500;
   let supabaseLoadPromise=null;
+  let supabaseLoadFailure='';
   const TRUST_KEY='wlq.auth.trusted.v1';
   const TRUST_MAX_AGE_MS=14*24*60*60*1000; // Explicit security policy: verify at least every 14 days.
   const TRUST_CLOCK_SKEW_MS=5*60*1000;
@@ -47,31 +53,90 @@
     const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(code)),ms);});
     return Promise.race([Promise.resolve(promise).finally(()=>clearTimeout(timer)),timeout]);
   }
+  // Warm the CDN connection as soon as this script runs, so DNS/TLS for the
+  // auth library is not paid after the page has already used the bandwidth.
+  function warmCdnOrigin(){
+    try{
+      const head=document.head||document.documentElement;
+      if(!head?.appendChild)return;
+      if(document.querySelector?.('link[data-wlq-cdn-preconnect]'))return;
+      ['preconnect','dns-prefetch'].forEach(rel=>{
+        const link=document.createElement('link');
+        if(!link?.setAttribute)return;
+        link.rel=rel;link.href=SUPABASE_CDN_ORIGIN;
+        link.setAttribute('data-wlq-cdn-preconnect','1');
+        head.appendChild(link);
+      });
+    }catch(_){ }
+  }
+  // The load budget must not start while the page is still pulling its own
+  // assets; that is what made a slow first visit look like a login failure.
+  function pageReady(){
+    try{
+      if(document.readyState==='complete')return Promise.resolve();
+    }catch(_){return Promise.resolve();}
+    return new Promise(resolve=>{
+      let done=false;
+      const finish=()=>{if(done)return;done=true;clearTimeout(timer);resolve();};
+      const timer=setTimeout(finish,SUPABASE_PAGE_READY_WAIT);
+      try{
+        if(typeof globalThis.addEventListener==='function')globalThis.addEventListener('load',finish,{once:true});
+        else if(typeof document.addEventListener==='function')document.addEventListener('load',finish,{once:true});
+        else finish();
+      }catch(_){finish();}
+    });
+  }
+  function injectSupabaseScript(){
+    try{document.querySelector?.('script[data-wlq-supabase]')?.remove?.();}catch(_){ }
+    const script=document.createElement('script');
+    script.src=SUPABASE_CDN;
+    script.async=true;
+    script.dataset.wlqSupabase='1';
+    script.setAttribute('data-wlq-supabase','1');
+    (document.head||document.documentElement||document.body)?.appendChild(script);
+    return script;
+  }
+  function loadSupabaseScript(timeoutMs){
+    return new Promise(resolve=>{
+      let settled=false;
+      const finish=(ok,reason)=>{if(settled)return;settled=true;resolve({ok:Boolean(ok),reason:reason||''});};
+      let script=null;
+      try{script=injectSupabaseScript();}catch(_){finish(false,'error');return;}
+      try{
+        script.addEventListener('load',()=>finish(Boolean(getSupabaseGlobal()),'load'),{once:true});
+        script.addEventListener('error',()=>finish(false,'error'),{once:true});
+      }catch(_){ }
+      setTimeout(()=>finish(Boolean(getSupabaseGlobal()),'timeout'),timeoutMs);
+    });
+  }
   async function ensureSupabaseLibrary(){
     if(getSupabaseGlobal())return true;
-    if(navigator.onLine===false)return false;
     if(supabaseLoadPromise)return supabaseLoadPromise;
-    supabaseLoadPromise=new Promise(resolve=>{
-      let done=false;
-      const finish=value=>{if(done)return;done=true;clearTimeout(timer);resolve(Boolean(value));};
-      const existing=document.querySelector?.('script[data-wlq-supabase]');
-      if(existing){
-        if(getSupabaseGlobal())return finish(true);
-        existing.addEventListener?.('load',()=>finish(Boolean(getSupabaseGlobal())),{once:true});
-        existing.addEventListener?.('error',()=>finish(false),{once:true});
-      }else{
-        const script=document.createElement('script');
-        script.src=SUPABASE_CDN;
-        script.async=true;
-        script.dataset.wlqSupabase='1';
-        script.setAttribute('data-wlq-supabase','1');
-        script.onload=()=>finish(Boolean(getSupabaseGlobal()));
-        script.onerror=()=>finish(false);
-        (document.head||document.documentElement||document.body)?.appendChild(script);
+    if(navigator.onLine===false){supabaseLoadFailure='offline';return false;}
+    supabaseLoadPromise=(async()=>{
+      await pageReady();
+      let result=await loadSupabaseScript(SUPABASE_LOAD_TIMEOUT);
+      if(!result.ok&&navigator.onLine!==false){
+        // One automatic second attempt: a single dropped request on a weak
+        // connection should not send the person to an error screen.
+        result=await loadSupabaseScript(Math.round(SUPABASE_LOAD_TIMEOUT*0.6));
       }
-      var timer=setTimeout(()=>finish(Boolean(getSupabaseGlobal())),SUPABASE_LOAD_TIMEOUT);
-    }).finally(()=>{if(!getSupabaseGlobal())supabaseLoadPromise=null;});
+      if(result.ok){supabaseLoadFailure='';return true;}
+      supabaseLoadFailure=navigator.onLine===false?'offline':(result.reason==='timeout'?'timeout':'network');
+      return false;
+    })().finally(()=>{if(!getSupabaseGlobal())supabaseLoadPromise=null;});
     return supabaseLoadPromise;
+  }
+  // Honest copy: an unreachable CDN or a slow network is not "check your internet".
+  function libFailureCopy(){
+    if(navigator.onLine===false)return {state:'لا يوجد اتصال بالإنترنت',note:'الجهاز غير متصل الآن، فلم نصل إلى خدمة تسجيل الدخول. أي بيانات محفوظة على هذا الجهاز باقية كما هي.'};
+    if(supabaseLoadFailure==='network')return {state:'تعذر الوصول إلى مكتبة تسجيل الدخول',note:'الصفحة فتحت، لكن مكتبة الدخول لم تُحمَّل من الشبكة. غالبًا مانع إعلانات أو شبكة تحجب cdn.jsdelivr.net. اضغط «إعادة المحاولة»، وإن تكرر جرّب شبكة أخرى.'};
+    if(supabaseLoadFailure==='timeout')return {state:'تأخّر تحميل مكتبة تسجيل الدخول',note:'الشبكة بطيئة الآن ولم تكتمل المكتبة في الوقت المتاح. اضغط «إعادة المحاولة».'};
+    return {state:'تعذر تحميل خدمة تسجيل الدخول',note:'اضغط «إعادة المحاولة». إن تكرر، أعد فتح الصفحة أو جرّب شبكة أخرى.'};
+  }
+  function resetSupabaseLoader(){
+    supabaseLoadPromise=null;supabaseLoadFailure='';
+    try{document.querySelector?.('script[data-wlq-supabase]')?.remove?.();}catch(_){ }
   }
   function getClient(){
     if(client)return client;
@@ -113,7 +178,7 @@
       </main>`;
     document.body.appendChild(gateEl);
     gateEl.querySelector('#wlqGoogleLogin')?.addEventListener('click',signInGoogle);
-    gateEl.querySelector('#wlqAuthRetry')?.addEventListener('click',()=>location.reload());
+    gateEl.querySelector('#wlqAuthRetry')?.addEventListener('click',retryAuthBoot);
     gateEl.querySelector('#wlqAuthSignOut')?.addEventListener('click',signOut);
     return gateEl;
   }
@@ -135,9 +200,9 @@
     clearOAuthUrl();
   }
   async function signInGoogle(){
-    if(!(await ensureSupabaseLibrary())){setGate({state:'تعذر تحميل خدمة تسجيل الدخول.',note:'تحقق من اتصال الإنترنت ثم أعد المحاولة.',retry:true,kind:'error'});return;}
+    if(!(await ensureSupabaseLibrary())){setGate({...libFailureCopy(),retry:true,kind:'error'});return;}
     const sb=getClient();
-    if(!sb){setGate({state:'تعذر تحميل خدمة تسجيل الدخول.',note:'تحقق من اتصال الإنترنت ثم أعد المحاولة.',retry:true,kind:'error'});return;}
+    if(!sb){setGate({...libFailureCopy(),retry:true,kind:'error'});return;}
     setGate({state:'جارٍ فتح تسجيل الدخول باستخدام Google…',kind:'loading'});
     const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:CONFIG.siteUrl,queryParams:{prompt:'select_account'}}});
     if(error)setGate({state:'تعذر بدء تسجيل الدخول.',note:error.message||'حدث خطأ غير متوقع.',login:true,retry:true,kind:'error'});
@@ -193,6 +258,26 @@
       try{await globalThis.ImamApp?.Supervision?.initialize?.();}catch(_){}
     }catch(err){console.warn('[auth] background verification deferred',err?.message||err);}
   }
+  let authRetryBusy=false;
+  async function retryAuthBoot(){
+    if(authRetryBusy)return;
+    authRetryBusy=true;
+    resetSupabaseLoader();
+    setGate({state:'جارٍ إعادة المحاولة…',kind:'loading'});
+    try{
+      const ok=await beforeAppInit();
+      if(!ok)return;
+      if(typeof globalThis.wlqStartApp==='function'){
+        globalThis.__wlqAppStarted=false;
+        await globalThis.wlqStartApp();
+      }else{
+        location.reload();
+      }
+    }catch(err){
+      console.warn('[auth] retry failed',err?.message||err);
+      setGate({...libFailureCopy(),retry:true,kind:'error'});
+    }finally{authRetryBusy=false;}
+  }
   async function beforeAppInit(){
     ensureGate();
 
@@ -216,16 +301,23 @@
       return false;
     }
 
+    // A long but honest wait beats a red error: tell the person we are still
+    // loading instead of leaving the spinner silent on a slow connection.
+    const slowNotice=setTimeout(()=>{
+      if(getSupabaseGlobal())return;
+      setGate({state:'جارٍ تحميل خدمة تسجيل الدخول…',note:'الشبكة بطيئة قليلًا ولسه بنحمّل. مفيش حاجة مطلوبة منك.',kind:'loading'});
+    },6000);
     const libReady=await ensureSupabaseLibrary();
+    clearTimeout(slowNotice);
     if(!libReady){
-      if(await useTrustedFallback('Supabase library timeout'))return true;
-      setGate({state:'تعذر تحميل خدمة تسجيل الدخول.',note:'تحقق من اتصال الإنترنت ثم أعد المحاولة.',retry:true,kind:'error'});
+      if(await useTrustedFallback('Supabase library unavailable: '+supabaseLoadFailure))return true;
+      setGate({...libFailureCopy(),retry:true,kind:'error'});
       return false;
     }
     const sb=getClient();
     if(!sb){
       if(await useTrustedFallback('Supabase client unavailable'))return true;
-      setGate({state:'تعذر تحميل خدمة تسجيل الدخول.',note:'تحقق من اتصال الإنترنت ثم أعد المحاولة.',retry:true,kind:'error'});
+      setGate({...libFailureCopy(),retry:true,kind:'error'});
       return false;
     }
     try{
@@ -262,7 +354,7 @@
       console.error('[auth] startup check failed',err);
       if(await useTrustedFallback(err?.message||String(err)))return true;
       const missing=/relation .*app_users|ACCESS_PROFILE_MISSING|schema cache|42P01/i.test(String(err?.message||err));
-      setGate({state:missing?'إعداد قاعدة بيانات الدخول غير مكتمل':'تعذر التحقق من الحساب',note:missing?'يلزم تشغيل ملف إعداد Supabase الخاص بالإصدار 10.1.4 أولًا.':'تحقق من الإنترنت ثم أعد المحاولة.',retry:true,signout:true,kind:'error'});
+      setGate({state:missing?'إعداد قاعدة بيانات الدخول غير مكتمل':'تعذر التحقق من الحساب',note:missing?'يلزم تشغيل ملف إعداد Supabase الخاص بالإصدار 10.1.4 أولًا.':'لم نصل إلى خدمة التحقق من الحساب. اضغط «إعادة المحاولة».',retry:true,signout:true,kind:'error'});
       return false;
     }
   }
@@ -342,5 +434,6 @@
   function isActive(){return access?.status==='active';}
   function isOwner(){return isActive()&&access?.role==='owner';}
 
-  globalThis.WeLiveQuranAuth={config:CONFIG,beforeAppInit,afterAppInit,signInGoogle,signOut,getAccessToken,getClient,ensureSupabaseLibrary,getAccess:()=>access,isActive,isOwner,loadAdminUsers};
+  warmCdnOrigin();
+  globalThis.WeLiveQuranAuth={config:CONFIG,beforeAppInit,afterAppInit,signInGoogle,signOut,getAccessToken,getClient,ensureSupabaseLibrary,retryAuthBoot,getAccess:()=>access,isActive,isOwner,loadAdminUsers};
 })();
