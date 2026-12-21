@@ -38,7 +38,7 @@ import{d as e,i as t,l as n,n as r,o as i,r as a,s as o,t as s}from"./i18n-B3Oyr
       
       <div><h2>${f(e(`app.name`))}</h2><div class="b-lockup" data-lockup></div><p>${f(e(c?`app.riwayah.warsh`:`app.riwayah`))}</p><p class="b-credit">${f(e(`app.about.version`,{version:o(T)}))}</p></div>
     </div>
-    <div class="b-card b-text b-sadaqa"><h2>${e(`sadaqa.title`)}</h2><p>${e(`sadaqa.text`)}</p><p>${e(`sadaqa.oppressed`)}</p></div>
+    <div class="b-card b-text b-sadaqa"><h2>صدقة جارية لوالدتي ولأبي وجدي وجدتي وعمي وكل المسلمين</h2><p>${e(`sadaqa.text`)}</p><p>${e(`sadaqa.oppressed`)}</p></div>
     <div class="b-card b-text"><p>${e(`about.intro`)}</p>
       <div class="b-stats">
         <span><b>${o(604)}</b>${e(`about.stat.pages`)}</span>
