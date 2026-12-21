@@ -144,6 +144,10 @@ export const PANEL_HTML = String.raw`<!doctype html>
       </div>
     </div>
 
+    <div class="card" style="border-color:#e7d6a8;background:#fdf6e4">
+      <p style="margin:0;font-size:.86rem;color:#7a5c15;line-height:1.75">قبل الموافقة: لو الطلب فيه اسم كامل، أو رقم، أو عنوان، أو تفاصيل مرض شخص بعينه — عدّل الصياغة أو ارفض الطلب. كل ما توافق عليه يظهر للقراء.</p>
+    </div>
+
     <div class="tabs" id="tabs">
       <button data-filter="pending" aria-pressed="true">بانتظار الموافقة</button>
       <button data-filter="today" aria-pressed="false">اليوم</button>
