@@ -112,6 +112,21 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
   html[data-maqraa][data-portal-theme="dark"] #gcContinueBtn:disabled{background:#153125;color:#bed2c3;border-color:#375747}
   @media(min-width:1024px){html[data-maqraa] #gcContinue{width:100%;max-width:560px;box-sizing:border-box;align-self:center;justify-content:center;gap:16px}html[data-maqraa] #gcContinue>div{flex:0 1 auto}}
   @media(max-width:480px){html[data-maqraa] #gcContinueBtn{width:100%;padding:10px 12px}}
+  /* MQ-MOBILE-UX5: only narrow screens; keep the reviewed desktop card intact. */
+  @media(max-width:480px){
+    html[data-maqraa] .gc-top,html[data-maqraa] .gc-top-actions{flex-wrap:wrap}
+    html[data-maqraa] .gc-top-actions{max-width:100%}
+    html[data-maqraa] .gc-top-actions button,
+    html[data-maqraa] .gc-sheet-head button,
+    html[data-maqraa] .gc-opt-row .gc-pill,
+    html[data-maqraa] .gc-opt-row .gc-pills button,
+    html[data-maqraa] .gc-opt-row .gc-switch{min-height:44px;min-width:44px}
+    html[data-maqraa] .gc-pills{flex-wrap:wrap}
+    html[data-maqraa] .gc-pills button{flex:1 1 64px;white-space:normal}
+    html[data-maqraa] .gc-switch span{top:50%;transform:translateY(-50%)}
+    html[data-maqraa] .gc-sheet-card{max-height:88vh;max-height:88dvh}
+    html[data-maqraa] .gc-sheet-body{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  }
   @media(prefers-reduced-motion:reduce){html[data-maqraa] #gcContinueBtn{transition:none;animation:none}}
 </style>
 <body class="imam-portal-refresh">
@@ -341,7 +356,7 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
     <div class="gc-sheet-body">
       <div class="gc-wird-field"><label for="gcSearchInput">الكلمة</label><input id="gcSearchInput" type="search" placeholder="مثال: الرحمن" autocomplete="off"></div>
       <div class="gc-wird-btns"><button type="button" id="gcSearchGo">ابحث</button></div>
-      <p id="gcSearchStatus" hidden></p>
+      <p id="gcSearchStatus" role="status" aria-live="polite" hidden></p>
       <div id="gcSearchList"></div>
     </div>
   </div>
@@ -517,8 +532,8 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
 <script src="js/features/memorised-log.js?v=hifz2"></script>
 <script src="js/features/maqraa-hifz.js?v=hifz2"></script>
 <script src="js/features/maqraa-wird.js?v=wird4"></script>
-<script src="js/features/maqraa-search.js?v=search2"></script>
-<script src="js/features/maqraa-tafsir.js?v=tafsir1"></script>
+<script src="js/features/maqraa-search.js?v=search-ux4"></script>
+<script src="js/features/maqraa-tafsir.js?v=tafsir-ux4"></script>
 <script src="js/features/maqraa-memorised-screen.js?v=mem1"></script>
 <script src="js/features/maqraa-audio-quality.js?v=aq1"></script>
 <script src="js/features/maqraa-kids-mode.js?v=kids3"></script>
