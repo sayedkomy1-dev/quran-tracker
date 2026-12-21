@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    // An engine too old for the reader (a phone whose WebView or browser was never updated) would show a blank
+    // or broken mushaf: it is sent to a page that says why (public/webview.html). Only what the reader cannot do
+    // without is asked for: Array findLast (Chromium 97, and with it the ES2022 the build is written in) and the
+    // CSS translate property (Chromium 104), which places texts in their shapes (src/reader/shapes.js).
+    if (!(Array.prototype.findLast && Array.prototype.at && window.CSS && CSS.supports && CSS.supports('translate', '1px'))) {
+      location.replace('webview.html');
+    }
+  </script>
+  <script>
+    // The colour theme, before the first paint: the same choice as src/main.js and src/store.js (?palette=, else
+    // the saved setting, else the first prototype's key; anything else is 'book'), so that a reader of the night
+    // colours sees no light frames while the reader loads. src/theme.js sets it again, with the ornament images.
+    (function () {
+      var root = document.documentElement, p;
+      try {
+        var m = location.search.match(/[?&]palette(?:=([^&#]*))?(?=[&#]|$)/);
+        if (m) p = decodeURIComponent(m[1] || '');
+        else {
+          var s = JSON.parse(localStorage.getItem('mushaf-settings-v1') || 'null');
+          p = s ? s.palette : localStorage.getItem('mushaf-palette');
+        }
+      } catch (e) { /* storage blocked, or a malformed address: the book colours, as src/store.js */ }
+      if (!/^(book|comfort|night|shamil)$/.test(p)) p = 'book';
+      root.setAttribute('data-palette', p);
+      root.style.colorScheme = p === 'night' ? 'dark' : 'light';
+    })();
+  </script>
+  <script>
+    // The language, before the first paint: ?lang=, else the reader's choice (shared with the front
+    // page), else Arabic — the same choice as src/i18n.js. The Arabic is written in the page; in English
+    // its texts stay hidden until src/main.js has put the English in (the spinner says enough meanwhile,
+    // also on a slow first visit). If the script has still not run after 10 s, they are shown as what they
+    // are, Arabic, right to left; a script that comes later still puts the English in (translate() sets
+    // lang and dir). The pages and the bar that turns them keep their own dir="rtl".
+    (function () {
+      var root = document.documentElement, lang = (location.search.match(/[?&]lang=(ar|en)(&|$)/) || [])[1];
+      if (!lang) { try { lang = localStorage.getItem('mushaf-lang'); } catch (e) { /* storage blocked */ } }
+      if (lang !== 'en') return;
+      root.lang = 'en';
+      root.dir = 'ltr';
+      root.classList.add('i18n-pending');
+      setTimeout(function () {
+        if (!root.classList.contains('i18n-pending')) return;
+        root.classList.remove('i18n-pending');
+        root.lang = 'ar';
+        root.dir = 'rtl';
+      }, 10000);
+    })();
+  </script>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <!-- The Arabic texts are written here, so that Arabic readers see no flash; src/i18n.js puts the
+       reader's language in every element marked data-i18n (text) or data-i18n-<attribute>. -->
+  <title data-i18n="meta.title">مصحف الإمام</title>
+  <meta name="description" data-i18n-content="meta.description" content="مصحف المدينة النبوية بأحكام التجويد مكتوبة فوق الحروف الملونة — رواية حفص عن عاصم، يعمل دون إنترنت.">
+  <meta property="og:title" data-i18n-content="meta.ogTitle" content="مصحف الإمام">
+  <meta property="og:description" data-i18n-content="meta.ogDescription" content="مصحف المدينة بأحكام التجويد مكتوبة فوق الحروف — رواية حفص عن عاصم">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" data-i18n-content="meta.ogLocale" content="ar_AR">
+  <!-- (a link to the reader shared in a chat shows the icon; one address for the page, without www) -->
+  <meta property="og:url" content="https://mushafshamil.com/read.html">
+  <meta property="og:image" content="https://mushafshamil.com/icons/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <!-- (a screen of the mushaf, not a page to find in a search: those are made by tools/seo/build-seo.mjs) -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="meta.appleTitle" content="مصحف الإمام">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script type="module" crossorigin src="./assets/read-C4MlMQuB.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-uBIymjUX.js">
+  <link rel="modulepreload" crossorigin href="./assets/i18n-B3Oyr1-X.js">
+  <link rel="modulepreload" crossorigin href="./assets/riwayah-NjBY7cTc.js">
+  <link rel="modulepreload" crossorigin href="./assets/config-CXB9FJ84.js">
+  <link rel="modulepreload" crossorigin href="./assets/offline-BDfRceFE.js">
+  <link rel="modulepreload" crossorigin href="./assets/rule-colours-Bgg0k9uO.js">
+  <link rel="modulepreload" crossorigin href="./assets/data-CAN0o-Wi.js">
+  <link rel="modulepreload" crossorigin href="./assets/frieze-D9Au6Lfk.js">
+  <link rel="modulepreload" crossorigin href="./assets/theme-DYI1jcm-.js">
+  <link rel="modulepreload" crossorigin href="./assets/store-Cz82fMf5.js">
+  <link rel="modulepreload" crossorigin href="./assets/dom-B0nSu8oS.js">
+  <link rel="modulepreload" crossorigin href="./assets/rules-RgdgIYH3.js">
+  <link rel="modulepreload" crossorigin href="./assets/reader-B6irYptW.js">
+  <link rel="modulepreload" crossorigin href="./assets/toast-DXPXNCgd.js">
+  <link rel="stylesheet" crossorigin href="./assets/offline-C6iRuv3G.css">
+  <link rel="stylesheet" crossorigin href="./assets/reader-CSQKCTBD.css">
+  <link rel="stylesheet" crossorigin href="./assets/turn-B4Cey3ng.css">
+<link rel="manifest" href="./manifest.webmanifest"></head>
+<body>
+  <!-- the page's heading, for screen readers (the bar shows the surah; the key's groups are h3) -->
+  <h1 class="sr-only" data-i18n="meta.title">مصحف الإمام</h1>
+  <header class="appbar">
+    <button type="button" class="icon-btn" id="btn-index" data-icon="index" data-i18n-aria-label="appbar.index.aria" aria-label="الفهرس"></button>
+    <button type="button" class="title" id="btn-title">
+      <b id="title-surah" data-i18n="appbar.title.initial">مصحف الإمام</b><small id="title-meta">&nbsp;</small>
+    </button>
+    <!-- the view: the mushaf page, or the large-text reading mode (src/main.js syncView: pressed in the reading mode,
+         its label says where a press goes; on a phone's narrow bar its icon alone) -->
+    <button type="button" class="view-btn" id="btn-view" aria-pressed="false" data-i18n-aria-label="appbar.view.aria" aria-label="القراءة بخط كبير"><span class="view-btn-icon" aria-hidden="true"></span><span class="view-btn-text" aria-hidden="true" data-i18n="appbar.view.reading">القراءة بخط كبير</span></button>
+    <button type="button" class="icon-btn" id="btn-bookmark" data-icon="bookmark" data-i18n-aria-label="appbar.bookmark.aria" aria-label="علامة على هذه الصفحة" aria-pressed="false"></button>
+    <!-- full screen (src/ui/fullscreen.js): hidden where the browser has none (Safari on the iPhone) -->
+    <button type="button" class="icon-btn" id="btn-fullscreen" data-icon="fullscreen" data-i18n-aria-label="appbar.fullscreen.aria" aria-label="ملء الشاشة" aria-pressed="false" aria-keyshortcuts="F" hidden></button>
+    <button type="button" class="icon-btn" id="btn-settings" data-icon="settings" data-i18n-aria-label="appbar.settings.aria" aria-label="الإعدادات"></button>
+  </header>
+
+  <!-- The mushaf is right to left in every language: its pages, and the bar that turns them. The stage
+       has the focus from the start, and takes it from the bars when they go (src/ui/bars.js), so that the
+       arrow keys turn the pages from there and Tab goes on into the bars; it is a Tab stop itself only
+       while its page scrolls (tabindex 0 then, else -1: src/reader/reader.js applyClear). -->
+  <main id="stage" dir="rtl" tabindex="-1" data-i18n-aria-label="stage.aria" aria-label="صفحات المصحف"></main>
+  <div id="offscreen" dir="rtl" aria-hidden="true"></div>
+
+  <footer class="bottombar" dir="rtl">
+    <button type="button" class="icon-btn" id="btn-prev" data-icon="prev" data-i18n-aria-label="bottombar.prev.aria" aria-label="الصفحة السابقة" aria-keyshortcuts="ArrowRight PageUp"></button>
+    <div class="pager">
+      <input type="range" id="slider" min="-6" max="604" step="1" value="1" data-i18n-aria-label="bottombar.slider.aria" aria-label="الانتقال إلى صفحة">
+      <button type="button" class="page-chip" id="page-chip" data-i18n="bottombar.chip.initial" data-i18n-aria-label="bottombar.chip.aria" aria-label="كتابة رقم الصفحة">١</button>
+    </div>
+    <button type="button" class="icon-btn" id="btn-next" data-icon="next" data-i18n-aria-label="bottombar.next.aria" aria-label="الصفحة التالية" aria-keyshortcuts="ArrowLeft PageDown"></button>
+  </footer>
+
+  <div class="sr-only" id="announce" aria-live="polite"></div>
+  <div class="loading" id="loading"><div><div class="spinner"></div><span data-i18n="loading.text">جارٍ تحميل المصحف…</span></div></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="panel drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="panel-head">
+      <h2 id="drawer-title" data-i18n="drawer.title">الفهرس</h2>
+      <!-- the way back to the front page of the site (hidden in the installed app, which has none) -->
+      <a class="home-link" href="./"><span data-icon="home"></span><span data-i18n="drawer.home">الصفحة الرئيسية</span></a>
+      <button type="button" class="icon-btn" data-close data-icon="close" data-i18n-aria-label="common.close" aria-label="إغلاق"></button>
+    </div>
+    <div class="search">
+      <span data-icon="search"></span>
+      <input type="search" data-i18n-placeholder="drawer.search.placeholder" placeholder="اسم السورة، أو رقم الصفحة، أو ٢:٢٥٥" data-i18n-aria-label="drawer.search.aria" aria-label="بحث في الفهرس" enterkeyhint="go">
+    </div>
+    <div class="goto-hint" hidden></div>
+    <nav class="front-links" data-i18n-aria-label="drawer.front.aria" aria-label="صفحات المقدمة">
+      <button type="button" data-page="-6" data-i18n="drawer.front.cover">الغلاف</button>
+      <button type="button" data-page="-3" data-i18n="drawer.front.title">صفحة العنوان</button>
+      <button type="button" data-page="-1" data-i18n="drawer.front.key">مفتاح التجويد</button>
+    </nav>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="surahs" aria-selected="true" data-i18n="drawer.tab.surahs">السور</button>
+      <button type="button" role="tab" data-tab="juz" aria-selected="false" data-i18n="drawer.tab.juz">الأجزاء</button>
+      <button type="button" role="tab" data-tab="marks" aria-selected="false" data-i18n="drawer.tab.marks">العلامات</button>
+    </div>
+    <div class="panel-body">
+      <ul class="list" id="list-surahs"></ul>
+      <ul class="list" id="list-juz" hidden></ul>
+      <ul class="list" id="list-marks" hidden></ul>
+    </div>
+  </aside>
+
+  <section class="panel sheet" id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="grip"></div>
+    <div class="panel-head">
+      <h2 id="settings-title" data-i18n="settings.title">الإعدادات</h2>
+      <button type="button" class="icon-btn" data-close data-icon="close" data-i18n-aria-label="common.close" aria-label="إغلاق"></button>
+    </div>
+    <div class="panel-body">
+      <div class="section">
+        <!-- first, and each language named in itself, so that a reader of either can find it; always right
+             to left (العربية on the right, English on the left), so the two never swap sides under the
+             finger when the language changes, and a second tap or a double-click keeps the choice -->
+        <h3 data-i18n="settings.language.heading">اللغة</h3>
+        <div class="langs" role="radiogroup" dir="rtl" data-i18n-aria-label="settings.language.heading" aria-label="اللغة">
+          <button type="button" role="radio" data-lang="ar" lang="ar" dir="rtl" aria-checked="true">العربية</button>
+          <button type="button" role="radio" data-lang="en" lang="en" dir="ltr" aria-checked="false">English</button>
+        </div>
+      </div>
+      <div class="section">
+        <h3 data-i18n="settings.theme.heading">الألوان</h3>
+        <div class="swatches" role="radiogroup" data-i18n-aria-label="settings.theme.aria" aria-label="الألوان"></div>
+      </div>
+      <div class="section">
+        <h3 data-i18n="settings.tajweed.heading">أحكام التجويد</h3>
+        <div class="row">
+          <label for="set-colours"><span data-i18n="settings.tajweedColours.label">تلوين حروف التجويد</span><small data-i18n="settings.tajweedColours.hint">الحرف الذي فيه حكم يُلوَّن بالأزرق</small></label>
+          <input type="checkbox" class="switch" id="set-colours">
+        </div>
+        <div class="row">
+          <label for="set-rule-colours"><span data-i18n="settings.ruleColours.label">لكل حكم لونه</span><small data-i18n="settings.ruleColours.hint">بدل اللون الواحد: ألوان مصاحف التجويد الملوّنة، ومفتاحها هنا</small></label>
+          <input type="checkbox" class="switch" id="set-rule-colours">
+        </div>
+        <div class="rule-key-box" hidden></div>
+        <div class="row">
+          <label for="set-labels"><span data-i18n="settings.labels.label">أسماء الأحكام فوق الحروف</span><small data-i18n="settings.labels.hint">مثل: إخفاء(٢)، مدّ(٤-٥)</small></label>
+          <input type="checkbox" class="switch" id="set-labels">
+        </div>
+      </div>
+      <div class="section">
+        <h3 data-i18n="settings.display.heading">العرض</h3>
+        <div class="row mushaf-only">
+          <span><span data-i18n="settings.pageSize">حجم الصفحة</span><small class="mushaf-only-note" data-i18n="settings.mushafOnly">في صفحة المصحف فقط</small></span>
+          <div class="stepper">
+            <button type="button" class="icon-btn" id="zoom-out" data-icon="minus" data-i18n-aria-label="settings.zoomOut.aria" aria-label="تصغير"></button>
+            <output id="zoom-value">١٠٠٪</output>
+            <button type="button" class="icon-btn" id="zoom-in" data-icon="plus" data-i18n-aria-label="settings.zoomIn.aria" aria-label="تكبير"></button>
+          </div>
+        </div>
+        <div class="row mushaf-only">
+          <label for="set-spread"><span data-i18n="settings.spread.label">صفحتان متقابلتان</span><small data-i18n="settings.spread.hint">على الشاشات العريضة، كالمصحف المفتوح</small><small class="mushaf-only-note" data-i18n="settings.mushafOnly">في صفحة المصحف فقط</small></label>
+          <input type="checkbox" class="switch" id="set-spread">
+        </div>
+        <div class="row mushaf-only">
+          <label for="set-bigtext"><span data-i18n="settings.bigText.label">خط أكبر للآيات</span><small data-i18n="settings.bigText.hint">لا يقلّ خطّ الآيات في صفحة المصحف عن ٢٦ بكسل بدل ٢٢ حيث يتّسع له عرض الشاشة، وتُقرأ الصفحة بالتمرير إن لم تتّسع لها كاملة. وعلى الهاتف يكبر الخط في «القراءة بخط كبير»</small><small class="mushaf-only-note" data-i18n="settings.mushafOnly">في صفحة المصحف فقط</small></label>
+          <input type="checkbox" class="switch" id="set-bigtext">
+        </div>
+        <!-- the reading mode's text size (reader/reflow.js READ_SIZES; src/ui/settings.js fills the choices) -->
+        <div class="row read-size-row">
+          <span id="read-size-label"><span data-i18n="settings.readSize.label">حجم خط القراءة</span><small data-i18n="settings.readSize.hint">في وضع القراءة بخط كبير</small></span>
+          <div class="read-sizes" role="radiogroup" aria-labelledby="read-size-label"></div>
+        </div>
+        <div class="row">
+          <label for="set-wake"><span data-i18n="settings.wake.label">إبقاء الشاشة مضاءة</span><small data-i18n="settings.wake.hint">أثناء القراءة</small></label>
+          <input type="checkbox" class="switch" id="set-wake">
+        </div>
+      </div>
+      <div class="section">
+        <h3 data-i18n="settings.offline.heading">القراءة دون إنترنت</h3>
+        <div class="offline-status"></div>
+        <div class="progress" hidden><i></i></div>
+        <p id="ios-hint" class="row" hidden><small data-i18n="settings.iosHint">لتثبيته على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</small></p>
+        <button type="button" class="btn secondary" id="install-btn" hidden style="margin-top:10px"><span data-icon="install" style="width:20px;height:20px;display:inline-flex"></span><span data-i18n="settings.install">تثبيت التطبيق على هذا الجهاز</span></button>
+      </div>
+      <div class="section">
+        <button type="button" class="link-row" data-open="guide"><span data-icon="guide" style="display:contents"></span><span data-i18n="settings.link.guide">دليل أحكام التجويد</span><span class="chev" data-icon="chevron" style="display:contents"></span></button>
+        <button type="button" class="link-row" data-open="about"><span data-icon="info" style="display:contents"></span><span data-i18n="settings.link.about">عن هذا المصحف</span><span class="chev" data-icon="chevron" style="display:contents"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel full" id="guide" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="panel-head">
+      <h2 id="guide-title" data-i18n="guide.title">دليل أحكام التجويد</h2>
+      <button type="button" class="icon-btn" data-close data-icon="close" data-i18n-aria-label="common.close" aria-label="إغلاق"></button>
+    </div>
+    <div class="panel-body"><div class="doc"></div></div>
+  </section>
+
+  <section class="panel full" id="about" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="panel-head">
+      <h2 id="about-title" data-i18n="about.title">عن هذا المصحف</h2>
+      <button type="button" class="icon-btn" data-close data-icon="close" data-i18n-aria-label="common.close" aria-label="إغلاق"></button>
+    </div>
+    <div class="panel-body"><div class="doc"></div></div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- once, on a laptop window too small for a good page: full screen, or the app (src/main.js); beside
+       the book, or under the top bar with the bars -->
+  <div class="hint" id="hint" role="status" aria-live="polite">
+    <p id="hint-text"></p>
+    <div class="hint-actions">
+      <button type="button" class="btn" id="hint-fullscreen" data-i18n="hint.action.fullscreen">ملء الشاشة</button>
+      <button type="button" class="btn secondary" id="hint-install" data-i18n="hint.action.install">تثبيت التطبيق</button>
+    </div>
+    <button type="button" class="icon-btn" id="hint-close" data-icon="close" data-i18n-aria-label="common.close" aria-label="إغلاق"></button>
+  </div>
+  <script id="audit" type="application/json"></script>
+</body>
+</html>

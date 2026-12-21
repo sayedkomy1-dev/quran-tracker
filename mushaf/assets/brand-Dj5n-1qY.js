@@ -1,0 +1,1 @@
+import{n as e}from"./brand-BdnGK3TZ.js";export{e as brandAyahEl};

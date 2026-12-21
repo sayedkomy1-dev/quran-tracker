@@ -1,0 +1,1 @@
+var e=()=>window.Capacitor?.isPluginAvailable?.(`Invite`)?window.Capacitor.Plugins?.Invite??null:null,t=/^[A-Za-z0-9-]{4,12}$/;async function n(){let n=e();if(!n)return null;try{let e=(await n.take())?.code;return typeof e==`string`&&t.test(e)?e:null}catch{return null}}export{n as takeInvite};

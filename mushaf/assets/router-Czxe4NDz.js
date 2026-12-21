@@ -1,0 +1,1 @@
+import{t as e}from"./router-CtCGub0R.js";export{e as back};
