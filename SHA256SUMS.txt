@@ -501,7 +501,7 @@ d35a4adaf181596cd1af03e571bc129778d5270bd5b06e5ea9bd514b3a145f5a  ./fonts/arabic
 a76e2923dddd517444d7ba698934bf501edc84fbe4b2803cbe596773d2dbb2b0  ./guardian-finance.css
 df4cc48232dffb451af3f3940cde8bed183d2401bb9d0b5b2c55c5fb4035c4aa  ./guardian-home-recitation-rc16.css
 5e1f94c0b8c00298b6e8b6b5f32101af1284c55bac766831ba573af3c27144af  ./guardian-login.css
-b98d9e5aca8fdca45976a8dbc4483022eb286886cfc8dded563d8ebcbc14897e  ./guardian-login.html
+0d71d570035461df296aa6d7aa28f0d53cd2d6d1cdfa3c14d00151cf37392d3c  ./guardian-login.html
 e74b1039db65e801aa2aeac3b307e57229de4ac96e0c0b53ee59efcc03f795a7  ./guardian-login.js
 ac7032bbf76eed3ba33c7b205a149671b21fad17ff0e812db40d44be35893599  ./guardian-manifest.json
 132d8628d772b8c2826f45b7721edd32458c700bce8794b26297580de822ba83  ./guardian-messages.css
@@ -661,7 +661,7 @@ d03d20b2e161527e98cc63433fceead6b4f748e3c4952c2af9bcfcf555fbf7c3  ./maqraa-andro
 9d68306843bdca55e882a6da567003ab2260d44d4de61c171a45d61f7f4b8b35  ./maqraa-android/www/offline.html
 9c28fa64ddf82c4502d657c24169b155808f1d4d0757232c3f15d148a26d9355  ./maqraa-quran-reader.css
 32bb3ca36aa7f104747acaa6ac8adaec60a56f56526a10b44ce7b12a3a3c51e3  ./maqraa-quran-reader.js
-ce607facc78dbea02e8d8ce9710978c3b78ff92f5b34028afb92d43258fa23ea  ./maqraa.html
+fd68889a08bbb63c1c088b724e105ebe0db9205f1cc9b73b98c5dfc18d7d0522  ./maqraa.html
 c42287c90742813c63bcb99043537358f028c2c3313f57eb1f836d9e92b5979d  ./maqraa.webmanifest
 9bea938bb2fa12ba49c5e1a7af5c7e3cacfeac4b192acfd8ff92de830ca76526  ./mushaf.html
 d0311c43f7edbc6467cfcc246f2e38f0bf6e6dbf4712ac78eabdd46e5d941a1d  ./package.json
@@ -902,6 +902,7 @@ a82d3906e1de69c4e6398df520c07ad0bd57db7f125f8df770b6fafe1f0e10e1  ./tests/placem
 5a3fd187d1c305ad6aeb35a835c4b460425e798d94258ab566e2d48610e4e8f6  ./tests/platform-visual-refresh-check.js
 89b4f36b37af2163b7bdc6968105cbaa2cf46776941ab5769df11d9833258b63  ./tests/platform-workflow-beta9-check.js
 d54f122a0ab07b747a0fcd2c5e1d0d6312fcbcc05b54cc9ac7bf679d43ebe39c  ./tests/portal-clarity-2026-12-check.js
+6b3393a6b326e2308634174b8d1fb53b90d015c17503d2ac80cea422a4c723b3  ./tests/portal-mobile-ux-check.js
 acfbd58ce66b95494636c2ee564a45cce1ba7b23a8c7696fae68a8c3486cd109  ./tests/preset-token-guard-check.js
 1ed7d32dd0d380bbcaafd7fa1fc6dd950683ad69bd21d6fbb37b5fba82d0d201  ./tests/preview-ui-review-guard.js
 3b85f2470a612e8b2544a01f8c014fefce72ab1881f67f7cfc6bbcebe7b66956  ./tests/progress-bridge-1111-check.js

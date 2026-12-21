@@ -26,6 +26,14 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
   .gp-login-card input[aria-invalid="true"]{border-color:var(--red,#9a3b39)}
   .gp-login-foot button:disabled{opacity:.65;cursor:wait}
   .gp-login-card .guardian-login-state.loading,.gp-login-card .guardian-forgot-state.loading{background:var(--greenp);color:var(--green)}
+  /* GP-MOBILE-UX5: let controls wrap instead of overflowing narrow phones. */
+  @media(max-width:480px){
+    .gp-entry-tools,.gp-login-foot{flex-wrap:wrap}
+    .gp-entry-tools button{flex:0 1 auto;max-width:100%;white-space:normal}
+    .gp-login-foot button,.gp-login-foot a{white-space:normal}
+    .pin-wrap{align-items:flex-start}
+    .pin-wrap .pin-eye{margin-top:0;min-height:48px;flex:none}
+  }
   .guardian-forgot-state a{color:#145A3A;font-weight:700;text-decoration:underline;display:inline-block;padding:2px 0}
 </style>
 <link rel="stylesheet" href="css/platform/public-experience.css?v=11.12.1-beta.27">
