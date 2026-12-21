@@ -506,7 +506,7 @@ e74b1039db65e801aa2aeac3b307e57229de4ac96e0c0b53ee59efcc03f795a7  ./guardian-log
 ac7032bbf76eed3ba33c7b205a149671b21fad17ff0e812db40d44be35893599  ./guardian-manifest.json
 132d8628d772b8c2826f45b7721edd32458c700bce8794b26297580de822ba83  ./guardian-messages.css
 9b4f022cd16637aa3cc6fb950bd83a835208efec8b1258ecb1782c8b72a245cb  ./guardian-portal.css
-652b37157acfc9e18f535c0161ad7f2ad71b26ab749c3fc73a10a828133982e3  ./guardian-portal.html
+fab15456121c9b33e8791c482700d1526624a84879b4e8c0a5f38ae6fb60b55e  ./guardian-portal.html
 deef07ed7a27a618fbff248adfb2ca3b0e75690b030202ee79fb6ee4cd5d358d  ./guardian-tahfeez.css
 708d0eb92520a960adc3164536e4d0e61a21f07345d565a86e6e063d46322e70  ./guest-practice.css
 54e5c6bf3bc708c28d4a4ba6d216038e15025fec8d9d3bd123d909c303704b37  ./guest-practice.html
@@ -556,7 +556,7 @@ a9a1d3569a3232abc4cfb6ac31a715df9ac1e8558f811cd85833ead7d12f92d5  ./js/features/
 31abe5da6ef26eee76ba957e42c4c892f82204026c89717b23f42f4c5cb8fbd6  ./js/features/guardian-messages.js
 e5e7fe9ad9861ebb41e8ad49fbed320498b8b124a5961036db4a66c98cfc5d7d  ./js/features/guardian-portal-experience.js
 ddf56adf18ceb605a063da4d13acbb09f5709bcb150e0fb0295610635636d8ff  ./js/features/guardian-portal-share.js
-04d0ba30feb9bccbbb393c058ba7649d11e6913dec2c7ad2d16b2c359f77ac43  ./js/features/guardian-portal-view.js
+cbbe5e93b29a88d53e933f28d14540162c070a6e538de87887cecdc730c944f1  ./js/features/guardian-portal-view.js
 4631cbb1ca1a4040397d14b42cfdeac653508e58e67b44e5b3e2ebe50a51f757  ./js/features/guardian-ratings.js
 79f86dd45e0fe949c5e47ff8a879aaec87ee7174e89d5597c00024748fe6c105  ./js/features/guardian-tahfeez.js
 6d8db9d24a8f01209bdecb518b1ed0988e1cc02e90aa113eb7453a4c5c5a0f9a  ./js/features/guest-chooser.js
@@ -838,7 +838,7 @@ feab9761a091660d12d83dd4e00b8bc8faa00f8f07a00edf6e75b039cc6faa89  ./tests/guardi
 4c3e6771dd9e86ab7cb5e1cc228ab917e84f156ff50b32b73035e55ea93dba77  ./tests/guardian-report-polish-check.js
 76c5ddd0b95640fb063b9cc1644755508c24bb9d781af5815299e0000cbaeae5  ./tests/guardian-reset-flow-check.js
 3ba8fb32e64e6f7270d256a0d64b8b1c150eb86aeca04c878ee125ab5015859b  ./tests/guardian-score-check.js
-9432ea125009bf4ff8b5bb58faa51ba820ac1f06672a0f72d5fa67a73a89e62c  ./tests/guardian-student-switcher-check.js
+c555d9485fcf806a65baeb3460ac6123d7cc38cda57e07be5a962375edc3deac  ./tests/guardian-student-switcher-check.js
 c086b052646cf07971a7ec4109a59d5fe382ff198af3738ee6572b37a33c0702  ./tests/guardian-tahfeez-check.js
 abb1ae251502b75bd912e3cca58bbf2224e5c7fd4899f0bd98190486e8fc165b  ./tests/guardian-tahfeez-layout-check.js
 506d084cd43cd416a5260bcb67183f7b0c68f3b15902c544f9b1331d22b1a21e  ./tests/guardian-tahfeez-stage2-check.js
