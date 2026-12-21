@@ -1,58 +1,5 @@
 <!doctype html>
-<!-- The privacy policy of the website and the Android app, for the Google Play listing (its "Privacy policy" URL)
-     and for anyone who asks. Copied as it is into dist/. Keep it true to what the code does: if the app ever
-     sends anything anywhere, this page and the Play Console's Data safety form change with it.
-     (2026-09-25: listening streams the recitations from the servers named below — the Android app has the INTERNET
-     permission again for it; everything else still works offline. The recording of one's own recitation is not in
-     the app yet: when it comes, its recordings stay on the device, as said below. 2026-11-24: «سمِّع بصوتك» (app/recite.js,
-     Tilawa): the microphone, heard on the device only and never kept or sent; Android RECORD_AUDIO; its files from our
-     site, once. Data safety: audio processed on the device only, so not "collected". The server names in the Arabic
-     are wrapped in Unicode isolates, U+2068 … U+2069, so that they keep their order inside the Arabic sentence, also
-     where the app copies the text of this page: views/more.js.)
-     The two "Contact" paragraphs name the project's own address, contact@mushafshamil.com (a mailbox on the site's
-     domain, made by the owner in hPanel — never the owner's personal address).
-     2026-11-27 (3.20.0, the owner: «تسجيل الصوت والاستماع له»): «سجّل تلاوتي لأسمعها» (app/recite-audio.js) — off until she
-     turns it on; then her recitation is kept on the device only (IndexedDB), never sent, not in the backup, deleted from
-     «تسجيلاتي»; the section «التسميع بالصوت» says so. Data safety unchanged: nothing leaves the device.
-     2026-11-27 (3.20.0, stage (b) of the engine, the owner: «أدخلها في التطبيق»): «ملاحظات التجويد بعد كل آية (تجريبية)»,
-     off until turned on in More — a second model (HisnLabs Tajweed v2) and a table fetched once from our site, run on
-     the device; an ayah's sound in memory only; the notes' text kept with the log. Its paragraph follows the voice's.
-     2026-12-17 («طلب الدعاء», tools/dua/, web/src/app/dua.js; not released yet): readers ask each other for dua. Opening
-     the app sends the interface's language and a small random number 0–9999 (not the device's own); a random device number goes only once
-     she presses «دعوتُ له», reports or asks (the server keeps its fingerprint). A request: its words, brother/sister, an
-     optional first name — read by the owner before it shows, shown one day, deleted by her at once or by itself 30 days
-     after its day. Attempts counted per connection address by a fingerprint kept two days. Play data safety must say so
-     at the release (user-generated content: other user-generated content, optional, collected, not shared).
-     2026-12-18 (the owner: «أضف زر تعديل لصفحة مراجعة الطلبات وامكانية التعديل بأستخدامك أو شات جي بي تي»): the owner may
-     correct a request's wording before it shows (tools/admin/duas.php), by hand or with an automated wording service
-     (Anthropic's Claude) that is sent the request's words ONLY — no name, no number of the device;
-     the app says so under «طلبك» (dua.js, `edited`). A service provider working for us on a text its writer sent to be
-     shown: not "sharing" in the Data safety form's sense.
-     2026-12-05 (3.27.0, «ابدأ بدمج Quran Lab مثلهم»): those notes are Quran Lab's TajweedFormer (Android 8+, the website;
-     HisnLabs stays on Android 7): its model from Quran Lab's servers, on the device; its SDK asks each reader itself
-     whether to share recordings (nothing before a yes; stop and delete in More), and always sends anonymous counts and
-     failure reports (its README). Nothing said of our own about what Quran Lab does with a recording: their privacy page.
-     Play data safety must say so at the release (audio, optional, shared with the user's consent).
-     2026-11-02: the website (not the Android app) counts its visits with Google Analytics 4 (tools/analytics.mjs: Google
-     signals and ad personalisation off, enhanced measurement on); the app reads the full tafsir books from the site.
-     2026-11-07 (3.7.0): the Android app downloads recitations for listening offline (app/offline.js): kept on the phone only,
-     out of backups, deleted from More; the listening section says so.
-     2026-11-05 (3.6.0, the owner: «use firebase and remove the promise»): the Android app sends usage statistics to
-     Firebase Analytics (UsagePlugin.java, web/src/app/usage.js): four events, on by default, off in the EEA/UK/CH until
-     chosen, the switch in More.
-     2026-11-29 (3.24.0): «المزامنة بين أجهزتك» (web/src/app/sync.js, tools/sync/): optional; a copy sealed on the device
-     with a key made from her sync code, kept on our server under an id made from the same code — neither the code nor the
-     key reaches the server; no name, address or device kept; deleted by her at once, or by itself after 400 days unasked
-     for. And the translations of the meanings (QuranEnc.com's, on our site) and the reciters' word times are read from
-     our site and kept on the device.
-     2026-11-25 (3.18.0, the groups' ranking: tools/challenge/actions.php chGroupBoard): a group's name, its members' count
-     and their pages of the week show to everyone in the challenges when its maker chooses so — never the members' names.
-     2026-11-21 (3.14.0, the challenges: tools/challenge/, views/challenge.js): an optional account by nickname — what is kept,
-     who sees it, deletion in the app and by e-mail (/challenge/delete/); "no accounts" became "no account unless you choose".
-     2026-11-20 (3.12.0, the owner's wall screen «معنا الآن», tools/live/): the app (only while its statistics switch is on)
-     and the website's app pages tell mushafshamil.com/live/ping.php every 30 s that they are open (web/src/app/live.js): a
-     random id that changes daily, app/web, read/listen; the server looks up a rough city with DB-IP on the server itself,
-     keeps no address, and deletes it all within three days (tools/live/common.php). -->
+
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
@@ -81,103 +28,17 @@
   <main>
     <section lang="ar" dir="rtl">
       <h1>سياسة الخصوصية</h1>
-      <p class="date">مصحف الإمام — الموقع وتطبيق أندرويد (com.mushafshamil.app). آخر تحديث: ١٨ ديسمبر ٢٠٢٦.</p>
-      <h2>لا إعلانات، ولا حساب إلا إن اخترته</h2>
-      <p>لا إعلانات في التطبيق ولا في الموقع، ولا يُطلب منك اسم ولا بريد ولا أي معلومة عنك. والحساب الوحيد هو حساب «التحديات»، وهو اختياري باسم مستعار تختاره بنفسك (أدناه).</p>
-      <h2>إحصاءات الاستعمال في تطبيق أندرويد</h2>
-      <p>منذ الإصدار 3.6.0 يرسل تطبيق أندرويد إحصاءات استعمال عامة إلى ⁨Google Analytics for Firebase⁩ من Google، لنحسّن التطبيق ونعرف أثر إعلاناته على Google Ads ونحسّنها. والأحداث التي يرسلها أربعة فقط: أول فتح للتطبيق، وفتح صفحة القراءة، وقراءة خمس صفحات مختلفة (بقاء كل صفحة على الشاشة ٢٠ ثانية)، وبدء الاستماع إلى تلاوة. ولا يرسل شيئًا مما تقرؤه أو تسمعه: لا الصفحات ولا الآيات ولا القرّاء ولا علاماتك ولا ما تحفظه.</p>
-      <p>ومنذ الإصدار 3.12.0 يقول التطبيق لموقعنا ⁨mushafshamil.com⁩، كل ٣٠ ثانية ما دام مفتوحًا أو تُسمع فيه تلاوة، إنه يُستعمل الآن، لنعرف كم قارئًا معنا في هذه اللحظة. ويرسل لذلك رقمًا عشوائيًا يتغيّر كل يوم، وهل هو التطبيق أم الموقع، وهل أنت تقرأ أم تستمع إلى تلاوة؛ ولا يرسل شيئًا مما تقرؤه أو تسمعه. ويستخرج خادمنا من عنوان الاتصال المدينة والدولة على وجه التقريب، بقاعدة ⁨DB-IP⁩ المحفوظة على خادمنا نفسه دون أي جهة أخرى، ولا يحفظ العنوان، ويمحو كل ذلك خلال ثلاثة أيام. ويتوقف هذا أيضًا بإيقاف «إحصاءات الاستعمال».</p>
-      <p>وترسل أداة Google مع هذه الأحداث ما تجمعه في كل تطبيق: معرّفًا للتطبيق على جهازك، ومعرّف الإعلانات في أندرويد، وطراز الجهاز ونظامه ولغته، وإصدار التطبيق، والدولة والمنطقة على وجه التقريب، وأوقات الاستعمال. وتعالجها Google وفق سياستها: <a href="https://policies.google.com/privacy" rel="noopener">⁨policies.google.com/privacy⁩</a>، وتُشارَك مع حسابنا في Google Ads لقياس الإعلانات وتحسينها. ونحن لا نرى منها إلا أعدادًا مجمّعة لا تدلّ على شخص بعينه.</p>
-      <p>ولإيقافها: «المزيد» ← «إحصاءات الاستعمال» ← «متوقفة»؛ فيتوقف الإرسال وتُمحى من جهازك البيانات التي تحفظها الأداة. وفي دول الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية وبريطانيا وسويسرا لا تعمل حتى تختار «تعمل» بنفسك. ويمكنك كذلك إعادة تعيين معرّف الإعلانات أو حذفه من إعدادات أندرويد (Google ← الإعلانات).</p>
-      <h2>التحديات</h2>
-      <p>«التحديات» ترتيب عام بين من لا يعرف بعضهم بعضًا، ومجموعات للأهل والأصدقاء فيها ختمة جماعية. وهي اختيارية، ولا يُرسل منها شيء حتى تنضم إليها. فإذا انضممت حفظ خادمنا ⁨mushafshamil.com⁩، دون أي جهة أخرى:</p>
-      <ul>
-        <li>اسمًا مستعارًا تختاره، ورقمًا عشوائيًا ومفتاحًا يحفظهما التطبيق على جهازك ليعرفك به الخادم. ولا يُحفظ المفتاح نفسه على الخادم، بل بصمته.</li>
-        <li>عدد الصفحات التي قرأتها في كل يوم من آخر أسبوعين (يُمحى ما قبلهما)، وأيامك المتتالية في الورد، وأطولها، وأيامك المتتالية في أذكار الصباح والمساء، وعدد ختماتك، كما يعدّها التطبيق.</li>
-        <li>المجموعات التي أنت فيها، والأجزاء التي أخذتها في ختماتها، وهل اختار منشئ المجموعة إظهارها في «ترتيب المجموعات».</li>
-      </ul>
-      <p>يظهر اسمك المستعار وأعدادك في الترتيب العام إن اخترت ذلك، ولأعضاء مجموعاتك فقط. وإن اختار منشئ مجموعةٍ إظهارها في «ترتيب المجموعات» ظهر لكل من في التحديات اسم المجموعة وعدد أعضائها ومجموع صفحاتهم في الأسبوع، دون أسماء الأعضاء. ولا نحفظ لذلك اسمك الحقيقي ولا بريدك ولا رقمك ولا عنوان اتصالك ولا مكانك. ويُخفى الاسم الذي يبلّغ عنه ثلاثة أشخاص حتى نراجعه.</p>
-      <p>ولك أن تحذف ذلك كله في الحال من التطبيق: «التحديات» ← زر الحساب ← «احذف حسابي في التحديات». أو اكتب إلينا باسمك المستعار فنحذفه خلال سبعة أيام: <a href="/challenge/delete/">⁨mushafshamil.com/challenge/delete⁩</a>.</p>
-      <h2>طلب الدعاء</h2>
-      <p>في «طلب الدعاء» يعرض عليك التطبيق كل يوم طلب دعاء واحدًا كتبه قارئ آخر، ولك أن تكتب طلبك إن شئت. ولمعرفة طلب اليوم يرسل التطبيق إلى خادمنا ⁨mushafshamil.com⁩، دون أي جهة أخرى، لغة الواجهة ورقمًا عشوائيًا صغيرًا (من ٠ إلى ٩٩٩٩) يختاره مرة واحدة ليوزّع الخادم طلبات اليوم على القرّاء، وليس رقمًا خاصًّا بجهازك، ولا يرسل غير ذلك حتى تضغط زرًا:</p>
-      <ul>
-        <li>إذا ضغطت «دعوتُ له» أو «إبلاغ» صنع التطبيق رقمًا عشوائيًا لجهازك وأرسله، ويحفظ الخادم بصمة هذا الرقم (لا الرقم نفسه) مع الطلب حتى لا يُعدّ الجهاز الواحد مرتين.</li>
-        <li>إذا كتبت طلبًا حفظ الخادم نصّه، و«أخ» أو «أخت»، والاسم الأول إن كتبته، ولغته، وبصمة رقم جهازك، وبصمة مفتاح يبقى على جهازك لتتابع به طلبك وتحذفه.</li>
-        <li>ولمنع الإساءة يعدّ الخادم محاولات كل عنوان اتصال في اليوم ببصمة للعنوان تُمحى بعد يومين، ولا يحفظ العنوان نفسه.</li>
-      </ul>
-      <p>نراجع كل طلب قبل ظهوره. وقد نصحّح صياغته قبل نشره دون تغيير معناه، ونستعين في ذلك أحيانًا بخدمة صياغة آلية (Claude من شركة Anthropic) يُرسل إليها نصّ الطلب وحده: بلا اسم ولا رقم ولا أي شيء عن جهازك؛ ويخبرك التطبيق في «طلبك» إن صُحّحت صياغته. ثم يظهر نصّه، والاسم الأول إن كُتب، لقرّاء التطبيق في يوم واحد، مع عدد من ضغطوا «دعوتُ له». فلا تكتب في طلبك اسمًا كاملًا ولا رقمًا ولا عنوانًا ولا ما يدل على شخص بعينه. والطلب الذي يبلّغ عنه ثلاثة قرّاء يُخفى حتى نراجعه، ولك أن تخفي عن نفسك طلبات شخص بعينه.</p>
-      <p>ولك أن تحذف طلبك في الحال من التطبيق: «اطلب الدعاء» ← «احذف طلبي». ويُحذف كل طلب وما حُفظ معه تلقائيًا بعد ثلاثين يومًا من يوم ظهوره، والطلب الذي لم يُنشر بعد ستين يومًا من كتابته. أو اكتب إلينا بنصّ طلبك فنحذفه خلال سبعة أيام: <bdi>contact@mushafshamil.com</bdi>.</p>
-      <h2>المزامنة بين أجهزتك</h2>
-      <p>«المزامنة بين أجهزتك» اختيارية، ولا يُرسل منها شيء حتى تشغّلها من «المزيد». فإذا شغّلتها صنع التطبيق رمزًا للمزامنة يبقى على جهازك، واشتقّ منه على جهازك مفتاحًا يشفِّر به نسخة مما عليه: حفظك ومراجعاته، وسجلّ التسميع دون تسجيلات صوتك، والأهداف، واختبار اليوم، وعلامات الصفحات والآيات، وورد اليوم والختمة والأذكار، وآخر آية قرأتها. ثم يحفظ خادمنا ⁨mushafshamil.com⁩ هذه النسخة المشفَّرة تحت رقم مشتقّ من الرمز نفسه. لا يصل الرمز ولا المفتاح إلى الخادم، فلا نستطيع قراءة النسخة؛ ولا يُحفظ معها اسم ولا بريد ولا عنوان اتصال ولا جهاز.</p>
-      <p>من معه الرمز يفتح النسخة، فاحفظه ولا تعطه أحدًا. ولك أن توقف المزامنة على جهاز («أوقف المزامنة على هذا الجهاز»)، أو أن تحذف النسخة من الخادم في الحال («احذف نسختي من الخادم»). والنسخة التي لا يطلبها أي جهاز مدة ٤٠٠ يوم تُحذف من تلقاء نفسها.</p>
-      <h2>ما يعمل دون إنترنت</h2>
-      <p>المصحف كله — صفحاته وخطوطه وزخارفه — والتفسير المختصر ومعاني الكلمات داخل التطبيق، وتعمل دون إنترنت، ولا يُرسل التطبيق عنها شيئًا إلى أي مكان. والموقع كذلك: بعد تحميل صفحاته تعمل هذه كلها دون اتصال.</p>
-      <h2>الاستماع إلى التلاوات</h2>
-      <p>عند الاستماع تُجلب التلاوات من الخوادم التي تنشرها، وهي ⁨everyayah.com⁩ و⁨mirrors.quranicaudio.com⁩ و⁨cdn.mp3quran.net⁩، ولا يُطلب منها شيء قبل أن تضغط زر الاستماع. ومنذ الإصدار 3.7.0 يمكنك في تطبيق أندرويد أن تحمّل سورة أو جزءًا أو المصحف كاملًا من الخوادم نفسها لتسمعه بلا إنترنت: تُحفظ الملفات في مساحة التطبيق على هاتفك وحده، ولا تُرفع إلى أي مكان، ولا تدخل في النسخ الاحتياطي، وتحذفها متى شئت من «المزيد» ← «التلاوات المحمّلة». ويرى الخادم عندئذ ما يراه في أي طلب عادي على الإنترنت: عنوان IP، ووقت الطلب، وملف التلاوة المطلوب، ونوع المتصفح أو التطبيق. ولا يُرسل التطبيق معه شيئًا آخر.</p>
-      <p>ويقرأ التطبيق من موقعنا ⁨mushafshamil.com⁩، مرتين في اليوم على الأكثر، ملفًّا صغيرًا فيه رسائلنا القصيرة (تذكير أو طلب دعاء) لتظهر في صفحته الرئيسية. لا يُرسل معه شيئًا عنك، ويرى خادمنا ما يراه أي خادم في طلب عادي. ويمكنك إيقاف هذه الرسائل من «المزيد» ← «رسائل منّا».</p>
-      <p>وكتب التفسير الكاملة في «الكتب» (تفسير ابن كثير، والطبري، والبغوي، والجلالين) كبيرة، فلا تُحفظ داخل التطبيق: عند فتح سورة منها يقرؤها التطبيق من موقعنا ⁨mushafshamil.com⁩، ولا يُرسل معها شيئًا عنك.</p>
-      <p>وترجمات معاني القرآن (من ⁨QuranEnc.com⁩، منشورة على موقعنا كما هي) وتوقيت الكلمات في تلاوات بعض القرّاء كبيرة كذلك، فلا تُحفظ داخل التطبيق: عند فتح آية بترجمة اخترتها، أو استماعك لقارئ له توقيت، يقرأ التطبيق ملف السورة من موقعنا ⁨mushafshamil.com⁩ ويحفظه على جهازك ليعمل بعدها دون إنترنت، ولا يُرسل معه شيئًا عنك. وكذلك صور صفحات «طبعة ١٤٤١هـ» (النسخة الرقمية التي ينشرها مجمع الملك فهد لطباعة المصحف الشريف): تُقرأ الصفحة من موقعنا عند فتحها أول مرة، وتُحفظ على جهازك.</p>
-      <h2>ما يُحفظ على جهازك</h2>
-      <p>إعداداتك (اللغة، والألوان، وحجم الصفحة، والقارئ، وما تختاره من خيارات)، وعلاماتك، والآيات التي تحفظها وتراجعها، والصفحة التي وقفت عندها: تُحفظ على جهازك وحده، في ذاكرة المتصفح أو التطبيق، ولا نراها. ويمسحها حذفُ التطبيق أو مسحُ بيانات الموقع من المتصفح. وإن كان النسخ الاحتياطي في هاتف أندرويد مفعّلًا، فقد يحفظ هاتفك نسخة منها في نسختك الاحتياطية أنت، لتعود إليك على هاتف جديد.</p>
-      <h2>التسميع بالصوت</h2>
-      <p>في «سمِّع بصوتك» (قسم الحفظ) يسمع التطبيق تلاوتك ليتابعك كلمة كلمة: يُعالَج صوتك على جهازك وحده في أثناء التسميع، ولا يُرسل إلى أي مكان. ولا يُحفظ إلا إن فعّلتَ «سجّل تلاوتي لأسمعها»: حينها يُحفظ تسجيل تلاوتك على جهازك وحده لتسمعه، ولا يدخل في النسخة الاحتياطية، ويُحذف الأقدم منه بعد نحو ساعتين من التسجيل، وتحذفه كله متى شئت من «تسجيلاتي». ولا يُفتح الميكروفون إلا حين تضغط الزر ويأذن له هاتفك، ويُغلق حين توقفه أو تغادر الشاشة. وتُنزَّل أداة التسميع (نموذج الاستماع وملفاته، نحو ٤٤ ميجا) مرة واحدة من موقعنا ⁨mushafshamil.com⁩ حين تختارها أول مرة، وتُحفظ على جهازك، ولا يُرسل معها شيء عنك.</p>
-      <p>وإن فعّلتَ «ملاحظات التشكيل والتجويد بعد كل آية (تجريبية)» من «المزيد»: في تطبيق أندرويد ٨ فما بعده وفي الموقع يُنزَّل مرة واحدة نموذج ⁨TajweedFormer⁩ من ⁨Quran Lab⁩ (نحو ٥٦ ميجا، من خوادمهم)، ويعمل على جهازك: صوت كل آية تقرؤها كاملة يسمعه النموذج على جهازك ثم يُترك، ولا يُرسل إلى أي مكان إلا إن وافقتَ أنت على مشاركة تسجيلات تلاوتك مع ⁨Quran Lab⁩ حين يسألك ذلك بنفسه بعد بعض التلاوات. والخيار لك: لا يُسجَّل شيء للمشاركة ولا يُرسل قبل موافقتك، وتوقف المشاركة أو تحذف ما شاركته متى شئت من «المزيد» ← «مشاركة تلاواتي مع Quran Lab». ويرسل نموذج ⁨Quran Lab⁩ إليهم دائمًا إحصاءات مجهولة (أعداد ومدد، بلا صوت ولا نص ولا أسماء ولا معرّف لجهازك) وتقارير الأعطال. وتفصيل ذلك كله في صفحة الخصوصية عندهم: ⁨https://sdk.quranlab.ai/privacy⁩. وعلى أندرويد ٧ يُنزَّل بدلًا منه من موقعنا ⁨mushafshamil.com⁩ نموذج ⁨HisnLabs⁩ وجدول أصوات الكلمات (نحو ٣٧ ميجا)، ويعمل على جهازك وحده، ولا يُرسل منه شيء. والملاحظات نفسها (نصّها لا صوتك) تُحفظ على جهازك مع سجلّ التسميع، وتدخل في النسخة الاحتياطية كالأخطاء. وهي آلية وقد تخطئ، للمراجعة لا حكمًا، ولا تغني عن معلّم.</p>
-      <h2>الموقع على الإنترنت</h2>
-      <p>عند زيارة الموقع قد يحتفظ مزوّد الاستضافة بسجلات الخادم المعتادة (مثل عنوان IP ووقت الطلب والمتصفح) لتشغيل الموقع وحمايته، ولا تُستعمل لغير ذلك.</p>
-      <p>ويستعمل الموقع — ومنه نسخته التي تُثبَّت من المتصفح على الشاشة الرئيسية، لا تطبيق أندرويد — أداة ⁨Google Analytics⁩ من Google، لنعرف عدد زوّاره وما يقرؤونه: الصفحات التي تُفتح، والدولة والمدينة على وجه التقريب، ونوع الجهاز والمتصفح ولغته، ومن أين جاء الزائر (محرّك بحث أو رابط)، وبعض ما يجري في الصفحة كالتمرير والنقر على رابط خارجي. ويحفظ لذلك ملفات تعريف الارتباط (كوكيز) في متصفحك، وتعالج Google هذه البيانات وفق سياستها: <a href="https://policies.google.com/privacy" rel="noopener">⁨policies.google.com/privacy⁩</a>. وقد أطفأنا إشارات Google وتخصيص الإعلانات، فلا تُستعمل هذه البيانات للإعلانات، ونحن لا نرى منها إلا أعدادًا مجمّعة لا تدلّ على شخص بعينه. ولإيقافها: امنع ملفات تعريف الارتباط في إعدادات متصفحك، أو استعمل إضافة Google لإيقاف Analytics: <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">⁨tools.google.com/dlpage/gaoptout⁩</a>.</p>
-      <p>وتقول صفحات المصحف في الموقع لخادمنا كذلك، كل ٣٠ ثانية ما دامت مفتوحة، إنها تُستعمل الآن، على الطريقة الموصوفة أعلاه في إحصاءات التطبيق: رقم عشوائي يتغيّر كل يوم، والمدينة على وجه التقريب؛ ولا يُحفظ العنوان، ويُمحى ذلك خلال ثلاثة أيام.</p>
-      <h2>التواصل</h2>
-      <p>لأي سؤال عن الخصوصية أو طلب حذف أو تصحيح: راسلنا على <bdi>contact@mushafshamil.com</bdi>.</p>
+      <p class="date">مصحف الإمام — welivequran.online · تطبيق أندرويد «مقرأة الإمام»</p>
+      <h2>هذه الصفحة قيد المراجعة</h2>
+      <p>السياسة التي كانت منشورة هنا كانت مكتوبة لتطبيق آخر ولم تعد تصف هذا الموقع، فأزلناها. السياسة الجديدة تُكتب على ما يفعله هذا الموقع والتطبيق فعلًا، وتُنشر قريبًا.</p>
+      <p>لأي سؤال عن الخصوصية، أو لطلب حذف ما كتبته: <bdi class="lat">info.welivequran@gmail.com</bdi></p>
     </section>
     <section lang="en" dir="ltr">
       <h1>Privacy policy</h1>
-      <p class="date">Al-Mushaf Al-Shamil — the website and the Android app (com.mushafshamil.app). Last updated: 18 December 2026.</p>
-      <h2>No ads, and no account unless you choose one</h2>
-      <p>No ads, in the app or on the website, and you are never asked for a name, an e-mail address or anything about yourself. The only account is the one for Challenges, which is optional and uses a nickname you choose (below).</p>
-      <h2>Usage statistics in the Android app</h2>
-      <p>Since version 3.6.0 the Android app sends general usage statistics to Google Analytics for Firebase, from Google, so that we can improve the app and measure and improve its ads on Google Ads. It sends four events only: the first opening of the app, opening the reading view, reading five different pages (each on the screen for 20 seconds), and starting a recitation. It sends nothing of what you read or hear: not the pages, the ayahs or the reciters, nor your bookmarks or what you memorise.</p>
-      <p>Since version 3.12.0 the app also tells our site mushafshamil.com, every 30 seconds while it is open or a recitation plays, that it is in use right now, so that we know how many people are reading with us at this moment. It sends a random number that changes every day, whether it is the app or the website, and whether you are reading or listening to a recitation; nothing of what you read or hear. Our server works out the approximate city and country from the connection’s address, with the DB-IP database kept on our own server and no other party, does not keep the address, and deletes all of it within three days. Turning off Usage statistics stops this too.</p>
-      <p>With these events Google's tool sends what it collects in any app: an identifier of the app on your device, Android's advertising ID, the device model, its system and language, the app version, the approximate country and region, and the times of use. Google processes this under its own policy: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>, and it is shared with our Google Ads account to measure and improve the ads. We see only totals that point to no one in particular.</p>
-      <p>To stop it: More → Usage statistics → Off; sending stops and the data the tool keeps on your device is deleted. In the European Union, the European Economic Area, the UK and Switzerland it stays off until you choose On yourself. You can also reset or delete the advertising ID in Android's settings (Google → Ads).</p>
-      <h2>Challenges</h2>
-      <p>Challenges are a public ranking among people who do not know each other, and groups for families and friends with a shared khatma. They are optional, and nothing of them is sent until you join. Once you join, our server mushafshamil.com, and no other party, keeps:</p>
-      <ul>
-        <li>a nickname you choose, and a random number and key that the app keeps on your device so that the server knows you; the server keeps only a fingerprint of the key, not the key itself;</li>
-        <li>the number of pages you read on each day of the last two weeks (older days are deleted), your days in a row of reading, your longest run, your days in a row of the morning and evening azkar, and your number of khatmas, as the app counts them;</li>
-        <li>the groups you are in, the juz you took in their khatmas, and whether a group's maker chose to show it in the groups ranking.</li>
-      </ul>
-      <p>Your nickname and counts appear in the public ranking if you choose so, and to the members of your groups only. If a group's maker chooses to show it in the groups ranking, everyone in Challenges sees the group's name, how many members it has and their pages of the week, never the members' names. For this we keep no real name, e-mail address, phone number, connection address or location. A nickname reported by three people is hidden until we review it.</p>
-      <p>You can delete all of it at once in the app: Challenges → the account button → Delete my challenge account. Or write to us with your nickname and we will delete it within seven days: <a href="/challenge/delete/">mushafshamil.com/challenge/delete</a>.</p>
-      <h2>Dua requests</h2>
-      <p>With dua requests, the app shows you one request for dua a day, written by another reader, and you may write your own if you wish. To learn the day's request the app sends our server mushafshamil.com, and no other party, the interface's language and a small random number (0 to 9999) that it draws once, by which the server shares out the day's requests among the readers; it is not a number of your device's own. It sends nothing more until you press a button:</p>
-      <ul>
-        <li>when you press “I made dua” or “Report”, the app makes a random number for your device and sends it; the server keeps a fingerprint of that number (not the number itself) with the request, so that one device is not counted twice;</li>
-        <li>when you write a request, the server keeps its words, “brother” or “sister”, the first name if you wrote one, its language, the fingerprint of your device's number, and the fingerprint of a key that stays on your device, with which you follow your request and delete it;</li>
-        <li>to prevent abuse, the server counts each connection address's attempts in a day by a fingerprint of the address that is deleted after two days; the address itself is not kept.</li>
-      </ul>
-      <p>We review every request before it shows. We may correct its wording before it is published, without changing its meaning; for this we sometimes use an automated wording service (Claude, by Anthropic), which is sent the words of the request only: no name, no number, nothing about your device. The app tells you, under “Your request”, when its wording was corrected. Its words, and the first name if one was written, then show to the app's readers for one day, with the number of those who pressed “I made dua”. So do not write a full name, a number, an address or anything that points to a particular person. A request that three readers report is hidden until we review it, and you can hide a particular person's requests from yourself.</p>
-      <p>You can delete your request at once in the app: Ask for dua → Delete my request. Every request, and what was kept with it, is deleted by itself thirty days after its day; one that was not published, sixty days after it was written. Or write to us with the words of your request and we will delete it within seven days: contact@mushafshamil.com.</p>
-      <h2>Sync between your devices</h2>
-      <p>“Sync between your devices” is optional, and nothing of it is sent until you turn it on in More. When you do, the app makes a sync code that stays on your device, and on your device derives from it a key with which it seals a copy of what the device holds: what you have memorised and its reviews, the recitations’ log without recordings of your voice, the goals, the daily quiz, the pages and ayahs you marked, the daily reading, the khatma and the azkar, and the ayah you last read. Our server mushafshamil.com then keeps that sealed copy under a number derived from the same code. Neither the code nor the key reaches the server, so we cannot read the copy; no name, e-mail, address or device is kept with it.</p>
-      <p>Whoever has the code opens the copy, so keep it and give it to no one. You can stop syncing on a device (“Stop syncing on this device”), or delete the copy from the server at once (“Delete my copy from the server”). A copy that no device has asked for in 400 days is deleted by itself.</p>
-      <h2>What works offline</h2>
-      <p>The whole mushaf — its pages, fonts and ornaments — and the brief tafsir and the word meanings are inside the app, work offline, and the app sends nothing about them anywhere. The same goes for the website: once its pages have loaded, all of this works without a connection.</p>
-      <h2>Listening to the recitations</h2>
-      <p>When you listen, the recitations are streamed from the servers that publish them, everyayah.com, mirrors.quranicaudio.com and cdn.mp3quran.net, and nothing is asked of them before you press play. Since version 3.7.0 the Android app lets you download a surah, a juz or the whole mushaf from the same servers to listen without internet: the files are kept in the app's own storage on your phone alone, are never uploaded anywhere, are left out of backups, and you delete them whenever you like from More → Downloaded recitations. Those servers then see what any ordinary request on the internet shows them: the IP address, the time of the request, the recitation file asked for, and the kind of browser or app. The app sends nothing else with it.</p>
-      <p>The app also reads a small file of our short notes (a reminder or a request for du'a), shown on its Home screen, from our own site mushafshamil.com, at most twice a day. It sends nothing about you with it; our server sees what any server sees in an ordinary request. You can turn these notes off in More → Notes from us.</p>
-      <p>The full tafsir books under Books (Ibn Kathir, al-Tabari, al-Baghawi and al-Jalalayn) are large, so they are not stored in the app: when you open a surah in one of them, the app reads it from our site mushafshamil.com, and sends nothing about you with it.</p>
-      <p>The translations of the meanings of the Quran (from QuranEnc.com, published on our site as they are) and the word times of some reciters’ recitations are large too, so they are not stored in the app: when you open an ayah with a translation you chose, or listen to a reciter who has word times, the app reads that surah’s file from our site mushafshamil.com and keeps it on your device, to work offline afterwards, and sends nothing about you with it. The same holds for the pictures of the pages of “the 1441H print” (the digital copy the King Fahd Complex publishes): a page is read from our site the first time it is opened, and kept on your device.</p>
-      <h2>What is kept on your device</h2>
-      <p>Your settings (language, colours, page size, the reciter and the options you choose), your bookmarks, the ayahs you memorise and review, and the page where you stopped are kept on your device alone, in the browser’s or the app’s own storage, and we never see them. Uninstalling the app, or clearing the site’s data in the browser, deletes them. If your Android phone’s backup is turned on, it may keep a copy of them in your own backup, so that they come back on a new phone.</p>
-      <h2>Reciting aloud</h2>
-      <p>With “Recite aloud” (under Memorisation) the app listens to your recitation to follow you word by word: your voice is processed on your device alone while you recite, and it is sent nowhere. It is kept only if you turn on “Record my recitation to hear it”: your recitation is then recorded on your device alone for you to hear, is not part of the backup, the oldest of it goes after about two hours of recording, and you can delete all of it at any time from “My recordings”. The microphone opens only when you press the button and your phone allows it, and it closes when you stop or leave the screen. The reciting tool (the listening model and its files, about 44 MB) is downloaded once from our site mushafshamil.com when you first choose it, kept on your device, and nothing about you is sent with it.</p>
-      <p>If you turn on “Tashkeel and tajweed notes after each ayah (trial)” in More: in the Android app on Android 8 and later and on the website, Quran Lab’s TajweedFormer model (about 56 MB, from their servers) is downloaded once and runs on your device: the sound of each ayah you recite whole is heard by the model on your device and then dropped, and is sent nowhere unless you yourself agree to share recordings of your recitation with Quran Lab when it asks you, itself, after some recitations. The choice is yours: nothing is recorded for sharing or sent before you agree, and you can stop sharing or delete what you shared at any time in More → “Sharing my recitations with Quran Lab”. Quran Lab’s model always sends them anonymous counts and durations (never audio, text, names or device identifiers) and reports of failures. All of this is set out on their privacy page: https://sdk.quranlab.ai/privacy. On Android 7, a HisnLabs model and a table of each word’s sounds (about 37 MB) are downloaded once instead, from our site mushafshamil.com; it runs on your device alone and sends nothing. The notes themselves (their text, not your voice) are kept on your device with the recitation log, and go into the backup as the mistakes do. They are automatic and can be wrong: prompts to look again, not a verdict, and no replacement for a teacher.</p>
-      <h2>The website</h2>
-      <p>When you visit the website, the hosting provider may keep the usual server logs (such as the IP address, the time of the request and the browser) to run and protect the site; they are used for nothing else.</p>
-      <p>The website — including the copy you can install on your home screen from the browser, but not the Android app — uses Google Analytics, from Google, so that we know how many people visit it and what they read: the pages opened, the approximate country and city, the kind of device and browser and its language, where the visitor came from (a search engine or a link), and some of what happens on a page, such as scrolling or clicking a link to another site. For this it keeps cookies in your browser, and Google processes this data under its own policy: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>. We have turned off Google signals and ad personalisation, so this data is not used for ads, and we see only totals that point to no one in particular. To stop it: block cookies in your browser’s settings, or use Google’s Analytics opt-out add-on: <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">tools.google.com/dlpage/gaoptout</a>.</p>
-      <p>The website’s mushaf pages also tell our server, every 30 seconds while they are open, that they are in use, in the way described above for the app: a random number that changes every day, and the approximate city; the address is not kept, and it is deleted within three days.</p>
-      <h2>Contact</h2>
-      <p>For any question about privacy, or to ask for a removal or a correction: write to contact@mushafshamil.com.</p>
+      <p class="date">Al-Mushaf Al-Imam — welivequran.online · the “Maqraa Al-Imam” Android app</p>
+      <h2>This page is being rewritten</h2>
+      <p>The policy that was published here described a different app and no longer matched this site, so we removed it. The new policy is being written against what this site and app actually do, and will be published soon.</p>
+      <p>For any privacy question, or to ask us to delete something you wrote: <bdi class="lat">info.welivequran@gmail.com</bdi></p>
     </section>
   </main>
 </body>
