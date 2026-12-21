@@ -141,6 +141,7 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
     <div class="gc-top-actions">
       <button type="button" id="gcKidsChip" class="gc-kids-chip" aria-label="وضع الأطفال مفعّل — اضغط للإيقاف">وضع الأطفال · إيقاف</button>
       <button type="button" id="guestThemeToggle" aria-pressed="true">☾ ليلي</button>
+      <button type="button" id="gcOpenMushaf" aria-label="فتح مصحف الإمام">المصحف</button>
       <button type="button" id="gcFont" aria-label="تكبير خط المصحف">أ++</button>
     </div>
   </header>
@@ -750,8 +751,26 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
     wrap.classList.remove('on');wrap.setAttribute('aria-hidden','true');
   }
   var link=document.getElementById('mqrMushafAppLink');
-  if(link) link.addEventListener('click',function(ev){ev.preventDefault();open();});
-  document.getElementById('mmaBack').addEventListener('click',close);
+  if(link) link.addEventListener('click',function(ev){ev.preventDefault();openUI(true);});
+  /* سجل التنقل: الافتراضي مصحف الإمام، والرئيسية القديمة على #home، وأي هاش تاني = رابط قديم ما نلمسوش */
+  function setHash(h,push){try{(push?history.pushState:history.replaceState).call(history,{mma:h},'','#'+h)}catch(e){}}
+  function openUI(push){open();setHash('mushaf',push);}
+  function closeUI(push){close();setHash('home',push);}
+  document.getElementById('mmaBack').addEventListener('click',function(){closeUI(true);});
+  var openBtn=document.getElementById('gcOpenMushaf');
+  if(openBtn) openBtn.addEventListener('click',function(){openUI(true);});
+  window.addEventListener('popstate',function(){
+    var h=(location.hash||'').replace('#','');
+    if(h===''||h==='mushaf'){open();}
+    else if(h==='home'){close();}
+  });
+  function boot(){
+    var h=(location.hash||'').replace('#','');
+    if(h===''){open();setHash('mushaf',false);}
+    else if(h==='mushaf'){open();}
+    /* h==='home' أو أي هاش قديم: نسيب الصفحة زي ما هي */
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',boot);}else{boot();}
   var sheet=document.getElementById('mmaSheet');
   document.getElementById('mmaMenu').addEventListener('click',function(){
     sheet.classList.toggle('on');sheet.setAttribute('aria-hidden',sheet.classList.contains('on')?'false':'true');
