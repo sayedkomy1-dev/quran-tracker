@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "maqraa-sync"
-database_id = "PLACEHOLDER"
+database_id = "6f8dbd7b-2204-419e-84a4-7f5b4a4b79f9"
 
 [vars]
 ALLOWED_ORIGINS = "https://welivequran.online,https://mushaf.welivequran.online"

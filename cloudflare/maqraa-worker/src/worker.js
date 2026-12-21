@@ -3,7 +3,7 @@
 
 const KINDS = new Set(['wird', 'hifz', 'khatma', 'marks', 'settings']);
 const STAT_KINDS = new Set(['visit', 'page_open', 'listen', 'hifz']);
-const ALPHABET = '23456789ABCDEFGHJKMNPQRSTVWXYZ';
+const ALPHABET = '23456789ABCDEFGHJKMNPQRSTVWXYZ'; // 30 حرفًا بلا 0/O/1/I/L
 
 const json = (data, status = 200, origin = '*') =>
   new Response(JSON.stringify(data), {
@@ -25,7 +25,7 @@ async function sha256(text) {
 function newCode() {
   const raw = crypto.getRandomValues(new Uint8Array(10));
   let out = '';
-  for (const b of raw) out += ALPHABET[b % 32];
+  for (const b of raw) out += ALPHABET[b % ALPHABET.length];
   return out;
 }
 
