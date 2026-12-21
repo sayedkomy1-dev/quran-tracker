@@ -15,3 +15,7 @@ npm-debug.log*
 
 # Explicitly track the verified historical source archive
 !OP-BETA12-HISTORICAL-SCREENSHOT-SOURCE-ARCHIVE.zip
+
+# نسخة عمل مؤقتة
+/app/
+/.wrangler/
