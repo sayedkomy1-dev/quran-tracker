@@ -132,14 +132,13 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
 #mmaSheet a{display:block;padding:11px 12px;border-radius:10px;color:#eaf3ea;text-decoration:none}
 #mmaSheet a:active{background:#17382b}
 #mmaSheet a small{display:block;font-weight:400;font-size:11px;color:#9fc0ae}
-</style>
-<style>
-/* شاشات ضيقة: الشريط العلوي فيه زر المصحف — نخفي سطر الوصف ونضغط الأزرار */
-@media (max-width:400px){
-  .gc-top .gc-brand>div{display:none}
-  .gc-top .gc-brand{flex:0 0 auto}
-  .gc-top-actions{gap:5px}
-  .gc-top-actions button{padding:6px 8px;font-size:12.5px;white-space:nowrap}
+/* الشريط العلوي على الشاشات الأضيق من ٣٦٠: سطر للاسم وسطر للأزرار بدل قص العنوان */
+@media (max-width:359px){
+  .gc-top{flex-wrap:wrap;row-gap:6px}
+  .gc-brand{flex:1 1 140px;min-width:0}
+  .gc-brand b{display:block;overflow:hidden;text-overflow:ellipsis}
+  .gc-brand span{display:block;overflow:hidden;text-overflow:ellipsis}
+  .gc-top-actions{flex:0 0 auto;margin-inline-start:auto}
 }
 </style>
 <body class="imam-portal-refresh">
