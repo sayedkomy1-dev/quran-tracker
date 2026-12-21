@@ -161,3 +161,30 @@
 .mqr-box[data-theme="night"] .mqr-qb{border-color:#33443a;color:#cfe3d6}
 .mqr-box[data-theme="night"] .mqr-qb:active{background:#1b241f}
 .mqr-box[data-theme="night"] .mqr-vol::-webkit-slider-thumb{background:#8fd0ad;border-color:#121714}
+
+/* أحكام التجويد الملوّنة — ناتج Uthmani Tajweed من Quran.com */
+.mqr-box tajweed{font:inherit}
+.mqr-box tajweed.ham_wasl,.mqr-box tajweed.slnt,.mqr-box tajweed.laam_shamsiyah{color:#8c8c8c}
+.mqr-box tajweed.madda_normal{color:#537fff}
+.mqr-box tajweed.madda_permissible{color:#4050ff}
+.mqr-box tajweed.madda_obligatory{color:#2144c1}
+.mqr-box tajweed.madda_necessary{color:#000ebc}
+.mqr-box tajweed.ghunnah{color:#ff7e1e}
+.mqr-box tajweed.idgham_ghunnah{color:#169777}
+.mqr-box tajweed.idgham_wo_ghunnah{color:#169200}
+.mqr-box tajweed.idgham_shafawi{color:#58b800}
+.mqr-box tajweed.idgham_mutajanisayn,.mqr-box tajweed.idgham_mutaqaribayn{color:#a16b3a}
+.mqr-box tajweed.qalaqah{color:#dd0008}
+.mqr-box tajweed.ikhafa{color:#9400a8}
+.mqr-box tajweed.ikhafa_shafawi{color:#d500b7}
+.mqr-box tajweed.iqlab{color:#26bffd}
+.mqr-box[data-theme="night"] tajweed.ham_wasl,.mqr-box[data-theme="night"] tajweed.slnt,.mqr-box[data-theme="night"] tajweed.laam_shamsiyah{color:#b7b7b7}
+.mqr-box[data-theme="night"] tajweed.madda_normal{color:#83a5ff}
+.mqr-box[data-theme="night"] tajweed.madda_permissible{color:#91a3ff}
+.mqr-box[data-theme="night"] tajweed.madda_obligatory{color:#7291f0}
+.mqr-box[data-theme="night"] tajweed.madda_necessary{color:#8090ff}
+.mqr-box[data-theme="night"] tajweed.ghunnah{color:#ffae63}
+.mqr-box[data-theme="night"] tajweed.idgham_ghunnah,.mqr-box[data-theme="night"] tajweed.idgham_wo_ghunnah,.mqr-box[data-theme="night"] tajweed.idgham_shafawi{color:#78d6a6}
+.mqr-box[data-theme="night"] tajweed.qalaqah{color:#ff7272}
+.mqr-box[data-theme="night"] tajweed.ikhafa,.mqr-box[data-theme="night"] tajweed.ikhafa_shafawi{color:#e58cff}
+.mqr-box[data-theme="night"] tajweed.iqlab{color:#7edcff}
