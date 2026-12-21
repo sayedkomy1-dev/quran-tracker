@@ -66,7 +66,10 @@
   }
 
   async function fetchAyahs(ch) {
+    /* نستخدم طبقة التجويد الملوّن من Quran.com. الوسوم داخل النص تحدد الحرف
+       الذي يحمل الحكم، لذلك يبقى النص قابلًا للتحديد والنسخ ولا نعتمد على صور. */
     var urls = [
+      'https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=' + ch,
       'https://api.quran.com/api/v4/quran/verses/qpc_hafs?chapter_number=' + ch,
       'https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=' + ch
     ];
@@ -76,7 +79,12 @@
         if (!r.ok) continue;
         var d = await r.json();
         var vs = (d.verses || []).map(function (v) {
-          return { ayah: Number(String(v.verse_key).split(':')[1]), text: String(v.text_qpc_hafs || v.text_uthmani || '').trim() };
+          var raw = String(v.text_uthmani_tajweed || '').trim();
+          return {
+            ayah: Number(String(v.verse_key).split(':')[1]),
+            text: String(v.text_qpc_hafs || v.text_uthmani || raw).trim(),
+            tajweed: raw
+          };
         });
         if (vs.length) return vs;
       } catch (_) {}
@@ -84,7 +92,7 @@
     try {
       var r2 = await fetch('https://api.alquran.cloud/v1/surah/' + ch + '/quran-uthmani');
       var d2 = await r2.json();
-      return (d2.data.ayahs || []).map(function (a) { return { ayah: a.numberInSurah, text: String(a.text || '').trim() }; });
+      return (d2.data.ayahs || []).map(function (a) { return { ayah: a.numberInSurah, text: String(a.text || '').trim(), tajweed: '' }; });
     } catch (_) { return []; }
   }
 
@@ -103,7 +111,9 @@
     var html = S.ayahs.map(function (a) {
       /* رقم واحد فقط: رقم الآية المرسوم داخل النص العثماني (كما في صفحة المصحف).
          لا نضيف شارة رقمية ثانية. */
-      return '<span class="mqr-ayah' + (a.ayah === S.selected ? ' selected' : '') + '" data-ayah="' + a.ayah + '">' + esc(a.text) + '</span> ';
+      /* tajweed HTML مصدر موثوق من Quran.com، والنص العادي fallback عند انقطاعه. */
+      var ayahHtml = a.tajweed ? a.tajweed : esc(a.text);
+      return '<span class="mqr-ayah' + (a.ayah === S.selected ? ' selected' : '') + '" data-ayah="' + a.ayah + '">' + ayahHtml + '</span> ';
     }).join('');
     out.push(html);
     box.innerHTML = out.join('');
