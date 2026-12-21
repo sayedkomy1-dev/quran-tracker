@@ -1,0 +1,1 @@
+import{d as e,o as t,s as n}from"./i18n-B3Oyr1-X.js";var r=new Map;function i(i,a){let o;t===`ar`?(r.has(`ar`)||r.set(`ar`,new Intl.PluralRules(`ar`)),o=r.get(`ar`).select(a)):o=a===1?`one`:`other`;let s=`${i}.${o}`,c=e(s);return(c===s?e(`${i}.other`):c).replace(`{n}`,n(a))}export{i as t};

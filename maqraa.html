@@ -735,12 +735,14 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
       fr.dataset.loaded='1';
       /* التطبيق مستضاف على Cloudflare Pages (خارج المستودع العام) وبيحفظ صفحته بنفسه.
          التأخير بسيط عشان الإطار ياخد مقاسه قبل ما التطبيق يقيس نفسه. */
-      requestAnimationFrame(function(){requestAnimationFrame(function(){
-        var w=Math.round(wrap.clientWidth||window.innerWidth||360);
-        var h=Math.round(wrap.clientHeight||window.innerHeight||640);
+      var fit=function(){
+        var w=Math.round(window.innerWidth||document.documentElement.clientWidth||360);
+        var h=Math.round(window.innerHeight||document.documentElement.clientHeight||640)-Math.round(document.querySelector('.mma-bar').getBoundingClientRect().height||44);
         fr.style.width=w+'px'; fr.style.height=h+'px';
-        fr.src='https://maqraa-app.pages.dev/app';
-      });});
+      };
+      fit();
+      if(!fr.getAttribute('src')||fr.getAttribute('src')==='about:blank'){ fr.src='mushaf/app.html'; }
+      window.addEventListener('resize',fit); window.addEventListener('orientationchange',function(){setTimeout(fit,150);});
     }
   }
   function close(){
@@ -748,8 +750,7 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
     wrap.classList.remove('on');wrap.setAttribute('aria-hidden','true');
   }
   var link=document.getElementById('mqrMushafAppLink');
-  /* المصحف يفتح كصفحة كاملة على Cloudflare Pages: التطبيق لا يقيس نفسه صحيحًا داخل إطار */
-  if(link){link.setAttribute('href','https://maqraa-app.pages.dev/app');link.setAttribute('target','_blank');link.setAttribute('rel','noopener');}
+  if(link) link.addEventListener('click',function(ev){ev.preventDefault();open();});
   document.getElementById('mmaBack').addEventListener('click',close);
   var sheet=document.getElementById('mmaSheet');
   document.getElementById('mmaMenu').addEventListener('click',function(){

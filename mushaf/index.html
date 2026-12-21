@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    // The front door of the site. Anything meant for the reader goes straight to it: an old link to a
+    // page (/#50, /#cover) and a reader option (?page=, ?shot, ?selftest...) — so every link made before this
+    // page existed keeps working. The installed web app and the Android/iPhone app go to the app (app.html,
+    // the manifest's start_url since 2.0): an installed app opening a plain link to the site (from a chat, say)
+    // lands here, and its home is the app's Home, not the bare reader.
+    // (Capacitor puts window.Capacitor in the page before any script of the page runs: on Android as a
+    // document-start script, or else right after the head tag; on iOS as a document-start user script.)
+    (function () {
+      var hash = location.hash, query = location.search;
+      var readerHash = /^#(-?\d+|cover|shamsa|tarteel|title|about|key2?)$/.test(hash);
+      var readerQuery = /[?&](page|shot|selftest|audit|debug|palette|zoom)\b/.test(query);
+      // (not 'fullscreen': any browser window in full screen, F11 or the Mac's green button, reports it too;
+      // the installed app is 'standalone', or 'minimal-ui' where a browser has no standalone)
+      var installed = ['standalone', 'minimal-ui'].some(function (m) {
+        return window.matchMedia && matchMedia('(display-mode: ' + m + ')').matches;
+      }) || navigator.standalone === true;
+      var nativeApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+      // never from the reader's own address (the page is only ever there by mistake), so it cannot loop
+      var here = /read\.html$/.test(location.pathname);
+      if ((readerHash || readerQuery || installed || nativeApp) && !here) {
+        document.documentElement.className = 'leaving';         // hidden while it goes: nothing flashes
+        location.replace((readerHash || readerQuery ? 'read.html' : 'app.html') + query + hash);
+      }
+    })();
+  </script>
+  <script>
+    // The language, before the first paint: ?lang=, else the visitor's choice (shared with the reader),
+    // else Arabic — the same choice as src/i18n.js, which also remembers a ?lang=. The Arabic is written
+    // in the page; in English its texts stay hidden until src/landing.js has put the English in, also on
+    // a slow first visit. If the script has still not run after 10 s, they are shown as what they are,
+    // Arabic, right to left; a script that comes later still puts the English in (translate() sets lang
+    // and dir).
+    (function () {
+      var root = document.documentElement, lang = (location.search.match(/[?&]lang=(ar|en)(&|$)/) || [])[1];
+      if (!lang) { try { lang = localStorage.getItem('mushaf-lang'); } catch (e) { /* storage blocked */ } }
+      if (lang !== 'en' || root.className === 'leaving') return;
+      root.lang = 'en';
+      root.dir = 'ltr';
+      root.classList.add('i18n-pending');
+      setTimeout(function () {
+        if (!root.classList.contains('i18n-pending')) return;
+        root.classList.remove('i18n-pending');
+        root.lang = 'ar';
+        root.dir = 'rtl';
+      }, 10000);
+    })();
+  </script>
+  <meta name="theme-color" content="#11265a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d2440" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <!-- The Arabic texts are written here, so that the page reads without script and Arabic readers see
+       no flash; src/i18n.js puts the visitor's language in every element marked data-i18n. -->
+  <title data-i18n="landing.meta.title">مصحف التجويد الملون بأسماء الأحكام — مصحف المدينة | مصحف الإمام</title>
+  <meta name="description" data-i18n-content="landing.meta.desc" content="مصحف التجويد الملون على صفحات مصحف المدينة (٦٠٤ صفحات، طبعة ١٤٠٥هـ) برواية حفص عن عاصم: كل حكم ملوَّن واسمه مكتوب فوق حرفه، مع التفسير والاستماع والحفظ. يعمل دون إنترنت.">
+  <meta property="og:title" data-i18n-content="landing.meta.title" content="مصحف التجويد الملون بأسماء الأحكام — مصحف المدينة | مصحف الإمام">
+  <meta property="og:description" data-i18n-content="landing.meta.desc" content="مصحف التجويد الملون على صفحات مصحف المدينة (٦٠٤ صفحات، طبعة ١٤٠٥هـ) برواية حفص عن عاصم: كل حكم ملوَّن واسمه مكتوب فوق حرفه، مع التفسير والاستماع والحفظ. يعمل دون إنترنت.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" data-i18n-content="meta.ogLocale" content="ar_AR">
+  <!-- (a link shared in a chat shows the icon and leads to one address: the site's own, without www) -->
+  <meta property="og:url" content="https://mushafshamil.com/">
+  <meta property="og:image" content="https://mushafshamil.com/icons/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://mushafshamil.com/">
+  <link rel="alternate" hreflang="ar" href="https://mushafshamil.com/">
+  <link rel="alternate" hreflang="en" href="https://mushafshamil.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://mushafshamil.com/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mushafshamil.com/#org","name":"مصحف الإمام","alternateName":"Al-Mushaf Al-Shamil","url":"https://mushafshamil.com/","logo":"https://mushafshamil.com/icons/icon-512.png","email":"contact@mushafshamil.com","sameAs":["https://play.google.com/store/apps/details?id=com.mushafshamil.app"]},{"@type":"WebSite","name":"مصحف الإمام","alternateName":"Al-Mushaf Al-Shamil","url":"https://mushafshamil.com/","inLanguage":["ar","en"],"publisher":{"@id":"https://mushafshamil.com/#org"}},{"@type":"MobileApplication","name":"مصحف الإمام","alternateName":"Al-Mushaf Al-Shamil","operatingSystem":"ANDROID","applicationCategory":"BooksApplication","url":"https://play.google.com/store/apps/details?id=com.mushafshamil.app","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="meta.appleTitle" content="مصحف الإمام">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script type="module" crossorigin src="./assets/index-BPDS0dIS.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-uBIymjUX.js">
+  <link rel="modulepreload" crossorigin href="./assets/i18n-B3Oyr1-X.js">
+  <link rel="modulepreload" crossorigin href="./assets/riwayah-NjBY7cTc.js">
+  <link rel="modulepreload" crossorigin href="./assets/config-CXB9FJ84.js">
+  <link rel="modulepreload" crossorigin href="./assets/offline-BDfRceFE.js">
+  <link rel="modulepreload" crossorigin href="./assets/frieze-D9Au6Lfk.js">
+  <link rel="stylesheet" crossorigin href="./assets/offline-C6iRuv3G.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-CSuU266T.css">
+<link rel="manifest" href="./manifest.webmanifest"></head>
+<body>
+  <a class="skip" href="#main" data-i18n="landing.skip">تخطَّ إلى المحتوى</a>
+
+  <header class="site-head">
+    <nav class="site-nav" data-i18n-aria-label="landing.nav.label" aria-label="أقسام الصفحة">
+      <ul>
+        <li><a href="#colours" data-i18n="landing.nav.colours">الألوان</a></li>
+        <li><a href="#features" data-i18n="landing.nav.features">المزايا</a></li>
+        <li><a href="#rules" data-i18n="landing.nav.rules">الأحكام</a></li>
+        <li><a href="#install" data-i18n="landing.nav.install">التثبيت</a></li>
+        <li><a href="#sources" data-i18n="landing.nav.sources">المصادر</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="lang-toggle" data-lang-toggle lang="en" data-i18n-aria-label="landing.lang.aria" aria-label="Read this page in English">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
+      <span data-i18n="landing.lang.other">English</span>
+    </button>
+  </header>
+
+  <main id="main">
+  <!-- ===== the cover ===== -->
+  <section class="cover" id="top" aria-labelledby="hero-title">
+    <div class="gilt" aria-hidden="true"><div class="gilt-band">
+      <i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i>
+      <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
+    </div></div>
+    <div class="hero">
+      <div class="hero-text">
+        <p class="basmala" lang="ar" aria-hidden="true">&#xFDFD;</p>
+        <p class="eyebrow" data-i18n="landing.hero.eyebrow">مصحف المدينة النبوية&nbsp;· رواية حفص عن عاصم</p>
+        <h1 id="hero-title" data-i18n="landing.hero.title">مصحف الإمام</h1>
+        <!-- the lock-up: the first half of al-Qamar 17 under the name, built from the page data by src/brand.js
+             (never typed here); its height is kept while it comes -->
+        <div class="lockup" data-lockup></div>
+        <div class="orn" aria-hidden="true"><span></span></div>
+        <p class="promise" data-i18n="landing.hero.promise">كل حكم تجويد ملوَّن، واسمه مكتوب فوق حرفه، على صفحات مصحف المدينة نفسها سطرًا بسطر.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="app.html" id="read-btn">
+            <span data-read-label>ابدأ القراءة</span>
+            <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-line" href="#install" data-install>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            <span data-i18n="landing.hero.install">ثبّت التطبيق</span>
+          </a>
+          <!-- (on Android, in its place: the app itself on Google Play, Google's own badge — src/landing.js) -->
+          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.mushafshamil.app" target="_blank" rel="noopener" data-play-hero hidden>
+            <img src="./img/play/badge-ar.png" width="646" height="250" alt="احصل عليه من Google Play" data-i18n-alt="landing.play" data-play-img>
+          </a>
+        </div>
+        <p class="facts" data-i18n="landing.hero.facts"><span>٦٠٤ صفحات</span><span>يعمل دون إنترنت</span><span>بلا إعلانات</span></p>
+      </div>
+
+      <div class="book-cell">
+        <figure class="book">
+          <div class="board" aria-hidden="true">
+            <img src="./img/landing/cover-800.webp" alt="" width="800" height="1200" decoding="async">
+            <span class="cv-title" lang="ar">مصحف الإمام</span>
+            <span class="cv-sub" lang="ar">برواية حفص عن عاصم</span>
+          </div>
+          <div class="leaf-img"><img src="./img/landing/page-003-700.webp" srcset="img/landing/page-003-700.webp 700w, img/landing/page-003-1100.webp 1100w, img/landing/page-003-1400.webp 1400w"
+            sizes="(min-width: 2200px) and (min-height: 1250px) 660px, (min-width: 1800px) and (min-height: 1000px) 640px, (min-width: 900px) 440px, 300px"
+            width="1400" height="2160" fetchpriority="high" decoding="async"
+            data-i18n-alt="landing.hero.pageAlt" alt="الصفحة ٣ من مصحف الإمام: سورة البقرة من الآية ٦ إلى الآية ١٦، والحروف التي فيها أحكام ملوَّنة بالأزرق وأسماء الأحكام مكتوبة فوقها."></div>
+          <div class="lens" aria-hidden="true"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== the leaves ===== -->
+  <div class="leaves">
+
+    <!-- 1 · how to read the colours -->
+    <section class="leaf" id="colours" aria-labelledby="h-colours">
+      <div class="leaf-body">
+        <div class="title"><h2 id="h-colours" data-i18n="landing.s1.h">كيف تقرأ الألوان</h2></div>
+        <p class="lead" data-i18n="landing.s1.lead">لا جدول ألوان تحفظه: لون واحد، واسم الحكم مكتوب فوق حرفه.</p>
+        <figure>
+          <div class="specimen">
+            <p class="sr-only" data-i18n="landing.s1.alt">السطر الأول من الصفحة ٣، سورة البقرة، الآية ٦، وعليه أربعة أرقام: ١ النون الزرقاء، ٢ اسم حكمها «إخفَاء(٢)» مكتوبًا فوقها، ٣ الرقم بين القوسين، ٤ الراء الساكنة المفخَّمة زرقاء بلا اسم.</p>
+            <!-- the whole first line of page 3 (p3-line1.webp is the crop x 100..1300, y 60..340 of the page, and
+                 p3-lens.webp the crop x 440..740, y 60..320: see tools/make-landing-images.mjs). «إخفَاء(٢)», set
+                 as the reader draws it, lies at x 557..612: its name 578..612 (dot 2), its count 557..578 (dot 3). -->
+            <svg class="far" viewBox="118 64 1164 268" aria-hidden="true">
+              <defs><clipPath id="clip-far"><rect x="136" y="130" width="1128" height="134"/></clipPath></defs>
+              <rect x="118" y="64" width="1164" height="268" fill="#fff"/>
+              <image href="./img/landing/p3-line1.webp" x="100" y="60" width="1200" height="280" clip-path="url(#clip-far)"/>
+              <path class="lead-line" d="M580 283 V233"/><circle class="dot" cx="580" cy="231" r="3.2"/>
+              <path class="lead-line" d="M630 113 L605 142"/><circle class="dot" cx="603" cy="145" r="3.2"/>
+              <path class="lead-line" d="M536 113 L565 142"/><circle class="dot" cx="567" cy="145" r="3.2"/>
+              <path class="lead-line" d="M516 283 L529 251"/><circle class="dot" cx="531" cy="248" r="3.2"/>
+              <g class="num"><circle cx="580" cy="303" r="20"/><text x="580" y="311" text-anchor="middle" data-n="1">١</text></g>
+              <g class="num"><circle cx="636" cy="93" r="20"/><text x="636" y="101" text-anchor="middle" data-n="2">٢</text></g>
+              <g class="num"><circle cx="530" cy="93" r="20"/><text x="530" y="101" text-anchor="middle" data-n="3">٣</text></g>
+              <g class="num"><circle cx="512" cy="303" r="20"/><text x="512" y="311" text-anchor="middle" data-n="4">٤</text></g>
+            </svg>
+            <!-- three words: 2:6:5 to 2:6:7 -->
+            <svg class="mid" viewBox="362 92 440 222" aria-hidden="true">
+              <defs><clipPath id="clip-mid"><rect x="382" y="136" width="399" height="128"/></clipPath></defs>
+              <rect x="362" y="92" width="440" height="222" fill="#fff"/>
+              <image href="./img/landing/p3-line1.webp" x="100" y="60" width="1200" height="280" clip-path="url(#clip-mid)"/>
+              <path class="lead-line" d="M580 274 V233"/><circle class="dot" cx="580" cy="231" r="2.6"/>
+              <path class="lead-line" d="M618 124 L604 143"/><circle class="dot" cx="603" cy="145" r="2.6"/>
+              <path class="lead-line" d="M548 124 L566 143"/><circle class="dot" cx="567" cy="145" r="2.6"/>
+              <path class="lead-line" d="M522 274 L530 251"/><circle class="dot" cx="531" cy="248" r="2.6"/>
+              <g class="num"><circle cx="580" cy="292" r="16"/><text x="580" y="298" text-anchor="middle" data-n="1">١</text></g>
+              <g class="num"><circle cx="624" cy="108" r="16"/><text x="624" y="114" text-anchor="middle" data-n="2">٢</text></g>
+              <g class="num"><circle cx="542" cy="108" r="16"/><text x="542" y="114" text-anchor="middle" data-n="3">٣</text></g>
+              <g class="num"><circle cx="516" cy="292" r="16"/><text x="516" y="298" text-anchor="middle" data-n="4">٤</text></g>
+            </svg>
+            <!-- one word: 2:6:6 (from the sharper lens crop) -->
+            <svg class="near" viewBox="432 88 222 224" aria-hidden="true">
+              <defs><clipPath id="clip-near"><rect x="440" y="136" width="205" height="128"/></clipPath></defs>
+              <rect x="432" y="88" width="222" height="224" fill="#fff"/>
+              <image href="./img/landing/p3-lens.webp" x="440" y="60" width="300" height="260" clip-path="url(#clip-near)"/>
+              <path class="lead-line" d="M580 277 V233"/><circle class="dot" cx="580" cy="231" r="2.4"/>
+              <path class="lead-line" d="M618 121 L604 143"/><circle class="dot" cx="603" cy="145" r="2.4"/>
+              <path class="lead-line" d="M548 121 L566 143"/><circle class="dot" cx="567" cy="145" r="2.4"/>
+              <path class="lead-line" d="M522 277 L530 251"/><circle class="dot" cx="531" cy="248" r="2.4"/>
+              <g class="num"><circle cx="580" cy="292" r="14"/><text x="580" y="298" text-anchor="middle" data-n="1">١</text></g>
+              <g class="num"><circle cx="624" cy="106" r="14"/><text x="624" y="112" text-anchor="middle" data-n="2">٢</text></g>
+              <g class="num"><circle cx="542" cy="106" r="14"/><text x="542" y="112" text-anchor="middle" data-n="3">٣</text></g>
+              <g class="num"><circle cx="516" cy="292" r="14"/><text x="516" y="298" text-anchor="middle" data-n="4">٤</text></g>
+            </svg>
+          </div>
+          <figcaption>
+            <p class="spec-cap" data-i18n="landing.s1.cap">من الصفحة ٣ — سورة البقرة، الآية ٦</p>
+            <p class="example" data-i18n="landing.s1.example"><span class="chip">إخفَاء(٢)</span><span>فوق النون الزرقاء: تُخفى النون هنا، فتُنطق بين الإظهار والإدغام مع غنّة حركتين.</span></p>
+          </figcaption>
+        </figure>
+        <ol class="keys">
+          <li><span class="badge" aria-hidden="true" data-n="1">١</span><div><b data-i18n="landing.s1.k1.t">الحرف الأزرق فيه حكم</b><p data-i18n="landing.s1.k1.d">كل حرف ملوَّن بالأزرق يُقرأ بحكم من أحكام التجويد.</p></div></li>
+          <li><span class="badge" aria-hidden="true" data-n="2">٢</span><div><b data-i18n="landing.s1.k2.t">واسم الحكم فوقه</b><p data-i18n="landing.s1.k2.d">بخط صغير فوق الحرف نفسه، مثل <bdi class="tj">إخفَاء(٢)</bdi> و<bdi class="tj">إظهَار</bdi>.</p></div></li>
+          <li><span class="badge" aria-hidden="true" data-n="3">٣</span><div><b data-i18n="landing.s1.k3.t">والرقم بين القوسين عدد الحركات</b><p data-i18n="landing.s1.k3.d"><bdi class="tj">(٢)</bdi> حركتان، و<bdi class="tj">(٤-٥)</bdi> أربع أو خمس. وإذا جاء الرقم وحده بلا اسم فهو غنة النون أو الميم المشددة.</p></div></li>
+          <li><span class="badge" aria-hidden="true" data-n="4">٤</span><div><b data-i18n="landing.s1.k4.t">والراء المفخَّمة زرقاء بلا اسم</b><p data-i18n="landing.s1.k4.d">الراء الساكنة المفخَّمة تُلوَّن، ولا يُكتب فوقها شيء.</p></div></li>
+        </ol>
+        <p class="digits" data-i18n="landing.s1.digits"></p>
+      </div>
+      <div class="folio" aria-hidden="true"><span data-n="1">١</span></div>
+    </section>
+
+    <!-- 2 · what you get -->
+    <section class="leaf" id="features" aria-labelledby="h-features">
+      <div class="leaf-body">
+        <div class="title"><h2 id="h-features" data-i18n="landing.s2.h">ما تجده فيه</h2></div>
+        <ul class="features">
+          <li><div><b data-i18n="landing.f1.t">٦٠٤ صفحات كما في المطبوع</b><p data-i18n="landing.f1.d">على ترتيب مصحف المدينة النبوية (طبعة ١٤٠٥هـ)، بالأسطر نفسها.</p></div></li>
+          <li><div><b data-i18n="landing.f2.t">رواية حفص عن عاصم</b><p data-i18n="landing.f2.d">نص مجمع الملك فهد بالرسم العثماني، مطابق لمصدره كلمةً كلمة.</p></div></li>
+          <li><div><b data-i18n="landing.f3.t">كل حكم باسمه</b><p data-i18n="landing.f3.d">الحرف ملوَّن، واسم الحكم فوقه، والرقم بين القوسين عدد الحركات.</p></div></li>
+          <li><div><b data-i18n="landing.f4.t">يعمل دون إنترنت</b><p data-i18n="landing.f4.d">بعد الزيارة الأولى يعمل بلا اتصال، ويُثبَّت على الشاشة الرئيسية كالتطبيق.</p></div></li>
+          <li><div><b data-i18n="landing.f5.t">ثلاثة ألوان للصفحة</b><p data-i18n="landing.f5.d">اختر ما يريح عينك، نهارًا وليلًا.</p>
+            <div class="swatches" aria-hidden="true">
+              <span class="swatch s-book"><span class="tj" lang="ar">إظهَار</span><span data-i18n="landing.theme.book">ألوان الكتاب</span></span>
+              <span class="swatch s-comfort"><span class="tj" lang="ar">إظهَار</span><span data-i18n="landing.theme.comfort">مريح للعين</span></span>
+              <span class="swatch s-night"><span class="tj" lang="ar">إظهَار</span><span data-i18n="landing.theme.night">ليلي</span></span>
+            </div></div></li>
+          <li><div><b data-i18n="landing.f6.t">صفحتان متقابلتان</b><p data-i18n="landing.f6.d">على الشاشات العريضة، كالمصحف المفتوح بين يديك.</p></div></li>
+          <li><div><b data-i18n="landing.f7.t">علامات، ويعود بك إلى حيث توقفت</b><p data-i18n="landing.f7.d">ضع علامة على أي صفحة، وتُفتح القراءة من آخر صفحة قرأتها.</p></div></li>
+          <li><div><b data-i18n="landing.f8.t">بحث سريع</b><p data-i18n="landing.f8.d">باسم السورة، أو رقم الصفحة، أو الآية مثل&nbsp;<bdi dir="ltr">٢:٢٥٥</bdi>.</p></div></li>
+          <li><div><b data-i18n="landing.f9.t">دليل للتجويد</b><p data-i18n="landing.f9.d">شرح لكل حكم، بأمثلة من المصحف نفسه.</p></div></li>
+          <li><div><b data-i18n="landing.f10.t">لا إعلانات، ولا تسجيل إلزامي</b><p data-i18n="landing.f10.d">إعداداتك وعلاماتك تبقى على جهازك.</p></div></li>
+        </ul>
+      </div>
+      <div class="folio" aria-hidden="true"><span data-n="2">٢</span></div>
+    </section>
+
+    <!-- 3 · everything on the site: the pages of tools/seo/build-seo.mjs, each section with the pages most looked for
+         (src/landing.js points data-seo-link at /en/ in English; data-seo-ar keeps an Arabic-only page, the tafsir) -->
+    <section class="leaf" id="explore" aria-labelledby="h-explore">
+      <div class="leaf-body">
+        <div class="title"><h2 id="h-explore" data-i18n="landing.ex.h">في الموقع</h2></div>
+        <p class="lead" data-i18n="landing.ex.lead">كل ما في مصحف الإمام تقرؤه هنا صفحاتٍ مستقلة: السور والأجزاء بصفحات المصحف نفسها، وأحكام التجويد في كل سورة آية آية، والتفسير، والأذكار، وجداول ختم القرآن، والكتب.</p>
+        <div class="explore">
+          <div class="ex-card"><h3><a href="/surah/" data-seo-link="/surah/" data-i18n="landing.ex.surahs.t">السور مكتوبة</a></h3><p data-i18n="landing.ex.surahs.d">١١٤ سورة كاملة بالرسم العثماني، كل حكم ملوّن واسمه فوق حرفه.</p>
+            <p class="ex-links"><a href="/surah/al-kahf/" data-seo-link="/surah/al-kahf/" data-i18n="landing.ex.l.kahf">الكهف</a><a href="/surah/ya-sin/" data-seo-link="/surah/ya-sin/" data-i18n="landing.ex.l.yasin">يس</a><a href="/surah/al-mulk/" data-seo-link="/surah/al-mulk/" data-i18n="landing.ex.l.mulk">الملك</a><a href="/surah/al-baqarah/" data-seo-link="/surah/al-baqarah/" data-i18n="landing.ex.l.baqarah">البقرة</a><a href="/surah/al-waqiah/" data-seo-link="/surah/al-waqiah/" data-i18n="landing.ex.l.waqiah">الواقعة</a><a href="/surah/ar-rahman/" data-seo-link="/surah/ar-rahman/" data-i18n="landing.ex.l.rahman">الرحمن</a></p></div>
+          <div class="ex-card"><h3><a href="/tajweed/" data-seo-link="/tajweed/" data-i18n="landing.ex.rules.t">أحكام التجويد</a></h3><p data-i18n="landing.ex.rules.d">شرح كل حكم بحروفه وأمثلته من القرآن، وأحكام التجويد في كل سورة آية آية.</p>
+            <p class="ex-links"><a href="/surah/al-mulk/tajweed/" data-seo-link="/surah/al-mulk/tajweed/" data-i18n="landing.ex.l.mulkRules">أحكام سورة الملك</a><a href="/surah/an-naba/tajweed/" data-seo-link="/surah/an-naba/tajweed/" data-i18n="landing.ex.l.nabaRules">أحكام سورة النبأ</a><a href="/tajweed/ikhfa/" data-seo-link="/tajweed/ikhfa/" data-i18n="landing.ex.l.ikhfa">الإخفاء</a><a href="/tajweed/ikhfa/juz-30/" data-seo-link="/tajweed/ikhfa/juz-30/" data-i18n="landing.ex.l.ikhfaAmma">أمثلة الإخفاء من جزء عم</a></p></div>
+          <div class="ex-card"><h3><a href="/juz/" data-seo-link="/juz/" data-i18n="landing.ex.juz.t">الأجزاء مكتوبة</a></h3><p data-i18n="landing.ex.juz.d">الأجزاء الثلاثون بصفحات المصحف، ومنها جزء عم وجزء تبارك.</p>
+            <p class="ex-links"><a href="/juz/30/" data-seo-link="/juz/30/" data-i18n="landing.ex.l.amma">جزء عم</a><a href="/juz/29/" data-seo-link="/juz/29/" data-i18n="landing.ex.l.tabarak">جزء تبارك</a><a href="/juz/1/" data-seo-link="/juz/1/" data-i18n="landing.ex.l.juz1">الجزء الأول</a></p></div>
+          <div class="ex-card"><h3><a href="/tafsir/" data-seo-link="/tafsir/" data-seo-ar data-i18n="landing.ex.tafsir.t">التفسير</a></h3><p data-i18n="landing.ex.tafsir.d">المختصر في التفسير، وتفسير ابن كثير والطبري والبغوي والجلالين، لكل آية.</p>
+            <p class="ex-links"><a href="/tafsir/al-kahf/" data-seo-link="/tafsir/al-kahf/" data-seo-ar data-i18n="landing.ex.l.kahfTafsir">تفسير سورة الكهف</a><a href="/tafsir/al-baqarah/255/" data-seo-link="/tafsir/al-baqarah/255/" data-seo-ar data-i18n="landing.ex.l.kursiTafsir">تفسير آية الكرسي</a><a href="/tafsir/ibn-kathir/" data-seo-link="/tafsir/ibn-kathir/" data-seo-ar data-i18n="landing.ex.l.ibnKathir">تفسير ابن كثير</a><a href="/meanings/al-kahf/" data-seo-link="/meanings/al-kahf/" data-seo-ar data-i18n="landing.ex.l.kahfMeanings">معاني كلمات الكهف</a><a href="/meanings/" data-seo-link="/meanings/" data-seo-ar data-i18n="landing.ex.l.meanings">معاني كلمات القرآن</a></p></div>
+          <div class="ex-card"><h3><a href="/azkar/" data-seo-link="/azkar/" data-i18n="landing.ex.azkar.t">الأذكار</a></h3><p data-i18n="landing.ex.azkar.d">أذكار الصباح والمساء والنوم والصلاة، وأدعية اليوم والليلة من حصن المسلم.</p>
+            <p class="ex-links"><a href="/azkar/morning/" data-seo-link="/azkar/morning/" data-i18n="landing.ex.l.morning">أذكار الصباح</a><a href="/azkar/evening/" data-seo-link="/azkar/evening/" data-i18n="landing.ex.l.evening">أذكار المساء</a><a href="/azkar/sleep/" data-seo-link="/azkar/sleep/" data-i18n="landing.ex.l.sleep">أذكار النوم</a><a href="/azkar/istikharah-seeking-allahs-counsel/" data-seo-link="/azkar/istikharah-seeking-allahs-counsel/" data-i18n="landing.ex.l.istikhara">دعاء الاستخارة</a><a href="/azkar/ruqyah/" data-seo-link="/azkar/ruqyah/" data-i18n="landing.ex.l.ruqyah">الرقية الشرعية</a><a href="/duas/" data-seo-link="/duas/" data-i18n="landing.ex.l.duas">أدعية من القرآن</a></p></div>
+          <div class="ex-card"><h3><a href="/khatma/" data-seo-link="/khatma/" data-i18n="landing.ex.khatma.t">ختم القرآن</a></h3><p data-i18n="landing.ex.khatma.d">جداول ختم القرآن بالصفحات والأجزاء، من أوّل كل يوم إلى آخره.</p>
+            <p class="ex-links"><a href="/khatma/30-days/" data-seo-link="/khatma/30-days/" data-i18n="landing.ex.l.k30">في شهر</a><a href="/khatma/10-days/" data-seo-link="/khatma/10-days/" data-i18n="landing.ex.l.k10">في ١٠ أيام</a><a href="/khatma/7-days/" data-seo-link="/khatma/7-days/" data-i18n="landing.ex.l.k7">في أسبوع</a><a href="/khatma/3-days/" data-seo-link="/khatma/3-days/" data-i18n="landing.ex.l.k3">في ٣ أيام</a></p></div>
+          <div class="ex-card"><h3><a href="/books/" data-seo-link="/books/" data-i18n="landing.ex.books.t">الكتب</a></h3><p data-i18n="landing.ex.books.d">رياض الصالحين، والأربعون النووية وشرحها «جامع العلوم والحكم»، وثلاثة الأصول والقواعد الأربع ونواقض الإسلام، ومتنا التجويد: تحفة الأطفال والمقدمة الجزرية.</p>
+            <p class="ex-links"><a href="/books/riyad-as-salihin/" data-seo-link="/books/riyad-as-salihin/" data-i18n="landing.ex.l.riyad">رياض الصالحين</a><a href="/books/forty-hadith-nawawi/" data-seo-link="/books/forty-hadith-nawawi/" data-i18n="landing.ex.l.nawawi">الأربعون النووية</a><a href="/books/jami-al-ulum-wal-hikam/" data-seo-link="/books/jami-al-ulum-wal-hikam/" data-i18n="landing.ex.l.jami">جامع العلوم والحكم</a><a href="/books/thalathat-al-usul/" data-seo-link="/books/thalathat-al-usul/" data-i18n="landing.ex.l.usul">ثلاثة الأصول</a><a href="/books/al-qawaid-al-arba/" data-seo-link="/books/al-qawaid-al-arba/" data-i18n="landing.ex.l.qawaid">القواعد الأربع</a><a href="/books/nawaqid-al-islam/" data-seo-link="/books/nawaqid-al-islam/" data-i18n="landing.ex.l.nawaqid">نواقض الإسلام</a><a href="/books/tuhfat-al-atfal/" data-seo-link="/books/tuhfat-al-atfal/" data-i18n="landing.ex.l.tuhfa">تحفة الأطفال</a></p></div>
+          <div class="ex-card"><h3><a href="/ayah/" data-seo-link="/ayah/" data-i18n="landing.ex.ayah.t">آيات مشهورة</a></h3><p data-i18n="landing.ex.ayah.d">آية الكرسي، وخواتيم سورة البقرة، وأوائل سورة الكهف وخواتيمها.</p>
+            <p class="ex-links"><a href="/ayah/ayat-al-kursi/" data-seo-link="/ayah/ayat-al-kursi/" data-i18n="landing.ex.l.kursi">آية الكرسي</a><a href="/ayah/last-two-ayahs-al-baqarah/" data-seo-link="/ayah/last-two-ayahs-al-baqarah/" data-i18n="landing.ex.l.baqarahEnd">خواتيم البقرة</a><a href="/ayah/first-ten-ayahs-al-kahf/" data-seo-link="/ayah/first-ten-ayahs-al-kahf/" data-i18n="landing.ex.l.kahf10">أول عشر من الكهف</a><a href="/sajdah/" data-seo-link="/sajdah/" data-i18n="landing.ex.l.sajdah">مواضع سجود التلاوة</a></p></div>
+        </div>
+      </div>
+      <div class="folio" aria-hidden="true"><span data-n="3">٣</span></div>
+    </section>
+
+    <!-- 4 · the rules at a glance (every label below is one of the 16 label texts of the page data;
+         tools/test-landing.mjs compares them with web/public/data/pages) -->
+    <section class="leaf" id="rules" aria-labelledby="h-rules">
+      <div class="leaf-body">
+        <div class="title"><h2 id="h-rules" data-i18n="landing.s3.h">الأحكام في لمحة</h2></div>
+        <p class="lead" data-i18n="landing.s3.lead">هذه الأسماء كما تجدها فوق الحروف، ومعنى كل منها في سطر.</p>
+        <div class="rules">
+          <div class="rules-col">
+            <div class="rule-group">
+              <h3 data-i18n="landing.g1">النون الساكنة والتنوين والميم الساكنة</h3>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>إظهَار</span><div><b data-i18n="landing.r.izhar.n">الإظهار</b><p data-i18n="landing.r.izhar.d">تُنطق النون الساكنة أو التنوين أو الميم الساكنة واضحةً بلا غنة زائدة.</p></div></div>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>إخفَاء(٢)</span><div><b data-i18n="landing.r.ikhfa.n">الإخفاء</b><p data-i18n="landing.r.ikhfa.d">يُنطق الحرف بين الإظهار والإدغام، مع غنة حركتين.</p></div></div>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>إدغَام(٢)</span><div><b data-i18n="landing.r.idghamg.n">الإدغام بغنة</b><p data-i18n="landing.r.idghamg.d">يدخل الحرف الساكن في الذي بعده مع غنة حركتين، ويُلوَّن الحرفان.</p></div></div>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>إدغَام</span><div><b data-i18n="landing.r.idgham.n">الإدغام بلا غنة</b><p data-i18n="landing.r.idgham.d">يدخل الحرف الساكن في الذي بعده بلا غنة، ويُلوَّن الحرفان.</p></div></div>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>إقلَاب(٢)</span><div><b data-i18n="landing.r.iqlab.n">الإقلاب</b><p data-i18n="landing.r.iqlab.d">تُقلب النون الساكنة أو التنوين قبل الباء ميمًا مخفاة، مع غنة حركتين.</p></div></div>
+            </div>
+            <div class="rule-group">
+              <h3 data-i18n="landing.g2">الغنة</h3>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>(٢)</span><div><b data-i18n="landing.r.ghunnah.n">النون والميم المشددتان</b><p data-i18n="landing.r.ghunnah.d">غنة بمقدار حركتين في كل نون أو ميم مشددة.</p></div></div>
+            </div>
+            <div class="rule-group">
+              <h3 data-i18n="landing.g4">صفات الحروف</h3>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>قَلقَلَة</span><div><b data-i18n="landing.r.qalqalah.n">القلقلة</b><p data-i18n="landing.r.qalqalah.d">اضطراب الصوت في حروف «قُطب جَد» الساكنة.</p></div></div>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>هَمس</span><div><b data-i18n="landing.r.hams.n">الهمس</b><p data-i18n="landing.r.hams.d">جريان النَّفَس مع حروف «فحثه شخص سكت» الساكنة.</p></div></div>
+              <div class="rule-row"><span class="lbl ra"><span class="letter" lang="ar">ر</span><small data-i18n="landing.r.ra.none">بلا اسم</small></span><div><b data-i18n="landing.r.ra.n">تفخيم الراء الساكنة</b><p data-i18n="landing.r.ra.d">تُفخَّم الراء الساكنة بعد الفتحة والضمة وتُرقَّق بعد الكسرة؛ والمفخَّمة تُلوَّن بلا اسم فوقها.</p></div></div>
+            </div>
+          </div>
+          <div class="rules-col">
+            <div class="rule-group">
+              <h3 data-i18n="landing.g3">المدود</h3>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>مَدّ(٢)</span><div><b data-i18n="landing.r.madd2.n">مدّ حركتين</b><p data-i18n="landing.r.madd2.d">البدل، والعوض عند الوقف على تنوين الفتح، والصلة الصغرى، وحروف «حي طهر» في فواتح السور.</p></div></div>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>مَدّ(٤-٥)</span><div><b data-i18n="landing.r.muttasil.n">المدّ المتصل</b><p data-i18n="landing.r.muttasil.d">حرف مدّ بعده همز في الكلمة نفسها: أربع حركات أو خمس.</p></div></div>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>مَدّ(٢-٤-٥)</span><div><b data-i18n="landing.r.munfasil.n">المدّ المنفصل</b><p data-i18n="landing.r.munfasil.d">حرف مدّ في آخر الكلمة والهمز في أول التي بعدها، ومثله الصلة الكبرى: أربع حركات أو خمس، ويجوز قصره حركتين من طريق طيبة النشر.</p></div></div>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>مَدّ(٢-٦)</span><div><b data-i18n="landing.r.arid.n">المدّ العارض للسكون</b><p data-i18n="landing.r.arid.d">حرف مدّ أو لين قبل الحرف الموقوف عليه: حركتان أو أربع أو ست. ويُكتب الاسم نفسه على العين في أول سورتي مريم والشورى، وحكمها مدّ اللين اللازم: تُمد ستًّا وهو الأولى، أو أربعًا، ويجوز قصرها حركتين من طريق طيبة النشر.</p></div></div>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>مَدّ(٦)</span><div><b data-i18n="landing.r.lazim.n">المدّ اللازم</b><p data-i18n="landing.r.lazim.d">حرف مدّ بعده سكون أصلي أو شدة، ومنه أكثر حروف فواتح السور: ست حركات.</p></div></div>
+            </div>
+            <div class="rule-group">
+              <h3 data-i18n="landing.g5">مواضع خاصة في رواية حفص</h3>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>إمالَة</span><div><b data-i18n="landing.r.imala.n">الإمالة</b><p data-i18n="landing.r.imala.d">تقريب الفتحة من الكسرة، في كلمة واحدة: هود&nbsp;٤١.</p></div></div>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>إشمَام(٢)</span><div><b data-i18n="landing.r.ishmam.n">الإشمام</b><p data-i18n="landing.r.ishmam.d">ضمّ الشفتين مع إدغام النون، في كلمة واحدة: يوسف&nbsp;١١.</p></div></div>
+              <div class="rule-row"><span class="lbl" lang="ar" data-label>تَسهِيل</span><div><b data-i18n="landing.r.tasheel.n">التسهيل</b><p data-i18n="landing.r.tasheel.d">نطق الهمزة الثانية بين الهمزة والألف، وجوبًا في كلمة واحدة: فصلت&nbsp;٤٤.</p></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="more" data-i18n="landing.s3.more">الشرح الكامل، بأمثلة من المصحف، في «دليل التجويد» داخل المصحف.</p>
+      </div>
+      <div class="folio" aria-hidden="true"><span data-n="4">٤</span></div>
+    </section>
+
+    <!-- 5 · read offline, install -->
+    <section class="leaf" id="install" aria-labelledby="h-install">
+      <div class="leaf-body">
+        <div class="title"><h2 id="h-install" data-i18n="landing.s4.h">اقرأه دون إنترنت</h2></div>
+        <p class="lead" data-i18n="landing.s4.lead">بعد زيارتك الأولى يُحفظ المصحف على جهازك، فيُفتح ويعمل بلا اتصال. أضفه إلى الشاشة الرئيسية ليُفتح كالتطبيق.</p>
+        <!-- said as soon as this first visit has stored the mushaf on the device (src/landing.js) -->
+        <p class="offline-ready" role="status" data-offline-ready></p>
+        <div class="install">
+          <div class="device" data-platform="android">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span data-i18n="landing.and.h">أندرويد</span><span class="tag" hidden data-i18n="landing.s4.here">جهازك</span></h3>
+            <!-- the Android app on Google Play first; the browser's own copy after it -->
+            <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.mushafshamil.app" target="_blank" rel="noopener" data-play>
+              <img src="./img/play/badge-ar.png" width="646" height="250" alt="احصل عليه من Google Play" data-i18n-alt="landing.play" data-play-img>
+            </a>
+            <p class="via" data-i18n="landing.and.via">أو ثبّته من متصفح <bdi class="lat">Chrome</bdi></p>
+            <ol class="steps">
+              <li><span data-i18n="landing.and.1">افتح هذا الموقع في <bdi class="lat">Chrome</bdi>.</span></li>
+              <li><span data-i18n="landing.and.2">اضغط قائمة المتصفح <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg> أعلى الشاشة.</span></li>
+              <li><span data-i18n="landing.and.3">اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</span></li>
+            </ol>
+          </div>
+          <div class="device" data-platform="ios">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5h3"/></svg><span data-i18n="landing.ios.h">آيفون وآيباد</span><span class="tag" hidden data-i18n="landing.s4.here">جهازك</span></h3>
+            <p class="via" data-i18n="landing.ios.via">في متصفح <bdi class="lat">Safari</bdi></p>
+            <ol class="steps">
+              <li><span data-i18n="landing.ios.1">افتح هذا الموقع في <bdi class="lat">Safari</bdi>.</span></li>
+              <li><span data-i18n="landing.ios.2">اضغط زر المشاركة <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H5.5v9.5h13V11H17"/></svg>، وهو مربّع يخرج منه سهم.</span></li>
+              <li><span data-i18n="landing.ios.3">اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</span></li>
+            </ol>
+          </div>
+          <div class="device" data-platform="desktop">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/></svg><span data-i18n="landing.desk.h">الحاسوب</span><span class="tag" hidden data-i18n="landing.s4.here">جهازك</span></h3>
+            <p class="via" data-i18n="landing.desk.via">في <bdi class="lat">Chrome</bdi> أو <bdi class="lat">Edge</bdi></p>
+            <ol class="steps">
+              <li><span data-i18n="landing.desk.1">افتح هذا الموقع في <bdi class="lat">Chrome</bdi> أو <bdi class="lat">Edge</bdi>.</span></li>
+              <li><span data-i18n="landing.desk.2">اضغط رمز التثبيت <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 7.5v6M9.5 11l2.5 2.5 2.5-2.5"/></svg> في شريط العنوان.</span></li>
+              <li><span data-i18n="landing.desk.3">اختر «تثبيت».</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="install-foot">
+          <button type="button" class="btn btn-ink" data-install-now hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            <span data-i18n="landing.s4.now">ثبّت التطبيق الآن</span>
+          </button>
+        </div>
+      </div>
+      <div class="folio" aria-hidden="true"><span data-n="5">٥</span></div>
+    </section>
+
+    <!-- 6 · sources and trust -->
+    <section class="leaf" id="sources" aria-labelledby="h-sources">
+      <div class="leaf-body">
+        <div class="title"><h2 id="h-sources" data-i18n="landing.s5.h">المصادر والأمانة</h2></div>
+        <p class="lead" data-i18n="landing.s5.lead">كلام الله أمانة، فهذا بيان من أين جاء كل ما في هذا المصحف.</p>
+        <dl class="sources">
+          <div><dt data-i18n="landing.src1.t">نص القرآن الكريم</dt><dd data-i18n="landing.src1.d">نص مجمع الملك فهد لطباعة المصحف الشريف بالرسم العثماني، برواية حفص عن عاصم، يُعرض كما نشره المجمع. ويُقابَل آليًّا بمصدره: ٧٧٬٤٢٩ كلمة، مطابقة كلمةً كلمة.</dd></div>
+          <div><dt data-i18n="landing.src2.t">الصفحات والأسطر</dt><dd data-i18n="landing.src2.d">مصحف المدينة النبوية، طبعة ١٤٠٥هـ: ٦٠٤ صفحات بالأسطر نفسها كما في المطبوع، من بيانات <bdi class="lat">Quran.com</bdi> (<bdi class="lat">Quran data provided by Quran Foundation</bdi>) والمكتبة القرآنية الشاملة (<bdi class="lat">QUL</bdi>).</dd></div>
+          <div><dt data-i18n="landing.src3.t">الخطوط</dt><dd data-i18n="landing.src3.d">خط المصحف «عثماني حفص» من مجمع الملك فهد، بيد الخطاط عثمان طه، مستعمَل دون تعديل. وخطا أسماء السور والبسملة من المكتبة القرآنية الشاملة (<bdi class="lat">QUL</bdi>). وخطا الواجهة <bdi class="lat">Noto Naskh Arabic</bdi> و<bdi class="lat">Amiri</bdi> برخصة الخطوط المفتوحة.</dd></div>
+          <div><dt data-i18n="landing.src4.t">التلوين والزخارف</dt><dd data-i18n="landing.src4.d">الأحكام يحدّدها محرّك صُنع لهذا المشروع، يقرأ علامات الضبط في المصحف نفسه. وإطارات الصفحات والغلاف والأيقونة رُسمت له؛ أمّا خط «القرآن الكريم» على الغلاف، وحليات الغلاف، وإطار أسماء السور، فمن خط <bdi class="lat">quran-common</bdi> في المكتبة القرآنية الشاملة (<bdi class="lat">QUL</bdi>).</dd></div>
+          <div><dt data-i18n="landing.src5.t">خصوصيتك</dt><dd data-i18n="landing.src5.d">لا إعلانات، ولا حساب إلا في «التحديات» إن اخترته. وتطبيق أندرويد يرسل إحصاءات استعمال عامة تستطيع إيقافها من «المزيد»، والموقع يعدّ زياراته بأداة ⁨Google Analytics⁩. إعداداتك وعلاماتك محفوظة على جهازك وحده.</dd></div>
+          <div class="honest"><dt data-i18n="landing.src6.t">الدقّة</dt><dd data-i18n="landing.src6.d">أسماء الأحكام وألوانها يضعها محرّك صُنع لهذا المشروع، يقرأ علامات الضبط في المصحف نفسه على منهج مصحف تجويد مطبوع، وقد قوبلت حروفها الملوّنة بحروفه في صفحاته كلها. فتعلَّم التجويد على يد معلّم، واتخذ هذه الألوان عونًا لك. وإن رأيت ما يحتاج إلى تصحيح فأخبرنا على <bdi class="lat">contact@mushafshamil.com</bdi>.</dd></div>
+        </dl>
+      </div>
+      <div class="folio" aria-hidden="true"><span data-n="6">٦</span></div>
+    </section>
+  </div>
+  </main>
+
+  <!-- ===== the back cover ===== -->
+  <footer class="back-cover">
+    <div class="back-band" aria-hidden="true"></div>
+    <p class="name" data-i18n="landing.hero.title">مصحف الإمام</p>
+    <p class="tag-line" data-i18n="landing.foot.tag">مصحف المدينة النبوية برواية حفص عن عاصم، بأحكام التجويد مكتوبة فوق حروفها.</p>
+    <div class="foot-actions">
+      <a class="btn btn-gold" href="app.html"><span data-i18n="landing.foot.read">افتح المصحف</span>
+        <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.mushafshamil.app" target="_blank" rel="noopener" data-play>
+        <img src="./img/play/badge-ar.png" width="646" height="250" alt="احصل عليه من Google Play" data-i18n-alt="landing.play" data-play-img></a>
+      <button type="button" class="lang-toggle" data-lang-toggle lang="en" data-i18n-aria-label="landing.lang.aria" aria-label="Read this page in English">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
+        <span data-i18n="landing.lang.other">English</span>
+      </button>
+    </div>
+    <div class="sadaqa"><p class="sadaqa-t" data-i18n="sadaqa.title">صدقة جارية</p><p data-i18n="sadaqa.text">هذا المصحف صدقة جارية لنا، فلا تنسونا من دعوة صالحة.</p><p data-i18n="sadaqa.oppressed">ولا تنسوا في دعائكم إخواننا المسلمين المستضعفين والمضطهدين في كل مكان: في غزة وفلسطين، والسودان، وسوريا، واليمن، والروهينغا في ميانمار، والإيغور، وكشمير.</p></div>
+    <nav class="foot-links" data-i18n-aria-label="landing.foot.browse" aria-label="تصفّح القرآن وأحكام التجويد">
+      <a href="/surah/" data-seo-link="/surah/" data-i18n="landing.foot.surahs">السور مكتوبة</a>
+      <a href="/tajweed/" data-seo-link="/tajweed/" data-i18n="landing.foot.rules">أحكام التجويد</a>
+      <a href="/juz/" data-seo-link="/juz/" data-i18n="landing.foot.juz">الأجزاء مكتوبة</a>
+      <a href="/azkar/" data-seo-link="/azkar/" data-i18n="landing.foot.azkar">الأذكار</a>
+      <a href="/books/" data-seo-link="/books/" data-i18n="landing.foot.books">الكتب</a>
+      <a href="/khatma/" data-seo-link="/khatma/" data-i18n="landing.foot.khatma">ختم القرآن</a>
+      <a href="/tafsir/" data-seo-link="/tafsir/" data-seo-ar data-i18n="landing.foot.tafsir">التفسير</a>
+    </nav>
+    <p class="foot-small"><span data-i18n="landing.foot.small">لا إعلانات · بلا تسجيل إلزامي</span> · <a href="privacy.html" data-i18n="landing.foot.privacy">سياسة الخصوصية</a></p>
+  </footer>
+
+</body>
+</html>

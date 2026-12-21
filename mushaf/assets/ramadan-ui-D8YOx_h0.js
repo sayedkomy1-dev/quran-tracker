@@ -1,0 +1,1 @@
+import{i as e}from"./ramadan-ui-SdlYnsQi.js";export{e as watchRamadan};

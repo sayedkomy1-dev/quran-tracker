@@ -1,0 +1,1 @@
+var e=0;function t(t,{action:n,onAction:r,duration:i=3200}={}){let a=document.getElementById(`toast`);if(a.replaceChildren(t),n){let e=document.createElement(`button`);e.type=`button`,e.textContent=n,e.addEventListener(`click`,()=>{a.classList.remove(`show`),r?.()}),a.append(e)}a.classList.add(`show`),clearTimeout(e),i&&(e=setTimeout(()=>a.classList.remove(`show`),i))}export{t};

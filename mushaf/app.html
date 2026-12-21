@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    // An engine too old for the reader is sent to the page that says why (as read.html).
+    if (!(Array.prototype.findLast && Array.prototype.at && window.CSS && CSS.supports && CSS.supports('translate', '1px'))) {
+      location.replace('webview.html');
+    }
+  </script>
+  <script>
+    // The colours and the language before the first paint (the same choices as src/app/app.js, src/store.js and
+    // src/i18n.js): ?palette= / ?lang=, else — the device's dark mode followed (followSystem: on until colours are
+    // chosen, or turned on in More) — the night colours when the device is set to dark, the light ones chosen otherwise,
+    // else the saved colours; the app's own green and gold ('shamil') when none were chosen; Arabic.
+    // In English the page's few written texts wait hidden for their English.
+    (function () {
+      var root = document.documentElement, p, lang;
+      var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+      try {
+        var m = location.search.match(/[?&]palette(?:=([^&#]*))?(?=[&#]|$)/);
+        if (m) p = decodeURIComponent(m[1] || '');
+        else {
+          var s = JSON.parse(localStorage.getItem('mushaf-settings-v1') || 'null') || {};
+          var follow = 'followSystem' in s ? s.followSystem === true : !s.palette;
+          p = follow ? (dark ? 'night' : s.lightPalette !== 'night' && s.lightPalette) : s.palette;
+        }
+        lang = (location.search.match(/[?&]lang=(ar|en)(&|$)/) || [])[1] || localStorage.getItem('mushaf-lang');
+      } catch (e) { /* storage blocked */ }
+      if (!/^(shamil|book|comfort|night)$/.test(p)) p = dark ? 'night' : 'shamil';
+      root.setAttribute('data-palette', p);
+      root.style.colorScheme = p === 'night' ? 'dark' : 'light';
+      root.style.background = p === 'night' ? '#0c1410' : '#f7f4ec';
+      if (lang === 'en') { root.lang = 'en'; root.dir = 'ltr'; root.classList.add('i18n-pending'); }
+    })();
+  </script>
+  <meta name="theme-color" content="#f7f4ec">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="app.name">مصحف الإمام</title>
+  <meta name="description" data-i18n-content="meta.description" content="مصحف المدينة النبوية بأحكام التجويد مكتوبة فوق الحروف الملونة — رواية حفص عن عاصم، يعمل دون إنترنت.">
+  <!-- (the app, not a page to find in a search: those are made by tools/seo/build-seo.mjs) -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" data-i18n-content="meta.appleTitle" content="مصحف الإمام">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script type="module" crossorigin src="./assets/app-oWft2M9I.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-uBIymjUX.js">
+  <link rel="modulepreload" crossorigin href="./assets/i18n-B3Oyr1-X.js">
+  <link rel="modulepreload" crossorigin href="./assets/riwayah-NjBY7cTc.js">
+  <link rel="modulepreload" crossorigin href="./assets/config-CXB9FJ84.js">
+  <link rel="modulepreload" crossorigin href="./assets/offline-BDfRceFE.js">
+  <link rel="modulepreload" crossorigin href="./assets/rule-colours-Bgg0k9uO.js">
+  <link rel="modulepreload" crossorigin href="./assets/data-CAN0o-Wi.js">
+  <link rel="modulepreload" crossorigin href="./assets/frieze-D9Au6Lfk.js">
+  <link rel="modulepreload" crossorigin href="./assets/theme-DYI1jcm-.js">
+  <link rel="modulepreload" crossorigin href="./assets/store-Cz82fMf5.js">
+  <link rel="modulepreload" crossorigin href="./assets/dom-B0nSu8oS.js">
+  <link rel="modulepreload" crossorigin href="./assets/toast-DXPXNCgd.js">
+  <link rel="modulepreload" crossorigin href="./assets/icons-BoeQ6LFt.js">
+  <link rel="modulepreload" crossorigin href="./assets/marks-DHW7rge9.js">
+  <link rel="modulepreload" crossorigin href="./assets/ornament-DvWxc0ef.js">
+  <link rel="modulepreload" crossorigin href="./assets/plural-CsS_F0dI.js">
+  <link rel="modulepreload" crossorigin href="./assets/sheet-CYS9l1r_.js">
+  <link rel="modulepreload" crossorigin href="./assets/router-CtCGub0R.js">
+  <link rel="modulepreload" crossorigin href="./assets/toast-DK_k-Hby.js">
+  <link rel="modulepreload" crossorigin href="./assets/dua-DMtKwwai.js">
+  <link rel="modulepreload" crossorigin href="./assets/surah-ranges-D1oaZPx-.js">
+  <link rel="modulepreload" crossorigin href="./assets/player-C0y3jsHP.js">
+  <link rel="modulepreload" crossorigin href="./assets/screen-reader-GnYyePjm.js">
+  <link rel="modulepreload" crossorigin href="./assets/hifz-store-T5AGakKR.js">
+  <link rel="modulepreload" crossorigin href="./assets/quran-BY24kUeY.js">
+  <link rel="modulepreload" crossorigin href="./assets/hifz-goals-BSrrWnqT.js">
+  <link rel="modulepreload" crossorigin href="./assets/recite-log-kSVPvkDu.js">
+  <link rel="modulepreload" crossorigin href="./assets/quiz-store-DjShYh2R.js">
+  <link rel="modulepreload" crossorigin href="./assets/sync-Cs5BW_vw.js">
+  <link rel="modulepreload" crossorigin href="./assets/app-review-D89IMOgz.js">
+  <link rel="modulepreload" crossorigin href="./assets/challenge-Csah9DAw.js">
+  <link rel="stylesheet" crossorigin href="./assets/offline-C6iRuv3G.css">
+  <link rel="stylesheet" crossorigin href="./assets/dua-DxtOLIHG.css">
+  <link rel="stylesheet" crossorigin href="./assets/app-BMzIS6lO.css">
+  <link rel="stylesheet" crossorigin href="./assets/turn-B4Cey3ng.css">
+<link rel="manifest" href="./manifest.webmanifest"><script>
+/* مصحف الإمام — إعادة قياس عند تغيّر حجم الحاوية (داخل إطار أو شاشة كاملة) */
+(function(){
+  var last=0;
+  function kick(){
+    var w=Math.round(document.documentElement.clientWidth||window.innerWidth||0);
+    var h=Math.round(document.documentElement.clientHeight||window.innerHeight||0);
+    if(!w||!h||(w===last)) return; last=w;
+    try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+    try{ document.dispatchEvent(new Event('resize')); }catch(e){}
+  }
+  window.addEventListener('load',function(){ setTimeout(kick,0); setTimeout(kick,150); setTimeout(kick,600); });
+  window.addEventListener('orientationchange',function(){ setTimeout(kick,120); });
+  if(window.ResizeObserver){ try{ new ResizeObserver(function(){ kick(); }).observe(document.documentElement); }catch(e){} }
+})();
+</script>
+</head>
+<body class="appb" data-route="home" data-chrome="tab">
+  <div id="b-app">
+    <div id="b-views"></div>
+    <nav class="b-nav" id="b-nav" aria-label="التنقل الرئيسي"></nav>
+  </div>
+  <div class="b-scrim" id="b-scrim"></div>
+  <div class="b-toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="b-announce" aria-live="polite"></div>
+  <div class="b-boot" id="b-boot" role="status"><div class="b-spinner"></div><span class="sr-only" data-msg data-i18n="app.loading">جارٍ التحميل…</span></div>
+
+</body>
+</html>

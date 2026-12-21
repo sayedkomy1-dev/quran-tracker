@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- Shown instead of the reader (read.html sends it here) when the browser, or the web engine of a phone, is too
+     old for the mushaf. Written for those old engines: no module scripts, no CSS variables or color-mix, only
+     plain inline styles; copied as it is into dist/ (and the app). No Quran text. -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>مصحف الإمام</title>
+  <style>
+    html { background: #eef2f7; }
+    body {
+      margin: 0; color: #1f1d1f; font: 17px/1.8 'Noto Naskh Arabic', 'Amiri', Tahoma, Arial, sans-serif;
+      padding: 16px;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+    main { max-width: 620px; margin: 0 auto; }
+    section { background: #ffffff; border: 1px solid #d9e1ec; border-radius: 14px; padding: 18px 22px; margin: 16px 0; }
+    h1 { font-size: 22px; line-height: 1.4; margin: 0 0 8px; color: #1d3f78; }
+    p { margin: 8px 0; }
+    ul { margin: 8px 0; padding: 0 22px; }
+    li { margin: 6px 0; }
+    a { color: #1f5fae; }
+    .again {
+      display: inline-block; margin-top: 10px; padding: 10px 22px; border-radius: 12px;
+      background: #1f5fae; color: #ffffff; text-decoration: none; font-weight: bold;
+    }
+    [lang="en"] { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <section lang="ar" dir="rtl">
+      <h1>محرّك عرض الصفحات في هذا الجهاز قديم</h1>
+      <p>المتصفح، أو محرّك الويب في هذا الهاتف، أقدم من أن يعرض المصحف كما ينبغي.</p>
+      <ul>
+        <li>على أندرويد: حدِّث تطبيقَي <a href="https://play.google.com/store/apps/details?id=com.google.android.webview" dir="ltr">Android System WebView</a> و<a href="https://play.google.com/store/apps/details?id=com.android.chrome" dir="ltr">Google Chrome</a> من متجر Google Play، ثم افتح التطبيق من جديد. وفي أندرويد ٧ إلى ٩ يعرض Chrome نفسه الصفحات، فإن كان معطَّلًا ففعِّله.</li>
+        <li>على هاتف ليس فيه متجر Google Play: حدِّث نظام الهاتف أو متصفحه.</li>
+        <li>على الآيفون: حدِّث نظام iOS.</li>
+        <li>على الحاسوب: افتح الموقع في متصفح حديث.</li>
+      </ul>
+      <a class="again" href="app.html">حاول مرة أخرى</a>
+    </section>
+    <section lang="en" dir="ltr">
+      <h1>This device’s web engine is too old</h1>
+      <p>The browser, or this phone’s web engine, is too old to show the mushaf as it should be.</p>
+      <ul>
+        <li>On Android: update <a href="https://play.google.com/store/apps/details?id=com.google.android.webview">Android System WebView</a> and <a href="https://play.google.com/store/apps/details?id=com.android.chrome">Google Chrome</a> from Google Play, then open the app again. On Android 7 to 9, Chrome itself shows the pages: if it is turned off, turn it on.</li>
+        <li>On a phone without Google Play: update the phone’s system or its browser.</li>
+        <li>On an iPhone: update iOS.</li>
+        <li>On a computer: open the site in an up-to-date browser.</li>
+      </ul>
+      <a class="again" href="app.html">Try again</a>
+    </section>
+  </main>
+</body>
+</html>
