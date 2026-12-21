@@ -707,7 +707,7 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
 <div id="mqrMushafApp" aria-hidden="true">
   <div class="mma-bar"><button type="button" id="mmaBack">‹ المقرأة</button><strong>المصحف الشامل</strong><span class="sp"></span><button type="button" id="mmaMenu">الأقسام</button>
   <button type="button" id="mmaFs">ملء الشاشة</button></div>
-  <iframe id="mmaFrame" src="about:blank" title="المصحف الشامل" allow="clipboard-write"></iframe>
+  <iframe id="mmaFrame" src="about:blank" title="المصحف الشامل" allow="clipboard-write" scrolling="no"></iframe>
 </div>
 <div id="mmaSheet" aria-hidden="true">
   <h3>أقسام المصحف</h3>
@@ -735,7 +735,12 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
       fr.dataset.loaded='1';
       /* التطبيق مستضاف على Cloudflare Pages (خارج المستودع العام) وبيحفظ صفحته بنفسه.
          التأخير بسيط عشان الإطار ياخد مقاسه قبل ما التطبيق يقيس نفسه. */
-      setTimeout(function(){fr.src='https://maqraa-app.pages.dev/app';},120);
+      requestAnimationFrame(function(){requestAnimationFrame(function(){
+        var w=Math.round(wrap.clientWidth||window.innerWidth||360);
+        var h=Math.round(wrap.clientHeight||window.innerHeight||640);
+        fr.style.width=w+'px'; fr.style.height=h+'px';
+        fr.src='https://maqraa-app.pages.dev/app';
+      });});
     }
   }
   function close(){
