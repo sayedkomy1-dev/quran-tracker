@@ -66,26 +66,234 @@
   }
 
   async function fetchAyahs(ch) {
-    var urls = [
-      'https://api.quran.com/api/v4/quran/verses/qpc_hafs?chapter_number=' + ch,
-      'https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=' + ch
-    ];
-    for (var i = 0; i < urls.length; i++) {
-      try {
-        var r = await fetch(urls[i]);
-        if (!r.ok) continue;
-        var d = await r.json();
-        var vs = (d.verses || []).map(function (v) {
-          return { ayah: Number(String(v.verse_key).split(':')[1]), text: String(v.text_qpc_hafs || v.text_uthmani || '').trim() };
-        });
-        if (vs.length) return vs;
-      } catch (_) {}
-    }
+    /* QPC Hafs is the sole displayed Quran text. Never silently switch editions. */
     try {
-      var r2 = await fetch('https://api.alquran.cloud/v1/surah/' + ch + '/quran-uthmani');
-      var d2 = await r2.json();
-      return (d2.data.ayahs || []).map(function (a) { return { ayah: a.numberInSurah, text: String(a.text || '').trim() }; });
+      var r = await fetch('https://api.quran.com/api/v4/quran/verses/qpc_hafs?chapter_number=' + ch);
+      if (!r.ok) return [];
+      var d = await r.json();
+      if (!Array.isArray(d.verses)) return [];
+      var seen = Object.create(null), out = [];
+      for (var i = 0; i < d.verses.length; i++) {
+        var v = d.verses[i], ay = verseNumber(v, ch);
+        if (!ay || seen[ay] || typeof v.text_qpc_hafs !== 'string' || !v.text_qpc_hafs.trim()) return [];
+        seen[ay] = true;
+        out.push({ ayah: ay, text: v.text_qpc_hafs.trim() });
+      }
+      return out;
     } catch (_) { return []; }
+  }
+
+  function verseNumber(v, ch) {
+    var key = v && typeof v.verse_key === 'string' && /^(\d+):([1-9]\d*)$/.exec(v.verse_key);
+    return key && Number(key[1]) === ch && Number.isSafeInteger(Number(key[2])) ? Number(key[2]) : 0;
+  }
+
+  var TAJWEED_RULES = [
+    'ham_wasl', 'slnt', 'laam_shamsiyah', 'madda_normal', 'madda_permissible',
+    'madda_obligatory', 'madda_necessary', 'ghunnah', 'idgham_ghunnah',
+    'idgham_wo_ghunnah', 'idgham_shafawi', 'idgham_mutajanisayn',
+    'idgham_mutaqaribayn', 'qalaqah', 'ikhafa', 'ikhafa_shafawi', 'iqlab'
+  ];
+
+  // Strict allow-list parser. Remote markup is NEVER inserted into the document.
+  // Only plain text, one known tajweed class, and a final span.end are accepted.
+  function parseTajweed(raw, ayah) {
+    if (typeof raw !== 'string' || !raw || /&/.test(raw)) return null;
+    var tokens = raw.match(/<[^<>]*>|[^<>]+/g) || [];
+    if (tokens.join('') !== raw) return null;
+    var text = '', ranges = [], active = null, endText = '', ended = false;
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i], m;
+      if (t.charAt(0) !== '<') {
+        if (ended) { if (t.trim()) return null; }
+        else if (active && active.rule === 'end') endText += t;
+        else text += t;
+        continue;
+      }
+      if (ended) return null;
+      if ((m = /^<tajweed\s+class\s*=\s*(?:"([a-z_]+)"|'([a-z_]+)'|([a-z_]+))\s*>$/.exec(t))) {
+        var rule = m[1] || m[2] || m[3];
+        if (active || TAJWEED_RULES.indexOf(rule) < 0) return null;
+        active = { rule: rule, start: text.length };
+      } else if (/^<span\s+class\s*=\s*(?:"end"|'end'|end)\s*>$/.test(t)) {
+        if (active) return null;
+        active = { rule: 'end' };
+      } else if (t === '</tajweed>') {
+        if (!active || active.rule === 'end' || active.start === text.length) return null;
+        ranges.push({ rule: active.rule, start: active.start, end: text.length });
+        active = null;
+      } else if (t === '</span>') {
+        if (!active || active.rule !== 'end') return null;
+        var digits = /^\s*۝?\s*([0-9٠-٩۰-۹]+)\s*$/.exec(endText);
+        if (!digits || Number(digits[1].replace(/[٠-٩۰-۹]/g, function (c) {
+          return String(c.charCodeAt(0) - (c <= '٩' ? 0x660 : 0x6f0));
+        })) !== ayah) return null;
+        ended = true; active = null;
+      } else return null;
+    }
+    return active ? null : { text: text, ranges: ranges };
+  }
+
+  // Comparison-only QPC ↔ verse-level Uthmani encoding equivalences.
+  // The original QPC code units are never changed. Each canonical grapheme
+  // remembers the precise source parts and original target display boundaries.
+  var TAJWEED_MARK_EQUIV = { 'ۡ': 'ْ', 'ٗ': 'ً', 'ٖ': 'ٍ', 'ٞ': 'ٌ' };
+  // Three observed spelling encodings of the long alif on hamza; this is NOT
+  // a general fatha↔madda rule. The differing hamza must itself be unannotated.
+  var TAJWEED_HAMZA_WORDS = {
+    'وَبِٱلْأَخِرَةِ': 'وَبِٱلْأٓخِرَةِ',
+    'ٱلْأَخِرِ': 'ٱلْأٓخِرِ',
+    'لِأَبَآئِهِمْۚ': 'لِأٓبَآئِهِمْۚ'
+  };
+  function isPauseMark(c) { return /^[\u06d6-\u06dc]$/u.test(c); }
+  function markKey(c) { return TAJWEED_MARK_EQUIV[c] || c; }
+  function graphemeKey(g) {
+    return (g.base + g.marks.map(function (m) { return m.key; }).join('')).normalize('NFC');
+  }
+  function hasMark(g, mark) {
+    return !!g && g.marks.some(function (m) { return m.key === mark; });
+  }
+  function isWordEnd(gs, i) { return i === gs.length - 1 || gs[i + 1].base === ' '; }
+  function graphemes(text, source) {
+    var body = text.replace(/\s*۝?\s*[0-9٠-٩۰-۹]+\s*$/, '').trimEnd();
+    var out = [], pos = 0;
+    for (var c of body) {
+      var start = pos; pos += c.length;
+      var prev = out[out.length - 1], next = body.charAt(pos);
+      if (c === '\u200c' && isPauseMark(next) && prev && prev.base !== ' ') {
+        // The verse-level join control occurs before an actual pause sign.
+        prev.end = pos; continue;
+      }
+      if (c === '\u0640' && next === '\u0670' && prev && prev.base !== ' ') {
+        // Decorative tatweel carrying a dagger alif belongs to the previous letter.
+        prev.parts.push({ start: start, end: pos }); prev.end = pos; continue;
+      }
+      var legacyAlif = source && c === '\u0672' && prev && prev.base !== ' ' && (hasMark(prev, 'َ') || prev.base === 'و');
+      if (/\p{M}/u.test(c) || legacyAlif) {
+        if (!prev || prev.base === ' ') return null;
+        var m = { key: legacyAlif ? 'ٰ' : markKey(c), start: start, end: pos };
+        prev.marks.push(m);
+        // A pause sign alone must not assign a tajweed rule to a letter.
+        if (!isPauseMark(c)) prev.parts.push(m);
+        prev.end = pos;
+      } else {
+        out.push({ base: /\s/u.test(c) ? ' ' : c, marks: [], start: start, end: pos,
+          parts: [{ start: start, end: pos }] });
+      }
+    }
+    return out;
+  }
+
+  function hits(g, r) {
+    return g.parts.some(function (p) { return p.end > r.start && p.start < r.end; });
+  }
+  function wordBounds(gs, i) {
+    var a = i, b = i + 1;
+    while (a > 0 && gs[a - 1].base !== ' ') a--;
+    while (b < gs.length && gs[b].base !== ' ') b++;
+    return [a, b];
+  }
+  function matchGraphemes(source, target, ranges) {
+    if (!source || !target || source.length !== target.length) return false;
+    // Older verse text sometimes places the fathatan on a final written alif.
+    // Move only the SOURCE MARK's provenance to the preceding consonant when
+    // that exact mark is on the preceding target grapheme, never a base letter.
+    source.forEach(function (g, i) {
+      if (i < 1 || g.base !== 'ا' || target[i].base !== 'ا' || !isWordEnd(source, i)) return;
+      var p = source[i - 1], q = target[i - 1];
+      if (p.base === ' ' || !hasMark(g, 'ً') || hasMark(target[i], 'ً') ||
+          !hasMark(q, 'ً') || hasMark(p, 'ً') || p.marks.some(function (m) { return /[ٌٍَُِْ]/u.test(m.key); })) return;
+      var marks = g.marks.filter(function (m) { return m.key === 'ً'; });
+      if (marks.length !== 1) return;
+      var mark = marks[0];
+      g.marks = g.marks.filter(function (m) { return m !== mark; });
+      g.parts = g.parts.filter(function (m) { return m !== mark; });
+      p.marks.push(mark); p.parts.push(mark);
+    });
+    // Dotless final ya in the verse encoding represents dotted ya ONLY after
+    // kasra and at the end of that word. Never equate waw with ya or alif maqsura.
+    source.forEach(function (g, i) {
+      if (g.base === 'ى' && target[i].base === 'ي' && i > 0 &&
+          isWordEnd(source, i) && hasMark(source[i - 1], 'ِ') && !hasMark(g, 'ٰ')) g.base = 'ي';
+    });
+    for (var i = 0; i < source.length; i++) {
+      var a = source[i], b = target[i];
+      if (graphemeKey(a) === graphemeKey(b)) continue;
+      // These specific word spellings have the same base letters, but encode
+      // the long hamza differently. No annotation is ever projected onto it.
+      if (a.base === 'أ' && b.base === 'أ' && graphemeKey(a) === 'أَ' &&
+          graphemeKey(b) === 'أٓ' && !ranges.some(function (r) { return hits(a, r); })) {
+        var bounds = wordBounds(source, i);
+        var srcWord = source.slice(bounds[0], bounds[1]).map(graphemeKey).join('');
+        var dstWord = target.slice(bounds[0], bounds[1]).map(graphemeKey).join('');
+        if (TAJWEED_HAMZA_WORDS[srcWord] === dstWord) continue;
+      }
+      return false;
+    }
+    return true;
+  }
+  function projectTajweed(qpc, raw, ayah) {
+    var clean = parseTajweed(raw, ayah);
+    if (!clean) return [];
+    var source = graphemes(clean.text, true), target = graphemes(qpc, false);
+    if (!matchGraphemes(source, target, clean.ranges)) return [];
+    var rules = new Array(source.length);
+    clean.ranges.forEach(function (r) {
+      source.forEach(function (g, i) {
+        if (g.base === ' ' || !hits(g, r)) return;
+        rules[i] = rules[i] && rules[i] !== r.rule ? 'conflict' : r.rule;
+      });
+    });
+    var ranges = [];
+    rules.forEach(function (rule, i) {
+      if (rule === 'conflict') return;
+      var g = target[i], last = ranges[ranges.length - 1];
+      if (last && last.rule === rule && last.end === g.start) last.end = g.end;
+      else ranges.push({ rule: rule, start: g.start, end: g.end });
+    });
+    return ranges;
+  }
+
+  function highlightRegistry() {
+    return g.CSS && g.CSS.highlights && typeof g.Highlight === 'function' ? g.CSS.highlights : null;
+  }
+  function clearTajweed() {
+    var registry = highlightRegistry();
+    if (registry) TAJWEED_RULES.forEach(function (rule) { registry.delete('mqr-' + rule); });
+  }
+  async function loadTajweed(ch, req) {
+    var registry = highlightRegistry();
+    if (!registry) return; // Older browsers get the unchanged plain QPC text.
+    try {
+      var r = await fetch('https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=' + ch);
+      if (!r.ok) return;
+      var d = await r.json();
+      if (req !== S.reqId || !Array.isArray(d.verses)) return;
+      var data = Object.create(null);
+      d.verses.forEach(function (v) {
+        var ay = verseNumber(v, ch);
+        if (!ay) return;
+        // Duplicate keys are ambiguous. Reject the annotation for that verse.
+        data[ay] = Object.prototype.hasOwnProperty.call(data, ay) ? null : v.text_uthmani_tajweed;
+      });
+      var box = document.getElementById('mqrText'), groups = Object.create(null);
+      S.ayahs.forEach(function (a) {
+        var el = box.querySelector('.mqr-ayah[data-ayah="' + a.ayah + '"]');
+        var node = el && el.firstChild;
+        if (!node || node.nodeType !== 3 || el.childNodes.length !== 1 || node.nodeValue !== a.text) return;
+        projectTajweed(a.text, data[a.ayah], a.ayah).forEach(function (r) {
+          // CSS Custom Highlight ranges paint text without splitting Arabic shaping nodes.
+          var range = document.createRange();
+          range.setStart(node, r.start); range.setEnd(node, r.end);
+          if (!groups[r.rule]) groups[r.rule] = new g.Highlight();
+          groups[r.rule].add(range);
+        });
+      });
+      clearTajweed();
+      Object.keys(groups).forEach(function (rule) { registry.set('mqr-' + rule, groups[rule]); });
+    } catch (_) {
+      if (req === S.reqId) clearTajweed();
+    }
   }
 
   function stripTrailingNumber(t) {
@@ -103,7 +311,8 @@
     var html = S.ayahs.map(function (a) {
       /* رقم واحد فقط: رقم الآية المرسوم داخل النص العثماني (كما في صفحة المصحف).
          لا نضيف شارة رقمية ثانية. */
-      return '<span class="mqr-ayah' + (a.ayah === S.selected ? ' selected' : '') + '" data-ayah="' + a.ayah + '">' + esc(a.text) + '</span> ';
+      var ayahHtml = esc(a.text);
+      return '<span class="mqr-ayah' + (a.ayah === S.selected ? ' selected' : '') + '" data-ayah="' + a.ayah + '">' + ayahHtml + '</span> ';
     }).join('');
     out.push(html);
     box.innerHTML = out.join('');
@@ -658,6 +867,7 @@
     S.to = Number(opts.to || S.from);
     S.selected = S.from;
     S.el.classList.add('open');
+    clearTajweed();
     document.getElementById('mqrText').innerHTML = '<div style="text-align:center;color:#7d7a68;font-size:13px">جارٍ تحميل النص…</div>';
     await loadSurahNames();
     if (req !== S.reqId) return;
@@ -668,6 +878,7 @@
     var mush = document.getElementById('mqrMushaf'); mush.classList.remove('on'); delete mush.dataset.loaded;
     setTab('text');
     render();
+    loadTajweed(S.surah, req); // Optional paint only; never delays the Quran text.
   }
 
   g.MaqraaQuranReader = { open: open, openTafsir: openTafsir, _state: S, _cfg: CFG };
