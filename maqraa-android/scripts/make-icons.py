@@ -7,6 +7,16 @@ Run from the maqraa-android folder:  python3 scripts/make-icons.py
 import os
 import sys
 
+# The Capacitor template ships res/values/ic_launcher_background.xml, and our own
+# res/values/colors.xml defines the same colour, so the resource merge fails with
+# "Duplicate resources". Drop the generated file before anything else runs.
+_BG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                   'android', 'app', 'src', 'main', 'res', 'values',
+                   'ic_launcher_background.xml')
+if os.path.exists(_BG):
+    os.remove(_BG)
+    print('make-icons: removed generated ic_launcher_background.xml (duplicate colour)')
+
 try:
     from PIL import Image, ImageDraw
 except ModuleNotFoundError:
