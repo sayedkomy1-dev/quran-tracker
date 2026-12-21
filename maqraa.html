@@ -79,6 +79,15 @@
 /* P1-05: وضوح النصوص الثانوية داخل المقرأة فقط */
 html[data-maqraa] .gc-choice small{font-size:13.5px;font-weight:700}
 html[data-maqraa] .gc-choice em{font-size:13px;opacity:.92}
+html[data-maqraa] .gc-dua-card{display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:14px 16px;border:1px solid rgba(31,94,70,.28);border-radius:16px;background:rgba(31,94,70,.06);color:inherit;text-decoration:none}
+html[data-maqraa] .gc-dua-card:active{background:rgba(31,94,70,.14)}
+html[data-maqraa] .gc-dua-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(31,94,70,.12);flex:none}
+html[data-maqraa] .gc-dua-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+html[data-maqraa] .gc-dua-txt b{font-size:15px}
+html[data-maqraa] .gc-dua-txt small{font-size:12.5px;opacity:.85}
+html[data-maqraa] .gc-dua-chev{opacity:.6;font-size:20px;flex:none}
+html[data-maqraa][data-portal-theme="dark"] .gc-dua-card,
+html[data-theme="dark"][data-maqraa] .gc-dua-card{border-color:rgba(228,238,231,.22);background:rgba(228,238,231,.06)}
 html[data-maqraa] .gc-title{font-size:20px;line-height:1.5}
 html[data-maqraa] .gc-sheet small{font-size:13px}
 html[data-maqraa][data-portal-theme="dark"] .gc-choice em,
@@ -217,6 +226,13 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
     <button type="button" class="gc-big gc-listen" id="gcListen">▶ استمع</button>
     <button type="button" class="gc-big gc-memorize" id="gcMemorize"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/><path d="M9 8.5h6"/></svg> ابدأ التحفيظ</button>
   </div>
+
+  <h2 class="gc-sec">الدعاء</h2>
+  <a class="gc-dua-card" href="mushaf/dua.html" id="gcDuaCard">
+    <span class="gc-dua-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5c3.6 0 6.5-2.6 6.5-6V6.8c0-.9-1.1-1.3-1.7-.6l-1.5 1.8V5.6c0-.9-1.1-1.3-1.7-.6L12 7.2 10.4 5c-.6-.7-1.7-.3-1.7.6v2.4L7.2 6.2c-.6-.7-1.7-.3-1.7.6v8.1c0 3.2 2.9 5.6 6.5 5.6z"/></svg></span>
+    <span class="gc-dua-txt"><b>طلبات الدعاء</b><small>اكتب طلبك، وادعُ لإخوانك المستضعفين</small></span>
+    <span class="gc-dua-chev" aria-hidden="true">‹</span>
+  </a>
 
   <div class="gc-utils">
     <button type="button" id="gcOptions"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg> خيارات</button>
