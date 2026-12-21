@@ -1,4 +1,4 @@
-/* build 2026-12-22: recite bundle بدون Quran Lab */
+/* build 2026-12-22: حزمة التلاوة على نموذجنا المحلي */
 /* مصحف الإمام: تقييد تزامن الـprecache وإعادة المحاولة على 503 (GitHub Pages يحدّ الطلبات الكثيفة) */
 (() => {
   const realFetch = self.fetch.bind(self);
