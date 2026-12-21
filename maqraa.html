@@ -117,12 +117,21 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
 <style id="mma-css">
 #mqrMushafApp{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100dvh;z-index:10000;display:none;flex-direction:column;background:#0d2419}
 #mqrMushafApp.on{display:flex}
-#mqrMushafApp .mma-bar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#0f2a20;color:#eaf3ea;font:600 13px/1.4 system-ui,Tahoma,sans-serif;flex:0 0 auto}
+#mqrMushafApp .mma-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#0f2a20;color:#eaf3ea;font:600 12.5px/1.4 system-ui,Tahoma,sans-serif;flex:0 0 auto}
+#mqrMushafApp .mma-bar strong{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+#mqrMushafApp .mma-bar button{flex:0 0 auto;padding:5px 9px}
+@media (max-width:400px){#mqrMushafApp .mma-bar strong{display:none}}
 #mqrMushafApp .mma-bar button{font:inherit;color:#eaf3ea;background:#123b2c;border:1px solid #4d7a63;border-radius:8px;padding:5px 10px}
 #mqrMushafApp .mma-bar .sp{flex:1}
 #mqrMushafApp .mma-bar strong,#mqrMushafApp .mma-bar button{white-space:nowrap}
 @media (max-width:360px){#mqrMushafApp .mma-bar{font-size:12px;padding:6px 6px;gap:6px}#mqrMushafApp .mma-bar button{padding:4px 7px}}
 #mqrMushafApp iframe{flex:1 1 auto;min-height:0;border:0;width:100%;height:100%;background:#0d2419}
+#mmaSheet{position:fixed;inset:auto 0 0 0;z-index:10001;background:#10261d;color:#eaf3ea;border-radius:14px 14px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.45);padding:10px;display:none;font:600 14px/1.5 system-ui,Tahoma,sans-serif}
+#mmaSheet.on{display:block}
+#mmaSheet h3{margin:2px 6px 8px;font-size:13px;font-weight:600;color:#9fc0ae}
+#mmaSheet a{display:block;padding:11px 12px;border-radius:10px;color:#eaf3ea;text-decoration:none}
+#mmaSheet a:active{background:#17382b}
+#mmaSheet a small{display:block;font-weight:400;font-size:11px;color:#9fc0ae}
 </style>
 <body class="imam-portal-refresh">
 <main class="gc-shell">
@@ -696,8 +705,19 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
   })();
 </script>
 <div id="mqrMushafApp" aria-hidden="true">
-  <div class="mma-bar"><button type="button" id="mmaBack">‹ المقرأة</button><strong>المصحف الشامل</strong><span class="sp"></span><button type="button" id="mmaFs">ملء الشاشة</button></div>
+  <div class="mma-bar"><button type="button" id="mmaBack">‹ المقرأة</button><strong>المصحف الشامل</strong><span class="sp"></span><button type="button" id="mmaMenu">الأقسام</button>
+  <button type="button" id="mmaFs">ملء الشاشة</button></div>
   <iframe id="mmaFrame" src="about:blank" title="المصحف الشامل" allow="clipboard-write"></iframe>
+</div>
+<div id="mmaSheet" aria-hidden="true">
+  <h3>أقسام المصحف</h3>
+  <a href="#" data-r="#/read">المصحف<small>صفحات المصحف والتقليب</small></a>
+  <a href="#" data-r="#/home">الرئيسية<small>تابع القراءة وسورة اليوم</small></a>
+  <a href="#" data-r="#/azkar">الأذكار<small>أذكار الصباح والمساء والنوم</small></a>
+  <a href="#" data-r="#/books">الكتب<small>متون العلم والحديث</small></a>
+  <a href="#" data-r="#/listen">الاستماع<small>تلاوات القراء</small></a>
+  <a href="#" data-r="#/hifz">الحفظ والمراجعة<small>حفظي وأهدافي</small></a>
+  <a href="#" data-r="#/more/sources">المصادر والتراخيص<small>النسب لكل مصدر</small></a>
 </div>
 <script>
 (function(){
@@ -725,6 +745,16 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
   var link=document.getElementById('mqrMushafAppLink');
   if(link) link.addEventListener('click',function(ev){ev.preventDefault();open();});
   document.getElementById('mmaBack').addEventListener('click',close);
+  var sheet=document.getElementById('mmaSheet');
+  document.getElementById('mmaMenu').addEventListener('click',function(){
+    sheet.classList.toggle('on');sheet.setAttribute('aria-hidden',sheet.classList.contains('on')?'false':'true');
+  });
+  sheet.addEventListener('click',function(ev){
+    var a=ev.target.closest('a[data-r]'); if(!a) return;
+    ev.preventDefault();
+    try{fr.contentWindow.location.hash=a.getAttribute('data-r');}catch(e){}
+    sheet.classList.remove('on');sheet.setAttribute('aria-hidden','true');
+  });
   document.getElementById('mmaFs').addEventListener('click',function(){
     try{(fr.requestFullscreen?fr:fr.contentWindow.document.documentElement).requestFullscreen()}catch(e){}
   });
