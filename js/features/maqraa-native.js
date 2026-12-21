@@ -15,7 +15,7 @@
     return t?String(t):'';
   }
   function isPlaying(){return !!(current&&!current.paused&&!current.ended);}
-  function payload(){return {title:'المقرأة الحرّة',subtitle:titleOf(current),playing:isPlaying()};}
+  function payload(){return {title:'مقرأة الإمام',subtitle:titleOf(current),playing:isPlaying()};}
   function sync(){try{plugin.updateSession(payload());}catch(_){}}
   function start(){if(started)return;started=true;try{plugin.startSession(payload());}catch(_){}}
   function stop(){started=false;try{plugin.endSession();}catch(_){}}

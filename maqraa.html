@@ -52,7 +52,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#202329">
 <link rel="manifest" href="maqraa.webmanifest?v=beta29-rc17"><meta name="description" content="تحفيظ القرآن الكريم للضيف دون حساب، مع الاستماع والتكرار والتلقين وحفظ موضع التوقف والعلامات">
-<title>المقرأة الحرة — أكاديمية الإمام</title>
+<title>مقرأة الإمام — أكاديمية الإمام</title>
 <link rel="stylesheet" href="maqraa-quran-reader.css?v=mqr10">
 <script src="js/core/offline-bootstrap.js?v=11.12.1-beta.50"></script>
 <link rel="canonical" href="maqraa.html"><link rel="icon" href="favicon.png"><link rel="stylesheet" href="guardian-tahfeez.css?v=11.2.0-s4.1">
@@ -113,6 +113,25 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
   @media(min-width:1024px){html[data-maqraa] #gcContinue{width:100%;max-width:560px;box-sizing:border-box;align-self:center;justify-content:center;gap:16px}html[data-maqraa] #gcContinue>div{flex:0 1 auto}}
   @media(max-width:480px){html[data-maqraa] #gcContinueBtn{width:100%;padding:10px 12px}}
   @media(prefers-reduced-motion:reduce){html[data-maqraa] #gcContinueBtn{transition:none;animation:none}}
+</style>
+<style id="mma-css">
+#mqrMushafApp{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100dvh;z-index:10000;display:none;flex-direction:column;background:#0d2419}
+#mqrMushafApp.on{display:flex}
+#mqrMushafApp .mma-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#0f2a20;color:#eaf3ea;font:600 12.5px/1.4 system-ui,Tahoma,sans-serif;flex:0 0 auto}
+#mqrMushafApp .mma-bar strong{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+#mqrMushafApp .mma-bar button{flex:0 0 auto;padding:5px 9px}
+@media (max-width:400px){#mqrMushafApp .mma-bar strong{display:none}}
+#mqrMushafApp .mma-bar button{font:inherit;color:#eaf3ea;background:#123b2c;border:1px solid #4d7a63;border-radius:8px;padding:5px 10px}
+#mqrMushafApp .mma-bar .sp{flex:1}
+#mqrMushafApp .mma-bar strong,#mqrMushafApp .mma-bar button{white-space:nowrap}
+@media (max-width:360px){#mqrMushafApp .mma-bar{font-size:12px;padding:6px 6px;gap:6px}#mqrMushafApp .mma-bar button{padding:4px 7px}}
+#mqrMushafApp iframe{flex:1 1 auto;min-height:0;border:0;width:100%;height:100%;background:#0d2419}
+#mmaSheet{position:fixed;inset:auto 0 0 0;z-index:10001;background:#10261d;color:#eaf3ea;border-radius:14px 14px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.45);padding:10px;display:none;font:600 14px/1.5 system-ui,Tahoma,sans-serif}
+#mmaSheet.on{display:block}
+#mmaSheet h3{margin:2px 6px 8px;font-size:13px;font-weight:600;color:#9fc0ae}
+#mmaSheet a{display:block;padding:11px 12px;border-radius:10px;color:#eaf3ea;text-decoration:none}
+#mmaSheet a:active{background:#17382b}
+#mmaSheet a small{display:block;font-weight:400;font-size:11px;color:#9fc0ae}
 </style>
 <body class="imam-portal-refresh">
 <main class="gc-shell">
@@ -205,7 +224,7 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
       <div class="mqr-tbody">
         <div class="mqr-treasures">
           <button type="button" class="mqr-treasure" id="mqrTReader"><span class="mqr-treasure-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/></svg></span><span class="mqr-treasure-txt"><b>قارئ القرآن</b><small>النص وصفحة المصحف مع التلاوة والتلقين</small></span><span class="mqr-treasure-chev">‹</span></button>
-          <a class="mqr-treasure" href="mushaf.html"><span class="mqr-treasure-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 4.9 7.6 4.2 4.5 4.2v13.4c3.1 0 5.5.7 7.5 2.3 2-1.6 4.4-2.3 7.5-2.3V4.2c-3.1 0-5.5.7-7.5 2.3z"/><path d="M12 6.5v13.4"/></svg></span><span class="mqr-treasure-txt"><b>المصحف</b><small>قراءة صفحة كاملة والتلاوة شغالة</small></span><span class="mqr-treasure-chev">‹</span></a>
+          <a class="mqr-treasure" href="mushaf.html" id="mqrMushafAppLink"><span class="mqr-treasure-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 4.9 7.6 4.2 4.5 4.2v13.4c3.1 0 5.5.7 7.5 2.3 2-1.6 4.4-2.3 7.5-2.3V4.2c-3.1 0-5.5.7-7.5 2.3z"/><path d="M12 6.5v13.4"/></svg></span><span class="mqr-treasure-txt"><b>المصحف</b><small>قراءة صفحة كاملة والتلاوة شغالة</small></span><span class="mqr-treasure-chev">‹</span></a>
           <a class="mqr-treasure" href="imam-positions.html"><span class="mqr-treasure-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4.2-7 4.2v-16a1 1 0 0 1 1-1z"/></svg></span><span class="mqr-treasure-txt"><b>مواضع الإمامة</b><small>مواضع الحفظ والمراجعة للسور</small></span><span class="mqr-treasure-chev">‹</span></a>
           <a class="mqr-treasure" href="index.html"><span class="mqr-treasure-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M8 12.2l2.6 2.6L16.4 9"/></svg></span><span class="mqr-treasure-txt"><b>المهام والمتابعة</b><small>يفتح في تريكر — من حساب المحفظ</small></span><span class="mqr-treasure-chev">‹</span></a>
           <a class="mqr-treasure" href="academy-portals.html"><span class="mqr-treasure-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10.5v7M9.7 10.5v7M14.3 10.5v7M19 10.5v7"/><path d="M3.5 19.5h17"/></svg></span><span class="mqr-treasure-txt"><b>دليل الخدمات</b><small>كل بوابات الأكاديمية</small></span><span class="mqr-treasure-chev">‹</span></a>
@@ -684,5 +703,63 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
       if(sh){sh.classList.add('open');}
     });
   })();
+</script>
+<div id="mqrMushafApp" aria-hidden="true">
+  <div class="mma-bar"><button type="button" id="mmaBack">‹ المقرأة</button><strong>المصحف الشامل</strong><span class="sp"></span><button type="button" id="mmaMenu">الأقسام</button>
+  <button type="button" id="mmaFs">ملء الشاشة</button></div>
+  <iframe id="mmaFrame" src="about:blank" title="المصحف الشامل" allow="clipboard-write"></iframe>
+</div>
+<div id="mmaSheet" aria-hidden="true">
+  <h3>أقسام المصحف</h3>
+  <a href="#" data-r="#/read">المصحف<small>صفحات المصحف والتقليب</small></a>
+  <a href="#" data-r="#/home">الرئيسية<small>تابع القراءة وسورة اليوم</small></a>
+  <a href="#" data-r="#/azkar">الأذكار<small>أذكار الصباح والمساء والنوم</small></a>
+  <a href="#" data-r="#/books">الكتب<small>متون العلم والحديث</small></a>
+  <a href="#" data-r="#/listen">الاستماع<small>تلاوات القراء</small></a>
+  <a href="#" data-r="#/hifz">الحفظ والمراجعة<small>حفظي وأهدافي</small></a>
+  <a href="#" data-r="#/more/sources">المصادر والتراخيص<small>النسب لكل مصدر</small></a>
+</div>
+<script>
+(function(){
+  var K='maqraa-mushaf-page';
+  var wrap=document.getElementById('mqrMushafApp'), fr=document.getElementById('mmaFrame');
+  if(!wrap||!fr) return;
+  /* الطبقة تتنقل لجسم الصفحة: أي حاوية بـtransform بتكسر position:fixed */
+  try{document.body.appendChild(wrap)}catch(e){}
+  function last(){try{var v=Number(localStorage.getItem(K));return v>=1&&v<=604?v:1}catch(e){return 1}}
+  function readPage(){try{var s=JSON.parse(fr.contentWindow.localStorage.getItem('mushaf-settings-v1')||'{}');var n=Number(s.page);return n>=1&&n<=604?n:null}catch(e){return null}}
+  function open(){
+    /* الإظهار قبل تحميل الإطار: التطبيق يقيس مقاس الصفحة من الإطار وقت الإقلاع */
+    wrap.classList.add('on');wrap.setAttribute('aria-hidden','false');
+    if(fr.dataset.loaded!=='1'){
+      fr.dataset.loaded='1';
+      /* التطبيق مستضاف على Cloudflare Pages (خارج المستودع العام) وبيحفظ صفحته بنفسه.
+         التأخير بسيط عشان الإطار ياخد مقاسه قبل ما التطبيق يقيس نفسه. */
+      setTimeout(function(){fr.src='https://maqraa-app.pages.dev/app';},120);
+    }
+  }
+  function close(){
+    var n=readPage(); if(n) try{localStorage.setItem(K,String(n))}catch(e){}
+    wrap.classList.remove('on');wrap.setAttribute('aria-hidden','true');
+  }
+  var link=document.getElementById('mqrMushafAppLink');
+  if(link) link.addEventListener('click',function(ev){ev.preventDefault();open();});
+  document.getElementById('mmaBack').addEventListener('click',close);
+  var sheet=document.getElementById('mmaSheet');
+  document.getElementById('mmaMenu').addEventListener('click',function(){
+    sheet.classList.toggle('on');sheet.setAttribute('aria-hidden',sheet.classList.contains('on')?'false':'true');
+  });
+  sheet.addEventListener('click',function(ev){
+    var a=ev.target.closest('a[data-r]'); if(!a) return;
+    ev.preventDefault();
+    try{fr.contentWindow.location.hash=a.getAttribute('data-r');}catch(e){}
+    sheet.classList.remove('on');sheet.setAttribute('aria-hidden','true');
+  });
+  document.getElementById('mmaFs').addEventListener('click',function(){
+    try{(fr.requestFullscreen?fr:fr.contentWindow.document.documentElement).requestFullscreen()}catch(e){}
+  });
+  setInterval(function(){if(wrap.classList.contains('on')){var n=readPage();if(n)try{localStorage.setItem(K,String(n))}catch(e){}}},1500);
+  window.MaqraaMushafApp={open:open,close:close};
+})();
 </script>
 </body></html>
