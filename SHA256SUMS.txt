@@ -580,9 +580,9 @@ ccdc15b3ca78115e4ab772ee074af0febb5e16d85c5550674eec12a1e6f6b542  ./js/features/
 d58c7f79d55a9364c4c2b6937094fecad41772734e04713b6f04c4237d08c536  ./js/features/maqraa-memorised-screen.js
 561b891793710ced9655090f39129f46d79616cef9e11756097856d14ac9a03a  ./js/features/maqraa-native.js
 51cabbcba2c4bb99792e7cb97231a087bd9e8ef9d5869bcd964e61d460e34711  ./js/features/maqraa-reminder-time.js
-6df9103821462346138a2a8f58180959aa7227555e7063bce0eacf5841b9f1a6  ./js/features/maqraa-search.js
+f145fdb8dc936dc3d990a4be8fc056a36dfb57489ff6c178820f11fd0ad72cab  ./js/features/maqraa-search.js
 43947ebed6c66de457e8464f4e2ba2bcdeacff279dd7ef4e6edd7de59b63bd6e  ./js/features/maqraa-share-image.js
-7ff5ba4acc6b6b2a6e99d09e859d4e9c0af6eba520a009084dc8230d0d208297  ./js/features/maqraa-tafsir.js
+2bd2b49382fac41df0b5526316e8614ef28e0fb365c68bf57047b51c00c66248  ./js/features/maqraa-tafsir.js
 f778cd593f3649b36354bf6fa47558ebdf579e2d97f6e1a2107d72204743f804  ./js/features/maqraa-wird.js
 bf7dcc4e4f720daa304a9b69a3cdbdf458cd804b9c03b9cb4006c49588da9b74  ./js/features/memorised-log.js
 8557b29bad11dc14c5b7c5659977c215ab75407e79f417a4a848d2a5e7508c26  ./js/features/mushaf-entry-unifier.js
@@ -661,7 +661,7 @@ d03d20b2e161527e98cc63433fceead6b4f748e3c4952c2af9bcfcf555fbf7c3  ./maqraa-andro
 9d68306843bdca55e882a6da567003ab2260d44d4de61c171a45d61f7f4b8b35  ./maqraa-android/www/offline.html
 9c28fa64ddf82c4502d657c24169b155808f1d4d0757232c3f15d148a26d9355  ./maqraa-quran-reader.css
 32bb3ca36aa7f104747acaa6ac8adaec60a56f56526a10b44ce7b12a3a3c51e3  ./maqraa-quran-reader.js
-20cd609863252dde5a41702e382ce1ca68da091df18b28926af5f01e3e495d10  ./maqraa.html
+ce607facc78dbea02e8d8ce9710978c3b78ff92f5b34028afb92d43258fa23ea  ./maqraa.html
 c42287c90742813c63bcb99043537358f028c2c3313f57eb1f836d9e92b5979d  ./maqraa.webmanifest
 9bea938bb2fa12ba49c5e1a7af5c7e3cacfeac4b192acfd8ff92de830ca76526  ./mushaf.html
 d0311c43f7edbc6467cfcc246f2e38f0bf6e6dbf4712ac78eabdd46e5d941a1d  ./package.json
@@ -875,9 +875,9 @@ f0f0f8ee5d623fb954077429457f62dd85129160af3e95040b774c7040ff6448  ./tests/maqraa
 b9bb391bbcfc714e76768772f82f1948395ef5be1cd26c1f1bd3b817fffc18bd  ./tests/maqraa-memorised-check.js
 c209f32f1d94bec8b8cf2584b204e520b00795bd2343f49c7739f6a759b17cf0  ./tests/maqraa-reminder-check.js
 8ba98a6cd08f8ab23503e267ac2e6d9d1c599a0b0e945b6c6c646cba128e40c3  ./tests/maqraa-resume-card-check.js
-c6d37d5eb5d79950366a4c5f526fd85a4f54e2e839faf715795c58a320782605  ./tests/maqraa-search-check.js
+ec75ab4e83b2bab436a11451fb7bf17ac80794f4c21e9b1291557c219c3f0fa0  ./tests/maqraa-search-check.js
 81ab460fa213d5d33faf7a067ae5b9a25abdfce3f98dca81e3ec586fa7ecd037  ./tests/maqraa-share-image-check.js
-d8ab1e3177bde27626c1103bdd815e33ca18096d4c4f02169d4d69a1ee2c0197  ./tests/maqraa-tafsir-check.js
+3ab9d9c4d3ec4ca268495624ef919dcbf2f4a0733ec2c598e33ead062861c6a6  ./tests/maqraa-tafsir-check.js
 c097833804b9d6671384ccdc550a01c0cf5322e0bf585ccb1a1772346b3685fa  ./tests/maqraa-tajweed-check.js
 80f49286b9298083b96e2fc13e882ca88f5eb63f8d8744f9fc7d322984bf574f  ./tests/maqraa-wird-check.js
 a3fb4a39a50ec7eced19b682082df2e101c0b5ca5b7b47bafacdd86157a2e276  ./tests/measure-rc11-mobile.py
