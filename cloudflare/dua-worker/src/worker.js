@@ -34,6 +34,12 @@ async function sha256(text) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+function randKey(n) {
+  const a = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
+  const b = crypto.getRandomValues(new Uint8Array(n));
+  return [...b].map((x) => a[x & 63]).join('');
+}
+
 const hex = (bytes) => [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
 const unhex = (s) => new Uint8Array((String(s).match(/.{2}/g) || []).map((h) => parseInt(h, 16)));
 const b64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -190,9 +196,12 @@ export default {
         const ipHash = ip ? await sha256('dua-ip:' + ip) : '';
         if (devHash && (await limited(env, 'dua_rate', 'd:' + devHash, 1440, 3))) return json({ ok: false, error: 'device_limit' }, 429, origin);
         if (ipHash && (await limited(env, 'dua_rate', 'i:' + ipHash, 60, 10))) return json({ ok: false, error: 'rate_limited' }, 429, origin);
-        await env.DB.prepare("insert into dua_requests (name, body, status, device_hash) values (?, ?, 'pending', ?)").bind(name, text, devHash).run();
+        const key = randKey(22);
+        const keyHash = await sha256('dua-key:' + key);
+        const ins = await env.DB.prepare("insert into dua_requests (name, body, status, device_hash, key_hash) values (?, ?, 'pending', ?, ?)").bind(name, text, devHash, keyHash).run();
+        const newId = ins && ins.meta ? ins.meta.last_row_id : 0;
         await prune(env);
-        return json({ ok: true, pending: true }, 200, origin);
+        return json({ ok: true, pending: true, id: newId, key }, 200, origin);
       }
 
       if (path === '/api/dua' && request.method === 'POST') {
@@ -209,6 +218,45 @@ export default {
         }
         const now = await env.DB.prepare('select duaa_count from dua_requests where id = ?').bind(id).first();
         return json({ ok: true, counted: !!(ins.meta && ins.meta.changes), count: now ? now.duaa_count : row.duaa_count }, 200, origin);
+      }
+
+      if (path === '/api/mine' && request.method === 'POST') {
+        const body = await request.json().catch(() => null);
+        const k = String((body && body.k) || '');
+        const m = /^(\d{1,12})\.([A-Za-z0-9_-]{16,40})$/.exec(k);
+        if (!m) return json({ ok: false, error: 'auth' }, 401, origin);
+        const keyHash = await sha256('dua-key:' + m[2]);
+        const row = await env.DB.prepare(
+          "select id, name, body, status, day, duaa_count, created_at from dua_requests where id = ? and key_hash = ?"
+        ).bind(Number(m[1]), keyHash).first();
+        if (!row) return json({ ok: false, error: 'auth' }, 401, origin);
+        const state = row.status === 'approved' ? 'ok' : row.status === 'pending' ? 'wait' : 'no';
+        return json({ ok: true, mine: { state, day: row.day || '', body: row.body, name: row.name, count: row.duaa_count, edited: false } }, 200, origin);
+      }
+
+      if (path === '/api/cancel' && request.method === 'POST') {
+        const body = await request.json().catch(() => null);
+        const k = String((body && body.k) || '');
+        const m = /^(\d{1,12})\.([A-Za-z0-9_-]{16,40})$/.exec(k);
+        if (!m) return json({ ok: false, error: 'auth' }, 401, origin);
+        const keyHash = await sha256('dua-key:' + m[2]);
+        const res = await env.DB.prepare(
+          "update dua_requests set status = 'hidden' where id = ? and key_hash = ?"
+        ).bind(Number(m[1]), keyHash).run();
+        if (!res || !res.meta || !res.meta.changes) return json({ ok: false, error: 'auth' }, 401, origin);
+        return json({ ok: true }, 200, origin);
+      }
+
+      if (path === '/api/report' && request.method === 'POST') {
+        const body = await request.json().catch(() => null);
+        const id = Number(body && body.id);
+        if (!Number.isInteger(id) || id < 1) return json({ ok: false, error: 'bad_id' }, 400, origin);
+        const device = String(request.headers.get('x-device') || (body && body.device) || '').slice(0, 80);
+        const devHash = await sha256('dua-device:' + device);
+        await env.DB.prepare('insert or ignore into dua_reports (request_id, device_hash) values (?, ?)').bind(id, devHash).run();
+        const n = await env.DB.prepare('select count(*) as n from dua_reports where request_id = ?').bind(id).first();
+        if (n && n.n >= 3) await env.DB.prepare("update dua_requests set status = 'hidden' where id = ?").bind(id).run();
+        return json({ ok: true }, 200, origin);
       }
 
       if (path === '/api/admin/login' && request.method === 'POST') {
