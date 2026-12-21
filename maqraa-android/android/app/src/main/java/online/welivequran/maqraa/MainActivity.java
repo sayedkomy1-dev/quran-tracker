@@ -27,8 +27,11 @@ public class MainActivity extends BridgeActivity {
             WebSettings settings = webView.getSettings();
             settings.setUseWideViewPort(true);
             settings.setLoadWithOverviewMode(false);
-            settings.setSupportZoom(false);
-            settings.setBuiltInZoomControls(false);
+            // Pinch-to-zoom: the WebView defaults to zoom disabled, which kills the
+            // two-finger gesture inside the app even though the page allows it. Keep the
+            // built-in controls on for the gesture, but hide the +/- overlay buttons.
+            settings.setSupportZoom(true);
+            settings.setBuiltInZoomControls(true);
             settings.setDisplayZoomControls(false);
             webView.setInitialScale(0);
         }
