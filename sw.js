@@ -824,6 +824,9 @@ self.addEventListener('fetch', event => {
   if(req.method!=='GET'||!req.url.startsWith('http'))return;
   const url=new URL(req.url);
 
+  // تطبيق المصحف المضمّن (app/): يُخدم من الشبكة مباشرة، مش من قشرة PWA
+  if(url.origin===self.location.origin&&url.pathname.indexOf('/app/')!==-1)return;
+
   // The only third-party runtime required by the teacher shell is Supabase JS.
   // Cache it explicitly so a controlled PWA does not depend on jsDelivr offline.
   if(url.href===SUPABASE_CDN||(

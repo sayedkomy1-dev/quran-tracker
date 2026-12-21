@@ -60,15 +60,16 @@
     while(size>=minSize){
       ctx.font=`400 ${size}px ${fam}`;
       const lineH=Math.round(size*2.05);
-      let y=bodyTop;const rows=[];
+      let y=bodyTop;const rows=[];let drawn=0;
       for(const a of data.ayahs){
         const text=`${a.text} ﴿${ar(a.ayah)}﴾`;
         const lines=wrap(ctx,text,maxW);
+        if(lines.length)drawn++;
         for(const ln of lines){rows.push({ln,y});y+=lineH;}
         y+=Math.round(size*0.35);
         if(y>bodyBottom)break;
       }
-      if(y<=bodyBottom||size===minSize){layout={rows,size,lineH};break;}
+      if(y<=bodyBottom||size===minSize){layout={rows,size,lineH,drawn};break;}
       size-=2;
     }
     ctx.fillStyle=ink;
@@ -82,7 +83,7 @@
     ctx.fillStyle='#8a9a90';ctx.font=`700 24px ${fam}`;
     ctx.fillText('welivequran.online',W/2,H-78);
     return new Promise((resolve,reject)=>{
-      canvas.toBlob(b=>{if(!b)return reject(Error('CANVAS_EMPTY'));blob=b;name=`maqraa-${(data.surah||'page').replace(/\s+/g,'-')}.png`;resolve({blob:b,data});},'image/png');
+      canvas.toBlob(b=>{if(!b)return reject(Error('CANVAS_EMPTY'));blob=b;name=`maqraa-${(data.surah||'page').replace(/\s+/g,'-')}.png`;resolve({blob:b,data,drawn:layout.drawn||data.ayahs.length});},'image/png');
     });
   }
   function showPreview(){
@@ -92,9 +93,11 @@
     sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');
     const note=$('gcShareNote');
     if(note)note.textContent='جارٍ تجهيز الصورة…';
-    build().then(({blob:b,data})=>{
+    build().then(({blob:b,data,drawn})=>{
       img.src=URL.createObjectURL(b);
-      if(note)note.textContent=`${data.surah} · ${ar(data.ayahs.length)} ${data.ayahs.length===1?'آية':'آيات'}`;
+      const n=drawn||data.ayahs.length, word=n===1?'آية':(n===2?'آيتان':(n<=10?'آيات':'آية'));
+      const more=n<data.ayahs.length?` — أول ${ar(n)} من ${ar(data.ayahs.length)}`:'';
+      if(note)note.textContent=`${data.surah} · ${ar(n)} ${word}${more}`;
     }).catch(()=>{
       if(note)note.textContent='تعذّر تجهيز الصورة — افتح القارئ على آيات ظاهرة ثم أعد المحاولة.';
       img.removeAttribute('src');

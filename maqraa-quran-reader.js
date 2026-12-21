@@ -311,7 +311,7 @@
       navigator.mediaSession.metadata = new MediaMetadata({
         title: 'سورة ' + name(S.surah) + ' — الآية ' + ayah,
         artist: reciterLabel(CFG.reciter),
-        album: 'المقرأة الحرة — أكاديمية الإمام',
+        album: 'مقرأة الإمام — أكاديمية الإمام',
         artwork: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }

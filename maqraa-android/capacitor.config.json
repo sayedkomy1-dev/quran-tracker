@@ -1,6 +1,6 @@
 {
   "appId": "online.welivequran.maqraa",
-  "appName": "المقرأة الحرة",
+  "appName": "مقرأة الإمام",
   "webDir": "www",
   "server": {
     "url": "https://welivequran.online/maqraa.html?source=installed-maqraa",
