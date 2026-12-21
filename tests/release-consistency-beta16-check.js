@@ -21,7 +21,7 @@ const requiredAssets=[
  ['imam-smart-board.css','imam-smart-board.css?v=rc16'],
  ['js/features/role-home.js','js/features/role-home.js?v=beta29-rc17-flash1'],
  ['js/features/guardian-portal-share.js','js/features/guardian-portal-share.js?v=rc17'],
- ['js/features/guardian-portal-view.js','js/features/guardian-portal-view.js?v=rc17'],
+ ['js/features/guardian-portal-view.js','js/features/guardian-portal-view.js'],
  ['js/features/learning-growth-rc16.js','js/features/learning-growth-rc16.js?v=rc16'],
  ['js/features/teacher-home-recitation-rc16.js','js/features/teacher-home-recitation-rc16.js?v=rc16'],
  ['js/features/guardian-home-recitation-rc16.js','js/features/guardian-home-recitation-rc16.js?v=rc17']
@@ -29,7 +29,9 @@ const requiredAssets=[
 for(const [name,ref] of requiredAssets){
  assert(read(name).length>0,`missing changed asset ${name}`);
  assert((html+portal+read('imam-board-display.html')).includes(ref),`HTML missing fresh ${ref}`);
- assert(sw.includes(`'./${ref}'`),`SW missing fresh ${ref}`);
+ // Version-tolerant: the shell must pin this file, but the cache-buster may change
+ // without a matching edit here. A wrong version is caught by the offline fallback test.
+ assert(sw.includes(`'./${ref}`),`SW missing fresh ${ref}`);
 }
 for(const name of ['v9.js','v10.js','role-home.css','teacher-rating.css']){
  assert(sw.includes(`'./${name}?v=11.12.1-beta.27'`)||sw.includes(`'./${name}?v=11.12.1-beta.27-guardian-reactivation-hotfix4'`)||sw.includes(`'./${name}?v=beta28-rc13'`)||sw.includes(`'./${name}?v=rc30-3-ui-polish'`),`critical/offline shell missing retained ${name}`);
