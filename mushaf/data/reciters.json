@@ -46,6 +46,13 @@
    "urls": [
     "https://zad-al-aimma.pages.dev/library/audio/ayah/{subfolder}/{file}"
    ]
+  },
+  "ours-ayah-2": {
+   "name": "مكتبة المقرأة — المنشاوي والعفاسي",
+   "file": "{SSS}{AAA}.mp3",
+   "urls": [
+    "https://quran-audio-7g2.pages.dev/ayah/{subfolder}/{file}"
+   ]
   }
  },
  "basmalaRule": "Before ayah 1 of every surah except 1 and 9, play this recording's own 001001.mp3. Surah 1: 001001.mp3 is ayah 1 itself and plays once. Surah 9: nothing. Never auto-play bismillah.mp3, audhubillah.mp3 or any SSS000.mp3. A recording played from surah files by a timing table (a host of kind \"surah-ranges\"): the timing table's own basmala span of the surah when it has one, else its rule here (At-Tunaiji: \"none\", so nothing but his own basmala spans is ever played before an ayah 1: the table has one for all 112 surahs that have a basmala, and never Minshawi's 001001 from his EveryAyah folder; Mustafa Ismail's murattal the same: his own basmala spans, 112 of 112).",
@@ -148,11 +155,11 @@
     "ar": "مرتّل",
     "en": "Murattal"
    },
-   "host": "everyayah",
+   "host": "ours-ayah-2",
    "folders": [
     {
      "bitrate": 128,
-     "subfolder": "Minshawy_Murattal_128kbps"
+     "subfolder": "minshawi"
     }
    ],
    "basmala": {
@@ -553,17 +560,11 @@
     "ar": "",
     "en": ""
    },
-   "host": "everyayah",
+   "host": "ours-ayah-2",
    "folders": [
     {
      "bitrate": 128,
-     "subfolder": "Alafasy_128kbps"
-    },
-    {
-     "bitrate": 64,
-     "subfolder": "Alafasy_64kbps",
-     "dataSaver": true,
-     "mirror": false
+     "subfolder": "alafasy"
     }
    ],
    "basmala": {
