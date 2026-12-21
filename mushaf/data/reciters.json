@@ -1,0 +1,1041 @@
+{
+  "version": 1,
+  "riwayah": {
+    "ar": "رواية حفص عن عاصم",
+    "en": "Hafs 'an 'Asim"
+  },
+  "hosts": {
+    "everyayah": {
+      "name": "EveryAyah",
+      "file": "{SSS}{AAA}.mp3",
+      "urls": [
+        "https://everyayah.com/data/{subfolder}/{file}",
+        "https://mirrors.quranicaudio.com/everyayah/{subfolder}/{file}"
+      ]
+    },
+    "quran-com": {
+      "name": "Quran.com (Quran Foundation)",
+      "kind": "surah-ranges",
+      "origins": [
+        "https://download.quranicaudio.com/"
+      ],
+      "credit": "Quran.com / Quran Foundation",
+      "attribution": "Quran data provided by Quran Foundation"
+    },
+    "qa-mirror": {
+      "name": "Quran for Android",
+      "kind": "surah-ranges",
+      "origins": [
+        "https://mirrors.quranicaudio.com/mp3quran/khalifah_taniji/"
+      ],
+      "credit": "Quran for Android / Quran Foundation — recitation from mp3quran via mirrors.quranicaudio.com",
+      "timings": "Quran for Android (github.com/quran/quran_android), gapless timing database khalifa_taniji.db (v3); surahs 1 and 9 derived by this project"
+    },
+    "mp3quran": {
+      "name": "mp3quran.net",
+      "kind": "surah-ranges",
+      "origins": [
+        "https://cdn.mp3quran.net/audio/mustafa-ismail/r1/"
+      ],
+      "credit": "mp3quran.net",
+      "timings": "Ayah timings measured by this project from the recording (the app's recitation engine, every cut decoded)"
+    }
+  },
+  "basmalaRule": "Before ayah 1 of every surah except 1 and 9, play this recording's own 001001.mp3. Surah 1: 001001.mp3 is ayah 1 itself and plays once. Surah 9: nothing. Never auto-play bismillah.mp3, audhubillah.mp3 or any SSS000.mp3. A recording played from surah files by a timing table (a host of kind \"surah-ranges\"): the timing table's own basmala span of the surah when it has one, else its rule here (At-Tunaiji: \"none\", so nothing but his own basmala spans is ever played before an ayah 1: the table has one for all 112 surahs that have a basmala, and never Minshawi's 001001 from his EveryAyah folder; Mustafa Ismail's murattal the same: his own basmala spans, 112 of 112).",
+  "checked": "2026-09-24: every ayah file of every EveryAyah folder below HEAD-checked by tools/check-audio.mjs (recordings 15 and 16, Salah_Al_Budair_128kbps and Ghamadi_40kbps, on 2026-10-11; recordings 17 to 34, Mishary Al-Afasy to Sahl Yasin, on 2026-11-10, with the first 4 KB of every flagged file read for its real bitrate and the files far from their predicted length, the basmalas and the longer ayah-1 files heard by a local speech recogniser: dev/audio-check/new-reciters-2026-11-10/); report in dev/audio-check/report.md",
+  "reciters": [
+    {
+      "id": "husary-murattal",
+      "name": {
+        "ar": "محمود خليل الحصري",
+        "en": "Mahmoud Khalil Al-⁠Husary"
+      },
+      "style": {
+        "ar": "مرتّل",
+        "en": "Murattal"
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Husary_128kbps"
+        },
+        {
+          "bitrate": 64,
+          "subfolder": "Husary_64kbps",
+          "dataSaver": true
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "husary-mujawwad",
+      "name": {
+        "ar": "محمود خليل الحصري",
+        "en": "Mahmoud Khalil Al-⁠Husary"
+      },
+      "style": {
+        "ar": "مجوّد",
+        "en": "Mujawwad"
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Husary_128kbps_Mujawwad"
+        },
+        {
+          "bitrate": 64,
+          "subfolder": "Husary_Mujawwad_64kbps",
+          "dataSaver": true,
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "husary-muallim",
+      "name": {
+        "ar": "محمود خليل الحصري",
+        "en": "Mahmoud Khalil Al-⁠Husary"
+      },
+      "style": {
+        "ar": "المصحف المعلّم",
+        "en": "Muallim"
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Husary_Muallim_128kbps"
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      },
+      "ownPauses": true
+    },
+    {
+      "id": "minshawi-murattal",
+      "name": {
+        "ar": "محمد صدّيق المنشاوي",
+        "en": "Muhammad Siddiq Al-⁠Minshawi"
+      },
+      "style": {
+        "ar": "مرتّل",
+        "en": "Murattal"
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Minshawy_Murattal_128kbps"
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      },
+      "otherFolders": [
+        {
+          "subfolder": "Menshawi_32kbps",
+          "why": "A separate low-bitrate set under the Menshawi name: 9 of 287 probed files are missing and its sizes do not follow Minshawy_Murattal_128kbps (typical deviation about 11 %), so it is not a data-saver copy of the same files."
+        },
+        {
+          "subfolder": "Menshawi_16kbps",
+          "why": "16 kbps (probably the same recording, other cuts): too low a sound quality to learn tajweed from."
+        }
+      ]
+    },
+    {
+      "id": "minshawi-mujawwad",
+      "name": {
+        "ar": "محمد صدّيق المنشاوي",
+        "en": "Muhammad Siddiq Al-⁠Minshawi"
+      },
+      "style": {
+        "ar": "مجوّد",
+        "en": "Mujawwad"
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 192,
+          "subfolder": "Minshawy_Mujawwad_192kbps"
+        },
+        {
+          "bitrate": 64,
+          "subfolder": "Minshawy_Mujawwad_64kbps",
+          "dataSaver": true,
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "abdulbasit-murattal",
+      "name": {
+        "ar": "عبد الباسط عبد الصمد",
+        "en": "Abdul Basit Abdul Samad"
+      },
+      "style": {
+        "ar": "مرتّل",
+        "en": "Murattal"
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 192,
+          "subfolder": "Abdul_Basit_Murattal_192kbps"
+        },
+        {
+          "bitrate": 64,
+          "subfolder": "Abdul_Basit_Murattal_64kbps",
+          "dataSaver": true
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      },
+      "otherFolders": [
+        {
+          "subfolder": "AbdulSamad_64kbps_QuranExplorer.Com",
+          "why": "Another source whose sizes do not follow Abdul_Basit_Murattal_192kbps (typical deviation about 34 % over 287 probed ayahs): a different recording or edit. Abdul_Basit_Murattal_64kbps is the data-saver copy of the same recording."
+        }
+      ]
+    },
+    {
+      "id": "abdulbasit-mujawwad",
+      "name": {
+        "ar": "عبد الباسط عبد الصمد",
+        "en": "Abdul Basit Abdul Samad"
+      },
+      "style": {
+        "ar": "مجوّد",
+        "en": "Mujawwad"
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Abdul_Basit_Mujawwad_128kbps"
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "mustafa-ismail-murattal",
+      "name": {
+        "ar": "مصطفى إسماعيل",
+        "en": "Mustafa Ismail"
+      },
+      "style": {
+        "ar": "مرتّل",
+        "en": "Murattal"
+      },
+      "host": "mp3quran",
+      "table": "audio/mustafa-ismail-murattal.json",
+      "bitrate": 128,
+      "basmala": {
+        "source": "none",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "hudhaifi",
+      "name": {
+        "ar": "علي الحذيفي",
+        "en": "Ali Al-⁠Hudhaifi"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Hudhaify_128kbps"
+        },
+        {
+          "bitrate": 64,
+          "subfolder": "Hudhaify_64kbps",
+          "dataSaver": true,
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      },
+      "otherFolders": [
+        {
+          "subfolder": "Hudhaify_32kbps",
+          "why": "A 32 kbps copy of the same recording (sizes follow within about 3 %); Hudhaify_64kbps is the better data-saver folder."
+        }
+      ]
+    },
+    {
+      "id": "sowaid",
+      "name": {
+        "ar": "أيمن سويد",
+        "en": "Ayman Suwaid"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 64,
+          "subfolder": "Ayman_Sowaid_64kbps"
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "akhdar",
+      "name": {
+        "ar": "إبراهيم الأخضر",
+        "en": "Ibrahim Al-⁠Akhdar"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 32,
+          "subfolder": "Ibrahim_Akhdar_32kbps",
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      },
+      "otherFolders": [
+        {
+          "subfolder": "Ibrahim_Akhdar_64kbps",
+          "why": "Listed in recitations.js but empty: all 287 probed ayah files return 404 and its zip is 527 bytes."
+        }
+      ]
+    },
+    {
+      "id": "tunaiji",
+      "name": {
+        "ar": "خليفة الطنيجي",
+        "en": "Khalifa At-⁠Tunaiji"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "qa-mirror",
+      "table": "audio/tunaiji-qa-mirror.json",
+      "bitrate": 128,
+      "basmala": {
+        "source": "none",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      },
+      "otherFolders": [
+        {
+          "host": "everyayah",
+          "subfolder": "khalefa_al_tunaiji_64kbps",
+          "bitrate": 64,
+          "mirror": false,
+          "analyse": true,
+          "why": "EveryAyah's copy of the same recording, not offered: its 001001.mp3 is Minshawi's file (same size, same first 4 KB and last 128 bytes, ID3 tag 'Minshawy (Murattal)'); surah 14's files 14:1 to 14:46 each have the length of the next ayah (numbered one off); 72:1 to 72:7 and 34:49 to 34:50 are far off in size; 13:1 to 13:4 have the lengths of 13:2 to 13:5 (013005 and 013006 are the same size); the 2:242|243 cut lies inside the recitation. 64 kbps, 0.79 GB, not on the mirror. Kept here (\"analyse\": true) so tools/check-audio.mjs goes on checking it."
+        }
+      ]
+    },
+    {
+      "id": "salamah",
+      "name": {
+        "ar": "ياسر سلامة",
+        "en": "Yasser Salamah"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Yaser_Salamah_128kbps"
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "muaiqly",
+      "name": {
+        "ar": "ماهر المعيقلي",
+        "en": "Maher Al-⁠Muaiqly"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "MaherAlMuaiqly128kbps",
+          "mirror": false
+        },
+        {
+          "bitrate": 64,
+          "subfolder": "Maher_AlMuaiqly_64kbps",
+          "dataSaver": true
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "dussary",
+      "name": {
+        "ar": "ياسر الدوسري",
+        "en": "Yasser Ad-⁠Dussary"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Yasser_Ad-Dussary_128kbps"
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "budair",
+      "name": {
+        "ar": "صلاح البدير",
+        "en": "Salah Al-⁠Budair"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Salah_Al_Budair_128kbps",
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "ghamdi",
+      "name": {
+        "ar": "سعد الغامدي",
+        "en": "Saad Al-⁠Ghamdi"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 40,
+          "subfolder": "Ghamadi_40kbps"
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "alafasy",
+      "name": {
+        "ar": "مشاري العفاسي",
+        "en": "Mishary Al-⁠Afasy"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Alafasy_128kbps"
+        },
+        {
+          "bitrate": 64,
+          "subfolder": "Alafasy_64kbps",
+          "dataSaver": true,
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "sudais",
+      "name": {
+        "ar": "عبد الرحمن السديس",
+        "en": "Abdul Rahman As-⁠Sudais"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 192,
+          "subfolder": "Abdurrahmaan_As-Sudais_192kbps"
+        },
+        {
+          "bitrate": 64,
+          "subfolder": "Abdurrahmaan_As-Sudais_64kbps",
+          "dataSaver": true,
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "shuraim",
+      "name": {
+        "ar": "سعود الشريم",
+        "en": "Saud Ash-⁠Shuraim"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Saood_ash-Shuraym_128kbps"
+        },
+        {
+          "bitrate": 64,
+          "subfolder": "Saood_ash-Shuraym_64kbps",
+          "dataSaver": true,
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "shatri",
+      "name": {
+        "ar": "أبو بكر الشاطري",
+        "en": "Abu Bakr Ash-⁠Shatri"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Abu_Bakr_Ash-Shaatree_128kbps"
+        },
+        {
+          "bitrate": 64,
+          "subfolder": "Abu_Bakr_Ash-Shaatree_64kbps",
+          "dataSaver": true,
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "qatami",
+      "name": {
+        "ar": "ناصر القطامي",
+        "en": "Nasser Al-⁠Qatami"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Nasser_Alqatami_128kbps",
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "rifai",
+      "name": {
+        "ar": "هاني الرفاعي",
+        "en": "Hani Ar-⁠Rifai"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 192,
+          "subfolder": "Hani_Rifai_192kbps"
+        },
+        {
+          "bitrate": 64,
+          "subfolder": "Hani_Rifai_64kbps",
+          "dataSaver": true,
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "ayyub",
+      "name": {
+        "ar": "محمد أيوب",
+        "en": "Muhammad Ayyub"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Muhammad_Ayyoub_128kbps"
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "jibreel",
+      "name": {
+        "ar": "محمد جبريل",
+        "en": "Muhammad Jibreel"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Muhammad_Jibreel_128kbps"
+        },
+        {
+          "bitrate": 64,
+          "subfolder": "Muhammad_Jibreel_64kbps",
+          "dataSaver": true,
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "basfar",
+      "name": {
+        "ar": "عبد الله بصفر",
+        "en": "Abdullah Basfar"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 192,
+          "subfolder": "Abdullah_Basfar_192kbps"
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "juhany",
+      "name": {
+        "ar": "عبد الله عواد الجهني",
+        "en": "Abdullah Awad Al-⁠Juhani"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Abdullaah_3awwaad_Al-Juhaynee_128kbps",
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "matroud",
+      "name": {
+        "ar": "عبد الله المطرود",
+        "en": "Abdullah Al-⁠Matroud"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Abdullah_Matroud_128kbps",
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "qasim",
+      "name": {
+        "ar": "عبد المحسن القاسم",
+        "en": "Abdul Muhsin Al-⁠Qasim"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 192,
+          "subfolder": "Muhsin_Al_Qasim_192kbps",
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "bukhatir",
+      "name": {
+        "ar": "صلاح بو خاطر",
+        "en": "Salah Bukhatir"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Salaah_AbdulRahman_Bukhatir_128kbps",
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "jaber",
+      "name": {
+        "ar": "علي جابر",
+        "en": "Ali Jaber"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 64,
+          "subfolder": "Ali_Jaber_64kbps",
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "alaqimy",
+      "name": {
+        "ar": "أكرم العلاقمي",
+        "en": "Akram Al-⁠Alaqimi"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Akram_AlAlaqimy_128kbps",
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "tablawi",
+      "name": {
+        "ar": "محمد الطبلاوي",
+        "en": "Muhammad At-⁠Tablawi"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Mohammad_al_Tablaway_128kbps"
+        },
+        {
+          "bitrate": 64,
+          "subfolder": "Mohammad_al_Tablaway_64kbps",
+          "dataSaver": true,
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "suesy",
+      "name": {
+        "ar": "علي حجاج السويسي",
+        "en": "Ali Hajjaj As-⁠Suwaisi"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Ali_Hajjaj_AlSuesy_128kbps",
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "sahl",
+      "name": {
+        "ar": "سهل ياسين",
+        "en": "Sahl Yasin"
+      },
+      "style": {
+        "ar": "",
+        "en": ""
+      },
+      "host": "everyayah",
+      "folders": [
+        {
+          "bitrate": 128,
+          "subfolder": "Sahl_Yassin_128kbps",
+          "mirror": false
+        }
+      ],
+      "basmala": {
+        "source": "001001",
+        "skipSurahs": [
+          1,
+          9
+        ]
+      }
+    }
+  ]
+}
