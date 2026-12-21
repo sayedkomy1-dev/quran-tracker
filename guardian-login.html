@@ -22,7 +22,10 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
   .pin-wrap input{flex:1 1 auto;min-width:0}
   .pin-eye{min-height:44px;min-width:52px;border:1px solid #cfe0d2;background:#fff;color:#145A3A;border-radius:10px;font:700 13px inherit;padding:0 10px}
   .pin-eye[aria-pressed="true"]{background:#145A3A;color:#fff;border-color:#145A3A}
-  .guardian-forgot-state{font-size:13.5px;line-height:1.8}
+  .guardian-login-state,.guardian-forgot-state{font-size:13.5px;line-height:1.8}
+  .gp-login-card input[aria-invalid="true"]{border-color:var(--red,#9a3b39)}
+  .gp-login-foot button:disabled{opacity:.65;cursor:wait}
+  .gp-login-card .guardian-login-state.loading,.gp-login-card .guardian-forgot-state.loading{background:var(--greenp);color:var(--green)}
   .guardian-forgot-state a{color:#145A3A;font-weight:700;text-decoration:underline;display:inline-block;padding:2px 0}
 </style>
 <link rel="stylesheet" href="css/platform/public-experience.css?v=11.12.1-beta.27">
@@ -81,10 +84,10 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
 
       <form id="guardianLoginForm" novalidate>
         <label for="guardianPhone">رقم الهاتف</label>
-        <input id="guardianPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="٠١٢٣٤٥٦٧٨٩٠" maxlength="18" required>
+        <input id="guardianPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="٠١٢٣٤٥٦٧٨٩٠" aria-describedby="guardianLoginState" required>
 
         <label for="guardianPin">رمز الدخول PIN</label>
-        <div class="pin-wrap"><input id="guardianPin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" dir="ltr" placeholder="••••••" maxlength="6" pattern="[0-9]{6}" required><button type="button" class="pin-eye" id="guardianPinEye" aria-pressed="false" aria-controls="guardianPin" aria-label="إظهار رمز الدخول">إظهار</button></div>
+        <div class="pin-wrap"><input id="guardianPin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" dir="ltr" placeholder="••••••" pattern="[0-9]{6}" aria-describedby="guardianLoginState" required><button type="button" class="pin-eye" id="guardianPinEye" aria-pressed="false" aria-controls="guardianPin" aria-label="إظهار رمز الدخول">إظهار</button></div>
 
         <button class="gp-login-submit" id="guardianLoginSubmit" type="submit">دخول إلى صفحة الطالب</button>
         <div id="guardianLoginState" class="guardian-login-state" role="status" aria-live="polite"></div>
@@ -98,6 +101,7 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
         <a href="index.html">دخول المحفظ والإدارة</a>
       </div>
       <div id="guardianForgotState" class="guardian-forgot-state" role="status" aria-live="polite"></div>
+      <p id="guardianForgotHelp" class="guardian-forgot-state" hidden>إذا احتجت مساعدة، <a href="https://wa.me/201068631966" target="_blank" rel="noopener noreferrer">تواصل مع الأكاديمية على واتساب</a>.</p>
     </section>
 
   </div>
@@ -105,19 +109,11 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
 <script src="js/features/guardian-portal-experience.js?v=11.2.0-s4"></script>
 <script src="data/guardian-entry-verses.js?v=gp-entry1"></script>
 <script src="js/features/guardian-entry-verse.js?v=gp-entry1"></script>
-<script src="guardian-login.js?v=11.0.0"></script>
+<script src="guardian-login.js?v=gp-login-ux2"></script>
 <script>
-/* P1-09: خانة الرمز تقبل الأرقام العربية وتحوّلها للعرض اللاتيني — القيمة المخزنة ما تتغيرش
-   P1-02: ترتيب الـDOM نفسه على الموبايل (الديسكتوب زي ما هو)
+/* P1-02: ترتيب الـDOM نفسه على الموبايل (الديسكتوب زي ما هو)
    الحديث: نفس خط الآية عشان التشكيل يقف صح */
 (function(){
-  function toLatin(v){return String(v||'').replace(/[\u0660-\u0669]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[\u06F0-\u06F9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);});}
-  function wirePin(){
-    var pin=document.getElementById('guardianPin');
-    if(!pin||pin.dataset.wired)return;pin.dataset.wired='1';
-    pin.addEventListener('input',function(){var v=toLatin(this.value);if(v!==this.value)this.value=v;});
-    pin.addEventListener('paste',function(){var el=this;setTimeout(function(){var v=toLatin(el.value);if(v!==el.value)el.value=v;},0);});
-  }
   function order(){
     var grid=document.querySelector('.gp-entry-grid');
     if(!grid)return;
@@ -133,7 +129,7 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
     var f=getComputedStyle(t).fontFamily;
     if(f)h.style.fontFamily=f;
   }
-  function boot(){wirePin();order();hadithFont();setTimeout(hadithFont,600);}
+  function boot(){order();hadithFont();setTimeout(hadithFont,600);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
   window.addEventListener('resize',order);
 })();
@@ -151,16 +147,6 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f7f8f2;color:
       eye.textContent=show?'إخفاء':'إظهار';
       eye.setAttribute('aria-label',show?'إخفاء رمز الدخول':'إظهار رمز الدخول');
       try{pin.focus();}catch(_){}
-    });
-  }
-  var forgot=document.getElementById('guardianForgotBtn'), box=document.getElementById('guardianForgotState');
-  if(forgot&&box){
-    forgot.addEventListener('click',function(){
-      var phone=document.getElementById('guardianPhone');
-      var hasPhone=phone&&/[0-9\u0660-\u0669]{8,}/.test(phone.value||'');
-      box.innerHTML=(hasPhone?'تم استلام رقمك. ':'')+
-        'رمز الدخول بيصدره المحفظ من تطبيقه — اطلب منه يعمل رمز جديد من ملف الطالب، وبيوصلك على نفس الرقم. '+
-        'ولو محتاج مساعدة: <a href="https://wa.me/201068631966" target="_blank" rel="noopener">كلّم الأكاديمية على واتساب ⁦٠١٠٦٨٦٣١٩٦٦⁩</a>.';
     });
   }
 })();
