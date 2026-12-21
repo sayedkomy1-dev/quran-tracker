@@ -5,7 +5,22 @@ Source of truth: icon-512.png in the repository root (the portal's own PWA icon)
 Run from the maqraa-android folder:  python3 scripts/make-icons.py
 """
 import os
-from PIL import Image, ImageDraw
+import sys
+
+try:
+    from PIL import Image, ImageDraw
+except ModuleNotFoundError:
+    # Pillow is only needed to REGENERATE the icons. When it is missing (for example
+    # on a CI runner) and the icons are already in the tree, keep them and exit clean.
+    res = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       'android', 'app', 'src', 'main', 'res')
+    have = 0
+    for _root, _dirs, _files in os.walk(res):
+        have += sum(1 for f in _files if f.endswith('.png'))
+    if have:
+        print('make-icons: Pillow not installed; %d icons already present, nothing to do' % have)
+        sys.exit(0)
+    raise
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
