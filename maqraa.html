@@ -133,6 +133,15 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
 #mmaSheet a:active{background:#17382b}
 #mmaSheet a small{display:block;font-weight:400;font-size:11px;color:#9fc0ae}
 </style>
+<style>
+/* شاشات ضيقة: الشريط العلوي فيه زر المصحف — نخفي سطر الوصف ونضغط الأزرار */
+@media (max-width:400px){
+  .gc-top .gc-brand>div{display:none}
+  .gc-top .gc-brand{flex:0 0 auto}
+  .gc-top-actions{gap:5px}
+  .gc-top-actions button{padding:6px 8px;font-size:12.5px;white-space:nowrap}
+}
+</style>
 <body class="imam-portal-refresh">
 <main class="gc-shell">
 
