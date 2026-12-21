@@ -134,37 +134,113 @@
     return active ? null : { text: text, ranges: ranges };
   }
 
-  // Offsets refer to the ORIGINAL QPC text, including its original diacritics.
-  // Require the same letters and marks, allowing only canonical ordering and
-  // the two equivalent forms of sukun (ۡ / ْ) for matching. Never normalize QPC
-  // display text; another vowel or letter means no colors for that ayah.
-  function graphemes(text) {
+  // Comparison-only QPC ↔ verse-level Uthmani encoding equivalences.
+  // The original QPC code units are never changed. Each canonical grapheme
+  // remembers the precise source parts and original target display boundaries.
+  var TAJWEED_MARK_EQUIV = { 'ۡ': 'ْ', 'ٗ': 'ً', 'ٖ': 'ٍ', 'ٞ': 'ٌ' };
+  // Three observed spelling encodings of the long alif on hamza; this is NOT
+  // a general fatha↔madda rule. The differing hamza must itself be unannotated.
+  var TAJWEED_HAMZA_WORDS = {
+    'وَبِٱلْأَخِرَةِ': 'وَبِٱلْأٓخِرَةِ',
+    'ٱلْأَخِرِ': 'ٱلْأٓخِرِ',
+    'لِأَبَآئِهِمْۚ': 'لِأٓبَآئِهِمْۚ'
+  };
+  function isPauseMark(c) { return /^[\u06d6-\u06dc]$/u.test(c); }
+  function markKey(c) { return TAJWEED_MARK_EQUIV[c] || c; }
+  function graphemeKey(g) {
+    return (g.base + g.marks.map(function (m) { return m.key; }).join('')).normalize('NFC');
+  }
+  function hasMark(g, mark) {
+    return !!g && g.marks.some(function (m) { return m.key === mark; });
+  }
+  function isWordEnd(gs, i) { return i === gs.length - 1 || gs[i + 1].base === ' '; }
+  function graphemes(text, source) {
     var body = text.replace(/\s*۝?\s*[0-9٠-٩۰-۹]+\s*$/, '').trimEnd();
     var out = [], pos = 0;
     for (var c of body) {
       var start = pos; pos += c.length;
-      if (/\p{M}/u.test(c)) {
-        if (!out.length || /\s/.test(out[out.length - 1].key)) return null;
-        out[out.length - 1].end = pos;
-        out[out.length - 1].key += c;
+      var prev = out[out.length - 1], next = body.charAt(pos);
+      if (c === '\u200c' && isPauseMark(next) && prev && prev.base !== ' ') {
+        // The verse-level join control occurs before an actual pause sign.
+        prev.end = pos; continue;
+      }
+      if (c === '\u0640' && next === '\u0670' && prev && prev.base !== ' ') {
+        // Decorative tatweel carrying a dagger alif belongs to the previous letter.
+        prev.parts.push({ start: start, end: pos }); prev.end = pos; continue;
+      }
+      var legacyAlif = source && c === '\u0672' && prev && prev.base !== ' ' && (hasMark(prev, 'َ') || prev.base === 'و');
+      if (/\p{M}/u.test(c) || legacyAlif) {
+        if (!prev || prev.base === ' ') return null;
+        var m = { key: legacyAlif ? 'ٰ' : markKey(c), start: start, end: pos };
+        prev.marks.push(m);
+        // A pause sign alone must not assign a tajweed rule to a letter.
+        if (!isPauseMark(c)) prev.parts.push(m);
+        prev.end = pos;
       } else {
-        out.push({ key: /\s/u.test(c) ? ' ' : c, start: start, end: pos });
+        out.push({ base: /\s/u.test(c) ? ' ' : c, marks: [], start: start, end: pos,
+          parts: [{ start: start, end: pos }] });
       }
     }
-    out.forEach(function (g) { g.key = g.key.replace(/ۡ/g, 'ْ').normalize('NFC'); });
     return out;
   }
 
+  function hits(g, r) {
+    return g.parts.some(function (p) { return p.end > r.start && p.start < r.end; });
+  }
+  function wordBounds(gs, i) {
+    var a = i, b = i + 1;
+    while (a > 0 && gs[a - 1].base !== ' ') a--;
+    while (b < gs.length && gs[b].base !== ' ') b++;
+    return [a, b];
+  }
+  function matchGraphemes(source, target, ranges) {
+    if (!source || !target || source.length !== target.length) return false;
+    // Older verse text sometimes places the fathatan on a final written alif.
+    // Move only the SOURCE MARK's provenance to the preceding consonant when
+    // that exact mark is on the preceding target grapheme, never a base letter.
+    source.forEach(function (g, i) {
+      if (i < 1 || g.base !== 'ا' || target[i].base !== 'ا' || !isWordEnd(source, i)) return;
+      var p = source[i - 1], q = target[i - 1];
+      if (p.base === ' ' || !hasMark(g, 'ً') || hasMark(target[i], 'ً') ||
+          !hasMark(q, 'ً') || hasMark(p, 'ً') || p.marks.some(function (m) { return /[ٌٍَُِْ]/u.test(m.key); })) return;
+      var marks = g.marks.filter(function (m) { return m.key === 'ً'; });
+      if (marks.length !== 1) return;
+      var mark = marks[0];
+      g.marks = g.marks.filter(function (m) { return m !== mark; });
+      g.parts = g.parts.filter(function (m) { return m !== mark; });
+      p.marks.push(mark); p.parts.push(mark);
+    });
+    // Dotless final ya in the verse encoding represents dotted ya ONLY after
+    // kasra and at the end of that word. Never equate waw with ya or alif maqsura.
+    source.forEach(function (g, i) {
+      if (g.base === 'ى' && target[i].base === 'ي' && i > 0 &&
+          isWordEnd(source, i) && hasMark(source[i - 1], 'ِ') && !hasMark(g, 'ٰ')) g.base = 'ي';
+    });
+    for (var i = 0; i < source.length; i++) {
+      var a = source[i], b = target[i];
+      if (graphemeKey(a) === graphemeKey(b)) continue;
+      // These specific word spellings have the same base letters, but encode
+      // the long hamza differently. No annotation is ever projected onto it.
+      if (a.base === 'أ' && b.base === 'أ' && graphemeKey(a) === 'أَ' &&
+          graphemeKey(b) === 'أٓ' && !ranges.some(function (r) { return hits(a, r); })) {
+        var bounds = wordBounds(source, i);
+        var srcWord = source.slice(bounds[0], bounds[1]).map(graphemeKey).join('');
+        var dstWord = target.slice(bounds[0], bounds[1]).map(graphemeKey).join('');
+        if (TAJWEED_HAMZA_WORDS[srcWord] === dstWord) continue;
+      }
+      return false;
+    }
+    return true;
+  }
   function projectTajweed(qpc, raw, ayah) {
     var clean = parseTajweed(raw, ayah);
     if (!clean) return [];
-    var source = graphemes(clean.text), target = graphemes(qpc);
-    if (!source || !target || source.length !== target.length ||
-        source.some(function (g, i) { return g.key !== target[i].key; })) return [];
+    var source = graphemes(clean.text, true), target = graphemes(qpc, false);
+    if (!matchGraphemes(source, target, clean.ranges)) return [];
     var rules = new Array(source.length);
     clean.ranges.forEach(function (r) {
       source.forEach(function (g, i) {
-        if (g.key === ' ' || g.end <= r.start || g.start >= r.end) return;
+        if (g.base === ' ' || !hits(g, r)) return;
         rules[i] = rules[i] && rules[i] !== r.rule ? 'conflict' : r.rule;
       });
     });

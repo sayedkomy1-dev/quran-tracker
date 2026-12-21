@@ -75,6 +75,72 @@ function exactQpc(h,expected){
   assert.ok(!/<tajweed\b|<span class=["']?end\b/i.test(h.output));
 }
 function painted(h,rule){return [...(h.registry.get('mqr-'+rule)||[])].map(r=>r.node.nodeValue.slice(r.start,r.end));}
+async function normalizationChecks() {
+  // Exact painted slices, not merely increased coverage. These are focused
+  // encoding fixtures; keep the QPC text and its combining marks untouched.
+  const cases=[
+    ['مَٰلِكِ ١','مَ<tajweed class=madda_normal>ـٰ</tajweed>لِكِ <span class=end>١</span>',{madda_normal:['مَٰ']}],
+    ['صِرَٰطَ ١','صِر<tajweed class=madda_normal>َٲ</tajweed>طَ <span class=end>١</span>',{madda_normal:['رَٰ']}],
+    ['فِيٓ ١','ف<tajweed class=madda_obligatory>ِىٓ</tajweed> <span class=end>١</span>',{madda_obligatory:['فِيٓ']}],
+    ['عَمَلٗا فَ ١','عَمَل<tajweed class=ikhafa>اً ف</tajweed>َ <span class=end>١</span>',{ikhafa:['لٗا','فَ']}],
+    ['هُدٗى لِّ ١','هُ<tajweed class=idgham_wo_ghunnah>دًى ل</tajweed>ِّ <span class=end>١</span>',{idgham_wo_ghunnah:['دٗى','لِّ']}],
+    ['عِلۡمٖ وَ ١','عِلْ<tajweed class=idgham_ghunnah>مٍ و</tajweed>َ <span class=end>١</span>',{idgham_ghunnah:['مٖ','وَ']}],
+    ['مَرَضٞ ١','مَرَ<tajweed class=ikhafa>ضٌ</tajweed> <span class=end>١</span>',{ikhafa:['ضٞ']}],
+    ['رَيۡبَۛ ١','رَ<tajweed class=slnt>يْ</tajweed>بَ‌ۛ <span class=end>١</span>',{slnt:['يۡ']}],
+    ['ٱلۡأٓخِرِ ١','<tajweed class=ham_wasl>ٱ</tajweed>لْأَخِرِ <span class=end>١</span>',{ham_wasl:['ٱ']}],
+    ['ٱلصَّلَوٰةَ ١','<tajweed class=ham_wasl>ٱ</tajweed>لصَّلَ<tajweed class=slnt>و</tajweed><tajweed class=madda_normal>ٲ</tajweed>ةَ <span class=end>١</span>',{ham_wasl:['ٱ']}],
+    // Reject actual changes of vowels or base letters, including waw vs ya.
+    ['فِوٓ ١','ف<tajweed class=madda_obligatory>ِىٓ</tajweed> <span class=end>١</span>',{}],
+    ['عَلَيٰ ١','عَلَ<tajweed class=madda_normal>ىٰ</tajweed> <span class=end>١</span>',{}],
+    ['مَرَضٞ ١','مَرَ<tajweed class=ikhafa>ضً</tajweed> <span class=end>١</span>',{}],
+    ['أٓكَلَ ١','<tajweed class=madda_normal>أَ</tajweed>كَلَ <span class=end>١</span>',{}],
+    ['ٱلۡأٓخِرِ ١','ٱلْ<tajweed class=madda_normal>أَ</tajweed>خِرِ <span class=end>١</span>',{}],
+    ['عَمَرٗا فَ ١','عَمَل<tajweed class=ikhafa>اً ف</tajweed>َ <span class=end>١</span>',{}],
+    ['رَيۡبَۛ ١','رَ<tajweed class=slnt>يْ</tajweed>‌بَۛ <span class=end>١</span>',{}]
+  ];
+  for(const [text,raw,expected] of cases){
+    const v=qpc(1,text), h=harness({fetchQpc:()=>response([v]),fetchTaj:()=>response([taj(1,raw)])});
+    await open(h);exactQpc(h,[v]);
+    const got=Object.fromEntries(h.colors().map(([k])=>[k.slice(4),painted(h,k.slice(4))]));
+    assert.deepEqual(got,expected,'exact ranges for '+text);
+  }
+  console.log('PASS '+cases.length+' normalization targets: exact slices, terminal ya, moved tanween, silent/madd conflict, unknown letters and vowels fail closed.');
+}
+
+// Optional repeat of the six-surah audit without bundling third-party data.
+// Input: { "1":[{"key":"1:1","qpc":"...","taj":"..."}], ... } using the
+// first min(10, verseCount) entries of these pinned source blobs:
+// benotsman-youssuf/quranJson qpc-hafs.json f0f9b05e96e1740058adb027c93d1968c03e7657
+// llm-lab-org/QuranicBenchmarking data/phonology/quran_tajweed_annotated.json
+// d26e2fe65738e262d5969a30dee6ccb9097a6b6f (verse-level Quran.com archive).
+// Run: node tests/maqraa-tajweed-check.js --samples /path/to/samples.json
+async function sampleAudit(file) {
+  const crypto=require('node:crypto'), samples=JSON.parse(fs.readFileSync(file,'utf8'));
+  const hash=o=>crypto.createHash('sha256').update(JSON.stringify(o)).digest('hex');
+  assert.equal(hash(samples),'1da0c0d3c16d86eb9cd65558c8cabc074019bbf7f9d95a8ab5596ed5bb240bb5','exact 51 paired input verses');
+  const expected={1:[1,32],2:[8,79],18:[0,77],36:[20,51],55:[24,35],112:[11,11]};
+  const rows=[];
+  for(const [ch,vs] of Object.entries(samples)){
+    const q=vs.map(v=>({verse_key:v.key,text_qpc_hafs:v.qpc}));
+    const t=vs.map(v=>({verse_key:v.key,text_uthmani_tajweed:v.taj}));
+    const h=harness({fetchQpc:()=>response(q),fetchTaj:()=>response(t)});
+    await open(h,Number(ch),1,vs.length);exactQpc(h,q);
+    let n=0;
+    for(const [rule,ranges] of h.colors())for(const r of ranges){
+      const span=h.spans.find(s=>s.firstChild===r.node);
+      assert.ok(span,'range belongs to the original QPC node');
+      rows.push([ch+':'+span.ayah,rule.slice(4),r.start,r.end]);n++;
+    }
+    assert.equal(n,expected[ch][1],'coverage '+ch);
+    console.log('SURAH '+ch+': '+expected[ch][0]+' -> '+n+' ranges ('+vs.length+' ayahs)');
+  }
+  rows.sort((a,b)=>{
+    const [x,y]=a[0].split(':').map(Number),[z,w]=b[0].split(':').map(Number);
+    return x-z||y-w||a[2]-b[2]||a[3]-b[3]||a[1].localeCompare(b[1]);
+  });
+  assert.equal(hash(rows),'2c42922a04d384b87fce36b46b9211b805b2996f71364bb5b4400ed78d8349ae','all 285 rule identities AND exact QPC code-unit boundaries');
+  console.log('PASS 285 exact ranges across the pinned 51-ayah sample, not counts alone.');
+}
 function contrastChecks(){
   const rules=['ham_wasl','slnt','laam_shamsiyah','madda_normal','madda_permissible','madda_obligatory','madda_necessary','ghunnah','idgham_ghunnah','idgham_wo_ghunnah','idgham_shafawi','idgham_mutajanisayn','idgham_mutaqaribayn','qalaqah','ikhafa','ikhafa_shafawi','iqlab'];
   const luminance=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((v,x,i)=>v+x*[.2126,.7152,.0722][i],0);
@@ -179,6 +245,9 @@ async function run(){
   later.resolve(response([validTaj]));await tick();
   exactQpc(raced,[second]);assert.equal(raced.colors().length,0,'stale annotation must not paint the new verse');
   console.log('PASS actual reader behavior: QPC-first and only, 7 numbered ayahs, same text nodes, grapheme ranges, allow-list rejection, escaped text, no-color fallbacks and stale requests.');
+  await normalizationChecks();
   contrastChecks();
+  const arg=process.argv.indexOf('--samples');
+  if(arg>=0){assert.ok(process.argv[arg+1],'--samples requires a JSON path');await sampleAudit(process.argv[arg+1]);}
 }
 run().catch(err=>{console.error(err);process.exitCode=1;});
