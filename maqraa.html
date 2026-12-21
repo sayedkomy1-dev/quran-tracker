@@ -733,9 +733,9 @@ html[data-maqraa] .gc-sheet :focus-visible{outline:2px solid #d9b65d;outline-off
     wrap.classList.add('on');wrap.setAttribute('aria-hidden','false');
     if(fr.dataset.loaded!=='1'){
       fr.dataset.loaded='1';
-      try{var s={};try{s=JSON.parse(fr.contentWindow.localStorage.getItem('mushaf-settings-v1')||'{}')}catch(e){}
-        s.page=last();fr.contentWindow.localStorage.setItem('mushaf-settings-v1',JSON.stringify(s));}catch(e){}
-      fr.src='app/app.html';
+      /* التطبيق مستضاف على Cloudflare Pages (خارج المستودع العام) وبيحفظ صفحته بنفسه.
+         التأخير بسيط عشان الإطار ياخد مقاسه قبل ما التطبيق يقيس نفسه. */
+      setTimeout(function(){fr.src='https://maqraa-app.pages.dev/app';},120);
     }
   }
   function close(){
