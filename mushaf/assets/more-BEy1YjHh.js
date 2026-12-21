@@ -82,8 +82,7 @@ import{d as e,i as t,l as n,n as r,o as i,r as a,s as o,t as s}from"./i18n-B3Oyr
         <li><b dir="ltr">HisnLabs Tajweed v2</b><span>${f(e(`app.sources.tajweed.what`))}</span>
         <span dir="ltr">HisnLabs (Apache-2.0) · tarteel-ai/whisper-base-ar-quran (Apache-2.0) · muaalem, quran-transcript (obadx, MIT) · faster-whisper (SYSTRAN, MIT)</span>
         <a class="b-link" href="https://github.com/HisnLabs/tajweed" target="_blank" rel="noopener" dir="ltr">github.com/HisnLabs/tajweed</a></li>
-        <li><b dir="ltr">Quran Lab TajweedFormer V4</b><span>${f(e(`app.sources.ql.what`))}</span>
-        <a class="b-link" href="https://sdk.quranlab.ai" target="_blank" rel="noopener" dir="ltr">sdk.quranlab.ai</a></li></ul>
+        </ul>
       <p class="b-credit">${f(e(`app.sources.voice.note`))}</p></section>
   </div>`,lt(t),A().then(n=>{let r=t.querySelector(`#b-src-content`),a=Object.entries(n.layers).filter(([,e])=>e.status!==`hidden`).map(([t,n])=>{let r=W(n.title),a=W(n.credit),o=n.licence??{},s=o.conditions?W(o.conditions):null,c=i===`ar`&&o.urlAr?o.urlAr:o.url,l=/^CC[ -]/.test(o.name??``),u=``;try{u=c?new URL(c).hostname.replace(/^www\./,``):``}catch{}let d=l||i!==`ar`?o.name??c:e(`app.sources.termsLink`,{site:`\u2068${u}\u2069`}),p=c?`<a class="b-link" href="${f(c)}" target="_blank" rel="noopener"${l||i!==`ar`?` dir="ltr"`:``}>${f(d)}</a>`:f(o.name??``),m=n.derivedWith?.credit?W(n.derivedWith.credit):null,h=ct(n);return`<li data-layer="${f(t)}"><b${G(r)}>${f(r.text)}</b>
           <span${G(a)}>${f(a.text)}</span>
