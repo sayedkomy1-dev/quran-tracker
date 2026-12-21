@@ -1,0 +1,13 @@
+name = "mushaf-dua"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dua-requests"
+database_id = "f787ed2a-0dd1-408b-8ad2-b99d46247b17"
+
+[vars]
+ALLOWED_ORIGINS = "https://welivequran.online,https://sayedkomy1-dev.github.io"
+# المسار السري للوحة يُضبط في إعدادات الـ Worker على Cloudflare ولا يُكتب هنا (المستودع عام)
+ADMIN_PATH = "/change-me-in-cloudflare"
