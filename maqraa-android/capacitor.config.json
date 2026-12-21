@@ -14,7 +14,7 @@
     "captureInput": true,
     "webContentsDebuggingEnabled": false,
     "loggingBehavior": "none",
-    "zoomEnabled": false
+    "zoomEnabled": true
   },
   "plugins": {
     "SplashScreen": {
