@@ -51,6 +51,7 @@
   textarea{min-height:96px; resize:vertical}
   .counter{font-size:.75rem; color:var(--muted); text-align:left; margin-top:4px}
   .counter.over{color:var(--bad)}
+  .warn{font-size:.8rem; color:#7a5c15; background:#fbf1d6; border:1px solid #ecd9a8; border-radius:10px; padding:8px 11px; margin:10px 0 0; line-height:1.65}
   button{
     font:inherit; cursor:pointer; border-radius:12px; border:1px solid var(--line);
     background:#fff; color:var(--ink); padding:9px 16px;
@@ -83,6 +84,7 @@
     header.bar{background:#0d1526}
     input[type=text], textarea, .req{background:#1b2027}
     .dua-btn{background:#1f2530; color:#e4c47d}
+    .warn{background:#241f12; border-color:#4a3d1e; color:#e4c47d}
     .hero h1{color:#e4c47d}
     button.primary{background:#1d2b52; color:#f7efdc; border-color:#2a3d6e}
   }
@@ -109,6 +111,7 @@
       <label for="body">نص الطلب</label>
       <textarea id="body" maxlength="300" placeholder="اللهم اشفِ فلانًا…"></textarea>
       <div class="counter"><span id="count">٠</span> من ٣٠٠</div>
+      <p class="warn">لا تكتب اسمًا كاملًا ولا رقمًا ولا عنوانًا ولا تفاصيل مرض شخص بعينه.</p>
       <div class="hp" aria-hidden="true">
         <label for="website">website</label>
         <input id="website" type="text" tabindex="-1" autocomplete="off">
@@ -124,7 +127,7 @@
   </section>
 
   <p class="privacy">
-    لا نطلب اسمك الكامل ولا بريدك ولا رقمك، ولا نحفظ عنوان جهازك. تُحذف الطلبات تلقائيًا بعد ٣٠ يومًا.
+    لا نطلب اسمك الكامل ولا بريدك ولا رقمك، ولا نحفظ عنوانك. نحفظ بصمة مشفّرة (SHA-256) للجهاز والشبكة لمنع تكرار الإرسال والتصويت المكرر — ليست عنوانك — وتُمسح تلقائيًا مع الطلب أو خلال يومين. وتُحذف الطلبات تلقائيًا بعد ٣٠ يومًا.
   </p>
 </main>
 
