@@ -1,16 +1,18 @@
--- مزامنة مصحف الإمام — D1 (خطة مجانية) — النسخة ٢
--- البيانات تُخزَّن عادية (غير مشفَّرة) بناءً على طلب صاحب الموقع، وله مسار إداري محمي.
-create table if not exists counter (id integer primary key check (id = 1), v integer not null default 0);
-insert or ignore into counter (id, v) values (1, 0);
-
+-- مزامنة مصحف الإمام — D1 (خطة مجانية) — schema v3
+-- البيانات عادية (غير مشفَّرة) بطلب صاحب الموقع، وله مسار إداري محمي.
 create table if not exists users (
-  id          integer primary key autoincrement,
-  code_hash   text not null unique,
-  created_at  text not null default (datetime('now')),
-  last_seen   text,
-  bytes_used  integer not null default 0,
-  items_count integer not null default 0
+  id            integer primary key autoincrement,
+  code_hash     text not null unique,
+  recovery_hash text,
+  created_at    text not null default (datetime('now')),
+  last_seen     text,
+  bytes_used    integer not null default 0,
+  items_count   integer not null default 0,
+  rows_count    integer not null default 0,
+  seq_counter   integer not null default 0,
+  guard         integer not null default 1
 );
+create index if not exists users_recovery_idx on users (recovery_hash);
 
 create table if not exists items (
   user_id       integer not null,
