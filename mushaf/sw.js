@@ -1,12 +1,28 @@
 /* build 2026-12-22: حزمة التلاوة على نموذجنا المحلي */
 /* مصحف الإمام: تقييد تزامن الـprecache وإعادة المحاولة على 503 (GitHub Pages يحدّ الطلبات الكثيفة) */
 /* بيانات المصحف من Cloudflare Pages: cache-first عشان الأوفلاين */
-const DATA_CDN_RE = /^https:\/\/mushaf-data(?:-tafsir|-audio)?\.pages\.dev\//;
+const DATA_CDN_RE = /^https:\/\/[a-z0-9.-]*mushaf-data[a-z0-9.-]*\.pages\.dev\//;
+const DATA_CDN_CACHE = 'mushaf-data-cdn-v1';
+const DATA_CDN_ESSENTIAL = [
+  'https://mushaf-data.pages.dev/index.json',
+  'https://mushaf-data.pages.dev/content-manifest.json',
+  'https://mushaf-data.pages.dev/pages/001.json',
+];
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    try {
+      const cache = await caches.open(DATA_CDN_CACHE);
+      await Promise.all(DATA_CDN_ESSENTIAL.map(async (u) => {
+        try { const r = await fetch(u, { mode: 'cors' }); if (r && r.ok) await cache.put(u, r.clone()); } catch (e) {}
+      }));
+    } catch (e) {}
+  })());
+});
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || !DATA_CDN_RE.test(req.url)) return;
   event.respondWith((async () => {
-    const cache = await caches.open('mushaf-data-cdn-v1');
+    const cache = await caches.open(DATA_CDN_CACHE);
     const hit = await cache.match(req, { ignoreVary: true });
     if (hit) return hit;
     try {
