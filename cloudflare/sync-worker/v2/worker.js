@@ -1,7 +1,7 @@
 // مزامنة وتحديات مصحف الإمام — Cloudflare Worker + D1 — بروتوكول v2
 // البيانات عادية (غير مشفَّرة) بطلب صاحب الموقع، وله مسار إداري محمي.
 const PROTOCOL = 2;
-const MAX_PUSH = 300;
+const MAX_PUSH = 45;   // D1: batch واحد ≤ ٥٠ استعلام (٤٥ عنصر + الحارس + العدّادات)
 const MAX_USER_BYTES = 5 * 1024 * 1024;
 const MAX_USER_ITEMS = 2000;      // عناصر حيّة (deleted = 0)
 const MAX_USER_ROWS = 4000;       // كل الصفوف شامل الحذف
