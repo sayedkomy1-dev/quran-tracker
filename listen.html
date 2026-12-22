@@ -500,7 +500,9 @@
   var QS=new URLSearchParams(location.search);
   if(/[?&]theme=night/.test(location.search))document.documentElement.setAttribute('data-theme','night');
   var qSurah=Number(QS.get('surah')||0), qAyah=Number(QS.get('ayah')||0);
-  var startPage=Number(QS.get('page')||location.hash.replace('#',''))||287;
+  var startPage=Number(QS.get('page')||location.hash.replace('#',''))||0;
+  if(!startPage){var _lastPos=(typeof resumePos==='function')?resumePos():null;startPage=(_lastPos&&_lastPos.p)?Number(_lastPos.p):1;}
+  if(!(startPage>=1&&startPage<=604))startPage=1;
   var startAy=(QS.get('ay')||'17:51').split(':');
   function begin(pg){
     return load(pg).then(function(){requestAnimationFrame(function(){setTimeout(function(){window.__player.startAt(Number(startAy[0]),Number(startAy[1]));},60);});});
@@ -508,7 +510,7 @@
   if(qSurah&&qAyah&&!QS.get('page')){
     fetch('https://api.quran.com/api/v4/verses/by_key/'+qSurah+':'+qAyah+'?fields=page_number')
       .then(function(r){return r.json();})
-      .then(function(d){var pg=(d&&d.verse&&d.verse.page_number)||287;startAy=[String(qSurah),String(qAyah)];return begin(pg);})
+      .then(function(d){var pg=(d&&d.verse&&d.verse.page_number)||startPage;startAy=[String(qSurah),String(qAyah)];return begin(pg);})
       .catch(function(){return begin(startPage);});
   } else {
     begin(startPage);
@@ -692,8 +694,9 @@
   var CACHE_NAME='wlq-audio-v1';
   function pad3b(n){return ('00'+n).slice(-3);}
   function rangeURLs(){
-    var s0=Number(qs('surah')||0)||curSurah;
-    var from=Number(qs('ayah')||0)||1;
+    var curA=(typeof pageAyahs==='function'&&typeof AYIDX!=='undefined')?((pageAyahs()[AYIDX]||{}).ayah||0):0;
+    var s0=Number(curSurah)||Number(qs('surah')||0)||1;
+    var from=Number(curA)||Number(qs('ayah')||0)||1;
     var to=rangeTo()||from;
     if(to<from)to=from;
     var arr=[];
@@ -705,19 +708,30 @@
   function cacheRange(){
     if(!window.caches){dlState('المتصفح ده مش بيدعم الحفظ أوفلاين');return;}
     var urls=rangeURLs();if(!urls.length){dlState('حدد النطاق الأول');return;}
-    var done=0;
+    var done=0,failed=0;
     dlState('بحفظ ٠ من '+ar(urls.length));
     openCache().then(function(c){
       var i=0;
-      function step(){
-        if(i>=urls.length){dlState('محفوظ أوفلاين · '+ar(urls.length)+' آية');updateOfflineHint();return;}
-        var u=urls[i++];
-        c.match(u).then(function(hit){
-          if(hit){done++;dlState('بحفظ '+ar(done)+' من '+ar(urls.length));return step();}
-          return fetch(u,{mode:'cors'}).then(function(r){if(r&&r.ok)return c.put(u,r.clone());}).then(function(){done++;dlState('بحفظ '+ar(done)+' من '+ar(urls.length));step();}).catch(function(){step();});
-        }).catch(function(){step();});
+      function finish(){
+        if(!done){dlState('الحفظ فشل — ولا آية اتحفظت من '+ar(urls.length)+'. اتأكد من الاتصال وجرّب تاني');}
+        else if(failed){dlState('محفوظ '+ar(done)+' من '+ar(urls.length)+' — '+ar(failed)+' فشلت. جرّب تاني للناقص');}
+        else {dlState('محفوظ أوفلاين · '+ar(done)+' آية');}
+        updateOfflineHint();
       }
-      step();
+      function next(){
+        if(i>=urls.length){finish();return;}
+        var u=urls[i++];
+        function miss(){failed++;step();}
+        function hitOk(){done++;dlState('بحفظ '+ar(done)+' من '+ar(urls.length));step();}
+        function step(){setTimeout(next,0);}
+        c.match(u).then(function(hit){
+          if(hit){hitOk();return;}
+          fetch(u,{mode:'cors'})
+            .then(function(r){ if(!r||!r.ok){miss();return;} c.put(u,r.clone()).then(hitOk).catch(miss); })
+            .catch(miss);
+        }).catch(miss);
+      }
+      next();
     }).catch(function(){dlState('الحفظ مش متاح على المتصفح ده');});
   }
   function updateOfflineHint(){
