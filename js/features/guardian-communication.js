@@ -336,5 +336,53 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initQueue,{once:true});else initQueue();
 
-  Object.assign(globalThis,{openBroadcastComposer,closeBroadcastComposer,cancelBroadcastQueue,guardianRenderQueue:renderProgress,setGuardianMode,setBroadcastRecipients,renderBroadcastRecipients,toggleBroadcastRecipient,updateBroadcastCount,updateBroadcastPreview,broadcastPresetText,applyBroadcastPreset,insertBroadcastVar,copyBroadcastMessage,startBroadcastQueue,sendNextBroadcast,guardianOpenInvalidStudents,guardianSelectPreview,guardianGroupChanged});
+  /* ── نسخ أرقام كل أولياء الأمور ──────────────────────────────────
+     نسخ محلي فقط: مفيش أي رقم بيطلع من الجهاز ولا أي طلب شبكة هنا.
+     الصيغة دولية +20xxxxxxxxxx، رقم واحد في كل سطر، من غير تكرار،
+     والرقم الناقص أو غير الصالح مايتحطش ويُبلَّغ بعدده. */
+  function normalizeGuardianPhone(raw){
+    let p=String(raw||'').replace(/\D/g,'');
+    if(p.startsWith('0020'))p=p.slice(2);
+    if(/^01[0125]\d{8}$/.test(p))p='20'+p.slice(1);
+    if(/^20\d{10}$/.test(p))return '+'+p;
+    if(p.startsWith('0'))return '';          /* رقم محلي مكسور أو ناقص: مايتنسخش */
+    if(/^\d{10,15}$/.test(p))return '+'+p;
+    return '';
+  }
+  function collectGuardianPhones(){
+    const list=activeStudentsGC(),seen=new Set(),lines=[],dropped=[];
+    let dupes=0;
+    list.forEach(st=>{
+      const p=normalizeGuardianPhone(st&&st.phone);
+      if(!p){dropped.push(st);return;}
+      if(seen.has(p)){dupes++;return;}
+      seen.add(p);lines.push(p);
+    });
+    return {lines,dropped,dupes,total:list.length};
+  }
+  async function copyAllGuardianPhones(){
+    const {lines,dropped,dupes}=collectGuardianPhones();
+    const wrap=$('guardianPhonesFallbackWrap'),box=$('guardianPhonesFallback');
+    if(!lines.length){
+      if(wrap)wrap.hidden=true;
+      toast('لا يوجد رقم ولي أمر صالح لنسخه','error');
+      return {ok:false,copied:0,dropped:dropped.length,dupes:dupes,text:''};
+    }
+    const text=lines.join('\n');
+    const ok=await copyTextSafe(text);
+    if(ok){
+      if(wrap)wrap.hidden=true;
+      if(box)box.value='';
+      toast(`تم نسخ ${lines.length} رقم${dropped.length?` — ${dropped.length} رقم اتشال لأنه غير صالح`:''}`,'success');
+      return {ok:true,copied:lines.length,dropped:dropped.length,dupes:dupes,text};
+    }
+    /* الموبايل ممكن يرفض الـclipboard: صندوق نص محدد كله جاهز للنسخ اليدوي. */
+    if(box){box.value=text;}
+    if(wrap)wrap.hidden=false;
+    if(box){box.focus();box.select();}
+    toast(`تعذر النسخ المباشر — النص محدد، اضغط نسخ`,'error');
+    return {ok:false,copied:0,dropped:dropped.length,dupes:dupes,text,fallback:true};
+  }
+
+  Object.assign(globalThis,{openBroadcastComposer,closeBroadcastComposer,cancelBroadcastQueue,guardianRenderQueue:renderProgress,setGuardianMode,setBroadcastRecipients,renderBroadcastRecipients,toggleBroadcastRecipient,updateBroadcastCount,updateBroadcastPreview,broadcastPresetText,applyBroadcastPreset,insertBroadcastVar,copyBroadcastMessage,startBroadcastQueue,sendNextBroadcast,guardianOpenInvalidStudents,guardianSelectPreview,guardianGroupChanged,copyAllGuardianPhones,collectGuardianPhones,normalizeGuardianPhone});
 })();
