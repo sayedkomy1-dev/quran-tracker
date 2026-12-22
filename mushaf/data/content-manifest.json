@@ -5361,7 +5361,49 @@
     }
    },
    "built": "2026-09-26T17:08:57.058Z"
+  },
+  "mushaf.pages": {
+   "title": {
+    "ar": "صفحات المصحف (٦٠٤ صفحات)",
+    "en": "Mushaf pages (604)"
+   },
+   "status": "undocumented-source",
+   "files": "data/pages/",
+   "source": {
+    "name": null,
+    "url": null,
+    "note": "المصدر غير موثّق. لا يوجد في المستودع سجل يحدد من أين جاءت هذه البيانات، ولا ترخيص منشور لها. مطلوب استبدالها بمصدر مسجّل (KFGQPC أو Tanzil) قبل أي إعادة نشر، أو توثيق المصدر وترخيصه هنا. لا تدّعِ مصدرًا غير مثبت."
+   },
+   "licence": null
+  },
+  "mushaf.words": {
+   "title": {
+    "ar": "كلمات الآيات (فهرس الكلمات)",
+    "en": "Ayah words index"
+   },
+   "status": "undocumented-source",
+   "files": "data/ayah-words.json",
+   "source": {
+    "name": null,
+    "url": null,
+    "note": "المصدر غير موثّق. لا يوجد في المستودع سجل يحدد من أين جاءت هذه البيانات، ولا ترخيص منشور لها. مطلوب استبدالها بمصدر مسجّل (KFGQPC أو Tanzil) قبل أي إعادة نشر، أو توثيق المصدر وترخيصه هنا. لا تدّعِ مصدرًا غير مثبت."
+   },
+   "licence": null
+  },
+  "mushaf.tajweed": {
+   "title": {
+    "ar": "أحكام التجويد",
+    "en": "Tajweed rules"
+   },
+   "status": "undocumented-source",
+   "files": "data/tajweed/",
+   "source": {
+    "name": null,
+    "url": null,
+    "note": "المصدر غير موثّق. لا يوجد في المستودع سجل يحدد من أين جاءت هذه البيانات، ولا ترخيص منشور لها. مطلوب استبدالها بمصدر مسجّل (KFGQPC أو Tanzil) قبل أي إعادة نشر، أو توثيق المصدر وترخيصه هنا. لا تدّعِ مصدرًا غير مثبت."
+   },
+   "licence": null
   }
  },
- "updated": "2026-12-03T16:29:01.584Z"
+ "updated": "2026-12-22"
 }
