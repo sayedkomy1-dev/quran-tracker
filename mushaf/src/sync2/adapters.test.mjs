@@ -1,7 +1,7 @@
 // اختبار محوّلات المصحف — تخزين وهمي + IndexedDB وهمي + خريطة الآية↔الصفحة الحقيقية
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import { createAdapters, readSettings, bookmarkKey, lastAyahOfPage, pageOfAyah, SETTINGS_KEY } from './adapters.js';
+import { createAdapters, readSettings, bookmarkKey, lastAyahOfPage, pageOfAyah, SETTINGS_KEY, exportData, importData, withSettingsLock } from './adapters.js';
 
 const map = JSON.parse(fs.readFileSync(new URL('../../../assets/kfgqpc/ayah-page-map.json', import.meta.url), 'utf8'));
 
@@ -119,5 +119,33 @@ ok('رجوع: الجهاز الأول شاف الصفحة ٢١', readSettings(s1
 ok('رجوع: عدد اللي اتسحب', third.wrote >= 1);
 
 function writeBack(store, obj) { store.setItem(SETTINGS_KEY, JSON.stringify(obj)); }
+
+// تصدير/استيراد
+const exp = await exportData({ storage: s1, idb: i1 });
+ok('تصدير: الصيغة والنسخة', exp.format === 'mushaf-data' && exp.v === 1);
+ok('تصدير: فيه محفوظ وعلامات وورد وختمة', Array.isArray(exp.hifz) && Array.isArray(exp.settings.bookmarks) && !!exp.settings.wirdDays && exp.settings.khatmaRead.length === 604);
+
+const s3 = mkStorage({ [SETTINGS_KEY]: JSON.stringify({ readSize: 22 }) });
+const i3 = mkIdb([]);
+const merged = await importData(exp, { storage: s3, idb: i3, map });
+const st3 = readSettings(s3);
+ok('استيراد: الصفحة دخلت', st3.page === exp.settings.page);
+ok('استيراد: العلامات دخلت', (st3.bookmarks || []).length === exp.settings.bookmarks.length);
+ok('استيراد: الورد دخل', Object.keys(st3.wirdDays || {}).length === Object.keys(exp.settings.wirdDays).length);
+ok('استيراد: المحفوظ دخل IndexedDB', i3._m.size === exp.hifz.length);
+ok('استيراد: readSize المحلي ما اتلمسش', st3.readSize === 22);
+const again = await importData(exp, { storage: s3, idb: i3, map });
+ok('استيراد تاني: مفيش تكرار', (readSettings(s3).bookmarks || []).length === exp.settings.bookmarks.length && again.bookmarks === 0);
+ok('استيراد: ملف غلط بيترفض', await importData({ format: 'x' }, { storage: s3, idb: i3, map }).then(() => false, () => true));
+
+// القفل: ٢٠ تعديل متوازي على نفس البلوب ما يضيعوش
+const s4 = mkStorage({ [SETTINGS_KEY]: JSON.stringify({}) });
+const A4 = createAdapters({ storage: s4, idb: mkIdb([]), map });
+await Promise.all(Array.from({ length: 20 }, (_, i) => A4.apply('b', `2:${i + 1}`, { s: 2, a: i + 1, page: 2, time: i })));
+ok('قفل: ٢٠ علامة متوازية كلها اتكتبت', (readSettings(s4).bookmarks || []).length === 20);
+const order = [];
+await Promise.all([withSettingsLock(s4, async () => { order.push('a1'); }), withSettingsLock(s4, async () => { order.push('a2'); })]);
+ok('قفل: التنفيذ بالتسلسل', order.join(',') === 'a1,a2');
+
 await local.close();
 console.log('\nكل اختبارات المحوّلات عدّت:', pass);

@@ -104,6 +104,94 @@ export function makeIdb(dbName = HIFZ_DB, storeName = HIFZ_STORE, factory = glob
   };
 }
 
+
+// قفل بسيط: أي تعديل على البلوب بيدخل طابور واحد، وجوّه القفل بنقرا من جديد
+const locks = new WeakMap();
+export function withSettingsLock(storage, fn) {
+  const prev = locks.get(storage) || Promise.resolve();
+  const next = prev.then(fn, fn);
+  locks.set(storage, next.then(() => {}, () => {}));
+  return next;
+}
+
+// persist(): بنطلبه مرة واحدة بعد أول حفظ ناجح
+export async function ensurePersisted(env = globalThis.navigator) {
+  try {
+    const st = env && env.storage;
+    if (!st || typeof st.persist !== 'function') return { supported: false };
+    const already = typeof st.persisted === 'function' ? await st.persisted() : false;
+    if (already) return { supported: true, persisted: true, requested: false };
+    const ok = await st.persist();
+    return { supported: true, persisted: !!ok, requested: true };
+  } catch { return { supported: false }; }
+}
+
+// تصدير/استيراد بيانات المصحف كملف JSON
+export async function exportData({ storage, idb, now = () => Date.now() }) {
+  const st = readSettings(storage);
+  const hifz = idb ? ((await idb.all()) || []) : [];
+  return {
+    format: 'mushaf-data',
+    v: 1,
+    at: new Date(now()).toISOString(),
+    settings: {
+      page: Number.isInteger(st.page) ? st.page : null,
+      bookmarks: Array.isArray(st.bookmarks) ? st.bookmarks : [],
+      wird: st.wird || null,
+      wirdDays: st.wirdDays || {},
+      khatmaRead: typeof st.khatmaRead === 'string' ? st.khatmaRead : ''
+    },
+    hifz: hifz.map((r) => ({ id: r.id, from: r.from, to: r.to, added: r.added, reviews: r.reviews || [] }))
+  };
+}
+
+export async function importData(data, { storage, idb, map, now = () => Date.now() }) {
+  if (!data || data.format !== 'mushaf-data' || !data.settings) throw new Error('bad_export');
+  const out = { bookmarks: 0, hifz: 0, wirdDays: 0, page: false, khatma: false };
+  await withSettingsLock(storage, async () => {
+    const st = readSettings(storage);
+    const src = data.settings;
+    if (Number.isInteger(src.page) && src.page >= 1 && src.page <= 604) { st.page = src.page; out.page = true; }
+    const list = Array.isArray(st.bookmarks) ? st.bookmarks : [];
+    for (const bm of Array.isArray(src.bookmarks) ? src.bookmarks : []) {
+      const key = bookmarkKey(bm, map);
+      if (!key) continue;
+      if (list.some((x) => bookmarkKey(x, map) === key)) continue;
+      const page = Number.isInteger(bm.page) ? bm.page : pageOfAyah(map, parseKey(key).s, parseKey(key).a);
+      if (!Number.isInteger(page)) continue;
+      list.push({ page, time: bm.time || now(), key });
+      out.bookmarks++;
+    }
+    st.bookmarks = list;
+    const days = st.wirdDays && typeof st.wirdDays === 'object' ? st.wirdDays : {};
+    for (const [day, pages] of Object.entries(src.wirdDays || {})) {
+      if (!Array.isArray(pages)) continue;
+      const merged = new Set([...(days[day] || []), ...pages.filter((n) => Number.isInteger(n))]);
+      days[day] = [...merged].sort((a, b) => a - b);
+      out.wirdDays++;
+    }
+    st.wirdDays = days;
+    if (typeof src.khatmaRead === 'string' && src.khatmaRead.length) {
+      const a = st.khatmaRead || '', b = src.khatmaRead;
+      const len = Math.max(a.length, b.length);
+      let res = '';
+      for (let i = 0; i < len; i++) res += (a[i] === '1' || b[i] === '1') ? '1' : '0';
+      st.khatmaRead = res; out.khatma = true;
+    }
+    writeSettings(storage, st);
+  });
+  if (idb && Array.isArray(data.hifz)) {
+    for (const r of data.hifz) {
+      if (!r || !r.id) continue;
+      const existing = ((await idb.all()) || []).some((x) => x.id === r.id);
+      if (existing) continue;
+      await idb.put({ id: r.id, from: r.from, to: r.to, added: r.added, reviews: r.reviews || [] });
+      out.hifz++;
+    }
+  }
+  return out;
+}
+
 // المحوّلات اللي sync2 بيتكلم معاها: list / apply / remove
 export function createAdapters({ storage, idb, map, now = () => Date.now() }) {
   return {
@@ -153,6 +241,8 @@ export function createAdapters({ storage, idb, map, now = () => Date.now() }) {
     },
 
     async apply(kind, id, payload) {
+      if (kind === 'h' && idb) { await idb.put({ id: String(id), from: payload.from, to: payload.to, added: payload.added || todayKey(now()), reviews: payload.reviews || [] }); return; }
+      await withSettingsLock(storage, async () => {
       const st = readSettings(storage);
       if (kind === 'p') {
         if (Number.isInteger(payload.page)) { st.page = payload.page; writeSettings(storage, st); }
@@ -183,13 +273,12 @@ export function createAdapters({ storage, idb, map, now = () => Date.now() }) {
         if (typeof payload.bitmap === 'string' && payload.bitmap) { st.khatmaRead = payload.bitmap; writeSettings(storage, st); }
         return;
       }
-      if (kind === 'h' && idb) {
-        await idb.put({ id: String(id), from: payload.from, to: payload.to, added: payload.added || todayKey(now()), reviews: payload.reviews || [] });
-      }
+      });
     },
 
     async remove(kind, id) {
       if (kind === 'h' && idb) { await idb.del(String(id)); return; }
+      await withSettingsLock(storage, async () => {
       const st = readSettings(storage);
       if (kind === 'b') {
         const list = Array.isArray(st.bookmarks) ? st.bookmarks : [];
@@ -205,6 +294,7 @@ export function createAdapters({ storage, idb, map, now = () => Date.now() }) {
       // p و k عنصر واحد لكل مستخدم: الحذف معناه إرجاع القيمة الفاضية
       if (kind === 'p') { delete st.page; writeSettings(storage, st); return; }
       if (kind === 'k') { delete st.khatmaRead; writeSettings(storage, st); }
+      });
     }
   };
 }
