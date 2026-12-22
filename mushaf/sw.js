@@ -3,6 +3,7 @@
 /* بيانات المصحف من Cloudflare Pages: cache-first عشان الأوفلاين */
 const DATA_CDN_RE = /^https:\/\/[a-z0-9.-]*mushaf-data[a-z0-9.-]*\.pages\.dev\//;
 const DATA_CDN_CACHE = 'mushaf-data-cdn-v1';
+const LOCAL_DATA_RE = /^https:\/\/welivequran\.online\/mushaf\/data\//;
 const DATA_CDN_ESSENTIAL = [
   'https://mushaf-data.pages.dev/index.json',
   'https://mushaf-data.pages.dev/content-manifest.json',
@@ -20,17 +21,22 @@ self.addEventListener('install', (event) => {
 });
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET' || !DATA_CDN_RE.test(req.url)) return;
+  if (req.method !== 'GET') return;
+  const url = req.url;
+  const isCdn = DATA_CDN_RE.test(url);
+  const isLocal = LOCAL_DATA_RE.test(url);
+  if (!isCdn && !isLocal) return;
+  const key = isLocal ? url.replace(LOCAL_DATA_RE, 'https://mushaf-data.pages.dev/') : url;
   event.respondWith((async () => {
     const cache = await caches.open(DATA_CDN_CACHE);
-    const hit = await cache.match(req, { ignoreVary: true });
+    const hit = await cache.match(key, { ignoreVary: true });
     if (hit) return hit;
     try {
-      const res = await fetch(req);
-      if (res && res.ok && res.type !== 'opaque') { try { await cache.put(req, res.clone()); } catch (e) {} }
+      const res = await fetch(key);
+      if (res && res.ok && res.type !== 'opaque') { try { await cache.put(key, res.clone()); } catch (e) {} }
       return res;
     } catch (e) {
-      const fb = await cache.match(req, { ignoreVary: true });
+      const fb = await cache.match(key, { ignoreVary: true });
       if (fb) return fb;
       throw e;
     }
