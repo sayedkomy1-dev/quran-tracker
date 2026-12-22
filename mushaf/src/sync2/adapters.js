@@ -126,6 +126,24 @@ export async function ensurePersisted(env = globalThis.navigator) {
   } catch { return { supported: false }; }
 }
 
+
+// حماية من الفقد الصامت: لو شفنا علامات قبل كده والبلوب رجع فاضي منها،
+// أي كتابة مش من العلامات نفسها بتتوقف وبتتسجل في warnings
+const seenBookmarks = new WeakMap();
+export const warnings = [];
+function noteBookmarks(storage, n) { seenBookmarks.set(storage, n); }
+function guardTrip(storage, kind, freshCount, now) {
+  const prev = seenBookmarks.get(storage) || 0;
+  if (kind === 'b') return false;
+  if (prev > 0 && freshCount === 0) {
+    warnings.push({ at: now(), kind, reason: 'bookmarks_disappeared', prev });
+    if (warnings.length > 50) warnings.shift();
+    return true;
+  }
+  return false;
+}
+export function takeWarnings() { const w = warnings.slice(); warnings.length = 0; return w; }
+
 // تصدير/استيراد بيانات المصحف كملف JSON
 export async function exportData({ storage, idb, now = () => Date.now() }) {
   const st = readSettings(storage);
@@ -212,6 +230,7 @@ export function createAdapters({ storage, idb, map, now = () => Date.now() }) {
         out.b.push({ id: key, payload: { s, a, page: Number.isInteger(bm.page) ? bm.page : pageOfAyah(map, s, a), time: bm.time || null } });
       }
       if (migrated) writeSettings(storage, st);
+      noteBookmarks(storage, Array.isArray(st.bookmarks) ? st.bookmarks.length : 0);
 
       const days = st.wirdDays && typeof st.wirdDays === 'object' ? st.wirdDays : {};
       for (const [day, pages] of Object.entries(days)) {
@@ -244,6 +263,8 @@ export function createAdapters({ storage, idb, map, now = () => Date.now() }) {
       if (kind === 'h' && idb) { await idb.put({ id: String(id), from: payload.from, to: payload.to, added: payload.added || todayKey(now()), reviews: payload.reviews || [] }); return; }
       await withSettingsLock(storage, async () => {
       const st = readSettings(storage);
+      const freshCount = Array.isArray(st.bookmarks) ? st.bookmarks.length : 0;
+      if (guardTrip(storage, kind, freshCount, now)) return;   // فقد علامات: ما بنكتبش
       if (kind === 'p') {
         if (Number.isInteger(payload.page)) { st.page = payload.page; writeSettings(storage, st); }
         return;
@@ -273,6 +294,7 @@ export function createAdapters({ storage, idb, map, now = () => Date.now() }) {
         if (typeof payload.bitmap === 'string' && payload.bitmap) { st.khatmaRead = payload.bitmap; writeSettings(storage, st); }
         return;
       }
+      noteBookmarks(storage, Array.isArray(readSettings(storage).bookmarks) ? readSettings(storage).bookmarks.length : 0);
       });
     },
 

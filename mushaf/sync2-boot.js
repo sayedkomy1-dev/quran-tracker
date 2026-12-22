@@ -2,7 +2,7 @@
 // - مفيش أي طلب للسيرفر قبل ما المستخدم يفعّل المزامنة بنفسه
 // - أي فشل هنا ما بيمنعش التطبيق من العمل، والحفظ المحلي ما بيتلمسش
 import { syncSafe, status as syncStatus, register, recover, DEFAULT_BASE, LS_KEY } from './src/sync2/sync2.js';
-import { createAdapters, makeIdb, exportData, importData, ensurePersisted } from './src/sync2/adapters.js';
+import { createAdapters, makeIdb, exportData, importData, ensurePersisted, takeWarnings } from './src/sync2/adapters.js';
 
 const MAP_URL = './assets/kfgqpc/ayah-page-map.json';
 const INTERVAL_MS = 5 * 60 * 1000;
@@ -35,6 +35,11 @@ async function run(reason) {
     const map = await loadMap();
     const r = await syncSafe({ base: DEFAULT_BASE, adapters: adaptersFor(map), storage: window.localStorage });
     last = { at: Date.now(), ok: !!r.ok, result: r, reason };
+    const warns = takeWarnings();
+    if (warns.length) {
+      last.warnings = warns;
+      try { console.warn('[mushaf-sync2] تم وقف كتابة لحماية العلامات:', warns); } catch {}
+    }
     if (r.ok && (r.pushed || r.wrote || r.deleted)) {
       ensurePersisted();                       // بعد أول حفظ/مزامنة ناجحة
     }

@@ -1,7 +1,7 @@
 // اختبار محوّلات المصحف — تخزين وهمي + IndexedDB وهمي + خريطة الآية↔الصفحة الحقيقية
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import { createAdapters, readSettings, bookmarkKey, lastAyahOfPage, pageOfAyah, SETTINGS_KEY, exportData, importData, withSettingsLock } from './adapters.js';
+import { createAdapters, readSettings, bookmarkKey, lastAyahOfPage, pageOfAyah, SETTINGS_KEY, exportData, importData, withSettingsLock, takeWarnings } from './adapters.js';
 
 const map = JSON.parse(fs.readFileSync(new URL('../../../assets/kfgqpc/ayah-page-map.json', import.meta.url), 'utf8'));
 
@@ -146,6 +146,21 @@ ok('قفل: ٢٠ علامة متوازية كلها اتكتبت', (readSettings
 const order = [];
 await Promise.all([withSettingsLock(s4, async () => { order.push('a1'); }), withSettingsLock(s4, async () => { order.push('a2'); })]);
 ok('قفل: التنفيذ بالتسلسل', order.join(',') === 'a1,a2');
+
+
+// حماية الفقد الصامت: علامات موجودة → التطبيق مسحها → كتابة غير العلامات لازم تتوقف
+const s5 = mkStorage({ [SETTINGS_KEY]: JSON.stringify({ page: 10, bookmarks: [{ page: 10, time: 1 }] }) });
+const A5 = createAdapters({ storage: s5, idb: mkIdb([]), map });
+await A5.list();                                  // شفنا علامة
+takeWarnings();
+// التطبيق كتب بلوب جديد بدون علامات
+writeBack(s5, { page: 11 });
+await A5.apply('p', 'current', { page: 99 });     // كتابة مش من العلامات
+ok('حماية: الكتابة اتوقفت', readSettings(s5).page === 11);
+ok('حماية: التحذير اتسجل', takeWarnings().some((w) => w.reason === 'bookmarks_disappeared'));
+// عملية علامة مسموحة بترجع تشتغل
+await A5.apply('b', '2:5', { s: 2, a: 5, page: 2, time: 2 });
+ok('حماية: عملية العلامات مسموحة', (readSettings(s5).bookmarks || []).length === 1);
 
 await local.close();
 console.log('\nكل اختبارات المحوّلات عدّت:', pass);
