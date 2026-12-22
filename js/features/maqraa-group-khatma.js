@@ -9,13 +9,22 @@
   const PARTS=30;
   let state={v:1,name:'ختمة العائلة',members:[]};
 
+  /* معرّف فريد بجد: الوقت وحده كان بيولّد نفس الـid لعضوين في نفس المللي ثانية. */
+  function newId(){
+    return 'm'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  }
   function clean(raw){
     const out={v:1,name:String(raw?.name||'ختمة العائلة').slice(0,40),members:[]};
+    const seen=new Set();
     (Array.isArray(raw?.members)?raw.members:[]).forEach((m,i)=>{
       const name=String(m?.name||'').trim().slice(0,30);
       if(!name)return;
       const done=[...new Set((Array.isArray(m?.done)?m.done:[]).map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=PARTS))].sort((a,b)=>a-b);
-      out.members.push({id:String(m?.id||'m'+i),name,done});
+      /* عضو بـid مكرر: نعطيه id جديد ونحفظ تقدّمه كما هو (مفيش حذف ولا تصفير). */
+      let id=String(m?.id||'').trim()||newId();
+      if(seen.has(id))id=newId();
+      seen.add(id);
+      out.members.push({id,name,done});
     });
     return out;
   }
@@ -28,7 +37,12 @@
     const count=base+(i<extra?1:0);
     return {from:start,to:start+count-1,parts:Array.from({length:count},(_,k)=>start+k)};
   }
-  function totalDone(){return state.members.reduce((n,m)=>n+m.done.length,0);}
+  /* الجزء يُحسب مرة واحدة مهما علّمه أكثر من عضو. */
+  function totalDone(){
+    const set=new Set();
+    state.members.forEach(m=>(m.done||[]).forEach(p=>set.add(Number(p))));
+    return set.size;
+  }
   function render(){
     const body=$('gcKhatmaBody');if(!body)return;
     const total=state.members.length;
@@ -59,7 +73,7 @@
     if(!name){g.toast?.('اكتب اسمًا أولًا','error');return;}
     if(state.members.length>=PARTS){g.toast?.('لا يمكن تقسيم المصحف على أكثر من ثلاثين','error');return;}
     if(state.members.some(m=>m.name===name)){g.toast?.('هذا الاسم موجود','error');return;}
-    state.members.push({id:'m'+Date.now(),name,done:[]});
+    state.members.push({id:newId(),name,done:[]});
     if(input)input.value='';
     write();render();
   }

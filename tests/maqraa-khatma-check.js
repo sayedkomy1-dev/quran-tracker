@@ -5,14 +5,14 @@ const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 let fails=0;const ok=(c,m)=>{if(!c){fails++;console.error('FAIL '+m);}else console.log('ok   '+m);};
 const html=read('maqraa.html'),src=read('js/features/maqraa-group-khatma.js'),css=read('css/platform/maqraa-khatma.css'),sw=read('sw.js');
 
-ok(/maqraa-group-khatma\.js\?v=khatma2/.test(html)&&/maqraa-khatma\.css\?v=khatma1/.test(html),'الملفان مربوطان بالصفحة');
+ok(/maqraa-group-khatma\.js\?v=khatma3/.test(html)&&/maqraa-khatma\.css\?v=khatma1/.test(html),'الملفان مربوطان بالصفحة');
 ok(/id="gcKhatmaOpen"/.test(html)&&/id="gcSheetKhatma"/.test(html),'مدخل الختمة وورقتها');
 ok(!/supabase|fetch\(|students\b/.test(src),'لا شبكة ولا بيانات طلاب');
 ok(/PARTS=30/.test(src),'المصحف ثلاثون جزءًا');
 ok(/localStorage/.test(src),'محفوظة على الجهاز');
 ok(/\.gc-khatma-chip\.on/.test(css),'الجزء المتمّ يُعلَّم بصريًا');
-ok(sw.includes("'./js/features/maqraa-group-khatma.js?v=khatma2'")&&sw.includes("'./css/platform/maqraa-khatma.css?v=khatma1'"),'داخل قشرة العامل');
-ok(sw.includes("'-share2' + '-khatma1' + '-khatma2' + '-rem1'"),'جيل الكاش تغيّر');
+ok(sw.includes("'./js/features/maqraa-group-khatma.js?v=khatma3'")&&sw.includes("'./css/platform/maqraa-khatma.css?v=khatma1'"),'داخل قشرة العامل');
+ok(sw.includes("'-share3' + '-khatma1' + '-khatma3' + '-rem1'"),'جيل الكاش تغيّر');
 
 const els={};
 const el=id=>els[id]||(els[id]={id,value:'',innerHTML:'',hidden:false,dataset:{},style:{},setAttribute(){},addEventListener(ev,fn){(this._l=this._l||{})[ev]=fn;},classList:{add(){},remove(){},contains(){return false;}},querySelectorAll:()=>[]});

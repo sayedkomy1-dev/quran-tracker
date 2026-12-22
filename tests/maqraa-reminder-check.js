@@ -14,7 +14,7 @@ ok(/#wird/.test(src),'رابط #wird يفتح ورد اليوم');
 ok(/Capacitor\.isNativePlatform/.test(aq),'التطبيق يبدأ بالجودة الأخف افتراضيًا');
 ok(/return inShell\(\)\?'light':'full'/.test(aq),'الموقع يبقى على الكاملة افتراضيًا');
 ok(sw.includes("'./js/features/maqraa-reminder-time.js?v=rem1'"),'داخل قشرة العامل');
-ok(sw.includes("'-khatma2' + '-rem1'"),'جيل الكاش تغيّر');
+ok(sw.includes("'-khatma3' + '-rem1'"),'جيل الكاش تغيّر');
 
 const els={};
 const el=id=>els[id]||(els[id]={id,value:'',textContent:'',hidden:true,dataset:{},setAttribute(){},addEventListener(ev,fn){(this._l=this._l||{})[ev]=fn;},classList:{add(){},remove(){},contains(){return false;}},querySelectorAll:()=>[]});

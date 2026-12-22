@@ -28,11 +28,23 @@
     try{g.dispatchEvent(new CustomEvent('wlq:wird-changed'));}catch(_){}
   }
   /* المقدار اليومي: من الآية الحالية بعدد أيام مضت، حتى يختم السورة ثم يعود إلى أولها. */
+  /* الورد لا يقلّ عند نهاية السورة: يكمّل من السورة التالية، ويبقى عدده perDay. */
   function portion(w){
-    const max=ayahCount(w.chapter);
-    const from=Math.max(1,Math.min(max,w.from));
-    const to=Math.min(max,from+w.perDay-1);
-    return{chapter:w.chapter,from,to,count:to-from+1,atEnd:to>=max};
+    const perDay=Math.max(1,Number(w.perDay)||1);
+    let c=Math.max(1,Math.min(114,Number(w.chapter)||1));
+    let f=Math.max(1,Math.min(ayahCount(c),Number(w.from)||1));
+    const parts=[];
+    let left=perDay,guard=0;
+    while(left>0&&guard++<200){
+      const max=ayahCount(c);
+      const take=Math.min(left,max-f+1);
+      if(take<=0)break;
+      parts.push({chapter:c,from:f,to:f+take-1});
+      left-=take;f+=take;
+      if(f>max){c=c>=114?1:c+1;f=1;}
+    }
+    const first=parts[0]||{chapter:c,from:f,to:f},last=parts[parts.length-1]||first;
+    return{chapter:first.chapter,from:first.from,to:last.to,count:perDay,parts,atEnd:last.to>=ayahCount(last.chapter)};
   }
   function today(w){const d=w.days[dayKey()];return{target:w.perDay,done:Math.max(0,Number(d?.done)||0),complete:!!d?.complete};}
   function streak(w){
@@ -57,14 +69,17 @@
     w.days[k]=row;write(w);paint();
     return row;
   }
+  /* إتمام ورد اليوم: غدًا يبدأ من الآية التالية، ولو خلصت السورة ينتقل للسورة التالية من الآية ١.
+     done يُسجَّل بعدد ما قُرئ فعلًا (طول الورد الفعلي). */
   function completeToday(){
     const w=read();if(!w)return;
-    const k=dayKey();w.days[k]={done:w.perDay,complete:true};
-    const max=ayahCount(w.chapter);
     const p=portion(w);
-    // غدًا يبدأ من الآية التالية لآخر آية في ورد اليوم، أو من أول السورة بعد الختم
-    w.from=p.to>=max?1:p.to+1;
-    if(p.to>=max)w.chapter=w.chapter; // السورة تُعاد من أولها؛ التبديل للسورة التالية يحتاج قراره
+    const k=dayKey();
+    w.days[k]={done:p.count,complete:true};
+    const last=p.parts[p.parts.length-1];
+    const max=ayahCount(last.chapter);
+    if(last.to>=max){w.chapter=last.chapter>=114?1:last.chapter+1;w.from=1;}
+    else{w.chapter=last.chapter;w.from=last.to+1;}
     write(w);paint();
   }
   function set(chapter,from,perDay){

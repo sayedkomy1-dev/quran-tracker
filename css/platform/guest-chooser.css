@@ -200,3 +200,6 @@ html[data-portal-theme="dark"] .gc-dlrow .gc-dl.on{background:#173a28;border-col
 /* زر إيقاف ثابت أثناء التكرار: ضغطة واحدة دون البحث عن زر */
 .gc-stopbar{position:fixed;inset-inline:12px;bottom:14px;z-index:9500;display:none;gap:10px;align-items:center;justify-content:center;background:#8f2d18;color:#fff;border:0;border-radius:16px;padding:15px 18px;font:800 16px Tahoma,Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}
 .gc-stopbar.on{display:flex}
+
+/* شريحة التذكير تعلو طبقة المصحف (10000) — وإلا فُتحت خلفه. */
+#gcSheetReminder{z-index:10050}

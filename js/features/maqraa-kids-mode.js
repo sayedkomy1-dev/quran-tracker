@@ -5,7 +5,7 @@
 (function maqraaKidsMode(g){
   const doc=g.document,$=id=>doc.getElementById(id);
   const KEY='wlq:guest:kids:v1';
-  const state={on:false,prevTheme:'dark'};
+  const state={on:false,prevTheme:'dark',prevFont:''};
 
   function read(){try{const d=JSON.parse(g.localStorage.getItem(KEY)||'null');return !!(d&&d.on);}catch(_){return false;}}
   function write(on){try{g.localStorage.setItem(KEY,JSON.stringify({on:!!on}));}catch(_){}}
@@ -24,12 +24,16 @@
   }
   function enable(){
     state.prevTheme=doc.documentElement.dataset.portalTheme||'dark';
+    state.prevFont=doc.documentElement.dataset.gcFont||'m';
     state.on=true;write(true);
     setTheme('kids');setFont('xl');paintSwitch();
   }
+  /* الخروج يرجّع كل حاجة: الثيم وحجم الخط، ويشيل أي كلاس on متعلّق بالوضع. */
   function disable(){
     state.on=false;write(false);
     setTheme(state.prevTheme==='kids'?'dark':state.prevTheme);
+    setFont(state.prevFont||'m');
+    try{doc.documentElement.classList.remove('on');}catch(_){}
     paintSwitch();
   }
   function toggle(){state.on?disable():enable();}
