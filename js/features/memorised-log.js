@@ -3,6 +3,7 @@
    لا حساب ولا شبكة: القائمة في localStorage، والعدّاد يُحسب منها لا يُخزَّن. */
 (function memorisedLog(g){
   const KEY='wlq:guest:memorised:v1';
+  let draft=null;            // آخر قائمة فشل حفظها على الجهاز — بتعرض للمستخدم كـ«مش متحفظة»
   function clean(raw){
     const out=[];
     (Array.isArray(raw?.ayahs)?raw.ayahs:[]).forEach(x=>{
@@ -16,14 +17,29 @@
   function read(){
     let raw=null;
     try{raw=JSON.parse(g.localStorage.getItem(KEY)||'null');}catch(_){raw=null;}
-    const ayahs=clean(raw);
-    return{v:1,ayahs,updatedAt:Number(raw?.updatedAt)||0};
+    const stored=clean(raw);
+    const ayahs=draft?draft.slice():stored;
+    return{v:1,ayahs,updatedAt:Number(raw?.updatedAt)||0,dirty:!!draft};
   }
   function write(list){
     const ayahs=clean({ayahs:list});
-    try{g.localStorage.setItem(KEY,JSON.stringify({v:1,ayahs,updatedAt:Date.now()}));}catch(_){}
-    try{g.dispatchEvent(new CustomEvent('wlq:memorised-changed',{detail:{count:ayahs.length}}));}catch(_){}
-    return ayahs;
+    let ok=true,reason='';
+    try{
+      g.localStorage.setItem(KEY,JSON.stringify({v:1,ayahs,updatedAt:Date.now()}));
+    }catch(e){
+      ok=false;reason=(e&&(e.name||e.message))||'storage';
+    }
+    draft=ok?null:ayahs;
+    try{
+      g.dispatchEvent(new CustomEvent(ok?'wlq:memorised-changed':'wlq:memorised-failed',
+        {detail:{count:ayahs.length,ok,reason,dirty:!ok}}));
+    }catch(_){}
+    return {ok,count:ayahs.length,reason,dirty:!ok};
+  }
+  function isDirty(){return !!draft;}
+  function flush(){
+    if(!draft)return {ok:true,count:read().ayahs.length};
+    return write(draft);
   }
   function has(chapter,ayah){
     const c=Number(chapter),a=Number(ayah);
@@ -36,7 +52,7 @@
     if(list.some(x=>x.chapter===c&&x.ayah===a))return false;
     list.push({chapter:c,ayah:a,at:Date.now()});
     list.sort((x,y)=>x.chapter-y.chapter||x.ayah-y.ayah);
-    write(list);return true;
+    return write(list).ok;
   }
   function remove(chapter,ayah){
     const c=Number(chapter),a=Number(ayah);
@@ -50,5 +66,5 @@
     return read().ayahs.filter(x=>x.chapter===c).map(x=>x.ayah).sort((a,b)=>a-b);
   }
   function clear(){write([]);}
-  g.MaqraaMemorised={read,has,add,remove,ayahCount,surahCount,ayahsOf,clear,key:KEY};
+  g.MaqraaMemorised={read,has,add,remove,ayahCount,surahCount,ayahsOf,clear,isDirty,flush,key:KEY};
 })(globalThis);

@@ -95,6 +95,9 @@
     let now;
     if(L.has(c,a)){L.remove(c,a);now=false;}else{L.add(c,a);now=true;}
     paintNode(node);paintBar();
+    if(L.isDirty?.()){
+      toast(`لم تُحفظ الآية ${ar(a)} على الجهاز — المساحة ممتلئة`);return;
+    }
     toast(now?`حُفظت الآية ${ar(a)} في سجل المحفوظ`:`أُزيلت الآية ${ar(a)} من سجل المحفوظ`);
   }
   function tick(){

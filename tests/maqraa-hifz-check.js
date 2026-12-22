@@ -42,7 +42,7 @@ ok(/setTextRevealed:v=>\{state\.textRevealed=!!v;applyTextVisibility\(\);\}/.tes
 ok(/getState:\(\)=>state/.test(reader),'حالة القارئ متاحة للقراءة');
 
 // 8) التخزين المؤقت
-['maqraa-hifz.css?v=hifz2','memorised-log.js?v=hifz2','maqraa-hifz.js?v=hifz2'].forEach(f=>ok(sw.includes(f),'داخل sw.js: '+f));
+['maqraa-hifz.css?v=hifz2','memorised-log.js?v=hifz3','maqraa-hifz.js?v=hifz3'].forEach(f=>ok(sw.includes(f),'داخل sw.js: '+f));
 ok(sw.includes("-install-app1' + '-apk4' + '-hifz1' + '-hifz2'"),'جيل الكاش تغيّر إلى hifz2');
 
 if(fails){console.error('maqraa-hifz: '+fails+' فشل');process.exit(1);}
