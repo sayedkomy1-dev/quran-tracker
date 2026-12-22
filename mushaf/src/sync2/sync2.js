@@ -51,8 +51,9 @@ async function api(base, path, body, code) {
 // يجمع العناصر الحالية من المحوّلات بمفتاح واحد موحّد: h:<id> | m:<key> | p:<page> | g:<id>
 export async function collect(adapters) {
   const out = new Map();
-  const src = await adapters.list();
-  for (const k of KINDS) {
+  const src = (await adapters.list()) || {};
+  const kinds = new Set([...KINDS, ...Object.keys(src)]);
+  for (const k of kinds) {
     const arr = Array.isArray(src[k]) ? src[k] : [];
     for (const it of arr) {
       if (!it || it.id == null) continue;
