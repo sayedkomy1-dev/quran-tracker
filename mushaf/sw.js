@@ -1,5 +1,26 @@
 /* build 2026-12-22: حزمة التلاوة على نموذجنا المحلي */
 /* مصحف الإمام: تقييد تزامن الـprecache وإعادة المحاولة على 503 (GitHub Pages يحدّ الطلبات الكثيفة) */
+/* بيانات المصحف من Cloudflare Pages: cache-first عشان الأوفلاين */
+const DATA_CDN_RE = /^https:\/\/mushaf-data(?:-tafsir|-audio)?\.pages\.dev\//;
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET' || !DATA_CDN_RE.test(req.url)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open('mushaf-data-cdn-v1');
+    const hit = await cache.match(req, { ignoreVary: true });
+    if (hit) return hit;
+    try {
+      const res = await fetch(req);
+      if (res && res.ok && res.type !== 'opaque') { try { await cache.put(req, res.clone()); } catch (e) {} }
+      return res;
+    } catch (e) {
+      const fb = await cache.match(req, { ignoreVary: true });
+      if (fb) return fb;
+      throw e;
+    }
+  })());
+});
+
 (() => {
   const realFetch = self.fetch.bind(self);
   const MAX = 5;
