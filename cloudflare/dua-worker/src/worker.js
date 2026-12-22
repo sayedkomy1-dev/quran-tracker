@@ -157,8 +157,9 @@ export default {
     }
 
     // لوحة الإدارة: مسار سري + صفحة واحدة، لا تُذكر في الموقع العام
-    const panelPath = env.ADMIN_PATH || '/panel';
-    if (path === panelPath || path === panelPath + '/') {
+    // fail closed: لو المتغيّر مش متظبط مفيش لوحة خالص (مفيش مسار افتراضي معروف)
+    const panelPath = typeof env.ADMIN_PATH === 'string' ? env.ADMIN_PATH.trim() : '';
+    if (panelPath && (path === panelPath || path === panelPath + '/')) {
       return new Response(PANEL_HTML, {
         headers: {
           'content-type': 'text/html; charset=utf-8',
