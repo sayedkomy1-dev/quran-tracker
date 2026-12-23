@@ -215,6 +215,25 @@
     let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
     return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   }
+  /* rc18 — رابط أقصر: نفس اللقطة مضغوطة gzip ثم base64url، عشان الرابط ما يتقطعش في واتساب */
+  async function encodeSnapshotGzip(data){
+    try{
+      if(typeof g.CompressionStream!=='function'||typeof g.Blob!=='function'||typeof g.Response!=='function')return '';
+      const bytes=new TextEncoder().encode(JSON.stringify(data));
+      const stream=new g.Blob([bytes]).stream().pipeThrough(new g.CompressionStream('gzip'));
+      const buf=await new g.Response(stream).arrayBuffer();
+      const out=new Uint8Array(buf);
+      let binary='';for(let i=0;i<out.length;i+=0x8000)binary+=String.fromCharCode(...out.subarray(i,i+0x8000));
+      return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    }catch(_){return '';}
+  }
+  async function portalUrlShort(studentId){
+    const snap=buildSnapshot(studentId);
+    const z=await encodeSnapshotGzip(snap);
+    const url=new URL('guardian-portal.html',g.location?.href||'http://localhost/index.html');
+    url.hash=z?('z='+z):('data='+encodeSnapshot(snap));
+    return url.toString();
+  }
   function portalUrl(studentId){
     const url=new URL('guardian-portal.html',g.location?.href||'http://localhost/index.html');
     url.hash='data='+encodeSnapshot(buildSnapshot(studentId));
@@ -473,7 +492,7 @@
         else if(String(err?.message||'')==='LIVE_OFFLINE')toastSafe('لا يوجد اتصال لتحديث الرابط الحي — تم استخدام لقطة ثابتة','info');
         else console.warn('[guardian live portal] fallback to snapshot',err);
       }
-      return {url:portalUrl(studentId),mode:'snapshot',error:err};
+      return {url:await portalUrlShort(studentId),mode:'snapshot',error:err};
     }
   }
   async function openPortal(studentId=currentStudentId()){
@@ -499,7 +518,7 @@
   }
   async function copySnapshotLink(studentId=currentStudentId()){
     if(!studentId){toastSafe('اختر الطالب أولًا','error');return false;}
-    try{await copyText(portalUrl(studentId));toastSafe('تم نسخ رابط لقطة ثابتة لا يحتاج قاعدة البيانات','success');return true;}catch(err){console.error(err);toastSafe('تعذر نسخ اللقطة','error');return false;}
+    try{await copyText(await portalUrlShort(studentId));toastSafe('تم نسخ رابط لقطة ثابتة لا يحتاج قاعدة البيانات','success');return true;}catch(err){console.error(err);toastSafe('تعذر نسخ اللقطة','error');return false;}
   }
   async function refreshLivePortal(studentId=currentStudentId()){
     if(!studentId){toastSafe('اختر الطالب أولًا','error');return false;}

@@ -23,12 +23,29 @@
   function esc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
   function hashParams(){return new URLSearchParams((location.hash||'').replace(/^#/,''));}
   function uuid(value){const token=String(value||'').trim().toLowerCase();return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(token)?token:'';}
-  function decodePayload(){
-    const raw=hashParams().get('data');if(!raw)return null;
-    let b64=raw.replace(/-/g,'+').replace(/_/g,'/');while(b64.length%4)b64+='=';
+  function b64ToBytes(raw){
+    let b64=String(raw||'').replace(/-/g,'+').replace(/_/g,'/');while(b64.length%4)b64+='=';
     const binary=atob(b64),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
-    const data=JSON.parse(new TextDecoder().decode(bytes));
-    return validSnapshot(data)?data:null;
+    return bytes;
+  }
+  /* rc18 — يقبل #z= (مضغوط gzip) و#data= (القديم)، ويفرّق بين «مفيش رابط» و«رابط مقطوع» */
+  async function decodePayload(){
+    const params=hashParams();
+    const z=params.get('z');
+    if(z){
+      try{
+        if(typeof DecompressionStream!=='function')return {__broken:'nosupport'};
+        const stream=new Blob([b64ToBytes(z)]).stream().pipeThrough(new DecompressionStream('gzip'));
+        const buf=await new Response(stream).arrayBuffer();
+        const data=JSON.parse(new TextDecoder().decode(buf));
+        return validSnapshot(data)?data:{__broken:'version'};
+      }catch(_){return {__broken:'truncated'};}
+    }
+    const raw=params.get('data');if(!raw)return null;
+    try{
+      const data=JSON.parse(new TextDecoder().decode(b64ToBytes(raw)));
+      return validSnapshot(data)?data:{__broken:'version'};
+    }catch(_){return {__broken:'truncated'};}
   }
   function tokenFromHash(key){return uuid(hashParams().get(key));}
   function validSnapshot(data){return !!(data&&data.v===1&&data.student&&data.metrics&&data.academy);}
@@ -292,9 +309,14 @@
       const sToken=tokenFromHash('s');
       if(sToken){rememberSession(sToken);await loadSession(sToken);return;}
       const pToken=tokenFromHash('p');if(pToken){await loadLive(pToken);return;}
-      const data=decodePayload();if(data){render(data,{live:false,session:false});setStudentSwitcher([]);return;}
+      const data=await decodePayload();
+      if(data&&data.__broken){
+        showError(data.__broken==='nosupport'?'متصفحك لا يدعم فتح هذا الرابط':'الرابط غير مكتمل — يبدو أنه اتقطع أثناء الإرسال','اطلب من المحفظ نسخ الرابط من جديد، أو ادخل برقم الهاتف ورمز PIN.',true);
+        return;
+      }
+      if(data){render(data,{live:false,session:false});setStudentSwitcher([]);return;}
       const remembered=storedSession();if(remembered){await loadSession(remembered);return;}
-      showError();
+      showError('الرابط غير صالح أو غير مكتمل','اطلب من المحفظ إنشاء رابط جديد من ملف الطالب داخل التطبيق، أو ادخل برقم الهاتف ورمز PIN.',true);
     }catch(err){console.error('[portal init]',err);showError();}
   })();
 })(globalThis);
