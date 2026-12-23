@@ -20,7 +20,7 @@ const requiredAssets=[
  ['js/features/imam-smart-board.js','js/features/imam-smart-board.js?v=rc16'],
  ['imam-smart-board.css','imam-smart-board.css?v=rc16'],
  ['js/features/role-home.js','js/features/role-home.js?v=beta29-rc17-flash1'],
- ['js/features/guardian-portal-share.js','js/features/guardian-portal-share.js?v=rc17'],
+ ['js/features/guardian-portal-share.js','js/features/guardian-portal-share.js?v=rc18'],
  ['js/features/guardian-portal-view.js','js/features/guardian-portal-view.js'],
  ['js/features/learning-growth-rc16.js','js/features/learning-growth-rc16.js?v=rc16'],
  ['js/features/teacher-home-recitation-rc16.js','js/features/teacher-home-recitation-rc16.js?v=rc16'],
