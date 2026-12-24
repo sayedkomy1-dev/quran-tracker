@@ -17,6 +17,7 @@
   let sessionToken='';
   let portalMode='snapshot';
   let sessionRows=[];
+  let selectedStudentRef='',sessionRequestId=0,sessionLoading=false,loggingOut=false;
   let financeRequestId=0;
   let currentVisibility={finance:true,mistakes:true,notes:true,charts:true};
 
@@ -259,7 +260,8 @@
     }catch(err){if(request===financeRequestId)console.warn('[guardian finance]',String(err?.message||err));}
   }
   function selectSessionStudent(value){
-    const i=Math.max(0,Math.min(sessionRows.length-1,Number(value)||0)),row=sessionRows[i];if(!row||!validSnapshot(row.snapshot))return;
+    const i=Math.max(0,Math.min(sessionRows.length-1,Number(value)||0)),row=sessionRows[i];if(loggingOut||!row||!validSnapshot(row.snapshot))return;
+    selectedStudentRef=String(row.student_ref||'');
     try{g.ImamGuardianEngagement?.setContext?.({sessionToken,studentRef:row.student_ref,studentName:row.snapshot?.student?.name||''});}catch(err){console.warn('[guardian engagement context]',err);}
     render(row.snapshot,{session:true,updatedAt:row.updated_at,studentRef:row.student_ref});setStudentSwitcher(sessionRows,i);setLiveState('online','🔒 جلسة ولي الأمر موثّقة — قراءة فقط');
     if(currentVisibility.finance!==false)loadFinance(sessionToken,row.student_ref);else hideFinance();
@@ -267,22 +269,54 @@
     g.ImamGuardianRatings?.setContext?.({sessionToken,studentRef:row.student_ref});
     try{g.ImamGuardianEngagement?.logPortalOpen?.();}catch(_){}
   }
-  async function fetchSession(token){const payload=await publicRpc('guardian_portal_session_read',{p_session:token});return payload&&Array.isArray(payload.students)?payload:null;}
+  async function sessionRpc(name,args,limit=15000){
+    const controller=new AbortController();let timer;
+    try{
+      const request=(async()=>{
+        const res=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','apikey':PUBLISHABLE_KEY},body:JSON.stringify(args||{}),signal:controller.signal});
+        if(!res.ok)throw new Error(`PORTAL_HTTP_${res.status}`);
+        return res.json();
+      })();
+      const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{reject(new Error('PORTAL_TIMEOUT'));controller.abort();},limit);});
+      return await Promise.race([request,timeout]);
+    }finally{clearTimeout(timer);}
+  }
+  async function fetchSession(token){const payload=await sessionRpc('guardian_portal_session_read',{p_session:token});return payload&&Array.isArray(payload.students)?payload:null;}
   function rememberSession(token){
     try{sessionStorage.setItem(SESSION_KEY,token);history.replaceState(null,'',`${location.pathname}${location.search}#guardian`);}catch(_){/* fragment remains if storage is unavailable */}
   }
   function storedSession(){try{return uuid(sessionStorage.getItem(SESSION_KEY));}catch(_){return '';}}
-  function forgetSession(){hideFinance();g.ImamGuardianMessages?.clear?.();g.ImamGuardianRatings?.clear?.();g.ImamGuardianHomeRecitation?.clear?.();try{sessionStorage.removeItem(SESSION_KEY);}catch(_){}sessionToken='';sessionRows=[];try{g.ImamGuardianEngagement?.setContext?.({});}catch(_){} }
+  function forgetSession(){hideFinance();g.ImamGuardianMessages?.clear?.();g.ImamGuardianRatings?.clear?.();g.ImamGuardianHomeRecitation?.clear?.();try{sessionStorage.removeItem(SESSION_KEY);}catch(_){}try{if(tokenFromHash('s'))history.replaceState(null,'',location.pathname+location.search+'#guardian');}catch(_){}sessionToken='';sessionRows=[];selectedStudentRef='';try{g.ImamGuardianEngagement?.setContext?.({});}catch(_){} }
+  function sessionWait(on,text=''){
+    const wait=$('portalSessionWait'),refresh=$('portalRefreshBtn'),retry=$('portalRetrySession');
+    if(wait){wait.hidden=!on;if(on)wait.textContent=text;}
+    if(refresh)refresh.disabled=on;
+    if(retry)retry.disabled=on;
+  }
   async function loadSession(token,{manual=false}={}){
-    sessionToken=token;liveToken='';setNote('session');setLiveState('loading',manual?'جارٍ تحديث بيانات الطلاب…':'جارٍ تحميل صفحة الطالب…');
+    if(sessionLoading||loggingOut)return false;
+    const request=++sessionRequestId;sessionLoading=true;
+    if(sessionToken!==token)selectedStudentRef='';
+    sessionToken=token;liveToken='';setNote('session');
+    const waiting=manual?'جارٍ تحديث بيانات الطلاب…':'جارٍ تحميل صفحة الطالب…';
+    sessionWait(true,waiting);setLiveState('loading',waiting);
+    if($('portalError'))$('portalError').hidden=true;
     try{
+      if(navigator.onLine===false)throw new Error('OFFLINE');
       const payload=await fetchSession(token);
+      if(request!==sessionRequestId||loggingOut)return false;
       const rows=(payload?.students||[]).filter(x=>validSnapshot(x?.snapshot));
       if(!payload||!rows.length){forgetSession();showError('انتهت الجلسة أو لم تعد هناك بيانات متاحة','سجّل الدخول مرة أخرى برقم الهاتف ورمز PIN.',true);return false;}
-      sessionRows=rows;rememberSession(token);selectSessionStudent(0);return true;
-    }catch(err){console.warn('[guardian session]',err);showError('تعذر تحميل صفحة الطالب الآن','تسجيل الدخول برقم الهاتف يحتاج اتصالًا بالإنترنت. حاول مرة أخرى عند توفر الاتصال.',true);return false;}
+      const selected=rows.findIndex(x=>x.student_ref===selectedStudentRef);
+      sessionRows=rows;rememberSession(token);selectSessionStudent(Math.max(0,selected));return true;
+    }catch(err){
+      if(request!==sessionRequestId||loggingOut)return false;
+      sessionRows=[];
+      showError('تعذر تحميل صفحة الطالب الآن',navigator.onLine===false?'لا يوجد اتصال بالإنترنت. أعد المحاولة عند عودة الاتصال.':'تعذر الاتصال مؤقتًا. أعد المحاولة دون تسجيل الدخول مرة أخرى.',false,true);return false;
+    }finally{if(request===sessionRequestId&&!loggingOut){sessionLoading=false;sessionWait(false);}}
   }
-  function showError(title='الرابط غير صالح أو غير مكتمل',message='اطلب من المحفظ إنشاء رابط جديد من ملف الطالب داخل التطبيق.',loginAgain=false){
+  function showError(title='الرابط غير صالح أو غير مكتمل',message='اطلب من المحفظ إنشاء رابط جديد من ملف الطالب داخل التطبيق.',loginAgain=false,retrySession=false){
+    const retry=$('portalRetrySession');if(retry)retry.hidden=!retrySession;
     const e=$('portalError');if(e){e.hidden=false;$('portalErrorTitle').textContent=title;$('portalErrorText').textContent=message;const back=$('portalLoginAgain');if(back)back.hidden=!loginAgain;}
     try{g.ImamGuardianDashboard?.clear?.($('portalDashboard'));}catch(_){}
     g.ImamGuardianMessages?.clear?.();g.ImamGuardianRatings?.clear?.();g.ImamGuardianTahfeez?.close?.(true);g.ImamGuardianTahfeez?.setContext?.(null);g.ImamGuardianAudio?.setContext?.(null);g.ImamGuardianHomeRecitation?.clear?.();hideFinance();const c=$('portalContent');if(c)c.hidden=true;setLiveState('','');setStudentSwitcher([]);
@@ -296,9 +330,13 @@
   }
   async function refresh(){if(portalMode==='session'&&sessionToken)await loadSession(sessionToken,{manual:true});else if(portalMode==='live'&&liveToken)await loadLive(liveToken,{manual:true});else location.reload();}
   async function logout(){
-    if(!sessionToken){location.replace('guardian-login.html');return;}
+    if(loggingOut)return;
+    loggingOut=true;sessionRequestId++;sessionLoading=false;
     const token=sessionToken;forgetSession();
-    try{await publicRpc('guardian_portal_session_logout',{p_session:token});}catch(err){console.warn('[guardian logout]',err);}
+    showError('جارٍ تسجيل الخروج…','يتم إنهاء الجلسة على هذا الجهاز.');
+    sessionWait(true,'جارٍ تسجيل الخروج…');
+    const logoutBtn=$('portalLogoutBtn');if(logoutBtn)logoutBtn.disabled=true;
+    try{if(token&&navigator.onLine!==false)await sessionRpc('guardian_portal_session_logout',{p_session:token},4000);}catch(_){}
     location.replace('guardian-login.html');
   }
   function printPage(){window.print();}
