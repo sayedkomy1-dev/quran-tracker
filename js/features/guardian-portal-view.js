@@ -181,10 +181,12 @@
       const corrections=Array.isArray(x.corrections)?x.corrections:[];
       const hasScore=x.score!==null&&x.score!==undefined&&x.score!=='';
       const grade=hasScore?gradeOf(x.score):'';
+      const GR={new:'الحفظ',rec:'المراجعة القريبة',far:'المراجعة البعيدة'};
+      const gradeText=(x.grades&&typeof x.grades==='object')?Object.keys(x.grades).map(k=>`${GR[k]||k}: ${x.grades[k]}`).join(' · '):'';
       const rec=Array.isArray(x.recitation)?x.recitation:[];
       return `<article class="portal-session ${statusClass(x.status)}${i===0?' latest':''}">`
         +`<div class="portal-session-head"><b>${i===0?'<em class="portal-session-latest">آخر حصة</em> ':''}${esc(x.status||'—')} · ${esc(x.date||'—')}</b>`
-        +`<span class="portal-session-score">${hasScore?`${esc(x.score)}%${grade?` · ${esc(grade)}`:''}`:'<em class="portal-session-noeval">مفيش تقييم</em>'}</span></div>`
+        +`<span class="portal-session-score">${hasScore?`${esc(x.score)}%${grade?` · ${esc(grade)}`:''}`:(gradeText?esc(gradeText):'<em class="portal-session-noeval">مفيش تقييم</em>')}</span></div>`
         +(rec.length?`<div class="portal-eval-label">اتسمّع</div><ul>${rec.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`<div class="portal-eval-none">مفيش تسجيل تسميع لهذه الحصة.</div>`)
         +(corrections.length?`<div class="portal-corrections"><b>مواضع التصحيح</b>${corrections.map(c=>`<div class="portal-correction ${c.resolved?'resolved':''}"><span>${c.resolved?'✓':'•'} ${esc(c.surah?`سورة ${c.surah} · آية ${c.ayah}`:`آية ${c.ayah}`)}</span><strong>«${esc(c.word||'—')}»${c.char?` · الحرف «${esc(c.char)}»`:''}</strong><em>${esc(c.type||'')}</em></div>`).join('')}</div>`:'')
         +`</article>`;

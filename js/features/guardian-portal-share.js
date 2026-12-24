@@ -98,6 +98,7 @@
       status:String(ses.status||'—'),
       score:ses.status==='حضر'?sessionAverage(ses):null,
       recitation:ses.status==='حضر'?actualText(ses):[],
+      grades:(()=>{const p=ses&&ses.prevGrades||{},out={};['new','rec','far'].forEach(k=>{const v=String(p[k]==null?'':p[k]).trim();if(v)out[k]=v;});return out;})(),
       corrections:ses.status==='حضر'?portalCorrections(ses):[]
     }));
   }
