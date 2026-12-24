@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="330" viewBox="0 0 330 330">
+<rect x="1.6" y="1.6" width="326.8" height="326.8" rx="6" fill="none" stroke="#0C5F5B" stroke-opacity="0.55" stroke-width="1.2"/>
+<rect x="13" y="13" width="304" height="304" rx="3" fill="none" stroke="#0C5F5B" stroke-opacity="0.26" stroke-width="0.8"/>
+<path d="M30.00 21.00 L31.55 26.26 L36.36 23.64 L33.74 28.45 L39.00 30.00 L33.74 31.55 L36.36 36.36 L31.55 33.74 L30.00 39.00 L28.45 33.74 L23.64 36.36 L26.26 31.55 L21.00 30.00 L26.26 28.45 L23.64 23.64 L28.45 26.26 Z" fill="none" stroke="#B9812F" stroke-opacity="0.85" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M300.00 21.00 L301.55 26.26 L306.36 23.64 L303.74 28.45 L309.00 30.00 L303.74 31.55 L306.36 36.36 L301.55 33.74 L300.00 39.00 L298.45 33.74 L293.64 36.36 L296.26 31.55 L291.00 30.00 L296.26 28.45 L293.64 23.64 L298.45 26.26 Z" fill="none" stroke="#B9812F" stroke-opacity="0.85" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M30.00 291.00 L31.55 296.26 L36.36 293.64 L33.74 298.45 L39.00 300.00 L33.74 301.55 L36.36 306.36 L31.55 303.74 L30.00 309.00 L28.45 303.74 L23.64 306.36 L26.26 301.55 L21.00 300.00 L26.26 298.45 L23.64 293.64 L28.45 296.26 Z" fill="none" stroke="#B9812F" stroke-opacity="0.85" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M300.00 291.00 L301.55 296.26 L306.36 293.64 L303.74 298.45 L309.00 300.00 L303.74 301.55 L306.36 306.36 L301.55 303.74 L300.00 309.00 L298.45 303.74 L293.64 306.36 L296.26 301.55 L291.00 300.00 L296.26 298.45 L293.64 293.64 L298.45 296.26 Z" fill="none" stroke="#B9812F" stroke-opacity="0.85" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

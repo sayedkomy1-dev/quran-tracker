@@ -137,7 +137,7 @@
   function updateSessionProgress(doneOverride){
     const seq=state.sequence.length?state.sequence:buildSequence(),cycles=clamp($('tahfeezRepeat')?.value,1,30,1),itemMax=$('tahfeezTutor')?.checked?clamp($('tahfeezTutorRepeat')?.value,1,20,3):1,total=Math.max(1,seq.length*cycles*itemMax);
     let done=Number.isFinite(doneOverride)?doneOverride:((Math.max(1,state.cycle)-1)*seq.length*itemMax+Math.max(0,state.sequenceIndex)*itemMax+Math.max(0,state.itemLoop-1));done=Math.max(0,Math.min(total,done));const pct=Math.round(done/total*100);
-    if($('tahfeezProgressBar'))$('tahfeezProgressBar').style.width=`${pct}%`;if($('tahfeezProgressPct'))$('tahfeezProgressPct').textContent=ar(pct)+'٪';if($('tahfeezProgressText'))$('tahfeezProgressText').textContent=done>=total?'اكتملت جلسة التدريب':state.playing||state.paused?`${practiceLabel()} · الآية ${ar(state.selectedAyah)}`:'جاهز لبدء الجلسة';
+    if($('tahfeezProgressBar'))$('tahfeezProgressBar').style.width=`${pct}%`;if($('tahfeezProgressPct'))$('tahfeezProgressPct').textContent=pct+'%';if($('tahfeezProgressText'))$('tahfeezProgressText').textContent=done>=total?'اكتملت جلسة التدريب':state.playing||state.paused?`${practiceLabel()} · الآية ${ar(state.selectedAyah)}`:'جاهز لبدء الجلسة';
   }
   function clearCountdown(){if(state.countdownTimer){clearInterval(state.countdownTimer);state.countdownTimer=null;}state.countdownEnd=0;const c=$('tahfeezCountdown');if(c){c.hidden=true;c.textContent='';}document.querySelector('.tahfeez-reader')?.classList.remove('talaqqin-wait');}
   function scheduleNext(fn,ms){

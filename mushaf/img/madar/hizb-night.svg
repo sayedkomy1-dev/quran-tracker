@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="150" viewBox="0 0 90 150">
+<path d="M45 6 V144" stroke="#57D9B0" stroke-width="1.2" stroke-opacity="0.5"/>
+<path d="M45.00 14.00 L47.45 24.09 L56.31 18.69 L50.91 27.55 L61.00 30.00 L50.91 32.45 L56.31 41.31 L47.45 35.91 L45.00 46.00 L42.55 35.91 L33.69 41.31 L39.09 32.45 L29.00 30.00 L39.09 27.55 L33.69 18.69 L42.55 24.09 Z" fill="#0E1519" stroke="#C9A85F" stroke-width="1.2"/>
+<circle cx="45" cy="75" r="7" fill="none" stroke="#57D9B0" stroke-width="1.1"/>
+<path d="M45 120l9 12-9 12-9-12z" fill="#0E1519" stroke="#C9A85F" stroke-width="1.1"/>
+</svg>
