@@ -1,0 +1,1041 @@
+{
+  "schema_version": "1.0",
+  "count": 45,
+  "hadiths": [
+    {
+      "id": "H01",
+      "order": 1,
+      "level": 1,
+      "topic": "الرحمة",
+      "text": "مَنْ لاَ يَرْحَمُ",
+      "words": 3,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 6013,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:6013"
+      },
+      "meaning": "مَن لا يرحم الناس لا يرحمه الله؛ فالرحمة سببٌ لنيل رحمة الله.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 6013,
+        "url": "https://sunnah.com/bukhari:6013",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H02",
+      "order": 2,
+      "level": 1,
+      "topic": "المعروف",
+      "text": "كُلُّ مَعْرُوفٍ صَدَقَةٌ",
+      "words": 3,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 6021,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:6021"
+      },
+      "meaning": "كل عملٍ طيّب يُعرف به الخير صدقةٌ يُثاب عليها صاحبها.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 6021,
+        "url": "https://sunnah.com/bukhari:6021",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H03",
+      "order": 3,
+      "level": 1,
+      "topic": "الدعاء",
+      "text": "الدُّعَاءُ هُوَ الْعِبَادَةُ",
+      "words": 3,
+      "grade": "صحيح",
+      "reference": {
+        "book": "سنن الترمذي",
+        "number": 2969,
+        "edition": "tirmidhi",
+        "url": "https://sunnah.com/tirmidhi:2969"
+      },
+      "meaning": "الدعاء عبادةٌ عظيمة، وليس مجرّد طلبٍ؛ لأنّه إقبالٌ على الله وتذلّلٌ له.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "سنن الترمذي",
+        "number": 2969,
+        "url": "https://sunnah.com/tirmidhi:2969",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H04",
+      "order": 4,
+      "level": 1,
+      "topic": "ضبط النفس",
+      "text": "لاَ تَغْضَبْ",
+      "words": 2,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 6116,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:6116"
+      },
+      "meaning": "أوصى النبيُّ رجلًا بوصيةٍ جامعة: أن يملك نفسه عند الغضب فلا يخرج عن حدّ.",
+      "is_excerpt": true,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 6116,
+        "url": "https://sunnah.com/bukhari:6116",
+        "note": "رابط الحديث كامل المتن لمن أراد الأصل"
+      }
+    },
+    {
+      "id": "H05",
+      "order": 5,
+      "level": 1,
+      "topic": "تعلم القرآن",
+      "text": "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
+      "words": 5,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 5027,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:5027"
+      },
+      "meaning": "أفضل الناس من جمع بين تعلّم القرآن وتعليمه لغيره.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 5027,
+        "url": "https://sunnah.com/bukhari:5027",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H06",
+      "order": 6,
+      "level": 1,
+      "topic": "الصدقة",
+      "text": "اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ",
+      "words": 5,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 1417,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:1417"
+      },
+      "meaning": "احذروا النار ولو بأقلّ ما تقدّمون: بشقّ تمرةٍ تتصدّقون بها.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 1417,
+        "url": "https://sunnah.com/bukhari:1417",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H07",
+      "order": 7,
+      "level": 1,
+      "topic": "أدب التلاوة",
+      "text": "لَيْسَ مِنَّا مَنْ لَمْ يَتَغَنَّ بِالْقُرْآنِ",
+      "words": 6,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 7527,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:7527"
+      },
+      "meaning": "ليس من هدي أهل الإيمان من لم يُحسّن صوته بالقرآن ويُظهره به.",
+      "is_excerpt": true,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 7527,
+        "url": "https://sunnah.com/bukhari:7527",
+        "note": "رابط الحديث كامل المتن لمن أراد الأصل"
+      }
+    },
+    {
+      "id": "H08",
+      "order": 8,
+      "level": 1,
+      "topic": "الشكر",
+      "text": "مَنْ لاَ يَشْكُرِ النَّاسَ لاَ يَشْكُرِ اللَّهَ",
+      "words": 7,
+      "grade": "حسن صحيح",
+      "reference": {
+        "book": "سنن الترمذي",
+        "number": 1954,
+        "edition": "tirmidhi",
+        "url": "https://sunnah.com/tirmidhi:1954"
+      },
+      "meaning": "من لم يشكر من أحسن إليه من الناس لم يكن شاكرًا لله حقًّا.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "سنن الترمذي",
+        "number": 1954,
+        "url": "https://sunnah.com/tirmidhi:1954",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H09",
+      "order": 9,
+      "level": 2,
+      "topic": "الميزان عند الله",
+      "text": "إِنَّ اللَّهَ لاَ يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ",
+      "words": 12,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "2564",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:2564"
+      },
+      "meaning": "لا قيمة عند الله لصور الأجساد ولا لكثرة المال، وإنما القيمة للقلوب والأعمال.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "2564",
+        "url": "https://sunnah.com/muslim:2564",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H10",
+      "order": 10,
+      "level": 2,
+      "topic": "الصلاة",
+      "text": "الصَّلَوَاتُ الْخَمْسُ وَالْجُمُعَةُ إِلَى الْجُمُعَةِ كَفَّارَاتٌ لِمَا بَيْنَهُنَّ",
+      "words": 8,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "233",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:233"
+      },
+      "meaning": "الصلوات الخمس والجمعة سببٌ لتكفير ما بينها من صغائر الذنوب.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "233",
+        "url": "https://sunnah.com/muslim:233",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H11",
+      "order": 11,
+      "level": 2,
+      "topic": "الدعاء",
+      "text": "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكْثِرُوا الدُّعَاءَ",
+      "words": 10,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "482",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:482"
+      },
+      "meaning": "أقرب ما يكون العبد إلى ربّه حال سجوده، فليُكثر الدعاء فيه.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "482",
+        "url": "https://sunnah.com/muslim:482",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H12",
+      "order": 12,
+      "level": 2,
+      "topic": "الصلاة",
+      "text": "مَنْ صَلَّى الصُّبْحَ فَهُوَ فِي ذِمَّةِ اللَّهِ فَلاَ تُخْفِرُوا اللَّهَ فِي ذِمَّتِهِ",
+      "words": 12,
+      "grade": "حسن صحيح",
+      "reference": {
+        "book": "سنن الترمذي",
+        "number": 222,
+        "edition": "tirmidhi",
+        "url": "https://sunnah.com/tirmidhi:222"
+      },
+      "meaning": "من صلّى الفجر فهو في أمان الله، فلا يجوز التعرض له بأذى.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "سنن الترمذي",
+        "number": 222,
+        "url": "https://sunnah.com/tirmidhi:222",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H13",
+      "order": 13,
+      "level": 2,
+      "topic": "فضل التلاوة",
+      "text": "مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا لاَ أَقُولُ الم حَرْفٌ وَلَكِنْ أَلِفٌ حَرْفٌ وَلاَمٌ حَرْفٌ وَمِيمٌ حَرْفٌ",
+      "words": 23,
+      "grade": "حسن صحيح",
+      "reference": {
+        "book": "سنن الترمذي",
+        "number": 2910,
+        "edition": "tirmidhi",
+        "url": "https://sunnah.com/tirmidhi:2910"
+      },
+      "meaning": "كل حرفٍ من القرآن حسنة، والحسنة بعشر أمثالها؛ فـ(الم) ثلاثة أحرف لا حرف.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "سنن الترمذي",
+        "number": 2910,
+        "url": "https://sunnah.com/tirmidhi:2910",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H14",
+      "order": 14,
+      "level": 2,
+      "topic": "فضل التلاوة",
+      "text": "الْمَاهِرُ بِالْقُرْآنِ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ وَالَّذِي يَقْرَأُ الْقُرْآنَ وَيَتَتَعْتَعُ فِيهِ وَهُوَ عَلَيْهِ شَاقٌّ لَهُ أَجْرَانِ",
+      "words": 16,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "798",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:798"
+      },
+      "meaning": "الحاذق في التلاوة مع الكرام البررة، ومن يشقّ عليه لثقل الحفظ له أجران.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "798",
+        "url": "https://sunnah.com/muslim:798",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H15",
+      "order": 15,
+      "level": 2,
+      "topic": "فضل التلاوة",
+      "text": "اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لأَصْحَابِهِ",
+      "words": 8,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "804",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:804"
+      },
+      "meaning": "القرآن يأتي يوم القيامة شفيعًا لمن قرأه وعمل به.",
+      "is_excerpt": true,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "804",
+        "url": "https://sunnah.com/muslim:804",
+        "note": "رابط الحديث كامل المتن لمن أراد الأصل"
+      }
+    },
+    {
+      "id": "H16",
+      "order": 16,
+      "level": 2,
+      "topic": "الذكر",
+      "text": "أَفْضَلُ الذِّكْرِ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَفْضَلُ الدُّعَاءِ الْحَمْدُ لِلَّهِ",
+      "words": 10,
+      "grade": "حسن",
+      "reference": {
+        "book": "سنن الترمذي",
+        "number": 3383,
+        "edition": "tirmidhi",
+        "url": "https://sunnah.com/tirmidhi:3383"
+      },
+      "meaning": "أفضل الذكر (لا إله إلا الله)، وأفضل الدعاء (الحمد لله).",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "سنن الترمذي",
+        "number": 3383,
+        "url": "https://sunnah.com/tirmidhi:3383",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H17",
+      "order": 17,
+      "level": 2,
+      "topic": "الصيام",
+      "text": "مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
+      "words": 11,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 38,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:38"
+      },
+      "meaning": "من صام رمضان إيمانًا بالله واحتسابًا للأجر غُفر له ما تقدّم من ذنبه.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 38,
+        "url": "https://sunnah.com/bukhari:38",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H18",
+      "order": 18,
+      "level": 3,
+      "topic": "الأخوة",
+      "text": "لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+      "words": 9,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 13,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:13"
+      },
+      "meaning": "لا يكمل إيمان العبد حتى يحب لأخيه من الخير ما يحبه لنفسه.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 13,
+        "url": "https://sunnah.com/bukhari:13",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H19",
+      "order": 19,
+      "level": 3,
+      "topic": "حقوق المسلم",
+      "text": "حَقُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ خَمْسٌ رَدُّ السَّلاَمِ وَعِيَادَةُ الْمَرِيضِ وَاتِّبَاعُ الْجَنَائِزِ وَإِجَابَةُ الدَّعْوَةِ وَتَشْمِيتُ الْعَاطِسِ",
+      "words": 15,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 1240,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:1240"
+      },
+      "meaning": "للمسلم على المسلم خمسة حقوق: ردّ السلام، وعيادة المريض، واتّباع الجنائز، وإجابة الدعوة، وتشميت العاطس.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 1240,
+        "url": "https://sunnah.com/bukhari:1240",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H20",
+      "order": 20,
+      "level": 3,
+      "topic": "الأخلاق",
+      "text": "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ وَالْمُهَاجِرُ مَنْ هَجَرَ مَا نَهَى اللَّهُ عَنْهُ",
+      "words": 14,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 6484,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:6484"
+      },
+      "meaning": "حقيقة المسلم أن يسلم الناس من لسانه ويده، والمهاجر من ترك ما نهى الله عنه.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 6484,
+        "url": "https://sunnah.com/bukhari:6484",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H21",
+      "order": 21,
+      "level": 3,
+      "topic": "الصدقة والعفو",
+      "text": "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلاَّ عِزًّا وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلاَّ رَفَعَهُ اللَّهُ",
+      "words": 19,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "2588",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:2588"
+      },
+      "meaning": "الصدقة لا تُنقص المال، والعفو يزيد صاحبه عزًّا، والتواضع يرفع صاحبه عند الله.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "2588",
+        "url": "https://sunnah.com/muslim:2588",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H22",
+      "order": 22,
+      "level": 3,
+      "topic": "الصدقة",
+      "text": "الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى وَالْيَدُ الْعُلْيَا الْمُنْفِقَةُ وَالسُّفْلَى السَّائِلَةُ",
+      "words": 11,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "1033",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:1033"
+      },
+      "meaning": "يد المُنفق المعطِي أفضل من يد السائل الآخذ؛ فالعطاء خيرٌ من الطلب.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "1033",
+        "url": "https://sunnah.com/muslim:1033",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H23",
+      "order": 23,
+      "level": 3,
+      "topic": "البشاشة",
+      "text": "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
+      "words": 6,
+      "grade": "حسن",
+      "reference": {
+        "book": "سنن الترمذي",
+        "number": 1956,
+        "edition": "tirmidhi",
+        "url": "https://sunnah.com/tirmidhi:1956"
+      },
+      "meaning": "بشاشتك في وجه أخيك صدقةٌ تُثاب عليها، وإن كانت عملًا هيّنًا.",
+      "is_excerpt": true,
+      "full_matn_reference": {
+        "book": "سنن الترمذي",
+        "number": 1956,
+        "url": "https://sunnah.com/tirmidhi:1956",
+        "note": "رابط الحديث كامل المتن لمن أراد الأصل"
+      }
+    },
+    {
+      "id": "H24",
+      "order": 24,
+      "level": 3,
+      "topic": "الكلمة الطيبة",
+      "text": "الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ",
+      "words": 3,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 2989,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:2989"
+      },
+      "meaning": "الكلام الطيّب صدقةٌ من الصدقات، كما في حديث: «كلّ سلامى من الناس عليه صدقة».",
+      "is_excerpt": true,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 2989,
+        "url": "https://sunnah.com/bukhari:2989",
+        "note": "رابط الحديث كامل المتن لمن أراد الأصل"
+      }
+    },
+    {
+      "id": "H25",
+      "order": 25,
+      "level": 3,
+      "topic": "التقوى وحسن الخلق",
+      "text": "اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ",
+      "words": 12,
+      "grade": "حسن",
+      "reference": {
+        "book": "سنن الترمذي",
+        "number": 1987,
+        "edition": "tirmidhi",
+        "url": "https://sunnah.com/tirmidhi:1987"
+      },
+      "meaning": "اتّق الله في كل مكان، وأتبع السيئة الحسنة تمحُها، وعامل الناس بأحسن الأخلاق.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "سنن الترمذي",
+        "number": 1987,
+        "url": "https://sunnah.com/tirmidhi:1987",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H26",
+      "order": 26,
+      "level": 3,
+      "topic": "حسن الإسلام",
+      "text": "مِنْ حُسْنِ إِسْلاَمِ الْمَرْءِ تَرْكُهُ مَا لاَ يَعْنِيهِ",
+      "words": 8,
+      "grade": "حسن",
+      "reference": {
+        "book": "سنن الترمذي",
+        "number": 2317,
+        "edition": "tirmidhi",
+        "url": "https://sunnah.com/tirmidhi:2317"
+      },
+      "meaning": "من كمال إسلام المرء تركه ما لا ينفعه ولا يعنيه من الكلام والعمل.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "سنن الترمذي",
+        "number": 2317,
+        "url": "https://sunnah.com/tirmidhi:2317",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H27",
+      "order": 27,
+      "level": 4,
+      "topic": "أركان الإسلام",
+      "text": "بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ شَهَادَةِ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ وَإِقَامِ الصَّلاَةِ وَإِيتَاءِ الزَّكَاةِ وَالْحَجِّ وَصَوْمِ رَمَضَانَ",
+      "words": 21,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 8,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:8"
+      },
+      "meaning": "بُني الإسلام على خمس: الشهادتان، والصلاة، والزكاة، والحج، وصوم رمضان.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 8,
+        "url": "https://sunnah.com/bukhari:8",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H28",
+      "order": 28,
+      "level": 4,
+      "topic": "النية",
+      "text": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ",
+      "words": 23,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 1,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:1"
+      },
+      "meaning": "الأعمال إنما تُقبل وتُثاب بحسب النيّة، ولكلّ امرئٍ ما نوى.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 1,
+        "url": "https://sunnah.com/bukhari:1",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H29",
+      "order": 29,
+      "level": 4,
+      "topic": "السلام",
+      "text": "لاَ تَدْخُلُونَ الْجَنَّةَ حَتَّى تُؤْمِنُوا وَلاَ تُؤْمِنُوا حَتَّى تَحَابُّوا أَوَلاَ أَدُلُّكُمْ عَلَى شَىْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُمْ أَفْشُوا السَّلاَمَ بَيْنَكُمْ",
+      "words": 19,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "54",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:54"
+      },
+      "meaning": "لا يدخل الجنة إلا المؤمن، ولا يكمل الإيمان إلا بالمحبة، وسببها إفشاء السلام.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "54",
+        "url": "https://sunnah.com/muslim:54",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H30",
+      "order": 30,
+      "level": 4,
+      "topic": "النصيحة",
+      "text": "الدِّينُ النَّصِيحَةُ قُلْنَا لِمَنْ قَالَ لِلَّهِ وَلِكِتَابِهِ وَلِرَسُولِهِ وَلأَئِمَّةِ الْمُسْلِمِينَ وَعَامَّتِهِمْ",
+      "words": 11,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "55",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:55"
+      },
+      "meaning": "الدين نصيحةٌ خالصة لله ولكتابه ولرسوله ولأئمة المسلمين وعامتهم.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "55",
+        "url": "https://sunnah.com/muslim:55",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H31",
+      "order": 31,
+      "level": 4,
+      "topic": "الجمال والكبر",
+      "text": "إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ الْكِبْرُ بَطَرُ الْحَقِّ وَغَمْطُ النَّاسِ",
+      "words": 10,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "91",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:91"
+      },
+      "meaning": "الله جميل يحب الجمال، والكبر ليس بحسن الثياب وإنما بترك الحق واحتقار الناس.",
+      "is_excerpt": true,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "91",
+        "url": "https://sunnah.com/muslim:91",
+        "note": "رابط الحديث كامل المتن لمن أراد الأصل"
+      }
+    },
+    {
+      "id": "H32",
+      "order": 32,
+      "level": 4,
+      "topic": "الأخوة",
+      "text": "الْمُسْلِمُ أَخُو الْمُسْلِمِ لاَ يَظْلِمُهُ وَلاَ يُسْلِمُهُ وَمَنْ كَانَ فِي حَاجَةِ أَخِيهِ كَانَ اللَّهُ فِي حَاجَتِهِ",
+      "words": 16,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 6951,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:6951"
+      },
+      "meaning": "المسلم أخو المسلم لا يظلمه ولا يخذله، ومن قضى حاجة أخيه قضى الله حاجته.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 6951,
+        "url": "https://sunnah.com/bukhari:6951",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H33",
+      "order": 33,
+      "level": 4,
+      "topic": "العمل والجد",
+      "text": "الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ وَفِي كُلٍّ خَيْرٌ",
+      "words": 12,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "2664",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:2664"
+      },
+      "meaning": "المؤمن القويّ في إيمانه وعمله أحبّ إلى الله من الضعيف، وفي كلٍّ خير؛ فاحرص على ما ينفعك.",
+      "is_excerpt": true,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "2664",
+        "url": "https://sunnah.com/muslim:2664",
+        "note": "رابط الحديث كامل المتن لمن أراد الأصل"
+      }
+    },
+    {
+      "id": "H34",
+      "order": 34,
+      "level": 4,
+      "topic": "طلب العلم",
+      "text": "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ",
+      "words": 12,
+      "grade": "صحيح",
+      "reference": {
+        "book": "سنن الترمذي",
+        "number": 2646,
+        "edition": "tirmidhi",
+        "url": "https://sunnah.com/tirmidhi:2646"
+      },
+      "meaning": "من سلك طريقًا يطلب فيه علمًا سهّل الله له طريقًا إلى الجنة.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "سنن الترمذي",
+        "number": 2646,
+        "url": "https://sunnah.com/tirmidhi:2646",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H35",
+      "order": 35,
+      "level": 4,
+      "topic": "محبة النبي",
+      "text": "لاَ يُؤْمِنُ أَحَدُكُمْ حَتَّى أَكُونَ أَحَبَّ إِلَيْهِ مِنْ وَالِدِهِ وَوَلَدِهِ",
+      "words": 10,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 14,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:14"
+      },
+      "meaning": "لا يكمل إيمان العبد حتى يكون النبيّ أحبّ إليه من والده وولده.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 14,
+        "url": "https://sunnah.com/bukhari:14",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H36",
+      "order": 36,
+      "level": 5,
+      "topic": "حفظ اللسان",
+      "text": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلاَ يُؤْذِ جَارَهُ وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيُكْرِمْ ضَيْفَهُ وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+      "words": 27,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 6018,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:6018"
+      },
+      "meaning": "من آمن بالله حقًّا كفّ أذاه عن جاره، وأكرم ضيفه، ولم يقل إلا خيرًا أو صمت.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 6018,
+        "url": "https://sunnah.com/bukhari:6018",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H37",
+      "order": 37,
+      "level": 5,
+      "topic": "الأخوة",
+      "text": "الْمُسْلِمُ أَخُو الْمُسْلِمِ لاَ يَظْلِمُهُ وَلاَ يُسْلِمُهُ مَنْ كَانَ فِي حَاجَةِ أَخِيهِ كَانَ اللَّهُ فِي حَاجَتِهِ وَمَنْ فَرَّجَ عَنْ مُسْلِمٍ كُرْبَةً فَرَّجَ اللَّهُ عَنْهُ بِهَا كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ",
+      "words": 30,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "2580",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:2580"
+      },
+      "meaning": "المسلم أخو المسلم: لا يظلمه ولا يخذله، ومن فرّج عنه كربةً فرّج الله عنه، ومن ستره ستره الله.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "2580",
+        "url": "https://sunnah.com/muslim:2580",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H38",
+      "order": 38,
+      "level": 5,
+      "topic": "التنفيس والستر",
+      "text": "مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ الآخِرَةِ وَمَنْ سَتَرَ عَلَى مُسْلِمٍ سَتَرَهُ اللَّهُ فِي الدُّنْيَا وَالآخِرَةِ وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ",
+      "words": 34,
+      "grade": "صحيح",
+      "reference": {
+        "book": "سنن الترمذي",
+        "number": 1425,
+        "edition": "tirmidhi",
+        "url": "https://sunnah.com/tirmidhi:1425"
+      },
+      "meaning": "من نفّس عن مؤمن كربةً أو ستر عليه، جازاه الله بمثله، والله في عون العبد ما كان في عون أخيه.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "سنن الترمذي",
+        "number": 1425,
+        "url": "https://sunnah.com/tirmidhi:1425",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H39",
+      "order": 39,
+      "level": 5,
+      "topic": "الدعوة",
+      "text": "مَنْ دَعَا إِلَى هُدًى كَانَ لَهُ مِنَ الأَجْرِ مِثْلُ أُجُورِ مَنْ تَبِعَهُ لاَ يَنْقُصُ ذَلِكَ مِنْ أُجُورِهِمْ شَيْئًا",
+      "words": 18,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "2674",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:2674"
+      },
+      "meaning": "الداعي إلى الهدى له أجرٌ مثل أجر من تبعه، والداعي إلى الضلالة عليه مثل إثمه.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "2674",
+        "url": "https://sunnah.com/muslim:2674",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H40",
+      "order": 40,
+      "level": 5,
+      "topic": "حسن الخلق",
+      "text": "أَكْمَلُ الْمُؤْمِنِينَ إِيمَانًا أَحْسَنُهُمْ خُلُقًا",
+      "words": 5,
+      "grade": "حسن صحيح",
+      "reference": {
+        "book": "سنن الترمذي",
+        "number": 1162,
+        "edition": "tirmidhi",
+        "url": "https://sunnah.com/tirmidhi:1162"
+      },
+      "meaning": "أكمل المؤمنين إيمانًا أحسنهم خلقًا، وخير الرجال خيرهم لأهله.",
+      "is_excerpt": true,
+      "full_matn_reference": {
+        "book": "سنن الترمذي",
+        "number": 1162,
+        "url": "https://sunnah.com/tirmidhi:1162",
+        "note": "رابط الحديث كامل المتن لمن أراد الأصل"
+      }
+    },
+    {
+      "id": "H41",
+      "order": 41,
+      "level": 5,
+      "topic": "الطاعة",
+      "text": "كُلُّ أُمَّتِي يَدْخُلُونَ الْجَنَّةَ إِلاَّ مَنْ أَبَى قَالُوا يَا رَسُولَ اللَّهِ وَمَنْ يَأْبَى قَالَ مَنْ أَطَاعَنِي دَخَلَ الْجَنَّةَ وَمَنْ عَصَانِي فَقَدْ أَبَى",
+      "words": 22,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 7280,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:7280"
+      },
+      "meaning": "من أطاع النبيّ دخل الجنة، ومن عصاه فقد أبى طريقها.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 7280,
+        "url": "https://sunnah.com/bukhari:7280",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H42",
+      "order": 42,
+      "level": 5,
+      "topic": "احتقار المعروف",
+      "text": "لاَ تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ",
+      "words": 11,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح مسلم",
+        "number": "2626",
+        "edition": "muslim",
+        "url": "https://sunnah.com/muslim:2626"
+      },
+      "meaning": "لا تحقر شيئًا من المعروف، ولو كان لقاء أخيك بوجهٍ بشوش.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح مسلم",
+        "number": "2626",
+        "url": "https://sunnah.com/muslim:2626",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H43",
+      "order": 43,
+      "level": 6,
+      "topic": "الأسرة",
+      "text": "خَيْرُكُمْ خَيْرُكُمْ لأَهْلِهِ وَأَنَا خَيْرُكُمْ لأَهْلِي",
+      "words": 6,
+      "grade": "صحيح",
+      "reference": {
+        "book": "سنن الترمذي",
+        "number": 3895,
+        "edition": "tirmidhi",
+        "url": "https://sunnah.com/tirmidhi:3895"
+      },
+      "meaning": "خير الناس خيرهم لأهله، والنبيّ خير الناس لأهله.",
+      "is_excerpt": true,
+      "full_matn_reference": {
+        "book": "سنن الترمذي",
+        "number": 3895,
+        "url": "https://sunnah.com/tirmidhi:3895",
+        "note": "رابط الحديث كامل المتن لمن أراد الأصل"
+      }
+    },
+    {
+      "id": "H44",
+      "order": 44,
+      "level": 6,
+      "topic": "الصدقة",
+      "text": "مَنْ تَصَدَّقَ بِعَدْلِ تَمْرَةٍ مِنْ كَسْبٍ طَيِّبٍ وَلاَ يَصْعَدُ إِلَى اللَّهِ إِلاَّ الطَّيِّبُ فَإِنَّ اللَّهَ يَتَقَبَّلُهَا بِيَمِينِهِ ثُمَّ يُرَبِّيهَا لِصَاحِبِهِ كَمَا يُرَبِّي أَحَدُكُمْ فَلُوَّهُ حَتَّى تَكُونَ مِثْلَ الْجَبَلِ",
+      "words": 28,
+      "grade": "صحيح",
+      "reference": {
+        "book": "صحيح البخاري",
+        "number": 7430,
+        "edition": "bukhari",
+        "url": "https://sunnah.com/bukhari:7430"
+      },
+      "meaning": "من تصدّق بصدقٍ يسير من كسبٍ طيّب تقبّله الله وربّاه لصاحبه حتى يكون كالجبل.",
+      "is_excerpt": false,
+      "full_matn_reference": {
+        "book": "صحيح البخاري",
+        "number": 7430,
+        "url": "https://sunnah.com/bukhari:7430",
+        "note": "المتن كامل في هذا الموضع"
+      }
+    },
+    {
+      "id": "H45",
+      "order": 45,
+      "level": 6,
+      "topic": "الحياء",
+      "text": "مَنْ أَرَادَ الآخِرَةَ تَرَكَ زِينَةَ الدُّنْيَا فَمَنْ فَعَلَ ذَلِكَ فَقَدِ اسْتَحْيَا",
+      "words": 11,
+      "grade": "حسن",
+      "reference": {
+        "book": "سنن الترمذي",
+        "number": 2458,
+        "edition": "tirmidhi",
+        "url": "https://sunnah.com/tirmidhi:2458"
+      },
+      "meaning": "من أراد الآخرة ترك زينة الدنيا، ومن فعل ذلك فقد استحيا من الله حقّ الحياء.",
+      "is_excerpt": true,
+      "full_matn_reference": {
+        "book": "سنن الترمذي",
+        "number": 2458,
+        "url": "https://sunnah.com/tirmidhi:2458",
+        "note": "رابط الحديث كامل المتن لمن أراد الأصل"
+      }
+    }
+  ]
+}

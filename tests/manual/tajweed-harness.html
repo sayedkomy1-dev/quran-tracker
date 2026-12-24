@@ -1,0 +1,40 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../tajweed-lessons.css?v=twl1">
+<style>body{margin:0;background:#f3f1ea;font-family:Tahoma,Arial,sans-serif}
+.appbar{background:#0f4530;color:#fff;padding:12px 14px;font-weight:700;font-size:13px}
+.wrap{padding:12px}
+.card{background:#fff;border:1px solid #e2e6e2;border-radius:14px;padding:12px;margin-bottom:10px;font-size:12px}
+.card b{color:#145d3f}
+.btn{background:#14563c;color:#fff;border:0;border-radius:12px;padding:11px 14px;font:800 12px inherit}
+.sessions{margin-top:8px;font-size:11px;color:#42544b;line-height:1.9}
+</style></head><body>
+<div class="appbar">أكاديمية الإمام — المقرأة</div>
+<div class="wrap">
+  <div class="card"><b>تقرير الحصة</b><div class="sessions" id="sessionReport">لا يوجد تسجيل بعد.</div></div>
+  <div class="card"><b>تقدم الطالب</b><div class="sessions" id="studentProgress">لا يوجد تقدم بعد.</div></div>
+  <button class="btn" id="openBtn">فتح دروس الأحكام</button>
+</div>
+<div id="v9MoreGrid" style="display:none"></div>
+<script>
+var students=[{id:'s1',name:'محمد عمرو',group:'حلقة النور',studentStatus:'active'},
+              {id:'s2',name:'يوسف عمرو',group:'حلقة النور',studentStatus:'active'}];
+var sessions=[{id:'ses1',studentId:'s1',date:new Date().toISOString().slice(0,10),status:'حضر'}];
+function save(){ paint(); }
+function toast(m){ console.log('[toast]',m); }
+function closeV9More(){}
+function paint(){
+  var ses=sessions[0], st=students[0];
+  var rows=[];
+  if(ses.tajweed){ Object.keys(ses.tajweed).forEach(function(k){var r=ses.tajweed[k];rows.push('درس '+k+' · المستوى '+r.levelId+' · '+r.correct+'/'+r.total+' ('+r.score+'%)');}); }
+  document.getElementById('sessionReport').innerHTML=rows.length?rows.join('<br>'):'لا يوجد تسجيل بعد.';
+  var p=st.tajweed&&st.tajweed.lessons?st.tajweed.lessons:{}, out=[];
+  Object.keys(p).forEach(function(k){out.push('درس '+k+' · أفضل '+p[k].best+'% · محاولات '+p[k].attempts);});
+  document.getElementById('studentProgress').innerHTML=out.length?out.join('<br>'):'لا يوجد تقدم بعد.';
+  window.__STATE={student:st.tajweed||null,session:ses.tajweed||null};
+}
+document.getElementById('openBtn').addEventListener('click',function(){ window.ImamTajweed.open('s1'); });
+paint();
+</script>
+<script src="../../js/features/tajweed-lessons.js?v=twl1"></script>
+</body></html>
