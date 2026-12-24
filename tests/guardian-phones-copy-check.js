@@ -17,7 +17,7 @@ ok(html.includes('انسخ أرقام كل الأولياء'), 'نص الزر ك
 ok(html.includes('اعمل بيهم قائمة بث في واتساب مرة واحدة، وهتبعت لكل الأولياء برسالة واحدة.'), 'السطر التوضيحي تحت الزر كما طُلب');
 ok(html.includes('id="guardianPhonesFallback"') && html.includes('id="guardianPhonesFallbackWrap"'), 'صندوق النسخ البديل موجود');
 ok(/id="guardianPhonesFallback"[^>]*readonly/.test(html), 'الصندوق البديل للقراءة فقط');
-ok(sw.includes("'./js/features/guardian-communication.js?v=bq2'"), 'الوحدة مربوطة بقشرة عامل الخدمة بالجيل الجديد');
+ok(sw.includes("'./js/features/guardian-communication.js?v=bq3'"), 'الوحدة مربوطة بقشرة عامل الخدمة بالجيل الجديد');
 
 /* ── لا شبكة ولا تسريب ─────────────────────────────────────────── */
 const start = mod.indexOf('function normalizeGuardianPhone');

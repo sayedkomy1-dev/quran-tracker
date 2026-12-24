@@ -21,7 +21,7 @@ assert(sw.includes("'./guardian-portal.html'")&&sw.includes("'./guardian-portal.
 assert(sw.includes("portalNav=url.pathname.endsWith('/guardian-portal.html')"),'guardian portal navigation fallback missing');
 assert(portal.includes('name="robots" content="noindex,nofollow,noarchive"'),'guardian portal must be noindex');
 assert(!portal.includes('auth.js')&&!portal.includes('supabase'),'read-only snapshot portal must not bootstrap teacher authentication or Supabase');
-assert(portal.includes('نسخة قراءة فقط')&&portal.includes('آخر الحصص')&&portal.includes('التكليف الحالي'),'guardian portal core UI sections missing');
+assert(portal.includes('نسخة قراءة فقط')&&portal.includes('التقييم')&&portal.includes('التكليف الحالي'),'guardian portal core UI sections missing');
 assert(css.includes('.portal-kpis')&&css.includes('@media print'),'guardian portal responsive/print styling missing');
 assert(feature.includes('function buildSnapshot')&&feature.includes('function portalUrl')&&feature.includes('function ensureMoreItem'),'portal snapshot/share integration helpers missing');
 assert(app.includes('globalThis.ImamApp.State')&&app.includes('students:{enumerable:true,get:()=>students}'),'app state bridge for feature modules missing');

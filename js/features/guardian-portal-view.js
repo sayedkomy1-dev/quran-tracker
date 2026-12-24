@@ -171,7 +171,24 @@
     $('portalAssignmentDate').textContent=data.assignment?.date&&data.assignment.date!=='—'?`من حصة ${data.assignment.date}`:'لا توجد حصة حضور بعد';
     const items=Array.isArray(data.assignment?.items)?data.assignment.items:[];$('portalAssignment').innerHTML=items.length?items.map(x=>`<article class="portal-assignment-item"><b>${esc(x.icon||'')} ${esc(x.label||'')}</b><p>${esc(x.text||'')}</p></article>`).join(''):'<div class="portal-empty">لا يوجد تكليف مسجل حاليًا.</div>';
     const attention=Array.isArray(data.attention)?data.attention:[];$('portalAttention').innerHTML=attention.length?attention.map(x=>`<div class="portal-attention-item"><b>${esc(x.label)}</b><span>${x.score!==null&&x.score!==undefined?`${esc(x.score)}%`:esc(x.grade||'يحتاج متابعة')}</span></div>`).join(''):'<div class="portal-good">✅ لا توجد إشارات حديثة تستدعي التثبيت.</div>';
-    const recent=Array.isArray(data.recent)?data.recent:[];$('portalRecent').innerHTML=recent.length?recent.map(x=>{const corrections=Array.isArray(x.corrections)?x.corrections:[];return `<article class="portal-session ${statusClass(x.status)}"><div class="portal-session-head"><b>${esc(x.status||'—')} · ${esc(x.date||'—')}</b><span class="portal-session-score">${x.score===null||x.score===undefined?'':`${esc(x.score)}%`}</span></div>${Array.isArray(x.recitation)&&x.recitation.length?`<ul>${x.recitation.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${corrections.length?`<div class="portal-corrections"><b>مواضع التصحيح</b>${corrections.map(c=>`<div class="portal-correction ${c.resolved?'resolved':''}"><span>${c.resolved?'✓':'•'} ${esc(c.surah?`سورة ${c.surah} · آية ${c.ayah}`:`آية ${c.ayah}`)}</span><strong>«${esc(c.word||'—')}»${c.char?` · الحرف «${esc(c.char)}»`:''}</strong><em>${esc(c.type||'')}</em></div>`).join('')}</div>`:''}</article>`;}).join(''):'<div class="portal-empty">لا توجد حصص مسجلة بعد.</div>';
+    const recent=Array.isArray(data.recent)?data.recent:[];
+    const gradeOf=v=>{const n=Number(v);if(!Number.isFinite(n))return '';if(n>=95)return 'ممتاز مرتفع';if(n>=90)return 'ممتاز';if(n>=80)return 'جيد جدًا';if(n>=70)return 'جيد';if(n>=60)return 'مقبول';return 'يحتاج متابعة';};
+    const presentCount=recent.filter(x=>String(x.status||'')==='حضر').length;
+    const absentCount=recent.filter(x=>String(x.status||'')==='غاب').length;
+    const sumBox=$('portalRecentSummary');
+    if(sumBox)sumBox.innerHTML=recent.length?`<span>آخر ${recent.length} حصة</span><span class="ok">حضور ${presentCount}</span>${absentCount?`<span class="no">غياب ${absentCount}</span>`:''}`:'';
+    $('portalRecent').innerHTML=recent.length?recent.map((x,i)=>{
+      const corrections=Array.isArray(x.corrections)?x.corrections:[];
+      const hasScore=x.score!==null&&x.score!==undefined&&x.score!=='';
+      const grade=hasScore?gradeOf(x.score):'';
+      const rec=Array.isArray(x.recitation)?x.recitation:[];
+      return `<article class="portal-session ${statusClass(x.status)}${i===0?' latest':''}">`
+        +`<div class="portal-session-head"><b>${i===0?'<em class="portal-session-latest">آخر حصة</em> ':''}${esc(x.status||'—')} · ${esc(x.date||'—')}</b>`
+        +`<span class="portal-session-score">${hasScore?`${esc(x.score)}%${grade?` · ${esc(grade)}`:''}`:'<em class="portal-session-noeval">مفيش تقييم</em>'}</span></div>`
+        +(rec.length?`<div class="portal-eval-label">اتسمّع</div><ul>${rec.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`<div class="portal-eval-none">مفيش تسجيل تسميع لهذه الحصة.</div>`)
+        +(corrections.length?`<div class="portal-corrections"><b>مواضع التصحيح</b>${corrections.map(c=>`<div class="portal-correction ${c.resolved?'resolved':''}"><span>${c.resolved?'✓':'•'} ${esc(c.surah?`سورة ${c.surah} · آية ${c.ayah}`:`آية ${c.ayah}`)}</span><strong>«${esc(c.word||'—')}»${c.char?` · الحرف «${esc(c.char)}»`:''}</strong><em>${esc(c.type||'')}</em></div>`).join('')}</div>`:'')
+        +`</article>`;
+    }).join(''):'<div class="portal-empty">لا توجد حصص مسجلة بعد.</div>';
     // Never trust financial fields in data= snapshots or public live links.
     hideFinance();
     g.ImamGuardianMessages?.clear?.();g.ImamGuardianRatings?.clear?.();

@@ -43,7 +43,42 @@
     return lines;
   }
 
-  function guardianMessage(st,mode=GC.mode){
+  /* rc20 — رابط بوابة ولي الأمر داخل الرسالة: رابط واحد لكل ولي أمر، ويفتح كل أبنائه */
+  const portalLinkCache=new Map();
+  function portalPhone(st){try{const GP=globalThis.ImamApp?.GuardianPortal;return GP?.studentPhone?String(GP.studentPhone(st?.id)||''):'';}catch(_){return '';}}
+  async function resolvePortalLink(st){
+    const phone=portalPhone(st);if(!phone)return '';
+    const hit=portalLinkCache.get(phone);
+    if(hit&&hit.url&&Date.now()-hit.at<30*60*1000)return hit.url;
+    if(hit&&!hit.url&&Date.now()-hit.at<5*60*1000)return '';
+    try{
+      const GP=globalThis.ImamApp?.GuardianPortal;
+      if(!GP?.publishGuardian)return '';
+      const out=await GP.publishGuardian(phone);
+      const url=String(out?.url||'');portalLinkCache.set(phone,{url,at:Date.now()});return url;
+    }catch(err){console.warn('[guardian portal link]',err);portalLinkCache.set(phone,{url:'',at:Date.now()});return '';}
+  }
+  async function warmPortalLinks(list){
+    const uniq=[...new Set((list||[]).map(st=>portalPhone(st)).filter(Boolean))];
+    await Promise.all(uniq.map(phone=>{const st=(list||[]).find(x=>portalPhone(x)===phone);return st?resolvePortalLink(st):null;}));
+  }
+  function applyPortalLink(msg,st){
+    const raw=String(msg||'');
+    if(raw.indexOf('{{رابط_البوابة}}')<0)return raw;
+    const url=(portalLinkCache.get(portalPhone(st))||{}).url||'';
+    if(!url){
+      const out=[];let dropping=false;
+      for(const line of raw.split('\n')){
+        if(line.trim().indexOf('🔗')===0)dropping=true;
+        if(dropping){if(line.indexOf('{{رابط_البوابة}}')>=0)dropping=false;continue;}
+        out.push(line);
+      }
+      return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+    }
+    return raw.split('{{رابط_البوابة}}').join(url);
+  }
+
+  function guardianMessageRaw(st,mode=GC.mode){
     const ses=latestPresent(st);
     const d=new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
     if(mode==='session'){
@@ -67,6 +102,38 @@
     }
     const raw=$('broadcastText')?.value||'';
     return personalizeBroadcast(raw,st);
+  }
+  /* rc21 — ولي أمر عنده أكتر من ابن: رسالة واحدة، ورابط واحد، والأسماء كلها في السطر الأول. */
+  function familyGroups(list){
+    const map=new Map();
+    (list||[]).forEach(st=>{
+      const p=normalizeGuardianPhone(st&&st.phone)||String(st&&st.phone||'');
+      if(!map.has(p))map.set(p,[]);
+      map.get(p).push(st);
+    });
+    return [...map.entries()].map(([phone,members])=>({
+      phone,
+      rep:members[0],
+      ids:members.map(x=>String(x.id)),
+      names:members.map(x=>String(x.name||'').trim()).filter(Boolean)
+    }));
+  }
+  function familyNamesText(names){
+    const n=(names||[]).filter(Boolean);
+    if(n.length<=1)return n[0]||'';
+    return n.slice(0,-1).join('، ')+' و'+n[n.length-1];
+  }
+  function guardianMessage(st,mode=GC.mode){
+    let msg=applyPortalLink(guardianMessageRaw(st,mode),st);
+    const fam=st&&st.__family;
+    if(fam&&Array.isArray(fam.names)&&fam.names.length>1){
+      const names=familyNamesText(fam.names);
+      const first=String(st.name||'').trim();
+      msg=msg.split(`ولي أمر الطالب ${first}`).join(`ولي أمر الطلاب ${names}`);
+      msg=msg.split(`ولي أمر الطالب *${first}*`).join(`ولي أمر الطلاب *${names}*`);
+      msg=msg.split(`الطالب ${first}`).join(`الطلاب ${names}`);
+    }
+    return msg;
   }
 
   /* نسخ آمن: كان في app.js، نُقل هنا لتبقى نافذة التواصل تنفيذًا واحدًا. */
@@ -153,7 +220,17 @@
 
   function updateBroadcastCount(){refreshValidation();}
 
+  let portalWarming=false;
   function updateBroadcastPreview(){
+    try{
+      if(!portalWarming){
+        const need=selectedStudents().some(st=>{const p=portalPhone(st);return p&&!portalLinkCache.has(p);});
+        if(need){
+          portalWarming=true;
+          warmPortalLinks(selectedStudents()).then(()=>{portalWarming=false;updateBroadcastPreview();}).catch(()=>{portalWarming=false;});
+        }
+      }
+    }catch(_){ }
     refreshValidation();refreshPreviewStudents();
     const el=$('broadcastPreview');if(!el)return;
     const st=students.find(x=>x.id===($('guardianPreviewStudent')?.value||GC.previewId))||selectedStudents()[0];
@@ -171,13 +248,16 @@
     const rawType=String(type||'');
     if(rawType.indexOf('preset:')===0){const t=presetById(rawType.slice(7));if(t)return String(t.body||'');}
     const academy=settings.circle||((typeof ACADEMY_NAME!=='undefined'&&ACADEMY_NAME)||'');
-    const footer=[academy,(typeof ACADEMY_TAGLINE!=='undefined'?ACADEMY_TAGLINE:'')].filter(Boolean).join('\n');
+    let footer=[academy,(typeof ACADEMY_TAGLINE!=='undefined'?ACADEMY_TAGLINE:'')].filter(Boolean).join('\n');
+    const fb=String(settings?.facebookUrl||'').trim();
+    if(fb)footer+=`\n\nتابعونا على فيسبوك:\n${fb}`;
+    const portalBlock=`\n\n🔗 رابط بوابة ابنكم (حفظ ومراجعة وحسنات، من غير تسجيل دخول):\n{{رابط_البوابة}}`;
     const map={
-      general:`السلام عليكم ورحمة الله وبركاته 🌿\n\nولي أمر الطالب {{اسم_الطالب}}،\n\n[اكتب رسالتك هنا]\n\nجزاكم الله خيرًا.\n${footer}`,
+      general:`السلام عليكم ورحمة الله وبركاته 🌿\n\nولي أمر الطالب {{اسم_الطالب}}،\n\n[اكتب رسالتك هنا]\n\nجزاكم الله خيرًا.\n${footer}${portalBlock}`,
       schedule:`السلام عليكم ورحمة الله وبركاته 🌿\n\nولي أمر الطالب {{اسم_الطالب}}،\nنحيطكم علمًا بتغيير موعد الحصة.\n\n🕐 الموعد الجديد: [اكتب اليوم والساعة]\n\nنرجو تأكيد الاطلاع، وجزاكم الله خيرًا.\n${footer}`,
       holiday:`السلام عليكم ورحمة الله وبركاته 🌿\n\nنحيطكم علمًا بأن الحصص ستكون إجازة في: [اكتب التاريخ/الفترة]\nوتُستأنف الحصص بإذن الله في: [اكتب الموعد].\n\n${footer}`,
       greeting:`السلام عليكم ورحمة الله وبركاته 🌿\n\nيتقدم ${academy||'فريق التحفيظ'} بأطيب التهاني لأسرتكم الكريمة بمناسبة [اكتب المناسبة].\nنسأل الله أن يجعل أبناءنا من أهل القرآن وخاصته.\n\n${footer}`,
-      reminder:`السلام عليكم ورحمة الله وبركاته 🌿\n\nتذكير لولي أمر الطالب {{اسم_الطالب}}:\n[اكتب التذكير هنا]\n\nجزاكم الله خيرًا.\n${footer}`
+      reminder:`السلام عليكم ورحمة الله وبركاته 🌿\n\nتذكير لولي أمر الطالب {{اسم_الطالب}}:\n[اكتب التذكير هنا]\n\nجزاكم الله خيرًا.\n${footer}${portalBlock}`
     };return map[type]||map.general;
   }
 
@@ -279,6 +359,7 @@
     const resumed=restoreBatch();
     if(!resumed)setBroadcastRecipients(options.scope||'none');
     $('broadcastModal')?.classList.add('open');
+    setTimeout(()=>{warmPortalLinks(selectedStudents()).then(()=>updateBroadcastPreview());},150);
   }
 
   function closeBroadcastComposer(){
@@ -291,11 +372,14 @@
     refreshValidation();
     if(!GC.valid.length){toast(GC.invalid.length?'راجع أرقام واتساب المحددة أولاً':'حدد ولي أمر واحدًا على الأقل','error');return;}
     if(BQ.queue.length&&remaining().length&&!confirm('هناك قائمة جارية. أتبدأ قائمة جديدة وتُلغي المتبقي منها؟'))return;
-    BQ.date=today();BQ.queue=[...GC.valid];BQ.done=[];BQ.edited=false;ownerSet(teacherIdentity());
+    const groups=familyGroups(GC.valid);
+    BQ.date=today();BQ.queue=groups.map(gp=>Object.assign({},gp.rep,{__family:gp}));BQ.done=[];BQ.edited=false;ownerSet(teacherIdentity());
     BQ.text=$('broadcastText')?.value||'';BQ.preset=$('broadcastPreset')?.value||'general';
     broadcastQueue=BQ.queue;broadcastQueueIndex=0;
     if(GC.invalid.length)toast(`سيتم تجاهل ${GC.invalid.length} رقم غير صالح`,'error');
-    sendNextBroadcast();
+    const needLink=BQ.queue.some(st=>{const p=portalPhone(st);return p&&!portalLinkCache.has(p);});
+    if(needLink){warmPortalLinks(BQ.queue).then(()=>sendNextBroadcast()).catch(()=>sendNextBroadcast());}
+    else sendNextBroadcast();
   }
 
   function sendNextBroadcast(){

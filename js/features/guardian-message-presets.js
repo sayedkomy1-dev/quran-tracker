@@ -25,6 +25,12 @@
    */
   const TOKENS = Object.freeze({
     '{{اسم_الطالب}}': { source: 'exists', from: 'student.name' },
+    '{{رابط_البوابة}}': {
+      source: 'portal-link',
+      from: 'guardianUrl(phone) — رابط بوابة ولي الأمر الخاص بهذا الطالب، قراءة فقط وقابل للإلغاء',
+      note: 'رابط واحد لكل ولي أمر ويغطي كل أبنائه. لو الرابط مش جاهز، السطر كله بيتشال من الرسالة.',
+      fallback: ''
+    },
     '{{اسم_الأكاديمية}}': { source: 'exists', from: 'settings.circle || ACADEMY_NAME' },
     '{{اسم_المحفظ}}': { source: 'exists', from: 'settings.name' },
     '{{الحفظ_الجديد_نص}}': {

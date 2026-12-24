@@ -11,11 +11,11 @@ const app=read('app.js'),html=read('index.html'),sw=read('sw.js'),mod=read('js/f
 /* app.js ما زال يحمل نسخة القائمة: لا يمكن تعديله بأي مسار متاح (محرّر الويب يرفض
    أكثر من ٢٥٦ ك.ب، وصفحة الرفع تعيد تسميته 1-app.js، ولا يوجد اعتماد دفع). المطلوب
    هنا أن تكون النسخة الفعّالة هي الوحدة: تُسند بعد app.js وتكتب الصندوق وحده. */
-ok(/guardian-communication\.js\?v=bq2[^]*?defer/.test(html),'الوحدة تُحمَّل بعد app.js بترتيب defer');
-ok(html.indexOf('app.js?v=')<html.indexOf('guardian-communication.js?v=bq2'),'ترتيب التحميل: app.js ثم الوحدة');
+ok(/guardian-communication\.js\?v=bq3[^]*?defer/.test(html),'الوحدة تُحمَّل بعد app.js بترتيب defer');
+ok(html.indexOf('app.js?v=')<html.indexOf('guardian-communication.js?v=bq3'),'ترتيب التحميل: app.js ثم الوحدة');
 ok(!/broadcast-queue-persist/.test(html)&&!/broadcast-queue-persist/.test(sw),'ملف الاستمرار المنفصل غير مربوط');
 ok(!fs.existsSync(path.join(__dirname,'..','js/features/broadcast-queue-persist.js')),'ملف الاستمرار المنفصل محذوف');
-ok(/guardian-communication\.js\?v=bq2/.test(html)&&sw.includes("'./js/features/guardian-communication.js?v=bq2'"),'الوحدة الجديدة مربوطة بقشرة عامل الخدمة');
+ok(/guardian-communication\.js\?v=bq3/.test(html)&&sw.includes("'./js/features/guardian-communication.js?v=bq3'"),'الوحدة الجديدة مربوطة بقشرة عامل الخدمة');
 ok(sw.includes("'-tafsir1' + '-mem1' + '-bq1' + '-aq1' + '-kids1' + '-kids2' + '-share1' + '-share3' + '-khatma1' + '-khatma3' + '-rem1'"),'جيل الكاش تغيّر');
 ok((mod.match(/broadcastProgress/g)||[]).length>=1&&(mod.match(/innerHTML/g)||[]).length>=1,'الوحدة وحدها تكتب الصندوق');
 
