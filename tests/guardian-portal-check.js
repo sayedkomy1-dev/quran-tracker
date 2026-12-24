@@ -53,7 +53,7 @@ vm.runInContext(feature,context,{filename:'guardian-portal-share.js'});
 const snap=context.v1010BuildPortalSnapshot('s1');
 assert(snap.student.name==='أحمد'&&snap.student.guardian==='ولي أحمد','student/guardian display data missing');
 assert(snap.metrics.mastery===88&&snap.metrics.attendance===50&&snap.metrics.quranProgress===12,'portal metrics not derived from current analytics');
-assert(snap.assignment.items.some(x=>x.label==='الحفظ الجديد'&&x.text.includes('٦–١٠')),'current assignment missing from snapshot');
+assert(snap.assignment.items.some(x=>x.label==='الحفظ الجديد'&&x.text.includes('من ٦ إلى ١٠')),'current assignment missing from snapshot');
 assert(snap.recent.length===2&&snap.recent.some(x=>x.status==='غاب'),'recent attendance history missing');
 assert(snap.recent.some(x=>Array.isArray(x.corrections)&&x.corrections.some(c=>c.word==='يؤمنون'&&c.char==='ؤ'&&c.type==='نطق حرف')),'guardian recent-session correction detail missing');
 const serialized=JSON.stringify(snap);

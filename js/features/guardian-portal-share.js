@@ -56,7 +56,7 @@
     if(sec.full)return `سورة ${surah} كاملة`;
     const from=Math.max(1,Number(sec.from)||1),to=Math.max(from,Number(sec.to)||from);
     if(from===to)return `سورة ${surah} — الآية ${arNum(from)}`;
-    return `سورة ${surah} — الآيات ${arNum(from)}–${arNum(to)}`;
+    return `سورة ${surah} — الآيات من ${arNum(from)} إلى ${arNum(to)}`;
   }
   function actualText(ses){
     const rows=[],actual=ses?.actualRecitation||{};
