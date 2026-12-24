@@ -47,8 +47,10 @@ html{font-family:Arial,Tahoma,sans-serif;direction:rtl;background:#f6f7f2;color:
     </div></details>
   </header>
 
+  <p id="portalSessionWait" class="portal-live-state loading" role="status" aria-live="polite" hidden>جارٍ تحميل صفحة الطالب…</p>
   <section id="portalError" class="portal-error" hidden>
     <div>🔒</div><h1 id="portalErrorTitle">الرابط غير صالح أو غير مكتمل</h1><p id="portalErrorText">اطلب من المحفظ إنشاء رابط جديد من ملف الطالب داخل التطبيق.</p><a id="portalLoginAgain" class="portal-login-again" href="guardian-login.html" hidden>العودة إلى تسجيل دخول ولي الأمر</a>
+    <button id="portalRetrySession" class="portal-login-again" type="button" onclick="portalRefresh()" hidden>إعادة المحاولة</button>
   </section>
 
   <div id="portalContent" hidden>
