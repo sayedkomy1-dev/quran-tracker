@@ -47,12 +47,16 @@
     }
     return vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
   }
+  /* rc22 — أرقام عربية-هندية: الأرقام اللاتينية جوه نص عربي بتتعكس بصريًا («12–10»)،
+     والأرقام العربية-الهندية بتترتب صح من اليمين للشمال. والنطاق دايمًا تصاعدي. */
+  const arNum=v=>String(v).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
   function sectionText(sec){
     if(!sec)return '';
     const surah=String(sec.surah||sec.surahName||'').trim();if(!surah)return '';
     if(sec.full)return `سورة ${surah} كاملة`;
     const from=Math.max(1,Number(sec.from)||1),to=Math.max(from,Number(sec.to)||from);
-    return `سورة ${surah} — الآيات ${from}–${to}`;
+    if(from===to)return `سورة ${surah} — الآية ${arNum(from)}`;
+    return `سورة ${surah} — الآيات ${arNum(from)}–${arNum(to)}`;
   }
   function actualText(ses){
     const rows=[],actual=ses?.actualRecitation||{};
@@ -524,7 +528,11 @@
       if(phone&&validEgyptPhone(phone)){
         const fam=await publishGuardian(phone);return {...fam,mode:'guardian'};
       }
-    }catch(err){ if(!silentFallback)console.warn('[guardian family portal] fallback to single-student link',err); }
+    }catch(err){
+      console.warn('[guardian family portal] fallback to single-student link',err);
+      /* المحفظ لازم يعرف إن الرابط العائلي مشتغلش، مش ولي الأمر اللي يكتشفها */
+      if(!silentFallback)toastSafe('الرابط العائلي مشتغلش — اتبعت رابط الطالب الواحد بدلًا منه. جرّب «نسخ رابط البوابة» تاني بعد لحظة.','error');
+    }
     try{
       const live=await publishLive(studentId);return {...live,mode:'live'};
     }catch(err){
