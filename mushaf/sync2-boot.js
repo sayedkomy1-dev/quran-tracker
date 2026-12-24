@@ -117,6 +117,29 @@ function buildUI() {
   document.body.appendChild(panelEl);
 }
 
+/* rc18 — مدخل المزامنة في صفحة «المزيد» بدل الزر العائم */
+function mountMoreEntry() {
+  try {
+    if (!/^#\/more/.test(location.hash || '')) return;
+    const view = document.querySelector('.b-v-more .b-wrap.b-stack');
+    if (!view || view.querySelector('#m2more')) return;
+    const sec = document.createElement('section');
+    sec.id = 'm2more';
+    sec.innerHTML = '<div class="b-list">'
+      + '<div class="b-row set stack plain"><span class="b-txt"><b>المزامنة بين أجهزتك</b></span>'
+      + '<p style="margin:6px 0 0;opacity:.75;font-size:13px;line-height:1.7">فعّل المزامنة عشان موضع القراءة والعلامات والورد والختمة والمحفوظ يمشوا معاك على أي جهاز. متوقفة افتراضيًا، ومفيش أي طلب للسيرفر قبل ما تفعّلها بنفسك.</p></div>'
+      + '<div class="b-row"><button type="button" id="m2morebtn" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid currentColor;background:transparent;font:inherit;color:inherit;cursor:pointer">فتح المزامنة</button></div>'
+      + '</div>';
+    view.appendChild(sec);
+    const btn = sec.querySelector('#m2morebtn');
+    if (btn) btn.addEventListener('click', () => { panelEl.classList.add('open'); render(); });
+  } catch (_) { /* المدخل الإضافي ما يعطّلش التطبيق لو الصفحة اتغيرت */ }
+}
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('hashchange', () => setTimeout(mountMoreEntry, 400));
+  setTimeout(mountMoreEntry, 1500);
+}
+
 function close() { panelEl.classList.remove('open'); }
 
 async function enable() {
