@@ -6,7 +6,7 @@ const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 let fails=0;const ok=(c,m)=>{if(!c){fails++;console.error('FAIL '+m);}else console.log('ok   '+m);};
 const html=read('maqraa.html'),src=read('js/features/maqraa-search.js'),css=read('css/platform/maqraa-search.css'),sw=read('sw.js');
 
-ok(/maqraa-search\.js\?v=search-ux4/.test(html)&&/maqraa-search\.css\?v=search2/.test(html),'الملفان مربوطان بالصفحة');
+ok(/maqraa-search\.js\?v=search3/.test(html)&&/maqraa-search\.css\?v=search2/.test(html),'الملفان مربوطان بالصفحة');
 ok(/id="gcSheetSearch"/.test(html)&&/id="gcSearchInput"/.test(html)&&/id="gcSearchList"/.test(html),'ورقة البحث موجودة');
 ok(/id="gcSearchOpen"/.test(html),'مدخل البحث في الخيارات لا في الشاشة الأولى');
 ok(/api\.quran\.com\/api\/v4\/search/.test(src),'البحث من مصدر المصحف الكامل');
@@ -14,7 +14,7 @@ ok(/تعذّر البحث الآن/.test(src)&&!/results\s*=\s*\[\s*\{/.test(src
 ok(/openCorrectionRange/.test(src),'النتيجة تفتح الآية في القارئ');
 ok(/gc-sheet/.test(html)&&/data-gc-search-close/.test(html),'الورقة تُغلق من زرّها');
 ok(/\.gc-search-item/.test(css),'للنتائج تنسيق');
-ok(sw.includes("'./js/features/maqraa-search.js?v=search2'")&&sw.includes("'./css/platform/maqraa-search.css?v=search2'"),'داخل قشرة العامل');
+ok(sw.includes("'./js/features/maqraa-search.js?v=search3'")&&sw.includes("'./css/platform/maqraa-search.css?v=search2'"),'داخل قشرة العامل');
 ok(sw.includes("-read3' + '-search1'"),'جيل الكاش تغيّر');
 
 // Synthetic DOM and response queues; never contact the search endpoints.
