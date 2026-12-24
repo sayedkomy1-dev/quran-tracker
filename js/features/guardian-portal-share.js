@@ -244,6 +244,40 @@
     url.hash='p='+String(token||'').trim();
     return url.toString();
   }
+  /* rc20 — رابط ولي الأمر العائلي: توكن واحد لكل أبناء الرقم */
+  function guardianUrl(token){
+    const url=new URL('guardian-portal.html',g.location?.href||'http://localhost/index.html');
+    url.hash='g='+String(token||'').trim();
+    return url.toString();
+  }
+  async function familyRefFor(phone){
+    const owner=currentOwnerId();if(!owner)throw new Error('AUTH_REQUIRED');
+    const key=normalizeEgyptPhone(phone);
+    if(!validEgyptPhone(key))throw new Error('INVALID_PHONE');
+    return sha256Hex(`guardian-family-v1|${owner}|${key}`);
+  }
+  function familyStudentsForPhoneActive(phone){
+    return familyStudentsForPhone(phone).filter(st=>!st.studentStatus||st.studentStatus==='active');
+  }
+  async function publishGuardian(phone){
+    if(!liveAvailable())throw new Error('LIVE_OFFLINE');
+    const list=familyStudentsForPhoneActive(phone);
+    if(!list.length)throw new Error('NO_STUDENTS');
+    const ref=await familyRefFor(phone);
+    const family=[];
+    for(const st of list){
+      family.push({student_ref:await studentRef(st.id),snapshot:buildSnapshot(st.id)});
+    }
+    const payload={v:1,generatedAt:new Date().toISOString(),guardian:String(list[0]?.parent||''),family};
+    const result=parsePublishResult(await rpc(LIVE_RPC.publish,{p_student_ref:ref,p_snapshot:payload}));
+    return {url:guardianUrl(result.token),token:String(result.token),count:family.length,updatedAt:result.updated_at||payload.generatedAt,created:!!result.created,rotated:!!result.rotated};
+  }
+  async function revokeGuardian(phone){
+    if(!liveAvailable())throw new Error('LIVE_OFFLINE');
+    const ref=await familyRefFor(phone);
+    const data=await rpc(LIVE_RPC.revoke,{p_student_ref:ref});
+    const x=Array.isArray(data)?data[0]:data;return !!(x===true||x?.ok||x?.revoked);
+  }
   function guardianLoginUrl(){
     return new URL('guardian-login.html',g.location?.href||'http://localhost/index.html').toString();
   }
@@ -485,6 +519,12 @@
   }
   async function preferredUrl(studentId,{silentFallback=false}={}){
     try{
+      const phone=studentPhone(studentId);
+      if(phone&&validEgyptPhone(phone)){
+        const fam=await publishGuardian(phone);return {...fam,mode:'guardian'};
+      }
+    }catch(err){ if(!silentFallback)console.warn('[guardian family portal] fallback to single-student link',err); }
+    try{
       const live=await publishLive(studentId);return {...live,mode:'live'};
     }catch(err){
       if(!silentFallback){
@@ -502,7 +542,7 @@
       setPickerBusy(true,'جارٍ تجهيز رابط البوابة…');
       const result=await preferredUrl(studentId);
       navigatePopup(popup,result.url);
-      toastSafe(result.mode==='live'?'تم تحديث الرابط الحي وفتح البوابة':'تم فتح لقطة البوابة','success');
+      toastSafe(result.mode==='guardian'?'تم تحديث رابط ولي الأمر (كل الأبناء) وفتح البوابة':result.mode==='live'?'تم تحديث الرابط الحي وفتح البوابة':'تم فتح لقطة البوابة','success');
       refreshPickerStatus(studentId);return result.url;
     }catch(err){console.error('[guardian portal]',err);try{popup?.close?.();}catch(_){}toastSafe('تعذر إنشاء بوابة الطالب','error');return null;}
     finally{setPickerBusy(false);}
@@ -512,7 +552,7 @@
     try{
       setPickerBusy(true,'جارٍ تحديث رابط البوابة…');
       const result=await preferredUrl(studentId);await copyText(result.url);
-      toastSafe(result.mode==='live'?'تم تحديث ونسخ الرابط الحي':'تم نسخ رابط لقطة ثابتة','success');refreshPickerStatus(studentId);return true;
+      toastSafe(result.mode==='guardian'?'تم تحديث ونسخ رابط ولي الأمر — يفتح كل أبناء نفس الرقم':result.mode==='live'?'تم تحديث ونسخ الرابط الحي':'تم نسخ رابط لقطة ثابتة','success');refreshPickerStatus(studentId);return true;
     }catch(err){console.error('[guardian portal copy]',err);toastSafe('تعذر نسخ الرابط','error');return false;}
     finally{setPickerBusy(false);}
   }
@@ -886,7 +926,7 @@
   }
 
   Object.assign(g,{
-    v1010BuildPortalSnapshot:buildSnapshot,v1010PortalUrl:portalUrl,v1010LivePortalUrl:liveUrl,
+    v1010BuildPortalSnapshot:buildSnapshot,v1010PortalUrl:portalUrl,v1010LivePortalUrl:liveUrl,v1010GuardianPortalUrl:guardianUrl,
     v1010PublishLivePortal:publishLive,v1010PortalStatus:liveStatus,v1010RevokePortal:revokePortal,
     v1010OpenPortal:openPortal,v1010CopyPortalLink:copyPortalLink,v1010CopySnapshotLink:copySnapshotLink,
     v1010OpenPortalPicker:openPicker,v1010ClosePortalPicker:closePicker,v1010GuardianJump:guardianJump,v1010OpenPickedPortal:openPicked,
@@ -896,6 +936,6 @@
     v1010OpenGuardianLogin:openGuardianLogin,v1010CopyGuardianLogin:copyGuardianLogin,v1010CopyGuardianCredentials:copyGuardianCredentials,v1010SendGuardianCredentials:sendGuardianCredentials,v1010SendGuardianLoginLink:sendGuardianLoginLink,v1010RefreshResetRequests:refreshResetRequests,v1010ResolveResetRequest:resolveResetRequest,v1010DismissResetRequest:dismissResetRequest,v1010RefreshEngagement:refreshEngagement,v1010EngagementDaysChanged:engagementDaysChanged
   });
   g.ImamApp=g.ImamApp||{};
-  g.ImamApp.GuardianPortal=Object.freeze({buildSnapshot,portalUrl,liveUrl,studentRef,loginUrl:guardianLoginUrl,publish:publishLive,status:liveStatus,revoke:revokePortal,open:openPortal,copyLink:copyPortalLink,copySnapshot:copySnapshotLink,accessStatus,enablePhoneAccess,resetPhonePin,unlinkPhoneAccess,revokeForStudentDeletion,revokeForStudentDeactivation:revokeForStudentDeletion,restoreForStudentReactivation,showReactivationCredentials,forgetReactivationSecret,refreshPhoneSnapshot,refreshResetRequests,resolveResetRequest,dismissResetRequest,engagementSummary,refreshEngagement});
+  g.ImamApp.GuardianPortal=Object.freeze({buildSnapshot,portalUrl,liveUrl,guardianUrl,publishGuardian,revokeGuardian,studentRef,loginUrl:guardianLoginUrl,publish:publishLive,status:liveStatus,revoke:revokePortal,open:openPortal,copyLink:copyPortalLink,copySnapshot:copySnapshotLink,accessStatus,enablePhoneAccess,resetPhonePin,unlinkPhoneAccess,revokeForStudentDeletion,revokeForStudentDeactivation:revokeForStudentDeletion,restoreForStudentReactivation,showReactivationCredentials,forgetReactivationSecret,refreshPhoneSnapshot,refreshResetRequests,resolveResetRequest,dismissResetRequest,engagementSummary,refreshEngagement});
   if(g.document?.readyState==='loading')g.document.addEventListener('DOMContentLoaded',()=>setTimeout(init,0),{once:true});else setTimeout(init,0);
 })(globalThis);

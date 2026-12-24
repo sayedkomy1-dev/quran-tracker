@@ -206,7 +206,7 @@
       render(payload.snapshot,{live:true,updatedAt:payload.updated_at});setLiveState('online','✅ تم تحميل أحدث نسخة منشورة');return true;
     }catch(err){console.warn('[guardian live portal]',err);showError('تعذر تحميل الرابط الحي الآن','هذا النوع من الروابط يحتاج اتصالًا بالإنترنت. اطلب من المحفظ رابط لقطة ثابتة إذا احتجت نسخة تعمل Offline.');return false;}
   }
-  function setStudentSwitcher(rows,selected=0){
+  function setStudentSwitcher(rows,selected=0,onPick=null){
     const wrap=$('portalStudentSwitcher'),choices=$('portalStudentChoices');if(!wrap||!choices)return;
     const valid=Array.isArray(rows)?rows.filter(x=>validSnapshot(x?.snapshot)):[];
     if(valid.length<=1){wrap.hidden=true;choices.innerHTML='';return;}
@@ -217,7 +217,7 @@
       return `<button type="button" class="portal-student-choice ${i===selected?'active':''}" data-student-index="${i}" aria-pressed="${i===selected?'true':'false'}"><span>${name}</span>${academy}</button>`;
     }).join('');
     choices.querySelectorAll('[data-student-index]').forEach(btn=>{
-      btn.addEventListener('click',()=>selectSessionStudent(btn.dataset.studentIndex));
+      btn.addEventListener('click',()=>{(onPick||selectSessionStudent)(btn.dataset.studentIndex);});
     });
   }
   function hideFinance(){
@@ -293,6 +293,28 @@
     if(refresh)refresh.disabled=on;
     if(retry)retry.disabled=on;
   }
+  /* rc20 — رابط ولي الأمر العائلي: توكن واحد يفتح كل أبناء نفس الرقم */
+  let familyToken='';
+  async function loadFamily(token,{manual=false}={}){
+    familyToken=token;setLiveState('loading',manual?'جارٍ تحديث بيانات الأبناء…':'جارٍ تحميل بيانات الأبناء…');
+    try{
+      const payload=await publicRpc('guardian_portal_read',{p_token:token});
+      const fam=payload&&payload.snapshot&&Array.isArray(payload.snapshot.family)?payload.snapshot.family:null;
+      if(!fam){showError('تم إيقاف هذا الرابط أو لم يعد متاحًا','اطلب من المحفظ إرسال رابط جديد.');return false;}
+      const rows=fam.filter(x=>validSnapshot(x&&x.snapshot)).map(x=>({student_ref:String(x.student_ref||''),snapshot:x.snapshot,updated_at:payload.updated_at||''}));
+      if(!rows.length){showError('لا توجد بيانات متاحة في هذا الرابط','اطلب من المحفظ تحديث الرابط من ملف الطالب.');return false;}
+      sessionRows=rows;selectFamilyStudent(0);return true;
+    }catch(err){console.warn('[guardian family portal]',err);showError('تعذر تحميل الرابط الحي الآن','هذا النوع من الروابط يحتاج اتصالًا بالإنترنت. حاول مرة أخرى عند توفر الاتصال.');return false;}
+  }
+  function selectFamilyStudent(value){
+    const i=Math.max(0,Math.min(sessionRows.length-1,Number(value)||0)),row=sessionRows[i];
+    if(!row||!validSnapshot(row.snapshot))return;
+    render(row.snapshot,{live:true,updatedAt:row.updated_at});
+    setStudentSwitcher(sessionRows,i,selectFamilyStudent);
+    setLiveState('online','🔗 رابط ولي الأمر — قراءة فقط · '+(sessionRows.length===1?'طالب واحد':sessionRows.length===2?'طالبان':sessionRows.length+' أبناء'));
+    hideFinance();
+    try{g.ImamGuardianEngagement?.setContext?.({studentRef:row.student_ref,studentName:row.snapshot?.student?.name||''});}catch(_){}
+  }
   async function loadSession(token,{manual=false}={}){
     if(sessionLoading||loggingOut)return false;
     const request=++sessionRequestId;sessionLoading=true;
@@ -328,7 +350,7 @@
     if(navigator.share){try{await navigator.share({title,text:'متابعة الطالب من أكاديمية الإمام',url:location.href});return;}catch(err){if(err?.name==='AbortError')return;}}
     try{await navigator.clipboard.writeText(location.href);toast('تم نسخ رابط البوابة');}catch(_){toast('انسخ الرابط من شريط العنوان');}
   }
-  async function refresh(){if(portalMode==='session'&&sessionToken)await loadSession(sessionToken,{manual:true});else if(portalMode==='live'&&liveToken)await loadLive(liveToken,{manual:true});else location.reload();}
+  async function refresh(){if(familyToken)await loadFamily(familyToken,{manual:true});else if(portalMode==='session'&&sessionToken)await loadSession(sessionToken,{manual:true});else if(portalMode==='live'&&liveToken)await loadLive(liveToken,{manual:true});else location.reload();}
   async function logout(){
     if(loggingOut)return;
     loggingOut=true;sessionRequestId++;sessionLoading=false;
@@ -346,6 +368,7 @@
     try{
       const sToken=tokenFromHash('s');
       if(sToken){rememberSession(sToken);await loadSession(sToken);return;}
+      const gToken=tokenFromHash('g');if(gToken){await loadFamily(gToken);return;}
       const pToken=tokenFromHash('p');if(pToken){await loadLive(pToken);return;}
       const data=await decodePayload();
       if(data&&data.__broken){
