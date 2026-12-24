@@ -136,9 +136,14 @@
     }catch(err){console.warn('[portal tajweed]',err);tajweedIndex={byId:{},byLevel:{}};}
     return tajweedIndex;
   }
+  /* التاريخ في سطر واحد: اليوم والشهر دايمًا، والسنة بتختفي لو الشاشة أضيق من ٣٦٠ */
   function tajweedDate(value){
     const d=new Date(value);if(Number.isNaN(d.getTime()))return '';
-    try{return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(_){return '';}
+    try{
+      const dayMonth=d.toLocaleDateString('ar-EG',{day:'numeric',month:'long'});
+      const year=d.toLocaleDateString('ar-EG',{year:'numeric'});
+      return `<span class="portal-tw-date">${esc(dayMonth)} <i class="portal-tw-year">${esc(year)}</i></span>`;
+    }catch(_){return '';}
   }
   async function renderTajweed(data){
     const box=$('portalTajweed');if(!box)return;
@@ -170,7 +175,7 @@
       const pctv=total?Math.round(done/total*100):0;
       return `<div class="portal-tw-level"><div><b>المستوى ${arNumLocal(lv)} · ${esc(meta.title||'')}</b><i><em style="width:${pctv}%"></em></i></div><span>${arNumLocal(done)}/${arNumLocal(total)}</span></div>`;
     }).join('');
-    box.innerHTML=`<div class="portal-tw-last"><b>آخر درس: ${esc(lastTitle)}</b><span>${esc((idx.byId[lastId]||{}).levelTitle||'')} · أفضل نتيجة ${arNumLocal(Number(last.best)||0)}%${last.lastAt?` · ${esc(tajweedDate(last.lastAt))}`:''}</span></div>${levels}`;
+    box.innerHTML=`<div class="portal-tw-last"><b>آخر درس: ${esc(lastTitle)}</b><span>${esc((idx.byId[lastId]||{}).levelTitle||'')} · أفضل نتيجة ${arNumLocal(Number(last.best)||0)}%${last.lastAt?` · ${tajweedDate(last.lastAt)}`:''}</span></div>${levels}`;
   }
   function renderGoalPlan(data){
     const box=$('portalGoalCard'),plan=data?.memorizationPlan||null;if(!box)return;
