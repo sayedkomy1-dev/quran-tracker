@@ -94,18 +94,22 @@ function fmtTime(ts) {
   return d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
 }
 
+const SHOW_CHIP = false; // rc18 — الزر العائم مخفي مؤقتًا (كان واقف فوق سطر الصدقة) لحد ما يتحدد مكانه
+
 function buildUI() {
-  if (chipEl) return;
+  if (panelEl) return;
   const style = document.createElement('style');
   style.textContent = CSS;
   document.head.appendChild(style);
 
-  chipEl = document.createElement('button');
-  chipEl.id = 'm2chip';
-  chipEl.type = 'button';
-  chipEl.innerHTML = '<span class="dot"></span><span>مزامنة</span>';
-  chipEl.addEventListener('click', () => { panelEl.classList.add('open'); render(); });
-  document.body.appendChild(chipEl);
+  if (SHOW_CHIP) {
+    chipEl = document.createElement('button');
+    chipEl.id = 'm2chip';
+    chipEl.type = 'button';
+    chipEl.innerHTML = '<span class="dot"></span><span>مزامنة</span>';
+    chipEl.addEventListener('click', () => { panelEl.classList.add('open'); render(); });
+    document.body.appendChild(chipEl);
+  }
 
   panelEl = document.createElement('div');
   panelEl.id = 'm2panel';
@@ -182,7 +186,7 @@ function render(extra = {}) {
   const st = syncStatus(window.localStorage);
   const on = !!st.code;
   const l = last;
-  chipEl.classList.toggle('on', on);
+  if (chipEl) chipEl.classList.toggle('on', on);
 
   if (!on) {
     panelEl.innerHTML = `
