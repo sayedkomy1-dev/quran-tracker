@@ -119,6 +119,59 @@
     document.body.appendChild(overlay);document.addEventListener('keydown',onKey);
     overlay.querySelector('[data-goal-close]')?.focus();
   }
+  /* rc25 — تقدم دروس الأحكام: العناوين من ملف المنهج الثابت، الأرقام من اللقطة */
+  let tajweedIndex=null;
+  async function tajweedTitles(){
+    if(tajweedIndex)return tajweedIndex;
+    try{
+      const res=await fetch('data/tajweed/curriculum.json',{cache:'force-cache'});
+      if(!res.ok)throw new Error('CURRICULUM_OFFLINE');
+      const data=await res.json();
+      const byId={},byLevel={};
+      (data.levels||[]).forEach(lv=>{
+        byLevel[String(lv.level)]={title:String(lv.title||''),total:(lv.lessons||[]).length};
+        (lv.lessons||[]).forEach(l=>{byId[String(l.id)]={title:String(l.title||''),level:String(lv.level),levelTitle:String(lv.title||'')};});
+      });
+      tajweedIndex={byId,byLevel};
+    }catch(err){console.warn('[portal tajweed]',err);tajweedIndex={byId:{},byLevel:{}};}
+    return tajweedIndex;
+  }
+  function tajweedDate(value){
+    const d=new Date(value);if(Number.isNaN(d.getTime()))return '';
+    try{return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(_){return '';}
+  }
+  async function renderTajweed(data){
+    const box=$('portalTajweed');if(!box)return;
+    const sum=$('portalTajweedSummary');
+    const rows=data&&data.tajweed&&data.tajweed.lessons?data.tajweed.lessons:{};
+    const ids=Object.keys(rows);
+    if(!ids.length){
+      box.innerHTML='<div class="portal-empty">لا توجد دروس أحكام مسجلة بعد.</div>';
+      if(sum)sum.innerHTML='';
+      return;
+    }
+    const idx=await tajweedTitles();
+    const sorted=ids.slice().sort((a,b)=>String(rows[b].lastAt||'').localeCompare(String(rows[a].lastAt||'')));
+    const lastId=sorted[0],last=rows[lastId];
+    const lastTitle=(idx.byId[lastId]||{}).title||`درس ${lastId}`;
+    const passed=ids.filter(id=>Number(rows[id].best)>=60).length;
+    const bestAll=Math.max.apply(null,ids.map(id=>Number(rows[id].best)||0));
+    if(sum)sum.innerHTML=`<span>${ids.length} درس مسجّل</span><span class="ok">أتقن ${passed}</span><span>أفضل نتيجة ${bestAll}%</span>`;
+    const perLevel={};
+    ids.forEach(id=>{
+      const lv=String(rows[id].levelId||(idx.byId[id]||{}).level||'');
+      if(!lv)return;
+      perLevel[lv]=perLevel[lv]||{done:0};
+      if(Number(rows[id].best)>=60)perLevel[lv].done++;
+    });
+    const levels=Object.keys(perLevel).sort((a,b)=>Number(a)-Number(b)).map(lv=>{
+      const meta=idx.byLevel[lv]||{title:'',total:0};
+      const done=perLevel[lv].done,total=meta.total||0;
+      const pctv=total?Math.round(done/total*100):0;
+      return `<div class="portal-tw-level"><div><b>المستوى ${arNumLocal(lv)} · ${esc(meta.title||'')}</b><i><em style="width:${pctv}%"></em></i></div><span>${arNumLocal(done)}/${arNumLocal(total)}</span></div>`;
+    }).join('');
+    box.innerHTML=`<div class="portal-tw-last"><b>آخر درس: ${esc(lastTitle)}</b><span>${esc((idx.byId[lastId]||{}).levelTitle||'')} · أفضل نتيجة ${arNumLocal(Number(last.best)||0)}%${last.lastAt?` · ${esc(tajweedDate(last.lastAt))}`:''}</span></div>${levels}`;
+  }
   function renderGoalPlan(data){
     const box=$('portalGoalCard'),plan=data?.memorizationPlan||null;if(!box)return;
     if(!plan){box.hidden=true;return;}box.hidden=false;
@@ -195,6 +248,7 @@
     // Never trust financial fields in data= snapshots or public live links.
     hideFinance();
     g.ImamGuardianMessages?.clear?.();g.ImamGuardianRatings?.clear?.();
+    renderTajweed(data);
     renderGoalPlan(data);
     renderSmartRevision(data);
     renderCorrectionFocus(recent);

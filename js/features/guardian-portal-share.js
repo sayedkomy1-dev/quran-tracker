@@ -212,6 +212,16 @@
       memorizationPlan:(()=>{try{return g.ImamApp?.GoalPlanner?.buildGuardian?.(studentId)||null;}catch(_){return null;}})(),
       attention,
       recent:recentRows,
+      /* rc24 — تقدم دروس الأحكام: نسخة مصغّرة من سجل الطالب (أرقام بس، والعناوين من ملف المنهج) */
+      tajweed:(()=>{
+        const src=st&&st.tajweed&&st.tajweed.lessons?st.tajweed.lessons:{};
+        const out={};
+        Object.keys(src).slice(0,80).forEach(k=>{
+          const r=src[k]||{};
+          out[k]={best:Number(r.best)||0,attempts:Number(r.attempts)||0,lastAt:String(r.lastAt||''),levelId:String(r.levelId||'')};
+        });
+        return {v:1,lessons:out};
+      })(),
       hasanat,assignmentDetail,report,visibility:vis
     };
   }
