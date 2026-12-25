@@ -407,3 +407,7 @@ html[data-maqraa] .mqr-mo.open .mqr-box{box-shadow:0 24px 80px rgba(0,0,0,.45)}
   html[data-maqraa] .mqr-mo .mqr-box{width:min(880px,92vw)!important;max-width:min(880px,92vw)!important}
   html[data-maqraa] .mqr-box .mqr-aya{font-size:1.42em!important;line-height:2.5!important}
 }
+
+/* الشيت يلزق في أعلى الشاشة: القارئ كان align-items:flex-end + max-height:96dvh فكان بيسيب شريط ~4dvh فوقه */
+html[data-maqraa] .mqr-mo.open{align-items:stretch!important}
+html[data-maqraa] .mqr-mo.open .mqr-box{max-height:100dvh!important;height:100dvh!important}
