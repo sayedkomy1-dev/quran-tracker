@@ -1138,7 +1138,7 @@ dbe2ab1eb2aa36ff172fdc823e0c6268f0b91f34622d627dbf3a6ce1fcfa6bcb  ./tests/guardi
 b887fa7235b48300eb6dc2bfd699959dfe032f037652c0b08eaa64a8dcbc6c4e  ./tests/guardian-phones-copy-check.js
 91ca36ee0f083b45b164aef6d1ba62a3740b63ed830b8a5babf932a6ec0ba383  ./tests/guardian-portal-check.js
 b1eada91066d3a70d9ed63c7e071d488cf784ebc0f7312d0b334094b96faed6b  ./tests/guardian-portal-live-check.js
-feab9761a091660d12d83dd4e00b8bc8faa00f8f07a00edf6e75b039cc6faa89  ./tests/guardian-portal-refresh-check.js
+d149e17d93efa5ad408f30544c23dcb6745241f3a679d0e69df0831c26b231e7  ./tests/guardian-portal-refresh-check.js
 4c3e6771dd9e86ab7cb5e1cc228ab917e84f156ff50b32b73035e55ea93dba77  ./tests/guardian-report-polish-check.js
 76c5ddd0b95640fb063b9cc1644755508c24bb9d781af5815299e0000cbaeae5  ./tests/guardian-reset-flow-check.js
 3ba8fb32e64e6f7270d256a0d64b8b1c150eb86aeca04c878ee125ab5015859b  ./tests/guardian-score-check.js
