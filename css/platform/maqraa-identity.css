@@ -375,6 +375,11 @@ html[data-maqraa] .mqr-x{
   font-size:17px!important;
 }
 html[data-maqraa] .mqr-x:active{background:var(--md-chip)!important}
+html[data-maqraa] .mqr-x.mqr-theme{
+  width:auto!important;min-width:56px!important;padding:0 12px!important;
+  font-family:var(--md-ui)!important;font-size:12.5px!important;font-weight:600!important;
+  white-space:nowrap!important;line-height:1!important;
+}
 @media(max-width:420px){
   html[data-maqraa] .mqr-head{padding:10px 10px!important;gap:8px!important}
   html[data-maqraa] .mqr-title{font-size:13.5px!important;padding:6px 11px!important}
