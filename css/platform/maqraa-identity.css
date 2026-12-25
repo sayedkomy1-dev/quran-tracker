@@ -386,3 +386,16 @@ html[data-maqraa] .mqr-x.mqr-theme{
   html[data-maqraa] .mqr-title{font-size:13.5px!important;padding:6px 11px!important}
   html[data-maqraa] .mqr-x{width:38px!important;height:38px!important}
 }
+
+/* الشريط يتبع ثيم القارئ نفسه (data-theme على .mqr-box) مش ثيم القشرة بس */
+html[data-maqraa] .mqr-box[data-theme="night"] .mqr-head,
+html[data-maqraa][data-portal-theme="dark"] .mqr-box:not([data-theme="cream"]) .mqr-head{
+  background:var(--md-surface-2)!important;border-bottom-color:color-mix(in srgb,var(--md-ink) 18%,transparent)!important;
+}
+html[data-maqraa] .mqr-box[data-theme="night"] .mqr-title,
+html[data-maqraa][data-portal-theme="dark"] .mqr-box:not([data-theme="cream"]) .mqr-title{
+  background:color-mix(in srgb,var(--md-primary) 22%,var(--md-surface-2))!important;
+  color:var(--md-ink)!important;border-color:color-mix(in srgb,var(--md-primary) 34%,transparent)!important;
+}
+html[data-maqraa] .mqr-box[data-theme="cream"] .mqr-head{background:#fdf8ea!important;border-bottom-color:#e8d9ae!important}
+html[data-maqraa] .mqr-box[data-theme="cream"] .mqr-title{background:#f6ecd9!important;color:#3a2c12!important;border-color:#e6d3a6!important}
