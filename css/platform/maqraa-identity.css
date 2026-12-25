@@ -356,7 +356,8 @@ html[data-maqraa] .mqr-head{
   box-shadow:0 1px 0 color-mix(in srgb,var(--md-ink) 5%,transparent);
 }
 html[data-maqraa] .mqr-title{
-  font-family:var(--md-display)!important;
+  /* الكوفي للعربي، وخطوط الإيموجي للنظام عشان رمز 📖 يطلع جليف مش مربع */
+  font-family:var(--md-display),"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Emoji",sans-serif!important;
   color:var(--md-ink)!important;
   font-weight:600!important;
   font-size:15.5px!important;
