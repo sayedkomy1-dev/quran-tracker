@@ -38,7 +38,7 @@ const CRITICAL_FRESH_SHELL = [
   './css/platform/rc13-portal-learning.css?v=rc30-3-ui-polish',
   './css/platform/temporary-media.css?v=beta28-rc13',
   './maqraa.html',
-  './css/platform/maqraa-identity.css?v=id5',
+  './css/platform/maqraa-identity.css?v=id6',
   './mushaf.html',
   './css/platform/guest-chooser.css?v=gp-chooser4',
   './js/features/guest-chooser.js?v=gp-chooser4-hifz1',

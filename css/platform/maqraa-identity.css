@@ -399,3 +399,11 @@ html[data-maqraa][data-portal-theme="dark"] .mqr-box:not([data-theme="cream"]) .
 }
 html[data-maqraa] .mqr-box[data-theme="cream"] .mqr-head{background:#fdf8ea!important;border-bottom-color:#e8d9ae!important}
 html[data-maqraa] .mqr-box[data-theme="cream"] .mqr-title{background:#f6ecd9!important;color:#3a2c12!important;border-color:#e6d3a6!important}
+
+/* سديم خلف القارئ + عمود قراءة أوسع على الشاشات الكبيرة */
+html[data-maqraa] .mqr-mo.open{background:rgba(6,12,15,.72)!important}
+html[data-maqraa] .mqr-mo.open .mqr-box{box-shadow:0 24px 80px rgba(0,0,0,.45)}
+@media(min-width:1100px){
+  html[data-maqraa] .mqr-mo .mqr-box{width:min(880px,92vw)!important;max-width:min(880px,92vw)!important}
+  html[data-maqraa] .mqr-box .mqr-aya{font-size:1.42em!important;line-height:2.5!important}
+}
