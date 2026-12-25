@@ -345,3 +345,38 @@ html[data-maqraa] .tahfeez-text .sel,html[data-maqraa] .tahfeez-text .selected,h
 
 /* نسبة التقدم في المشغّل: أرقام لاتينية واضحة بدل «٠٪» اللي بتظهر كنقطة */
 #tahfeezProgressPct{font-weight:800;font-size:11.5px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+
+/* ---------- شريط اسم السورة في قارئ المقرأة (mqr) — مَدار / سَحَر ----------
+   الشريط بس: الهيدر والعنوان وأزراره. مفيش أي تغيير في النص القرآني ولا الوظائف. */
+html[data-maqraa] .mqr-head{
+  background:var(--md-surface)!important;
+  border-bottom:1px solid var(--md-border)!important;
+  padding:12px 14px!important;
+  gap:10px!important;
+  box-shadow:0 1px 0 color-mix(in srgb,var(--md-ink) 5%,transparent);
+}
+html[data-maqraa] .mqr-title{
+  font-family:var(--md-display)!important;
+  color:var(--md-ink)!important;
+  font-weight:600!important;
+  font-size:15.5px!important;
+  letter-spacing:0;
+  background:var(--md-chip);
+  border:1px solid color-mix(in srgb,var(--md-primary) 16%,transparent);
+  border-radius:999px;
+  padding:7px 14px!important;
+  line-height:1.7;
+}
+html[data-maqraa] .mqr-x{
+  background:var(--md-surface-2)!important;
+  border:1px solid var(--md-border)!important;
+  color:var(--md-primary)!important;
+  border-radius:12px!important;
+  font-size:17px!important;
+}
+html[data-maqraa] .mqr-x:active{background:var(--md-chip)!important}
+@media(max-width:420px){
+  html[data-maqraa] .mqr-head{padding:10px 10px!important;gap:8px!important}
+  html[data-maqraa] .mqr-title{font-size:13.5px!important;padding:6px 11px!important}
+  html[data-maqraa] .mqr-x{width:38px!important;height:38px!important}
+}
