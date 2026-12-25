@@ -115,7 +115,7 @@
       </div>`:'<p class="gpd-empty">لا توجد حصة سابقة مسجّلة.</p>';
     const notesLabel=String(rep.notesLabel||'ملاحظات المحفظ من الحصة');
     const notesBlock=showNotes&&notes?`<div class="gpd-notes"><b>${esc(notesLabel)}</b><p>${esc(notes)}</p>${rep.notesSource==='session-notes'?'<small>مكتوبة داخل تسجيل الحصة</small>':''}</div>`:'';
-    const mistakesBlock=showMistakes?(mistakes.length?`<div class="gpd-mistakes"><b>سجل الأخطاء (${mistakes.length})</b><ul>${mistakes.slice(0,10).map(m=>`<li class="${m.resolved?'done':''}"><span>${esc(m.label)}</span><b>${esc(m.type||'')}</b>${m.resolved?'<em>تم تصحيحه</em>':'<em>يحتاج تثبيتًا</em>'}</li>`).join('')}</ul></div>`:'<div class="gpd-mistakes"><b>سجل الأخطاء</b><p class="gpd-empty">لا توجد أخطاء مسجّلة — ما شاء الله.</p></div>'):'';
+    const mistakesBlock=showMistakes?(mistakes.length?`<div class="gpd-mistakes"><b>سجل الأخطاء (${mistakes.length})</b><ul>${mistakes.slice(0,10).map(m=>`<li class="${m.resolved?'done':''}"><span>${esc(m.label)}</span><b>${esc(m.type||'')}</b>${m.resolved?'<em>تم تصحيحه</em>':'<em>يحتاج تثبيتًا</em>'}</li>`).join('')}</ul></div>`:'<div class="gpd-mistakes gpd-mistakes-norecord"><b>سجل الأخطاء</b><p class="gpd-empty">لم يُسجَّل بعد — لم يسجّل المحفظ أي خطأ في الحصص حتى الآن. غياب السجل لا يعني غياب الأخطاء.</p></div>'):'';
     const masteryBlock=(mastered||remaining)?`<div class="gpd-mastery">
         <b>ما أُتقن وما بقي</b>
         <div class="gpd-mastery-grid">
@@ -127,7 +127,7 @@
       </div>`:'';
     const charts=(showCharts&&(series.length>1||mistakes.length))?`<div class="gpd-charts">
         ${series.length>1?`<div class="gpd-chart"><b>أداء الحصص الأخيرة</b>${sparkline(series)}<small>${esc(series.filter(x=>n(x.score)!==null).slice(-1)[0]?.date||'')}</small></div>`:''}
-        ${mistakes.length?`<div class="gpd-chart"><b>الأخطاء حسب النوع</b>${bars(Object.entries(mistakes.reduce((acc,m)=>{const k=String(m.type||'غير مصنّف');acc[k]=(acc[k]||0)+1;return acc;},{})).map(([label,value])=>({label,value})).slice(0,5))}</div>`:''}
+        ${(showMistakes&&mistakes.length)?`<div class="gpd-chart"><b>الأخطاء حسب النوع</b>${bars(Object.entries(mistakes.reduce((acc,m)=>{const k=String(m.type||'غير مصنّف');acc[k]=(acc[k]||0)+1;return acc;},{})).map(([label,value])=>({label,value})).slice(0,5))}</div>`:''}
       </div>`:'';
     return `<section class="gpd-card gpd-report">
       <div class="gpd-card-head"><div><b>تقرير ${esc(data?.student?.name||'الابن')}</b><small>كل ما يظهر هنا منشور من المحفظ، ولا يمكن تعديله من البوابة</small></div></div>
