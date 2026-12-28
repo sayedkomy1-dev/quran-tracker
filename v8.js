@@ -183,6 +183,17 @@ function planBadge(st){const p=v8Plan(st);return `<span class="plan-chip">${p.ic
 // ──────────────────────────────────────
 function ia27RenderErrorFollowups(){
   globalThis.ImamErrorFollowup?.paint({studentId:curStId,day:document.getElementById('sesDate')?.value||localDateKey(),sessionId:editingSessionId||'',sessions});
+  try{
+    const weeklyHost=document.getElementById('ia27WeeklyErrors');
+    if(weeklyHost){
+      const refDay=document.getElementById('sesDate')?.value||localDateKey();
+      const st=students.find(x=>x.id===curStId)||null;
+      const rows=globalThis.ImamStudentErrorWeekly?.top?.(sessions,curStId,refDay,7,3)||[];
+      if(rows.length){weeklyHost.hidden=false;globalThis.ImamStudentErrorWeekly?.paint?.('ia27WeeklyErrors',st?.name||'',rows);}
+      else{weeklyHost.hidden=true;}
+    }
+  }catch(_){}
+
 }
 function initSession(){__IMAM_BASE__.initSession();renderSessionJourney();renderSessionErrors();renderVoiceNoteUI();ia27RenderErrorFollowups();}
 function onSesSt(){

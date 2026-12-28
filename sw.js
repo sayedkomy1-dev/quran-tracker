@@ -9,12 +9,12 @@
 // Compatibility marker for Tahfeez Stage 1 offline checks: './guardian-tahfeez.css?v=11.2.0-s1.1' | './js/features/guardian-tahfeez.js?v=11.2.0-s1.1'
 // Compatibility markers for historical static regression checks: quran-pwa-v11.2.0-error1.1 | uiStage:'11.2-error-marking-1.1' | './js/features/teacher-error-marking.js?v=beta48-banner'
 // Stage 1 compatibility: quran-pwa-v11.5.0-student-finance1 ./student-finance.css?v=11.5.0-s1 ./js/features/student-finance.js?v=11.5.0-s1
-const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow' + '-rc30-1-roster-delete-repair' + '-rc30-1-local-tombstone-backup' + '-rc30-2-update-detection-voice-share' + '-calm-redesign3';
+const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow' + '-rc30-1-roster-delete-repair' + '-rc30-1-local-tombstone-backup' + '-rc30-2-update-detection-voice-share' + '-calm-redesign3' + '-gp-train1';
 // Review5 candidate cache is separate from installed Review4; failed installation keeps the old shell.
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
 // New reader-only shell must not overwrite an already-installed offline release.
-const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-apk4' + '-hifz1' + '-hifz2' + '-bcast1' + '-bcast2' + '-bcast3' + '-bcast4' + '-presets1' + '-presets2' + '-wird1' + '-wird2' + '-read1' + '-read2' + '-read3' + '-search1' + '-search2' + '-tafsir1' + '-mem1' + '-bq1' + '-aq1' + '-kids1' + '-kids2' + '-share1' + '-share3' + '-khatma1' + '-khatma3' + '-rem1' + '-ip1' + '-ip2' + '-ip3' + '-fix4' + '-ipmove1' + '-logic1' + '-flash1' + '-mqr1' + '-mqr2' + '-mqr3' + '-mqr4' + '-mqr5' + '-mqr6' + '-mqr7' + '-mqr8' + '-mqr9' + '-mqr10' + '-mqr11' + '-authlib1' + '-tajweed1' + '-phones1' + '-fix2212' + '-guardian-family1' + '-portal-link1' + '-eval1' + '-grades1' + '-ranges1' + '-words1' + '-tajweed1' + '-portal-tajweed1' + '-identity1' + '-mqrbar1' + '-mqrbar2' + '-gp-errors1';
+const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-apk4' + '-hifz1' + '-hifz2' + '-bcast1' + '-bcast2' + '-bcast3' + '-bcast4' + '-presets1' + '-presets2' + '-wird1' + '-wird2' + '-read1' + '-read2' + '-read3' + '-search1' + '-search2' + '-tafsir1' + '-mem1' + '-bq1' + '-aq1' + '-kids1' + '-kids2' + '-share1' + '-share3' + '-khatma1' + '-khatma3' + '-rem1' + '-ip1' + '-ip2' + '-ip3' + '-fix4' + '-ipmove1' + '-logic1' + '-flash1' + '-mqr1' + '-mqr2' + '-mqr3' + '-mqr4' + '-mqr5' + '-mqr6' + '-mqr7' + '-mqr8' + '-mqr9' + '-mqr10' + '-mqr11' + '-authlib1' + '-tajweed1' + '-phones1' + '-fix2212' + '-guardian-family1' + '-portal-link1' + '-eval1' + '-grades1' + '-ranges1' + '-words1' + '-tajweed1' + '-portal-tajweed1' + '-identity1' + '-mqrbar1' + '-mqrbar2' + '-gp-errors1' + '-earnings1' + '-recon1';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
 const APP_VERSION = '11.12.1-beta.50';
@@ -97,6 +97,10 @@ const CRITICAL_FRESH_SHELL = [
   './js/features/assignment-audio-share.js?v=beta29-rc17',
   './js/features/beta28-portal-ux.js?v=beta28-rc13',
   './js/features/student-finance.js?v=11.5.1-s2',
+  './js/features/teacher-earnings.js?v=earnings-1',
+  './teacher-earnings.css?v=earnings-1',
+  './js/features/finance-reconciliation.js?v=recon-1',
+  './finance-reconciliation.css?v=recon-1',
   './js/features/academy-suite.js?v=rc16',
   './js/features/academy-life.js?v=rc16',
   './js/features/academy-portal-suite.js?v=rc16',
@@ -367,6 +371,10 @@ const APP_SHELL = [
   './js/features/smart-revision.js?v=11.9.2',
   './js/features/goal-planning.js?v=11.12.1-beta.27-guardian-both-hotfix3',
   './js/features/student-finance.js?v=11.5.1-s2',
+  './js/features/teacher-earnings.js?v=earnings-1',
+  './teacher-earnings.css?v=earnings-1',
+  './js/features/finance-reconciliation.js?v=recon-1',
+  './finance-reconciliation.css?v=recon-1',
   './js/features/guardian-portal-share.js?v=rc23',
   './js/features/quran-audio-export.js?v=beta29-rc17',
   './js/features/assignment-audio-share.js?v=beta29-rc17',
@@ -534,6 +542,10 @@ const CORE_SHELL = [
   './js/features/smart-revision.js?v=11.9.2',
   './js/features/goal-planning.js?v=11.12.1-beta.27-guardian-both-hotfix3',
   './js/features/student-finance.js?v=11.5.1-s2',
+  './js/features/teacher-earnings.js?v=earnings-1',
+  './teacher-earnings.css?v=earnings-1',
+  './js/features/finance-reconciliation.js?v=recon-1',
+  './finance-reconciliation.css?v=recon-1',
   './js/features/v11-ui.js?v=rc30-3-ui-polish',
   './js/features/teacher-error-marking.js?v=beta48-banner',
   './js/features/teacher-correction-document.js?v=11.7.4.5',
