@@ -37,6 +37,8 @@
 <link rel="stylesheet" href="smart-revision.css?v=11.3.0-s1">
 <link rel="stylesheet" href="goal-planning.css?v=11.4.2-s2">
 <link rel="stylesheet" href="student-finance.css?v=11.5.1-s2">
+<link rel="stylesheet" href="teacher-earnings.css?v=earnings-1">
+<link rel="stylesheet" href="finance-reconciliation.css?v=recon-1">
 <link rel="stylesheet" href="guardian-messages.css?v=11.6.0-s1">
 <link rel="stylesheet" href="teacher-rating.css?v=11.12.1-beta.27">
 <link rel="stylesheet" href="auth.css?v=11.0.0">
@@ -535,6 +537,7 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
     </div>
 
     <section class="card ia27-followup-card" id="ia27ErrorFollowup" data-v9-step="assessment" aria-live="polite" hidden></section>
+    <section class="card ia27-weekly-card" id="ia27WeeklyErrors" data-v9-step="assessment" aria-live="polite" hidden></section>
 
     <div class="card session-errors-card" id="sessionErrorsCard">
       <div class="fb mb8"><div class="ch" style="margin:0">🧭 سجل أخطاء التسميع</div><button type="button" class="btn btn-out btn-xs quran-text-btn" onclick="ia27OpenAssessmentText()">📖 النص</button><span class="txt-mut" id="errorCountLabel">0 خطأ</span></div>
@@ -1338,6 +1341,7 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 <script src="app.js?v=beta48-banner" defer></script>
 <script src="v8.js?v=logic1" defer></script>
 <script src="js/features/error-followup-engine.js?v=11.12.1-beta.27-error-followup-candidate" defer></script>
+<script src="js/features/student-error-weekly.js?v=weekly1" defer></script>
 <script src="v9.js?v=rc30-3-ui-polish" defer></script>
 <script src="js/features/mushaf-offline.js?v=11.7.4.2" defer></script>
 <script src="js/features/quran-reciter-registry.js?v=beta29-rc17" defer></script>
@@ -1361,6 +1365,8 @@ html,body{overscroll-behavior-y:none}html{font-family:Arial,Tahoma,sans-serif;di
 <script src="js/features/goal-planning.js?v=11.12.1-beta.27-guardian-both-hotfix3" defer></script>
 <script src="js/features/pedagogical-screening.js?v=ped2"></script>
 <script src="js/features/student-finance.js?v=11.5.1-s2" defer></script>
+<script src="js/features/teacher-earnings.js?v=earnings-1" defer></script>
+<script src="js/features/finance-reconciliation.js?v=recon-1" defer></script>
 <script src="js/features/teacher-inbox.js?v=11.6.0-s1" defer></script>
 <script src="js/features/learning-growth-rc16.js?v=rc16" defer></script>
 <script src="js/features/teacher-home-recitation-rc16.js?v=rc16" defer></script>
