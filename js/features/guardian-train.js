@@ -11,7 +11,6 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   const TEXT_CACHE = 'wlq:train:text:v1:';
-  const MISTAKES = 'wlq:train:mistakes:v1';
   const PASS = 80;          /* نجاح ٨٠٪ */
   const CAP_MISSING = 69;   /* كلمة ناقصة أو زائدة = سقف ٦٩٪ */
   const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
@@ -97,21 +96,6 @@
       } catch (e) { last = e; }
     }
     throw last || new Error('QURAN_TEXT_UNAVAILABLE');
-  }
-
-  /* ── كشكول الغلطاتي (محلي الآن؛ يظهر للولي فورًا) ──────────── */
-  function readMistakes() {
-    try { const v = JSON.parse(localStorage.getItem(MISTAKES) || '[]'); return Array.isArray(v) ? v : []; } catch (_) { return []; }
-  }
-  function addMistake(m) {
-    const all = readMistakes();
-    all.push(Object.assign({at: new Date().toISOString()}, m));
-    try { localStorage.setItem(MISTAKES, JSON.stringify(all.slice(-500))); } catch (_) {}
-    g.ImamGuardianTrain?.onMistake?.(m);
-  }
-  function mistakesFor(student) {
-    const key = String(student || '');
-    return readMistakes().filter(m => !key || String(m.student || '') === key).reverse();
   }
 
   /* ── محرك التجويد (HisnLabs) إن وُجد ───────────────────────── */
@@ -257,7 +241,7 @@
         if (near(said[j], word)) { hit = j; break; }
       }
       if (hit >= 0) { used[hit] = true; matched++; marks[i] = 'ok'; }
-      else { marks[i] = 'miss'; addMistake({student: state.student, surah: state.surah, surahNumber: state.surahNumber, ayah: state.words[i].ayah, word: state.words[i].text, wordIndex: state.words[i].index ?? null, ayahText: state.words[i].ayahText || '', kind: 'missing'}); }
+      else { marks[i] = 'miss'; }
     });
     const extra = used.filter(u => !u).length;
     let pct = ref.length ? Math.round((matched / ref.length) * 100) : 0;
@@ -323,8 +307,6 @@
   let ctx = null;
   function setContext(data) {
     ctx = data || null;
-    const host = $('portalTrainMistakes');
-    if (host) renderMistakes(host);
   }
   function surahNumberFor(a) {
     const direct = Number(a?.surahNumber || a?.surahId || 0);
@@ -354,15 +336,5 @@
     if (!c) { try { g.toast?.('لا يوجد تكليف حفظ منشور لفتح التدريب عليه.', 'info'); } catch (_) {} return false; }
     return open(c);
   }
-  /* كشكول غلطاتي في البوابة */
-  function renderMistakes(host) {
-    const who = ctx?.student?.name || ctx?.studentName || '';
-    const rows = mistakesFor(who).slice(0, 12);
-    if (!rows.length) { host.innerHTML = '<div class="gtr-mistakes-empty">لسه مفيش كلمات متسجلة. لما الطفل يسمّع في «درّب ابنك» الكلمات الغلط بتتسجل هنا.</div>'; return; }
-    host.innerHTML = '<ul class="gtr-mistakes">' + rows.map(m =>
-      '<li><b>' + esc(m.word || '') + '</b><small>سورة ' + esc(m.surah || '') + ' · آية ' + ar(m.ayah || '') + ' · ' +
-      esc(new Date(m.at).toLocaleDateString('ar-EG', {day: 'numeric', month: 'long'})) + '</small></li>').join('') + '</ul>';
-  }
-
-  g.ImamGuardianTrain = {open, openCurrent, close, setContext, current, mistakesFor, renderMistakes, PASS, CAP_MISSING, _norm: norm, _tokens: tokens, _near: near};
+  g.ImamGuardianTrain = {open, openCurrent, close, setContext, current, PASS, CAP_MISSING, _norm: norm, _tokens: tokens, _near: near};
 })(window);
