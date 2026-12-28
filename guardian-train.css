@@ -1,0 +1,47 @@
+/* «درّب ابنك» — وضع التدريب على تكليف المحفظ */
+.gtr{position:fixed;inset:0;z-index:10070;display:flex;align-items:flex-start;justify-content:center;padding:16px;background:rgba(18,58,43,.55);overflow:auto}
+.gtr.hide{display:none}
+.gtr-card{width:100%;max-width:640px;background:#fffdf8;border:1px solid #e2d7c2;border-radius:22px;box-shadow:0 18px 48px rgba(18,58,43,.22);padding:16px 16px 20px;color:#123a2b}
+.gtr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.gtr-head b{display:block;font-size:20px}
+.gtr-head small{display:block;color:#6b7f74;font-size:13px;margin-top:2px}
+.gtr-x{border:1px solid #e2d7c2;background:#fff;border-radius:12px;width:38px;height:38px;font-size:16px;cursor:pointer}
+.gtr-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.gtr-tools button{border:1px solid #bfe6cd;background:#eafaf0;color:#0f3a29;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.gtr-tools button[aria-pressed="true"]{background:#14532d;border-color:#14532d;color:#fff}
+.gtr-words{font-family:'Amiri',serif;font-size:27px;line-height:2.15;text-align:right;background:#f8f5ec;border:1px solid #ece2cd;border-radius:16px;padding:16px;min-height:150px}
+.gtr-w{display:inline-block;padding:0 3px;border-radius:8px;transition:background .18s ease,color .18s ease}
+.gtr-w.gtr-hidden{color:transparent;background:#e7e0d0;border-radius:8px;min-width:2.4em;position:relative}
+.gtr-w.gtr-hidden i{display:inline-block;width:100%;height:1.05em}
+.gtr-w.gtr-ok{background:#e8f3ea}
+.gtr-w.gtr-miss{background:#fdecea;color:#8a2b1f;text-decoration:underline wavy #c0392b}
+.gtr-w.gtr-extra{background:#fff4d6}
+.gtr-w.gtr-rule{box-shadow:inset 0 -3px 0 #b98a2e}
+.gtr-actions{display:flex;gap:10px;margin-top:14px}
+.gtr-main{flex:1;border:2px solid #14532d;background:#14532d;color:#fff;border-radius:14px;padding:13px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+.gtr-actions button:not(.gtr-main){border:1px solid #e2d7c2;background:#fff;border-radius:14px;padding:13px 16px;font:inherit;font-weight:700;cursor:pointer}
+.gtr-status{margin-top:10px;font-size:14px;color:#6b7f74;min-height:20px}
+.gtr-status[data-kind="error"]{color:#8a2b1f;font-weight:700}
+.gtr-status[data-kind="warn"]{color:#7c5b12;font-weight:700}
+.gtr-status[data-kind="listening"]{color:#14532d;font-weight:800}
+.gtr-score{margin-top:12px;border:1px solid #e2d7c2;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;background:#f8f5ec}
+.gtr-score[data-pass="1"]{background:#eafaf0;border-color:#bfe6cd}
+.gtr-score b{font-size:30px;color:#14532d}
+.gtr-score[data-pass="0"] b{color:#8a2b1f}
+.gtr-score span{font-size:15px;font-weight:700}
+.gtr-score small{color:#6b7f74;font-size:13px}
+@media(max-width:520px){.gtr{padding:0}.gtr-card{border-radius:0;min-height:100%;max-width:none}.gtr-words{font-size:24px}}
+
+/* مدخل «درّب ابنك» وكشكول الغلطاتي داخل بطاقة التكليف */
+.gtr-entry{display:grid;gap:10px;margin-top:12px}
+.gtr-entry-btn{display:flex;flex-direction:column;gap:3px;width:100%;text-align:start;border:1px solid #bfe6cd;background:linear-gradient(145deg,#f2fbf5,#e6f6ec);border-radius:16px;padding:13px 15px;font:inherit;color:#0f3a29;cursor:pointer}
+.gtr-entry-btn b{font-size:17px;font-weight:800}
+.gtr-entry-btn small{color:#4e6a5c;font-size:13px}
+.gtr-entry-btn:active{transform:scale(.99)}
+.gtr-mistakes-box{border:1px solid #ece2cd;background:#fffdf8;border-radius:16px;padding:12px 14px}
+.gtr-mistakes-box>b{display:block;font-size:15px;margin-bottom:6px}
+.gtr-mistakes{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gtr-mistakes li{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:#fdecea;border:1px solid #f3c9c2;border-radius:12px;padding:7px 10px}
+.gtr-mistakes li b{color:#8a2b1f;font-size:15px}
+.gtr-mistakes li small{color:#6b7f74;font-size:12px}
+.gtr-mistakes-empty{color:#6b7f74;font-size:13px;line-height:1.7}

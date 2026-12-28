@@ -19,3 +19,21 @@
 .ia27-quick-correct[aria-pressed="true"]{background:rgba(25,120,80,.12)!important}
 .ia27-error-position input{max-width:100%;width:100%;box-sizing:border-box}
 @media(max-width:380px){.ia27-followup-actions button{min-width:75px;flex-basis:calc(50% - 4px)}}
+
+/* «راجع معاه دول» — أهم ٣ أخطاء سابقة قبل الحصة */
+.ia27-followup-top{border:1px solid #e4d7bb;background:#fffaf0;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.ia27-followup-top>b{display:block;font-size:15px;color:#7c5b12;margin-bottom:6px}
+.ia27-followup-top ol{margin:0;padding-inline-start:22px;display:grid;gap:6px;list-style-type:arabic-indic}
+.ia27-followup-top li{font-size:14px}
+.ia27-followup-top li strong{color:#123a2b}
+.ia27-followup-top li small{display:block;color:#6b7f74;font-size:12px}
+
+/* أهم ٣ أخطاء في الأسبوع — ملف الطالب عند المحفظ */
+.ia27-weekly-card{margin-top:10px}
+.ia27-weekly{display:grid;gap:8px}
+.ia27-weekly>b{font-size:15px;color:#123a2b}
+.ia27-weekly ol{margin:0;padding-inline-start:22px;display:grid;gap:6px;list-style-type:arabic-indic}
+.ia27-weekly li{font-size:14px}
+.ia27-weekly li small{display:block;color:#6b7f74;font-size:12px}
+.ia27-weekly-copy{justify-self:start;border:1px solid #bfe6cd;background:#eafaf0;color:#0f3a29;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.ia27-weekly-empty{color:#6b7f74;font-size:13px}
