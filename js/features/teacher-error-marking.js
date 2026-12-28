@@ -8,7 +8,8 @@
     ['كلمة خاطئة','pronunciation'],['حذف كلمة','pronunciation'],['زيادة كلمة','pronunciation'],['تقديم / تأخير كلمة','pronunciation'],
     ['نسيان','memory'],['تردد','memory'],['تلقين','memory'],
     ['إظهار','tajweed'],['إدغام بغنة','tajweed'],['إدغام بغير غنة','tajweed'],['إخفاء','tajweed'],['إقلاب','tajweed'],['غنة','tajweed'],['قلقلة','tajweed'],
-    ['مد طبيعي','tajweed'],['مد متصل','tajweed'],['مد منفصل','tajweed'],['مد لازم','tajweed'],['تفخيم','tajweed'],['ترقيق','tajweed'],['وقف/ابتداء','tajweed'],['حكم تجويدي آخر','tajweed']
+    ['مد طبيعي','tajweed'],['مد متصل','tajweed'],['مد منفصل','tajweed'],['مد لازم','tajweed'],['تفخيم','tajweed'],['ترقيق','tajweed'],['وقف/ابتداء','tajweed'],['حكم تجويدي آخر','tajweed'],
+    ['تشابه آيات','custom'],['خطأ في الرسم','custom']
   ];
   const CONTEXTS={new_read:'الحفظ الجديد — قراءة الطالب',talaqqin:'التلقين — ترديد خلف الشيخ',recitation:'التسميع',review:'المراجعة'};
   const PREF_KEY='imam:qmark:prefs:v2';

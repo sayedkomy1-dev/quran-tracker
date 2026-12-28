@@ -91,7 +91,9 @@
     const queue=buildQueue(sessions,studentId,day,sessionId);
     const current=new Map(state.decisions.map(d=>[d.key,d]));
     const unfinished=queue.filter(x=>current.get(x.key)?.decision!=='mastered');
-    host.innerHTML=`<div class="ia27-followup-heading"><div><b>🧭 متابعة أخطاء الطالب</b><small>اسأل الطالب في الأخطاء السابقة، ثم سجّل نتيجة الاختبار</small></div><span class="ia27-followup-count">${unfinished.length} للمتابعة</span></div>`+
+    const top3=unfinished.slice().sort((a,b)=>(Number(b.occurrences)||0)-(Number(a.occurrences)||0)||String(b.lastSeen||'').localeCompare(String(a.lastSeen||''))).slice(0,3);
+    const top3Html=top3.length?`<div class="ia27-followup-top"><b>راجع معاه دول</b><ol>${top3.map(x=>`<li><strong>${esc(x.type)}</strong><small>${esc([x.where||'موضع غير محدد',`تكرر ${Number(x.occurrences)||1}`].filter(Boolean).join(' · '))}</small></li>`).join('')}</ol></div>`:'';
+    host.innerHTML=top3Html+`<div class="ia27-followup-heading"><div><b>🧭 متابعة أخطاء الطالب</b><small>اسأل الطالب في الأخطاء السابقة، ثم سجّل نتيجة الاختبار</small></div><span class="ia27-followup-count">${unfinished.length} للمتابعة</span></div>`+
       (queue.length?`<div class="ia27-followup-entries">${queue.map((x,i)=>{
         const choice=current.get(x.key)?.decision||'',info=[x.section,x.where||'موضع غير محدد — يُفضّل تحديده عند التسجيل'].filter(Boolean).join(' · ');
         return `<article class="ia27-followup-row ${choice==='mastered'?'ia27-followup-done':''}"><div class="ia27-followup-info"><strong>${esc(x.type)}</strong><small>${esc(info)}</small><small>آخر تسجيل: ${esc(x.lastSeen)} · عدد المرات: ${x.occurrences}${x.correctedInSession?' · صُحّح في الحصة السابقة':''}</small></div><div class="ia27-followup-actions" role="group" aria-label="نتيجة متابعة الخطأ">${DECISIONS.map(d=>`<button type="button" data-followup-index="${i}" data-followup-choice="${d}" class="${choice===d?'selected':''}" aria-pressed="${choice===d}">${labels[d]}</button>`).join('')}</div></article>`;

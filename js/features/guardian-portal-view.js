@@ -261,6 +261,7 @@
     try{g.ImamGuardianTahfeez?.setContext?.(meta.studentRef?{...data,portalStudentRef:meta.studentRef}:data);}catch(err){console.warn('[guardian tahfeez context]',err);}
     try{g.ImamGuardianAudio?.setContext?.(data);}catch(err){console.warn('[guardian audio context]',err);}
     try{g.ImamGuardianHomeRecitation?.setContext?.(meta.session?{sessionToken,studentRef:meta.studentRef,studentName:data.student?.name||'',assignment:data.learning?.newAssignment||null}:null);}catch(err){console.warn('[guardian home recitation context]',err);}
+    try{g.ImamGuardianTrain?.setContext?.(data);}catch(err){console.warn('[guardian train context]',err);}
     currentVisibility=Object.assign({finance:true,mistakes:true,notes:true,charts:true},(data&&data.visibility&&typeof data.visibility==='object')?data.visibility:{});
     if(currentVisibility.finance===false)hideFinance();
     try{

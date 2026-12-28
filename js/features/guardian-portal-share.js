@@ -194,6 +194,12 @@
       remaining:{ayat:Math.max(0,ayatTotal-ayatDone),percent:remainingPercent},
       series:recentRows.slice().reverse().map(r=>({date:dateLabel(r),score:sessionAverage(r)}))
     };
+    /* أهم ٣ أخطاء في آخر ٧ أيام — من نفس سجل أخطاء الحصص، بلا جدول جديد. */
+    try{
+      const refDay=(g.localDateKey?.()||new Date().toISOString().slice(0,10));
+      report.weeklyErrors=(g.ImamStudentErrorWeekly?.top?.(stateSessions(),studentId,refDay,7,3)||[])
+        .map(x=>({type:String(x.type||''),where:String(x.where||''),count:Number(x.count)||1}));
+    }catch(_){report.weeklyErrors=[];}
     return {
       v:VERSION,
       generatedAt:new Date().toISOString(),
