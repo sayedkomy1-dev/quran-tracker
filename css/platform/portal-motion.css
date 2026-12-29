@@ -42,6 +42,12 @@
 .gpf-prepaid-bar{height:7px;border-radius:99px;background:#eadfba;margin:10px 0 6px;overflow:hidden}
 .gpf-prepaid-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d3a83c,#b98d24);animation:gpf-grow .7s cubic-bezier(.2,.8,.2,1) both}
 .gpf-prepaid-foot{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:800;color:#7a6420}
+.gpf-prepaid-months{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px}
+.gpf-prepaid-months li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:#fffdf4;border:1px solid #efe3c2;border-radius:10px;padding:6px 9px;font-size:11px;color:#5f4a10}
+.gpf-prepaid-months li b{font-weight:800}
+.gpf-prepaid-months li span{font-weight:800;white-space:nowrap}
+.gpf-prepaid-months li small{font-size:10px;color:#8a7433}
+.gpf-prepaid-rule{margin-top:8px;display:block;font-weight:600;font-size:10px;color:#8a7433;line-height:1.7}
 
 .gpf-breakdown{margin:0;font-size:10.5px;color:#7b8a80;line-height:1.7}
 
