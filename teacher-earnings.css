@@ -1,0 +1,84 @@
+/* Teacher earnings (مستحقات الشيخ) — additive styles, no overrides of existing UI. */
+.te-overlay{position:fixed;inset:0;z-index:9000;background:rgba(12,26,20,.55);display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto;direction:rtl}
+.te-overlay[hidden]{display:none}
+body.te-open{overflow:hidden}
+.te-card{background:var(--card,#fff);color:var(--txt,#12211a);border-radius:18px;width:min(980px,100%);box-shadow:0 18px 60px rgba(0,0,0,.28);border:1px solid var(--line,#e3e8e4);padding:18px 18px 22px}
+.te-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line,#e3e8e4);padding-bottom:12px;margin-bottom:12px}
+.te-top h2{margin:0;font-size:20px;font-weight:800}
+.te-sub{margin:6px 0 0;font-size:12.5px;color:var(--mut,#5c6b62);line-height:1.6}
+.te-close{border:0;background:transparent;font-size:20px;line-height:1;cursor:pointer;color:var(--mut,#5c6b62);padding:6px;border-radius:10px}
+.te-close:hover{background:rgba(0,0,0,.05)}
+.te-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:14px}
+.te-field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut,#5c6b62);min-width:130px}
+.te-field-wide{flex:1 1 220px}
+.te-field input,.te-field select{border:1px solid var(--line,#dfe5e1);border-radius:10px;padding:8px 10px;font-size:13px;background:var(--bg,#fff);color:inherit;font-family:inherit}
+.te-field input:focus,.te-field select:focus{outline:2px solid var(--gold,#c8a24a);outline-offset:1px}
+.te-btn{border:0;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;background:var(--gold,#c8a24a);color:#1a1408}
+.te-btn.te-ghost{background:transparent;border:1px solid var(--line,#dfe5e1);color:inherit}
+.te-body{display:block}
+.te-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.te-stat{background:var(--soft,#f6f8f5);border:1px solid var(--line,#e3e8e4);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.te-stat span{font-size:11.5px;color:var(--mut,#5c6b62)}
+.te-stat b{font-size:16px;font-weight:800}
+.te-stat i{font-size:11px;color:var(--mut,#5c6b62);font-style:normal}
+.te-status{border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;margin-bottom:14px}
+.te-unpaid{background:#fff4e0;color:#8a5a00;border:1px solid #f0d9a8}
+.te-paid{background:#e8f6ec;color:#146b34;border:1px solid #bfe4cb}
+.te-partial{background:#eef4ff;color:#1d4f9a;border:1px solid #c9d9f6}
+.te-h3{font-size:14px;font-weight:800;margin:18px 0 8px}
+.te-tablewrap{overflow:auto;border:1px solid var(--line,#e3e8e4);border-radius:12px}
+.te-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
+.te-table th,.te-table td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line,#eef1ee);vertical-align:top}
+.te-table th{background:var(--soft,#f6f8f5);font-size:11.5px;color:var(--mut,#5c6b62);font-weight:700;white-space:nowrap}
+.te-table tr:last-child td{border-bottom:0}
+.te-table small{color:var(--mut,#5c6b62);font-size:11px}
+.te-empty{text-align:center;color:var(--mut,#5c6b62);padding:16px}
+.te-warn{color:#b45309;font-weight:700}
+.te-form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;padding:12px;border:1px dashed var(--line,#dfe5e1);border-radius:12px}
+.te-mini{border:1px solid var(--line,#dfe5e1);background:transparent;border-radius:8px;padding:4px 8px;font-size:11.5px;cursor:pointer;color:#8a2b2b}
+.te-hint{margin:14px 0 0;font-size:11.5px;color:var(--mut,#5c6b62);line-height:1.7}
+.te-toast{position:sticky;bottom:0;margin-top:12px;padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:700}
+.te-toast-ok{background:#e8f6ec;color:#146b34}
+.te-toast-error{background:#fdeaea;color:#8a1c1c}
+@media(max-width:760px){
+  .te-overlay{padding:0}
+  .te-card{border-radius:0;min-height:100vh;width:100%;padding:14px 12px 28px}
+  .te-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .te-table{min-width:0;font-size:12px}
+  .te-table th,.te-table td{padding:8px 7px;white-space:nowrap}
+  .te-table td:first-child,.te-table th:first-child{white-space:normal;min-width:86px}
+  .te-table td:nth-child(2){white-space:normal}
+  .te-field{flex:1 1 140px;min-width:0}
+  .te-form .te-btn{width:100%}
+}
+.te-pos{color:#146b34;font-weight:700}
+.te-neg{color:#8a1c1c;font-weight:700}
+@media(max-width:760px){
+  .te-pay-table th:nth-child(5),.te-pay-table td:nth-child(5){display:none}
+}
+
+.te-cards{display:none}
+.te-scard{border:1px solid var(--line,#e3e8e4);border-radius:12px;padding:9px 11px;background:#fff}
+.te-scard-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}
+.te-scard-head b{font-weight:800}
+.te-scard-head span{font-weight:800;color:#146b34;white-space:nowrap}
+.te-scard-meta{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11.5px;color:var(--mut,#5c6b62);margin-top:5px}
+.te-scard-trial{font-size:11.5px;color:#1d4f9a;margin-top:4px}
+@media(max-width:760px){
+  .te-students-table{display:none}
+  .te-cards{display:grid;gap:8px;margin-top:4px}
+}
+.te-adj-cards{display:none}
+.te-acard .te-scard-head b{font-size:12.5px;line-height:1.5}
+.te-acard .te-scard-head span{white-space:nowrap}
+.te-scard-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;color:var(--mut,#5c6b62);font-size:11px}
+.te-eq{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:var(--soft,#f6f8f5);border:1px solid var(--line,#e3e8e4);font-size:12.5px;line-height:1.9}
+.te-eq b{font-size:13.5px}
+@media(max-width:760px){
+  .te-adj-wrap{display:none}
+  .te-adj-cards{display:grid;gap:8px}
+}
+.te-form-note{flex:1 1 100%;margin:2px 0 0;font-size:11px;line-height:1.8;color:#8a5a00;background:#fff8e8;border:1px solid #f0e0bd;border-radius:10px;padding:7px 10px}
+
+/* تنبيه دائم فوق فورم المكافآت والخصومات — ظاهر دائمًا قبل أي حفظ */
+.te-adj-banner{margin:8px 0 12px;padding:11px 13px;border:1px dashed #c9a24a;border-radius:12px;background:#fffaf0;color:#7c5b12;font-size:13px;line-height:1.75}

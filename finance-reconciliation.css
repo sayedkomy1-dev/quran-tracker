@@ -1,0 +1,48 @@
+/* تسوية الحساب — additive styles (fr-*), لا تلمس أي تصميم قائم. */
+.fr-overlay{position:fixed;inset:0;z-index:9600;background:rgba(12,32,22,.55);display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto;direction:rtl}
+.fr-overlay[hidden]{display:none}
+.fr-card{width:min(1080px,100%);background:#fff;border-radius:20px;padding:18px 20px 24px;box-shadow:0 24px 70px rgba(0,0,0,.28);font-family:system-ui,'Segoe UI',Tahoma,sans-serif;color:#12331f}
+.fr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line,#e3e8e4);padding-bottom:12px}
+.fr-top h2{margin:0;font-size:18px;font-weight:800}
+.fr-sub{margin:4px 0 0;font-size:12px;color:var(--mut,#5c6b62);line-height:1.7}
+.fr-close{border:0;background:transparent;font-size:20px;cursor:pointer;color:#5c6b62;line-height:1}
+.fr-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:14px 0 12px}
+.fr-field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--mut,#5c6b62);font-weight:700}
+.fr-field select,.fr-field input{border:1px solid var(--line,#dfe5e1);border-radius:10px;padding:8px 10px;font-size:13px;background:#fff;color:#12331f;min-width:160px}
+.fr-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.fr-stat{background:var(--soft,#f6f8f5);border:1px solid var(--line,#e3e8e4);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.fr-stat span{font-size:11.5px;color:var(--mut,#5c6b62)}
+.fr-stat b{font-size:16px;font-weight:800}
+.fr-stat i{font-size:11px;color:var(--mut,#5c6b62);font-style:normal}
+.fr-eq{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:var(--soft,#f6f8f5);border:1px solid var(--line,#e3e8e4);font-size:12.5px;line-height:1.9}
+.fr-banner{border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;margin-bottom:12px}
+.fr-bad{background:#fdeaea;color:#8a1c1c;border:1px solid #f2c9c9}
+.fr-h3{font-size:14px;font-weight:800;margin:18px 0 8px}
+.fr-tablewrap{overflow:auto;border:1px solid var(--line,#e3e8e4);border-radius:12px}
+.fr-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
+.fr-table th,.fr-table td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line,#eef1ee);vertical-align:top;white-space:nowrap}
+.fr-table th{background:var(--soft,#f6f8f5);font-size:11.5px;color:var(--mut,#5c6b62);font-weight:700}
+.fr-table tr:last-child td{border-bottom:0}
+.fr-table small{color:var(--mut,#5c6b62);font-size:11px}
+.fr-empty{text-align:center;color:var(--mut,#5c6b62);padding:16px}
+.fr-muted{color:#98a5a0}
+.fr-warn{color:#b45309;font-weight:700;font-size:11px}
+.fr-pos{color:#146b34;font-weight:700}
+.fr-neg{color:#8a1c1c;font-weight:700}
+.fr-cards{display:none}
+.fr-hint{margin:14px 0 0;font-size:11.5px;color:var(--mut,#5c6b62);line-height:1.7}
+@media(max-width:760px){
+  .fr-overlay{padding:0}
+  .fr-card{border-radius:0;min-height:100vh;width:100%;padding:14px 12px 28px}
+  .fr-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fr-table-desktop{display:none}
+  .fr-cards{display:grid;gap:8px;margin-top:4px}
+  .fr-scard{border:1px solid var(--line,#e3e8e4);border-radius:12px;padding:9px 11px;background:#fff}
+  .fr-scard-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}
+  .fr-scard-head b{font-weight:800}
+  .fr-scard-head span{font-weight:800;color:#146b34;white-space:nowrap}
+  .fr-scard-meta{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11.5px;color:var(--mut,#5c6b62);margin-top:5px}
+}
+
+/* مكان هامش الأكاديمية: مطفي حاليًا */
+.fr-margin{color:#7c5b12;background:#fffaf0;border:1px dashed #c9a24a;border-radius:10px;padding:8px 11px;margin-top:8px;font-size:12.5px}
