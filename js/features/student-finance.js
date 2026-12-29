@@ -180,6 +180,13 @@
   function prepaidCents(studentId){
     return prepayments(studentId).reduce((sum,p)=>sum+(p.voidedAt?0:p.amountCents),0);
   }
+  /* الدفعة المقدمة تُخصم من مستحق الشهر الذي تغطيه (targetMonth) — لا من الشهر الحالي. */
+  function prepaidForMonth(studentId,month){
+    const finance=financeFor(studentId);
+    const payments=finance?.months?.[month]?.payments;
+    if(!Array.isArray(payments))return 0;
+    return payments.filter(p=>p&&p.prepaid&&!p.voidedAt).reduce((sum,p)=>sum+(Number(p.amountCents)||0),0);
+  }
   function monthHistory(studentId,count=6){
     const out=[];const now=new Date();const finance=financeFor(studentId);
     for(let i=count-1;i>=0;i--){
@@ -250,10 +257,11 @@
       absence:s.absence,billedSessions:s.billedSessions,plannedSessions:s.plannedSessions,rateCents:s.rateCents,
       openingCents:s.openingCents,discountCents:s.discountCents,additionCents:s.additionCents,dueCents:s.dueCents,
       paidCents:s.paidCents,balanceCents:s.balanceCents,
-      prepaidCents:prepaidCents(studentId),
+      prepaidCents:prepaidForMonth(studentId,month),
+      prepaidTotalCents:prepaidCents(studentId),
       prepayments:prepayments(studentId).map(p=>({date:p.date,amountCents:p.amountCents,method:METHODS[p.method],voided:!!p.voidedAt,note:p.note,targetMonth:p.month})).slice(0,60),
       history:monthHistory(studentId,6),
-      netDueCents:Math.max(0,s.balanceCents-prepaidCents(studentId)),
+      netDueCents:Math.max(0,s.balanceCents-prepaidForMonth(studentId,month)),
       payments:s.payments.map(q=>({date:q.date,paidAt:q.paidAt||'',amountCents:q.amountCents,method:METHODS[q.method],voided:!!q.voidedAt,prepaid:!!q.prepaid,note:q.note})).slice(0,200)};
   }
   function plainStatement(x){
@@ -408,6 +416,6 @@
     }
   }
   g.ImamApp=g.ImamApp||{};
-  g.ImamApp.StudentFinance={cleanFinance,monthSessions,financeFor,calculate,eightCycle,updateMonth,addPayment,voidPayment,closeMonth,toCents,money,renderProfile,statement,plainStatement,ensureShortcut,addPrepayment,prepayments,prepaidCents,monthHistory,nextMonths};
+  g.ImamApp.StudentFinance={cleanFinance,monthSessions,financeFor,calculate,eightCycle,updateMonth,addPayment,voidPayment,closeMonth,toCents,money,renderProfile,statement,plainStatement,ensureShortcut,addPrepayment,prepayments,prepaidCents,prepaidForMonth,monthHistory,nextMonths};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installHooks,{once:true});else installHooks();
 })(globalThis);

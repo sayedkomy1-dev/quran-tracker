@@ -14,7 +14,7 @@
   function monthLabel(month){
     if(!monthOK(month))return '—';
     const [y,m]=month.split('-').map(Number);
-    return `${MONTHS[m-1]} ${y}`;
+    return `${MONTHS[m-1]} ${String(y).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)])}`;
   }
   function money(cents){
     const value=Number(cents||0)/100;
@@ -62,6 +62,8 @@
     const x=statement;
     const balance=int(x.balanceCents)||0;
     const prepaid=prepaidCentsOf(x);
+    /* الرصيد المقدم الكلي (كل الأشهر) مقابل الجزء الذي يغطي هذا الشهر */
+    const prepaidTotal=Number(x.prepaidTotalCents)||prepaid;
     const netDue=Math.max(0,balance-prepaid);
     const covered=prepaid>0&&Number(x.rateCents)>0?Math.floor(prepaid/Number(x.rateCents)):0;
     const prepaidRows=(Array.isArray(x.prepayments)?x.prepayments:[]).filter(p=>p&&Number(p.amountCents)>0).map(p=>({
@@ -89,17 +91,36 @@
     const tiles=[
       {label:'المستحق عن الشهر',value:money(int(x.dueCents)||0),note:`${sessionsWord(Math.max(0,Number(x.billedSessions)||0))} محتسبة`},
       {label:'المدفوع',value:money(int(x.paidCents)||0),note:x.billingMode==='eight'?(x.earned===true?'دورة ٨ حصص مكتملة':'دورة ٨ حصص جارية'):'دفعات مسجلة'},
-      {label:'رصيد مقدم',value:money(prepaid),note:prepaid>0?(covered>0?`يغطي ${sessionsWord(covered)}`:'يُخصم من القادم'):'لا يوجد رصيد'}
+      {label:'رصيد مقدم',value:money(prepaidTotal),note:prepaidTotal>0?(prepaid>0?`منه ${money(prepaid)} لهذا الشهر`:'يُخصم من الشهر الذي يغطيه'):'لا يوجد رصيد'}
     ];
+
+    /* رصيد مقدم لكل شهر: تجميع الدفعات المقدمة حسب الشهر الذي تغطيه، بنفس أرقام الكشف المنشور. */
+    const prepaidByMonth=(()=>{
+      const map=new Map();
+      for(const p of prepaidRows){
+        if(p.voided||p.amountCents<=0)continue;
+        const key=p.targetMonth||'';
+        map.set(key,(map.get(key)||0)+p.amountCents);
+      }
+      const rate=Number(x.rateCents)||0;
+      return [...map.entries()].sort((a,b)=>String(a[0]).localeCompare(String(b[0])))
+        .map(([month,amountCents])=>({month,amountCents,lessons:rate>0?Math.floor(amountCents/rate):0}));
+    })();
+    const prepaidMonthsBlock=prepaidByMonth.length>1?`
+        <ul class="gpf-prepaid-months" aria-label="الرصيد المقدم لكل شهر">
+          ${prepaidByMonth.map(r=>`<li><b>${esc(r.month?monthLabel(r.month):'غير محدد')}</b><span>${esc(money(r.amountCents))}</span><small>${r.lessons===1?'يغطي حصة واحدة':r.lessons===2?'يغطي حصتين':r.lessons>2?`يغطي ${sessionsWord(r.lessons)}`:'—'}</small></li>`).join('')}
+        </ul>`:'';
 
     const prepaidBlock=prepaid>0?`
       <section class="gpf-prepaid" aria-label="الدفع المقدم">
         <div class="gpf-prepaid-head">
-          <div><b>الدفع المقدم</b><small>مبالغ دفعتها مقدمًا وتُخصم من مستحقات الأشهر القادمة.</small></div>
-          <strong>${esc(money(prepaid))}</strong>
+          <div><b>الدفع المقدم</b><small>مبالغ دفعتها مقدمًا، وتُخصم من مستحق الشهر الذي تغطيه.</small></div>
+          <strong>${esc(money(prepaidTotal))}</strong>
         </div>
         ${covered>0?`<div class="gpf-prepaid-bar"><i style="width:${Math.max(6,Math.min(100,Math.round((prepaid/(Number(x.rateCents)*Math.max(covered,1)))*100)))}%"></i></div>
-        <div class="gpf-prepaid-foot"><span>يغطي ${sessionsWord(covered)}</span><span>بعد الخصم: ${esc(money(netDue))}</span></div>`:'<div class="gpf-prepaid-foot"><span>يُخصم تلقائيًا من أول مستحق قادم</span></div>'}
+        <div class="gpf-prepaid-foot"><span>يغطي ${sessionsWord(covered)}</span><span>بعد الخصم: ${esc(money(netDue))}</span></div>`:'<div class="gpf-prepaid-foot"><span>تُخصم تلقائيًا من مستحق الشهر الذي تغطيه</span></div>'}
+        ${prepaidMonthsBlock}
+        <div class="gpf-prepaid-foot gpf-prepaid-rule"><span>القاعدة الحالية: كل دفعة مقدمة تُخصم من مستحق الشهر الذي تغطيه، والباقي يظل رصيدًا للأشهر القادمة.</span></div>
       </section>`:'';
 
     const payRows=payments.length?payments.map(q=>`
