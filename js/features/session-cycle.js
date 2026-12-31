@@ -89,14 +89,27 @@
     const dm=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     const dateText=dm?`${ar(Number(dm[3]))}/${ar(Number(dm[2]))}/${ar(dm[1])}`:(raw?ar(raw):'');
     if(dateText)line.push(`حصة ${dateText}`);
-    if(entry.summary)line.push(ar(entry.summary));
+    if(entry.summary){
+      /* كل جزء من ملخص الحصة في سطر لوحده — أوضح لولي الأمر وأبعد عن لفّ الأسطر */
+      String(entry.summary).split(/\s*[·•]\s*/).filter(Boolean).forEach(part=>line.push(ar(plainRange(part.trim()))));
+    }
     const done=entry.stages.filter(s=>s.done).map(s=>STAGES.find(x=>x[0]===s.id)[1]);
-    if(done.length)line.push(`اللي تم في الحصة: ${done.join(' · ')}`);
+    if(done.length)line.push(`تم في الحصة: ${done.join('، ')}`);
     const missing=entry.stages.filter(s=>!s.done).map(s=>STAGES.find(x=>x[0]===s.id)[1]);
-    if(missing.length&&missing.length<STAGES.length)line.push(`لسه محتاج متابعة: ${missing.join(' · ')}`);
-    return ar(line.join('\n'));
+    if(missing.length&&missing.length<STAGES.length)line.push(`لسه محتاج متابعة: ${missing.join('، ')}`);
+    return ar(plainRange(line.join('\n')));
   }
 
+  /* النطاقات في النص العربي بتنعكس مع الأقواس والأرقام العربية-الهندية،
+     فبنكتبها كلام: «من ١ إلى ٧»، وبنستبدل الفاصل النقطي بفاصلة عربية. */
+  function plainRange(text){
+    return String(text==null?'':text)
+      .replace(/\((\d+)\s*[-–]\s*(\d+)\)/g,(m,a,b)=>` من ${a} إلى ${b} `)
+      .replace(/[ \t]{2,}/g,' ')
+      .replace(/[ \t]+$/gm,'')
+      .replace(/\s*[·•]\s*/g,'، ')
+      .replace(/\s*،\s*،\s*/g,'، ');
+  }
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
   function host(){
