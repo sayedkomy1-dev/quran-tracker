@@ -70,10 +70,13 @@ function sandbox(userId='u-1'){
   vm.runInContext('saveSession({})',ctx);
   const txt=vm.runInContext('ImamApp.SessionCycle.reportOf("ses-1")',ctx);
   assert(txt.includes('الفاتحة'),'report keeps the real content');
-  assert(txt.includes('اللي تم في الحصة'),'report lists completed stages');
+  assert(txt.includes('تم في الحصة'),'report lists completed stages');
   assert(!/[0-9]/.test(txt),'report must not contain latin digits');
   assert(!/@|\+?\d{7,}/.test(txt),'report must not contain contact data');
   assert(!/ولي الأمر|رقم|هاتف/.test(txt),'report must not reference guardian contact fields');
+  assert(!/\(\s*[٠-٩]+\s*-/.test(txt),'ranges must not be written as (١-٧) — bidi flips them');
+  assert(txt.includes('من ١ إلى ٧')&&txt.includes('من ١ إلى ٥'),'ranges must read as words: من ١ إلى ٧');
+  assert(!txt.includes('·'),'no middle-dot separator in the guardian report');
 }
 
 // 4) عزل الحسابات
