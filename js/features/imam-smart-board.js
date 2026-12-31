@@ -288,7 +288,8 @@ function pageSave(){
  page.publicExplanation=b.publicExplanation||'';
  page.updatedAt=Date.now();
 }
-function pageLabel(i,n){return `صفحة ${i+1} من ${n}`;}
+const arDigits=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function pageLabel(i,n){return `صفحة ${arDigits(i+1)} من ${arDigits(n)}`;}
 function renderPager(){
  const pages=pagesEnsure(),box=$('ib-pager');if(!box)return;
  const counter=$('ib-page-counter');if(counter)counter.textContent=pageLabel(b.pageIndex,pages.length);
@@ -367,7 +368,7 @@ function loadDraft(){try{
  document.getElementById('ib-draft-menu')?.remove();
  const menu=document.createElement('div');
  menu.id='ib-draft-menu';menu.className='ib-draft-menu';menu.setAttribute('role','menu');
- menu.innerHTML=list.map((p,i)=>`<button type="button" role="menuitem" data-draft="${i}"><b>${esc(new Date(p.updatedAt||Date.now()).toLocaleString('ar-EG'))}</b><small>${esc(p.activity||'')} · ${Array.isArray(p.pages)?p.pages.length:0} صفحة</small></button>`).join('')+'<button type="button" class="ib-draft-cancel" data-draft="cancel">إلغاء</button>';
+ menu.innerHTML=list.map((p,i)=>`<button type="button" role="menuitem" data-draft="${i}"><b>${esc(new Date(p.updatedAt||Date.now()).toLocaleString('ar-EG'))}</b><small>${esc(p.activity||'')} · ${arDigits(Array.isArray(p.pages)?p.pages.length:0)} صفحة</small></button>`).join('')+'<button type="button" class="ib-draft-cancel" data-draft="cancel">إلغاء</button>';
  (host.parentElement||document.body).appendChild(menu);
  const pick=(ev)=>{const t=ev.target.closest('[data-draft]');if(!t)return;const v=t.getAttribute('data-draft');menu.remove();if(v==='cancel')return;const p=list[Number(v)];if(!p)return;if(p.studentId&&!students().some(s=>String(s.id)===String(p.studentId)))return notify('هذا الطالب لم يعد متاحًا لهذا الحساب','error');if(b.dirty&&!flush())return;closeStudentDisplay();quranRequest++;Object.assign(b,{studentId:p.studentId,sessionId:p.id,chapter:p.chapter,from:p.from,to:p.to,activity:p.activity,drawings:p.drawings||[],notes:p.notes||[],pages:Array.isArray(p.pages)?p.pages:[],pageIndex:Number.isInteger(p.pageIndex)?p.pageIndex:0,lesson:p.lesson||[],stepIndex:p.stepIndex||0,activePrepId:p.activePrepId||'',privateNote:p.privateNote||'',publicExplanation:p.publicExplanation||'',scienceBook:root.BoardCorpus?.BOOKS?.includes(p.scienceBook)?p.scienceBook:'التفسير الميسر',teacherWord:'',dirty:false,savedAt:p.updatedAt});$('ib-chapter').value=b.chapter;$('ib-from').value=b.from;$('ib-to').value=b.to;$('ib-private').value=b.privateNote;$('ib-public').value=b.publicExplanation;updateStudents();updateActivity();updateAssignments();if($('ib-book-select'))$('ib-book-select').value=b.scienceBook;renderScience();renderPager();loadVerses().then(()=>{b.dirty=false;updateSummary();updateTimeline();});}
  menu.addEventListener('click',pick);
