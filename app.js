@@ -1569,7 +1569,7 @@ function buildSesData(){
 }
 function buildSumText(ses){
   if(ses.status!=='حضر')return ses.status==='غاب'?'❌ غائب':ses.status==='إجازة'?'🌙 إجازة':ses.status||'غير حاضر';
-  const parts=[];const fmt=sec=>sec.full?`${sec.surah} كاملة`:`${sec.surah}(${sec.from}-${sec.to})`;
+  const parts=[];const fmt=sec=>sec.full?`${sec.surah} كاملة`:`${sec.surah} من ${sec.from} إلى ${sec.to}`;
   if(ses.new)parts.push(`حفظ: ${fmt(ses.new)}`);
   if(ses.rec)parts.push(`مراجعة قريبة: ${fmt(ses.rec)}`);
   if(ses.far)parts.push(`مراجعة بعيدة: ${fmt(ses.far)}`);
@@ -3219,8 +3219,8 @@ function parseVoiceInput(sec,txt){
 function fmtActualResult(ses,key){const x=ses?.actualRecitation?.[key];return x?fmtSection(x):'';}
 function buildSumText(ses){
   if(ses.status!=='حضر')return ses.status==='غاب'?'❌ غائب':ses.status==='إجازة'?'🌙 إجازة':ses.status||'غير حاضر';
-  const parts=[],pg=ses.prevGrades||{};if(pg.new&&ses.actualRecitation?.new)parts.push(`تسميع فعلي: ${ses.actualRecitation.new.surah}(${ses.actualRecitation.new.from}-${ses.actualRecitation.new.to})`);
-  const fmt=sec=>sec.full?`${sec.surah} كاملة`:`${sec.surah}(${sec.from}-${sec.to})`;if(ses.new)parts.push(`حفظ: ${fmt(ses.new)}`);if(ses.rec)parts.push(`مراجعة قريبة: ${fmt(ses.rec)}`);if(ses.far)parts.push(`مراجعة بعيدة: ${fmt(ses.far)}`);if(ses.juz)parts.push((ses.juz.chips||[]).join('، '));return parts.join(' · ')||'حصة مسجلة';
+  const parts=[],pg=ses.prevGrades||{};if(pg.new&&ses.actualRecitation?.new)parts.push(`تسميع فعلي: ${ses.actualRecitation.new.surah} من ${ses.actualRecitation.new.from} إلى ${ses.actualRecitation.new.to}`);
+  const fmt=sec=>sec.full?`${sec.surah} كاملة`:`${sec.surah} من ${sec.from} إلى ${sec.to}`;if(ses.new)parts.push(`حفظ: ${fmt(ses.new)}`);if(ses.rec)parts.push(`مراجعة قريبة: ${fmt(ses.rec)}`);if(ses.far)parts.push(`مراجعة بعيدة: ${fmt(ses.far)}`);if(ses.juz)parts.push((ses.juz.chips||[]).join('، '));return parts.join(' · ')||'حصة مسجلة';
 }
 function buildSumHTML(ses){
   if(ses.status!=='حضر')return ses.status==='غاب'?'<span style="color:var(--red)">❌ غائب</span>':'<span style="color:var(--gold)">🌙 إجازة</span>';
@@ -3678,7 +3678,7 @@ function smartContinueFromAssessment(key,grade){
   }
 }
 function buildSumText(ses){
-  if(ses.status!=='حضر')return ses.status==='غاب'?'❌ غائب':ses.status==='إجازة'?'🌙 إجازة':ses.status||'غير حاضر';const parts=[],fmt=sec=>sec.full?`${sec.surah} كاملة`:`${sec.surah}(${sec.from}-${sec.to})`;
+  if(ses.status!=='حضر')return ses.status==='غاب'?'❌ غائب':ses.status==='إجازة'?'🌙 إجازة':ses.status||'غير حاضر';const parts=[],fmt=sec=>sec.full?`${sec.surah} كاملة`:`${sec.surah} من ${sec.from} إلى ${sec.to}`;
   if(ses.new)parts.push(`حفظ: ${fmt(ses.new)}`);if(ses.rec)parts.push(`مراجعة قريبة: ${fmt(ses.rec)}`);if(ses.far)parts.push(`مراجعة بعيدة: ${fmt(ses.far)}`);if(ses.juz)parts.push(`أجزاء: ${(ses.juz.chips||[]).join('، ')}`);if(ses.surahReview)parts.push(`سور: ${(ses.surahReview.chips||[]).join('، ')}`);return parts.join(' · ')||'حصة مسجلة';
 }
 function buildSumHTML(ses){
