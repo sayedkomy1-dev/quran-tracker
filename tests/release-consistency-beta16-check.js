@@ -17,8 +17,8 @@ const requiredAssets=[
  ['js/core/runtime.js',`js/core/runtime.js?v=${version}`],
  ['js/core/boot-health.js',`js/core/boot-health.js?v=${version}`],
  ['js/core/offline-bootstrap.js',`js/core/offline-bootstrap.js?v=${version}`],
- ['js/features/imam-smart-board.js','js/features/imam-smart-board.js?v=rc24'],
- ['imam-smart-board.css','imam-smart-board.css?v=rc24'],
+ ['js/features/imam-smart-board.js','js/features/imam-smart-board.js?v=rc16'],
+ ['imam-smart-board.css','imam-smart-board.css?v=rc16'],
  ['js/features/role-home.js','js/features/role-home.js?v=beta29-rc17-flash1'],
  ['js/features/guardian-portal-share.js','js/features/guardian-portal-share.js?v=rc23'], // TODO(ci): كان rc18 — HTML وsw محدّثين على rc23
  ['js/features/guardian-portal-view.js','js/features/guardian-portal-view.js'],
@@ -36,7 +36,7 @@ for(const [name,ref] of requiredAssets){
 for(const name of ['v9.js','v10.js','role-home.css','teacher-rating.css']){
  assert(sw.includes(`'./${name}?v=11.12.1-beta.27'`)||sw.includes(`'./${name}?v=11.12.1-beta.27-guardian-reactivation-hotfix4'`)||sw.includes(`'./${name}?v=beta28-rc13'`)||sw.includes(`'./${name}?v=rc30-3-ui-polish'`),`critical/offline shell missing retained ${name}`);
 }
-assert(read('imam-board-display.html').includes('imam-smart-board.css?v=rc16'));
+assert(read('imam-board-display.html').includes('imam-smart-board.css?v=rc24'));
 for(const htmlFile of ['guardian-login.html','guardian-portal.html','guest-practice.html'])
  assert(read(htmlFile).includes('css/platform/public-experience.css'),'public experience stylesheet missing from '+htmlFile);
 assert(!read('guardian-portal.html').includes('teacher-rating.css')&&!read('guardian-portal.html').includes('guardian-ratings.js'),'guardian/student portal must not load teacher rating UI');
