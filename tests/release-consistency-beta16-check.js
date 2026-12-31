@@ -17,8 +17,8 @@ const requiredAssets=[
  ['js/core/runtime.js',`js/core/runtime.js?v=${version}`],
  ['js/core/boot-health.js',`js/core/boot-health.js?v=${version}`],
  ['js/core/offline-bootstrap.js',`js/core/offline-bootstrap.js?v=${version}`],
- ['js/features/imam-smart-board.js','js/features/imam-smart-board.js?v=rc16'],
- ['imam-smart-board.css','imam-smart-board.css?v=rc16'],
+ ['js/features/imam-smart-board.js','js/features/imam-smart-board.js?v=rc24'],
+ ['imam-smart-board.css','imam-smart-board.css?v=rc24'],
  ['js/features/role-home.js','js/features/role-home.js?v=beta29-rc17-flash1'],
  ['js/features/guardian-portal-share.js','js/features/guardian-portal-share.js?v=rc23'], // TODO(ci): كان rc18 — HTML وsw محدّثين على rc23
  ['js/features/guardian-portal-view.js','js/features/guardian-portal-view.js'],
