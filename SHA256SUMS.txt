@@ -1,6 +1,6 @@
 77e67a810037f2979560bc5897cf59d13800f5f100a894ef727b6fb8fb24da94  ./.github/workflows/android-apk.yml
 0234ac299bad6ad512c5490edecbe5d0d9b2437d2bc8fa69e088df11e02b5b66  ./.github/workflows/ci.yml
-60f2287e17608e02dfb6e4eafd6d86f2309dd9778b009ed803424755919b9876  ./.gitignore
+121f4ae2e8599f6f2d6d2cd6df61344fad09ca6b311f2e071414eea61885e4f2  ./.gitignore
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
 5d5246a706a1098042d110ec1c8e678b670c87e136e855fc518261d2d5673efa  ./APPLY_CLEANUP.bat
 f829f71c3199616b76406d01cd20f2e27dbc8f6df508d37b7588f3c7620386a0  ./ARCHITECTURE-10.2.md
@@ -415,6 +415,18 @@ eaec00f41bdc2437c57c7ba1a69a518ee566ab47e1312ec75314c159db4df917  ./assets/kfgqp
 db229c0b427bd24bbc2aee0b6bd5629c019cbd1b1e1540672d2bc62bff3e53cd  ./assets/uthman_taha_regular.otf
 2e8d0f7c9b8b58828a642a506e08607454b5cd220daebb30194d0d2c78d132b3  ./auth.css
 f1ffad1b86051effad1792425fde143590d2096e47e37faac76a3afbc0275ad8  ./auth.js
+394f919b9005cb34c7cef8a6b811abb2cced719ec6c284f052b496e82d3492a7  ./board-assets/board-B1FUy1P4.css
+149275f0d642091c1abc7518b1cfe539f95926c0bcd0fb8fabfeefcf5c015520  ./board-assets/board-BJo6a0QA.js
+8c00e7a7d5f773bcfb1642fdcfba505dbd81975fef39f14718827a32d075020c  ./board-assets/uthmanic-CvCt8iWg.woff2
+3bca1f981d9b5d03dddc2eefb58e90d1ffdc739964a6f784afdaf91613098061  ./board-src/App.tsx
+8c00e7a7d5f773bcfb1642fdcfba505dbd81975fef39f14718827a32d075020c  ./board-src/assets/uthmanic.woff2
+6ef85c17fb917794a1925700a9236da7a269b88e8554d1fc2adb92b2b2517500  ./board-src/board.html
+b4796cbef5365c22dbd544f29626f94dda4333ccbd1798d294e4c5083dc782c3  ./board-src/main.tsx
+eb752ceacdef65841686b33a56c6ed745babf9d4a2eec453e07824a9290c50d4  ./board-src/package-lock.json
+5437a8aae8ede26381acad97a529ce81a1e40c1cc36196e36c1e1c327ca18fe0  ./board-src/package.json
+6c94e6a7557fb7808d49848d74a2e4032c44297ab027af57d4eb418ea9a533bc  ./board-src/style.css
+13953b35f3f123fc03ef24dce29836cf356369cca2b365a0ee482b12ac192c66  ./board-src/vite.config.mjs
+b1c88ad7308eb2770861bb96d7161fc40e74bc59dd16a0a651c1a7d3f2a760cb  ./board.html
 5fadbade6084700133269ab6c9b067a7a3f027cc26e442e92204bf359cbd1d16  ./branding/academy-badge-source.png
 0e691950ab4f6b647638f354d738285459846a39bb653c78e5e12c55d87cb074  ./branding/academy-icon-source.png
 53436d5e047c1a69346ba62c67e4f3539a5cc4e09407b4bc88cdea4e054ec454  ./circle-management-1110.css
@@ -973,7 +985,7 @@ d97aecb2d467153529929853aa9aa7477a6bc678a61ef8048b9808ac7cc31817  ./mushaf/sync2
 79cca1a2fc7ef81e325a3071a5f26cfec69203ef2c63177549065cdc1022c373  ./mushaf/tilawa/v1/hisn/v2/model-int8.onnx
 31063c072a6b23c6eba5df89a9be560daf7803882d9f4c424f0e473420936270  ./mushaf/webview.html
 04b086f1b2f4215ee4b659a7bc9c76162894abdb43fa876247bc7c0bd6fd1c37  ./mushaf/workbox-9c191d2f.js
-520eeb98b0c7659743c9bb41495f4a1cc450e10e16d5cedd8fb2f25dd83e2d4f  ./package.json
+8db7b338c420597328f8427b2ef47d2d388c197236dd371471a6156f829eca97  ./package.json
 006233681e5b9057b512f30a2d188752516a20b1d0c3728d5f463922d2c2e255  ./placement-center-1191.css
 714c0006dae19e65c61e5a4e353adc0e89317871d33ddbf4425dc48cdde72a80  ./privacy.html
 c328381c6471d948a58ff4542ada95bc77bebe7c3ac2842cc0faab347fd591cc  ./progress-bridge-1111.css
@@ -1054,7 +1066,7 @@ ce5ebe40e60843b65f8dbc03d05e432691b13602a0570b3db582b197adc36c26  ./sql/supervis
 120f6961ec0260d238c1b1f96a93ae48e322e9f3bb97d85b3bf6fdddf44180c1  ./sql/teacher-whatsapp-verification.sql
 a441e76faad32eeed15bcb6a6d228ff9b144485b0e2afa6c6e43c7aa1592f019  ./student-finance.css
 1ead9f18cee4260e7dd947a63002337273c30c4ec3e354e149d0ff6b8333f860  ./supabase/maqraa-sync.sql
-ca67f0f2ffdffabea4103f723cb37259a037847c04a9fc842877bcbf6b61469f  ./sw.js
+0c2e6b272dfc6c7339d5a9204627f4459fad797bd5a481085b7cdedc9aac8d41  ./sw.js
 f89314ba9af25b2eb08b9d437fc0f8614a4062099691daccf799807cc665536d  ./sync-core.js
 9867162675ff502d7b2236b317ec2a24557f89de48b9934f4ede8e6ccf435579  ./tajweed-lessons.css
 e2a9aebabb1313c05d3ad218e8283cc61a37b8e05d6976d693d3f36ba35c8378  ./teacher-earnings.css
@@ -1117,6 +1129,7 @@ a6abfb0083829f77ed72a7c84a77b304871e30edbaf247cd778d3dcc9f8854cc  ./tests/beta28
 0a60660e265ab35c23ae25ac89a934adeab2abb1f9659e08e98088713446d6a3  ./tests/beta46-fresh-device-key-guard-check.js
 0488a8f3029545783260b6a0bf22bdbb7f7c4b6916260bd81d492c000def51fe  ./tests/beta48-send-outcome-message-check.js
 caceb9f43a4ba731a24214ada8b2df2c980f03391912d8503be29e9f7f74c995  ./tests/beta48-toast-readability-check.js
+99d2d0160e6e6cf2ebdd78c3dbdf0b8712b9f66fcf39960d99458db6801923e0  ./tests/board-page-check.js
 6a0667e9d1f3db486ecc2f411e3a6c12a924b24a2ee2fcb643638d0856144852  ./tests/board-visual-fixture.html
 469a45fa05b13fd9c84c6ffb9db2a0f909118e403ec5956023a2bfc5fc083e29  ./tests/certificates-inspector-stage1-check.js
 c329012b7d47d798a2d6b06950e16104284fdbd6c06beabf5c55aa3f1696889d  ./tests/circle-analytics-check.js

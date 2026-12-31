@@ -9,7 +9,7 @@
 // Compatibility marker for Tahfeez Stage 1 offline checks: './guardian-tahfeez.css?v=11.2.0-s1.1' | './js/features/guardian-tahfeez.js?v=11.2.0-s1.1'
 // Compatibility markers for historical static regression checks: quran-pwa-v11.2.0-error1.1 | uiStage:'11.2-error-marking-1.1' | './js/features/teacher-error-marking.js?v=beta48-banner'
 // Stage 1 compatibility: quran-pwa-v11.5.0-student-finance1 ./student-finance.css?v=11.5.0-s1 ./js/features/student-finance.js?v=11.5.0-s1
-const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow' + '-rc30-1-roster-delete-repair' + '-rc30-1-local-tombstone-backup' + '-rc30-2-update-detection-voice-share' + '-calm-redesign3' + '-gp-train1';
+const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate1' + '-candidate2-reference-palette' + '-rc3-experience' + '-rc4-share-warning' + '-rc5-teacher-feedback' + '-rc6-quiet-lesson' + '-rc7-data-safety' + '-rc8-reliability-workspace' + '-rc9-lesson-flow' + '-rc10-teacher-fast-path' + '-rc11-teacher-flow' + '-rc30-1-roster-delete-repair' + '-rc30-1-local-tombstone-backup' + '-rc30-2-update-detection-voice-share' + '-calm-redesign3' + '-gp-train1'+'-board-page1';
 // Review5 candidate cache is separate from installed Review4; failed installation keeps the old shell.
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
@@ -890,6 +890,21 @@ self.addEventListener('fetch', event => {
         const c=await matchLocalAsset(cache,new Request(absolute('./listen.html'),{credentials:'same-origin'}));
         if(c)return c;
         return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><body style="font-family:Tahoma,Arial;padding:28px;line-height:2">لا يوجد اتصال بالإنترنت الآن. أعد فتح الصفحة عندما يعود الاتصال.</body></html>',{status:503,headers:{'content-type':'text/html; charset=utf-8'}});
+      }
+      // صفحات مستقلة (السبورة، الدعاء، …): تُخدَم من الشبكة أولًا ولا تُستبدل أبدًا بصفحة التطبيق.
+      const SHELL_PAGES=['/index.html','/guardian-portal.html','/guardian-login.html','/maqraa.html','/guest-practice.html','/listen.html'];
+      const standaloneNav=url.pathname.endsWith('.html')&&!SHELL_PAGES.some(p=>url.pathname.endsWith(p));
+      if(standaloneNav){
+        try{
+          const res=await fetchWithTimeout(req,6000,{cache:'no-store'});
+          if(res&&res.ok){
+            cacheRuntimeResponse(cache,req,res).catch(()=>{});
+            return res;
+          }
+        }catch(_){}
+        const own=await matchLocalAsset(cache,req);
+        if(own)return own;
+        return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><body style="font-family:Tahoma,Arial;padding:28px;line-height:2">لا يوجد اتصال بالإنترنت الآن. أعد فتح هذه الصفحة عندما يعود الاتصال.</body></html>',{status:503,headers:{'content-type':'text/html; charset=utf-8'}});
       }
       const portalNav=url.pathname.endsWith('/guardian-portal.html');
       const guardianLoginNav=url.pathname.endsWith('/guardian-login.html');
