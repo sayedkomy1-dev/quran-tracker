@@ -552,7 +552,7 @@ a5621b720d653801b0475f1b58786b1f9ab7ccdd0e46a8f0ee845e2dc253fcdf  ./imam-board-d
 f7140a03ae0361142fd05ceb5231b1d76ad2332feddb38a9b7bbbcca4687659c  ./imam-positions.html
 5a8f86bcb64ceba0d6763f86eec403353de55b276be9d94b6008ad412d7e2f2e  ./imam-smart-board.css
 4846b74dfd4aebb06a1844a43fa591c0e388642c5caf2a1f829512a46e4328cc  ./imam-teaching-insights.css
-b63199de91f1c672a475544933648b8b1a87255479753ec6c35b475cca35ec71  ./index.html
+723ebb3923bddb8bd828b9711c6f894da3cd9a386c6c5c250c9f7e0b5f4d0718  ./index.html
 47ce4d055146c84c6c71ef1029f8e029112dba8ea016ce13f096a1754bea7608  ./integrated-teacher-brief.css
 1d9d25c946c65c747d64a983daabe810df50f62b06011075074864e7a540de40  ./js/core/boot-health.js
 c75ba2bd9578a52755e58ea22687299960ff68da1ccd08760fbd1facdcaa279b  ./js/core/mobile-navigation.js
@@ -647,7 +647,7 @@ decb747eb57253390ae8de208947dbe16c4cc11c1ffe8b42b702caea89c5eb3b  ./js/features/
 007e194079d5f23a64dc43085e84e2e090288167601765f80b8dda7d0b3666a7  ./js/features/review-kinds-hizb-rub.js
 585e16380d675cc7b32bb7a1d7e621549bed93d5b63ebd79604be63431a7db78  ./js/features/revision-quran-text.js
 12f752f2645de73e3240003dba1e3083c83b08a8df858b9b9a02d0fb371773e8  ./js/features/role-home.js
-09531585862eb8d67e92f58accec5505f045b50ba8c2ffa5e85754fe54c1a553  ./js/features/session-cycle.js
+748de84660c50293d52a5ba9f0048fb1d6b57b8ec5e4a20fed98a797e9cc3503  ./js/features/session-cycle.js
 e4c369a22a3f7128e1933758af1a8f1bc62bfb6b8cc6da48cb6355f2d89619d9  ./js/features/session-intelligence-119.js
 f6dc8b4df73e0f71b83c009a7cef334904aabdd89d6abd75d31a156eeeb74da5  ./js/features/smart-revision.js
 8dbf79167ae8b0e9881195f09c6a9684b651dd4f7c3083705c3989309b7e3a88  ./js/features/storage-governor.js
@@ -1054,7 +1054,7 @@ ce5ebe40e60843b65f8dbc03d05e432691b13602a0570b3db582b197adc36c26  ./sql/supervis
 120f6961ec0260d238c1b1f96a93ae48e322e9f3bb97d85b3bf6fdddf44180c1  ./sql/teacher-whatsapp-verification.sql
 a441e76faad32eeed15bcb6a6d228ff9b144485b0e2afa6c6e43c7aa1592f019  ./student-finance.css
 1ead9f18cee4260e7dd947a63002337273c30c4ec3e354e149d0ff6b8333f860  ./supabase/maqraa-sync.sql
-d368ffaf43ee9de0c075b28281e464efa4ff76fb63f1d572a925056ab4f76826  ./sw.js
+ef92edd2f9bbbdf7785dbc27d2771c385a8e003f8cd16a1a4144e347d055ef2e  ./sw.js
 f89314ba9af25b2eb08b9d437fc0f8614a4062099691daccf799807cc665536d  ./sync-core.js
 9867162675ff502d7b2236b317ec2a24557f89de48b9934f4ede8e6ccf435579  ./tajweed-lessons.css
 e2a9aebabb1313c05d3ad218e8283cc61a37b8e05d6976d693d3f36ba35c8378  ./teacher-earnings.css
@@ -1245,7 +1245,7 @@ f11a9d887cf1302f6b491d2fa767b7edb306d771d56867dec4c6b69a65840020  ./tests/review
 ee2b06b565b49d1cc30b0af62df99070a5e303abd3bb24b94f0ecdb4cf78d6a7  ./tests/revision-text-boot-check.js
 2977e3af934265bf4eecddc9f583eb6a375b5c013f1278bf010c58d4d9ad4db1  ./tests/role-home-tab-visibility-hotfix-check.js
 d968315b0e2f7bc1b34615b48a0a6c9751c86ccddc04e69d8f327e6966ceb9fb  ./tests/role-ux-errors-batch-check.js
-ec5e77179fd57ad0a14b0bf4dd5ecb03773ec2f0c70ba07725f7c77a343b9770  ./tests/session-cycle-check.js
+c0578644ae105ab8dea5bd14dc187a630f9d7db1d6fff48e9316c0dd9fbe958b  ./tests/session-cycle-check.js
 215cf6bebb2f215a34e7d6fc70c48fe004ba53c4109b77d899b86b0b40da2153  ./tests/session-draft-timer-regression-check.js
 d6f2ab16664ddd0dadf51afd93ae172fdd7a191ccce63a3fb7e9b4174c65e76b  ./tests/session-intelligence-119-check.js
 08d4710ac072e85c754ed1a421b610d5c8921e476b93202c3d5601157e32bd7e  ./tests/smart-revision-stage1-check.js
