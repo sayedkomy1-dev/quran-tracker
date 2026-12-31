@@ -121,7 +121,7 @@ const lettersData=read('data/quran-letters.js');
 const share=read('js/features/guardian-portal-share.js');
 new vm.Script(dash,{filename:'guardian-dashboard.js'});
 new vm.Script(lettersMod,{filename:'quran-letters.js'});
-assert(portalHtml.includes('id="portalDashboard"')&&portalHtml.includes('guardian-dashboard.js?v=gp-dashboard1'),'portal must host the guardian dashboard');
+assert(portalHtml.includes('id="portalDashboard"')&&portalHtml.includes('guardian-dashboard.js?v=gp-dashboard2'),'portal must host the guardian dashboard');
 assert(portalHtml.includes('guardian-dashboard.css?v=gp-dashboard1'),'dashboard stylesheet missing');
 assert(view.includes('ImamGuardianDashboard')&&view.includes('currentVisibility'),'portal must render the dashboard and honour visibility');
 assert(view.includes("currentVisibility.finance===false"),'finance must be hidden when the teacher closes it');
@@ -188,7 +188,7 @@ assert(!hiddenHost.innerHTML.includes('ثبّت الآيات')&&!hiddenHost.inne
 assert(!hiddenHost.innerHTML.includes('gpd-charts'),'charts must disappear when the teacher closes them');
 
 // 13) القشرة: الأصول الجديدة
-['./js/features/guardian-dashboard.js?v=gp-dashboard1','./guardian-dashboard.css?v=gp-dashboard1','./js/features/quran-letters.js?v=gp-dashboard1','./data/quran-letters.js?v=gp-dashboard1'].forEach(a=>assert(sw.includes(`'${a}'`),`missing from offline shell: ${a}`));
+['./js/features/guardian-dashboard.js?v=gp-dashboard2','./guardian-dashboard.css?v=gp-dashboard1','./js/features/quran-letters.js?v=gp-dashboard1','./data/quran-letters.js?v=gp-dashboard1'].forEach(a=>assert(sw.includes(`'${a}'`),`missing from offline shell: ${a}`));
 assert(sw.includes("'-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-apk4' + '-hifz1'"),'cache generation must be bumped for the dashboard');
 assert(dashCss.includes('.gpd-bank')&&dashCss.includes('.gpd-amount'),'dashboard styles incomplete');
 
