@@ -546,13 +546,13 @@ f846dc20c27b42f7303f0757fe4d3ca2898d25f34e107b1bc2992d6eda89cb77  ./guest-practi
 3bce66e25ffd74c365cbbbfd68ce2a133edde8f61936f9894445054cad24b5a9  ./icon-96.png
 0f792e6f7fb8584aad7528248b7b33e6e441f33e952ceb4bfae16addf1653dd0  ./icon-maskable.png
 ae4ea6ae94f6ae57e2ee3d3b8b81f9d5aad38072ad7f5f44f09d5d53369f383a  ./imam-absence-makeup.css
-87fb83946df000d1b3e12a74e0897fc9acba3b27633e3576886ddfc2db8aa5da  ./imam-board-display.html
+a4d8a0f4da1ef72ab7c60b0d7a6cab2c33476d7c96b983084f1cee621a2cf490  ./imam-board-display.html
 a5621b720d653801b0475f1b58786b1f9ab7ccdd0e46a8f0ee845e2dc253fcdf  ./imam-board-display.js
 03345b61e6cbe1fe97225df1518d1f515110c970558a477468195db71f4340fb  ./imam-makeup-agenda.css
 f7140a03ae0361142fd05ceb5231b1d76ad2332feddb38a9b7bbbcca4687659c  ./imam-positions.html
 5a8f86bcb64ceba0d6763f86eec403353de55b276be9d94b6008ad412d7e2f2e  ./imam-smart-board.css
 4846b74dfd4aebb06a1844a43fa591c0e388642c5caf2a1f829512a46e4328cc  ./imam-teaching-insights.css
-c15a66638edafd1ae0e7afb1caeaede87cca6d76100199cbd0e353d8861d9bf3  ./index.html
+8c651af4817aba328c84ddf43e59ee2547b2ca3d2c05fe6fb8f002eb5451d253  ./index.html
 47ce4d055146c84c6c71ef1029f8e029112dba8ea016ce13f096a1754bea7608  ./integrated-teacher-brief.css
 1d9d25c946c65c747d64a983daabe810df50f62b06011075074864e7a540de40  ./js/core/boot-health.js
 c75ba2bd9578a52755e58ea22687299960ff68da1ccd08760fbd1facdcaa279b  ./js/core/mobile-navigation.js
@@ -600,7 +600,7 @@ a8fc6252d882f5b2926ddc3a72e6e9f3070eab356c988c00a641f3cfe15e6aa1  ./js/features/
 a10d57f9fb7c86d0512be4bc2008eddd9feb68e25fa41a5acb72c09826dcab71  ./js/features/imam-board-tafsir.js
 a474db584a74668572bc4caea0299e06d82b923803cd977c04947b17cf8c98b8  ./js/features/imam-makeup-agenda.js
 20adff3ba38404830b3068978c98f2165422f9f8144410d46f7a599103022147  ./js/features/imam-positions.js
-8e5991f68cf77f8e8ec7b71f338f70af98c683f68eda1b184e4ed82f9ba95500  ./js/features/imam-smart-board.js
+22ccda95e42beb5dd1537dd7824f49a1ce2d8bd8eeb9984cb5deed5129fe1b04  ./js/features/imam-smart-board.js
 4512dcc0c2380bd2438fc4b637ae883196f96b02818178b82fc7dd99c4baa78e  ./js/features/imam-teaching-insights.js
 c5c64ad9896298a3816d20e73ba561ed226bf6dbedc46ba631edca5a5c64166f  ./js/features/install-app.js
 51893da927d974f978077f96ea3719478860a5bc1198b3e58235e81cd7af53ac  ./js/features/integrated-teacher-brief.js
@@ -1054,7 +1054,7 @@ ce5ebe40e60843b65f8dbc03d05e432691b13602a0570b3db582b197adc36c26  ./sql/supervis
 120f6961ec0260d238c1b1f96a93ae48e322e9f3bb97d85b3bf6fdddf44180c1  ./sql/teacher-whatsapp-verification.sql
 a441e76faad32eeed15bcb6a6d228ff9b144485b0e2afa6c6e43c7aa1592f019  ./student-finance.css
 1ead9f18cee4260e7dd947a63002337273c30c4ec3e354e149d0ff6b8333f860  ./supabase/maqraa-sync.sql
-ace2814481621a432aedd03a041df3d20bbb772d725a96be365133614daa23ec  ./sw.js
+ca67f0f2ffdffabea4103f723cb37259a037847c04a9fc842877bcbf6b61469f  ./sw.js
 f89314ba9af25b2eb08b9d437fc0f8614a4062099691daccf799807cc665536d  ./sync-core.js
 9867162675ff502d7b2236b317ec2a24557f89de48b9934f4ede8e6ccf435579  ./tajweed-lessons.css
 e2a9aebabb1313c05d3ad218e8283cc61a37b8e05d6976d693d3f36ba35c8378  ./teacher-earnings.css
@@ -1079,7 +1079,7 @@ cbcc7144c50f2a2d796faac13d58853e5cf2f1b4270997decb2adef1bd29e16a  ./tests/advanc
 c24d4c77714f04864ee473ef954984d703131c62b22d9e568d10509f7552fd7f  ./tests/automatic-roster-sync-check.js
 a0ab0760c2cc0e56d5e484db3f1f37ddf8cc13d5ddcc8ee0e1bde6adf483e586  ./tests/ayah-page-map-check.js
 ead383e987c6d659a094f8c1bc20850825b51d5e17b31e91946f4b12edea153a  ./tests/beta19-session-ux-check.js
-cb6296af0114d11ce7f0a95ca59839cf90e421bd5a86c3a38597c73dfcc25fe8  ./tests/beta20-lesson-board-ux-check.js
+8813f0037a2f411c746898c4217326aad532f3a90b80201af7327cfebc1971a3  ./tests/beta20-lesson-board-ux-check.js
 987f0f58db488ef7de7bc8597677134a2342e50a857d6a5314c1d5c375d61d1d  ./tests/beta21-session-compression-check.js
 f620cab1c9e8ac610387c410333c831582bbf4e0740bea015425b7839d641481  ./tests/beta22-session-access-check.js
 5bc23947028cf49e946ec52e1aa162343c96085bcd9476e27d993879b061fa4d  ./tests/beta24-notes-only-actions-check.js
@@ -1169,7 +1169,7 @@ dbd8ba9559f093f62c62d69a304d36eff71e60f100f3462288d77c56f6a02e2c  ./tests/imam-b
 1d10df21031bba41587e8d3cc33f3c544db0c2bbd0c5c972523b695c592dab0f  ./tests/imam-board-tafsir-fixture.html
 d52511b7f645d9e51f3f42220d565e1b6dc31dbe478021e01f2e70823f5f871f  ./tests/imam-makeup-agenda-check.js
 c005e0b02c2151d68736a43bf539445eb11c908b8bef998f136efe680e78efe5  ./tests/imam-positions-check.js
-4f5ad8e91a49aaa95a618d09490bb1dca54812a65e577f349d755beda67d557c  ./tests/imam-smart-board-check.js
+18abbcf02a2234deb1922889279d75260f8c4514f88045a6c2a314f898f27c56  ./tests/imam-smart-board-check.js
 40f8733887e79b66642305997015640b4c41c46ede3a38b39731dab26181e0d6  ./tests/imam-teaching-insights-check.js
 d67b7b95e6c1d5d13d25374b903dcb42d5308c65d1aa936ff5f77302f4d9b6ab  ./tests/imam-teaching-visibility-hotfix-check.js
 0d19c4ee745d0d7f837f71e2d64cc1154655fbf8519d55a8d7efc2a70431221f  ./tests/install-button-check.js
@@ -1238,7 +1238,7 @@ b06edf2fe565d846b6fa5ec05744c2375a156f4495d4a5379c5e7b56d1bc2634  ./tests/rc30-5
 078114d0a265b9560306a2924be63b0cd092b8aac758ec22f5a496b15eb2c89b  ./tests/rc31-auto-sync-key-check.js
 1f9caa66a1bcdd6021aed913cc55e862253db4cb59fd21ab364c62ae089b19f4  ./tests/recitation-carry-check.js
 075e031d134de7f233ccaf280d935cf6aca0e5f610b1973bb6f9da5c001cd3b3  ./tests/reconciliation-id-linking-check.js
-d498d2099a1700e57bf948dc2714f5fa58f97185610f438dbbf57635b40d3427  ./tests/release-consistency-beta16-check.js
+a575df50824bdceac1c616edbee169acf79041c65ff9598adb8422ba1af370e4  ./tests/release-consistency-beta16-check.js
 7f2e342fe402fe127b8e0340f4e656e5055d890006504e6e0e57ce3a85dfcfcc  ./tests/repeat-ayah-check.js
 fe7be0db12ef5cf3726a435324251f6acb784b11f3ebc5100ffa9bfc5a0044ca  ./tests/repository-cleanup-stage1-check.js
 f11a9d887cf1302f6b491d2fa767b7edb306d771d56867dec4c6b69a65840020  ./tests/review-kinds-hizb-rub-check.js
