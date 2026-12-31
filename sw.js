@@ -14,7 +14,7 @@ const CACHE_NAME = 'quran-pwa-v11.12.1-beta.50-workspace-workflow' + '-candidate
 // Prior release marker: '-combined-review4'.
 const LIVE_CACHE_NAME = CACHE_NAME + '-academy-life-review8' + '-mobile-hotfix3';
 // New reader-only shell must not overwrite an already-installed offline release.
-const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-apk4' + '-hifz1' + '-hifz2' + '-bcast1' + '-bcast2' + '-bcast3' + '-bcast4' + '-presets1' + '-presets2' + '-wird1' + '-wird2' + '-read1' + '-read2' + '-read3' + '-search1' + '-search2' + '-tafsir1' + '-mem1' + '-bq1' + '-aq1' + '-kids1' + '-kids2' + '-share1' + '-share3' + '-khatma1' + '-khatma3' + '-rem1' + '-ip1' + '-ip2' + '-ip3' + '-fix4' + '-ipmove1' + '-logic1' + '-flash1' + '-mqr1' + '-mqr2' + '-mqr3' + '-mqr4' + '-mqr5' + '-mqr6' + '-mqr7' + '-mqr8' + '-mqr9' + '-mqr10' + '-mqr11' + '-authlib1' + '-tajweed1' + '-phones1' + '-fix2212' + '-guardian-family1' + '-portal-link1' + '-eval1' + '-grades1' + '-ranges1' + '-words1' + '-tajweed1' + '-portal-tajweed1' + '-identity1' + '-mqrbar1' + '-mqrbar2' + '-gp-errors1' + '-earnings1' + '-recon1' + '-earnings-live1' + '-board-pages1' + '-portal-icon1' + '-session-cycle1' + '-sc-range2';
+const ACTIVE_CACHE_NAME = LIVE_CACHE_NAME + '-mushaf-hd-only' + '-unified-entry1' + '-entry2' + '-beta28-stage1' + '-rc12-storage-governor' + '-rc13-storage-audio-portal' + '-rc14-tahfeez-continuation' + '-rc17-integrated-offline-teaching-audio' + '-rc30-3-ui-polish' + '-rc30-5-storage-safety' + '-rc30-17-install-retry' + '-rc30-17-install-retry' + '-audio-quick-portals-rc1' + '-guardian-presets-rc1' + '-guardian-entry1' + '-guest-chooser1' + '-install-app1' + '-apk4' + '-hifz1' + '-hifz2' + '-bcast1' + '-bcast2' + '-bcast3' + '-bcast4' + '-presets1' + '-presets2' + '-wird1' + '-wird2' + '-read1' + '-read2' + '-read3' + '-search1' + '-search2' + '-tafsir1' + '-mem1' + '-bq1' + '-aq1' + '-kids1' + '-kids2' + '-share1' + '-share3' + '-khatma1' + '-khatma3' + '-rem1' + '-ip1' + '-ip2' + '-ip3' + '-fix4' + '-ipmove1' + '-logic1' + '-flash1' + '-mqr1' + '-mqr2' + '-mqr3' + '-mqr4' + '-mqr5' + '-mqr6' + '-mqr7' + '-mqr8' + '-mqr9' + '-mqr10' + '-mqr11' + '-authlib1' + '-tajweed1' + '-phones1' + '-fix2212' + '-guardian-family1' + '-portal-link1' + '-eval1' + '-grades1' + '-ranges1' + '-words1' + '-tajweed1' + '-portal-tajweed1' + '-identity1' + '-mqrbar1' + '-mqrbar2' + '-gp-errors1' + '-earnings1' + '-recon1' + '-earnings-live1' + '-board-pages1' + '-portal-icon1' + '-session-cycle1' + '-sc-range2' + '-verse-range1';
 // Prior stable Review7 cache suffix retained for traceability: '-academy-suite-review7'.
 // Historical regression marker: quran-pwa-v11.5.1-student-finance2
 const APP_VERSION = '11.12.1-beta.50';
@@ -52,7 +52,7 @@ const CRITICAL_FRESH_SHELL = [
   './js/features/tahfeez-flow-rc14.js?v=beta28-rc14',
   './css/platform/rc14-tahfeez-flow.css?v=beta28-rc14',
   './sync-core.js?v=beta28-rc7-data-safety',
-  './app.js?v=beta48-banner',
+  './app.js?v=beta48-banner2',
   './js/features/preset-token-guard.js?v=presets2',
   './css/platform/maqraa-wird.css?v=wird2',
   './js/features/maqraa-wird.js?v=wird5',
@@ -183,7 +183,7 @@ const CRITICAL_FRESH_SHELL = [
   './v8.js?v=11.12.1-beta.27-error-followup-candidate',
   './js/features/error-followup-engine.js?v=11.12.1-beta.27-error-followup-candidate',
   './error-followup.css?v=11.12.1-beta.27-error-followup-candidate',
-  './app.js?v=beta48-banner',
+  './app.js?v=beta48-banner2',
   './js/features/preset-token-guard.js?v=presets2',
   './css/platform/maqraa-wird.css?v=wird2',
   './js/features/maqraa-wird.js?v=wird5',
@@ -311,7 +311,7 @@ const APP_SHELL = [
   './js/features/ux-guidance.js?v=11.12.1-beta.27',
 
 
-  './app.js?v=beta48-banner',
+  './app.js?v=beta48-banner2',
   './js/features/preset-token-guard.js?v=presets2',
   './css/platform/maqraa-wird.css?v=wird2',
   './js/features/maqraa-wird.js?v=wird5',
@@ -551,7 +551,7 @@ const CORE_SHELL = [
   './js/features/v11-ui.js?v=rc30-3-ui-polish',
   './js/features/teacher-error-marking.js?v=beta48-banner',
   './js/features/teacher-correction-document.js?v=11.7.4.5',
-  './app.js?v=beta48-banner',
+  './app.js?v=beta48-banner2',
   './js/features/preset-token-guard.js?v=presets2',
   './css/platform/maqraa-wird.css?v=wird2',
   './js/features/maqraa-wird.js?v=wird5',
