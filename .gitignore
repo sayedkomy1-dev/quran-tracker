@@ -19,3 +19,7 @@ npm-debug.log*
 # نسخة عمل مؤقتة
 /app/
 /.wrangler/
+
+# board page build output (built artifacts live at /board.html + /board-assets)
+board-src/node_modules/
+board-src/dist/
